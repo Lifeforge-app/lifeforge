@@ -1,0 +1,60 @@
+# syntax=docker/dockerfile:1
+
+# ============================================
+# Builder - installs deps, builds the client,
+# every module in the repo, and the API server
+# ============================================
+FROM node:24-alpine AS builder
+
+RUN apk add --no-cache git python3 make g++
+
+RUN corepack enable
+
+WORKDIR /app
+
+# Install all dependencies and build the shared packages (root postinstall)
+COPY . .
+
+ENV VITE_API_HOST=/api
+ENV NODE_ENV=production
+
+RUN pnpm install --no-frozen-lockfile
+
+# Build the web client
+RUN pnpm --filter @lifeforge/client build
+
+# Build every module (client federation bundles + server routes)
+RUN pnpm --filter "./modules/*" build
+
+# Build the API server bundle
+RUN pnpm --filter @lifeforge/server build
+
+# ============================================
+# Runtime - nginx serves the SPA and proxies
+# /api to the Node server running alongside it
+# ============================================
+FROM node:24-alpine AS runtime
+
+RUN apk add --no-cache nginx curl
+
+WORKDIR /app
+
+COPY --from=builder /app /app
+COPY docker/fly/nginx.conf /etc/nginx/http.d/default.conf
+COPY docker/fly/start.sh /start.sh
+
+# The bundled sharp loader resolves its native runtime from the app root.
+RUN chmod +x /start.sh && \
+    mkdir -p /app/node_modules/@img && \
+    for pkg in /app/node_modules/.pnpm/@img+*/node_modules/@img/*; do \
+      [ -e "$pkg" ] || continue; \
+      ln -sfn "$pkg" "/app/node_modules/@img/$(basename "$pkg")"; \
+    done
+
+ENV NODE_ENV=production
+ENV PORT=3636
+ENV FILE_STORAGE_LOCAL_PATH=/data/storage
+
+EXPOSE 80
+
+CMD ["/start.sh"]
