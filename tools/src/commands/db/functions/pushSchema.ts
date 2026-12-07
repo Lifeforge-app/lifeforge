@@ -8,6 +8,7 @@ const IGNORED_CODES = new Set(['42P07', '42710', '42P16', '42P06'])
 export interface PushResult {
   applied: number
   failures: string[]
+  notices: string[]
 }
 
 type Sql = ReturnType<typeof postgres>
@@ -159,7 +160,26 @@ export async function pushSchemaFiles(files: string[]): Promise<PushResult> {
 
   const { pushSchema } = await import('drizzle-kit/api-postgres')
 
-  const sql = postgres(databaseUrl, { max: 1 })
+  const notices: string[] = []
+
+  let pgTrgmAlreadyEnabled = false
+
+  const sql = postgres(databaseUrl, {
+    max: 1,
+    onnotice: notice => {
+      const message = notice.message ?? 'Postgres notice'
+
+      if (notice.code === '42710' && message.includes('pg_trgm')) {
+        pgTrgmAlreadyEnabled = true
+
+        notices.push('pg_trgm extension is already enabled')
+
+        return
+      }
+
+      notices.push(message)
+    }
+  })
 
   let applied = 0
 
@@ -167,6 +187,12 @@ export async function pushSchemaFiles(files: string[]): Promise<PushResult> {
 
   try {
     await sql`select 1`
+
+    await sql`create extension if not exists pg_trgm`
+
+    if (!pgTrgmAlreadyEnabled) {
+      notices.push('Enabled pg_trgm extension')
+    }
 
     const adapter = await createAdapter(sql)
 
@@ -213,5 +239,5 @@ export async function pushSchemaFiles(files: string[]): Promise<PushResult> {
     await sql.end()
   }
 
-  return { applied, failures }
+  return { applied, failures, notices }
 }
