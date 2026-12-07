@@ -19,7 +19,6 @@ export function ModalWrapper({
   minWidth,
   zIndex = 0,
   onExited,
-  onClose,
   role = 'dialog'
 }: {
   isOpen: boolean
@@ -28,7 +27,6 @@ export function ModalWrapper({
   minWidth?: string
   zIndex?: number
   onExited?: () => void
-  onClose?: () => void
   role?: ModalRole
 }) {
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
@@ -46,7 +44,7 @@ export function ModalWrapper({
       position="fixed"
       role={role}
       zIndex={String(zIndex)}
-      onClose={() => onClose?.()}
+      onClose={() => undefined}
       onKeyDown={(event: React.KeyboardEvent<HTMLElement>) => {
         // Headless UI closes the dialog on Escape. Modals are dismissed
         // explicitly, so mark Escape as handled to suppress that.

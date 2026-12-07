@@ -52,7 +52,6 @@ function StackModal({ item }: { item: ModalInstance }) {
       isTopmost={isTopmost}
       role={item.component.modalRole}
       zIndex={zIndex}
-      onClose={onClose}
       onExited={() => {
         if (isClosing) {
           remove(id)
