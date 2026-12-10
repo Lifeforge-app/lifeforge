@@ -13,9 +13,11 @@ Time to configure everything together. Don't worry, it's not as hard as it sound
 <section id="environment-variables">
 ## Environment Variables
 
-Normally in a production environment, you would set up environment variables for storing all sorts of sensitive information like API keys, database URLs, and other secrets. However, in LifeForge, API keys will not be stored in environment variables. Instead, a dedicated collection in the database will be used to store all the encrypted API keys and secrets, so that they can be easily accessed by the modules that need them.
+In a typical production setup, you would keep every sensitive value — API keys, database URLs, and other secrets — in environment variables. LifeForge takes a different approach, because every module can need a different set of credentials: an AI provider, a maps API, a mail service, and so on. Storing all of those in environment variables would mean editing and redeploying the instance whenever a module needs a key, and every module's secrets would be mixed into the core configuration.
 
-Instance configuration, on the other hand, is split across three files:
+Instead, LifeForge has its own API key vault. API keys are stored in a dedicated table in the database, encrypted with `MASTER_KEY`, and managed from the **API Keys** page in the app. Modules look them up at runtime, so keys can be added, rotated, or removed without touching the environment or restarting the server.
+
+Environment variables are reserved for core, instance-specific configuration such as the database connection, signing keys, allowed origins, and file storage. This configuration is split across three files:
 
 | File | Committed | Purpose |
 | --- | --- | --- |
@@ -33,32 +35,28 @@ The committed `env/.env.example` file holds every configuration value that is sa
 
 <EnvExample />
 
-For the client side, there are two environment variables:
+The template contains the following non-secret variables:
 
-- `VITE_API_HOST`: The base URL of the API server. When running locally, set it to `http://localhost:3636`. When deploying to a remote server, set it to the public URL of your API.
-- `VITE_LOCALIZATION_MANAGER_URL`: Optional. Reserved for a standalone localization manager. Leave it empty if you don't run one.
+| Variable | Used by | Description |
+| --- | --- | --- |
+| `VITE_API_HOST` | Client | The base URL of the API server. When running locally, set it to `http://localhost:3636`. When deploying to a remote server, set it to the public URL of your API. |
+| `PORT` | Server | The port the API server listens on. Defaults to `3636`. |
+| `PUPPETEER_EXECUTABLE_PATH` | Server | Optional. Reserved for modules that need a specific Chrome/Chromium binary. The core system doesn't read it, so you can leave it unchanged. |
 
-For the server side, the template contains:
-
-- `PORT`: The port the API server listens on. Defaults to `3636`.
-- `PUPPETEER_EXECUTABLE_PATH`: Optional. Reserved for modules that need a specific Chrome/Chromium binary. The core system doesn't read it, so you can leave it unchanged.
-
-The template also configures file storage:
-
-- `FILE_STORAGE_PROVIDER`: Set to `s3` to store files in an S3-compatible bucket. Remove the variable (or set it to anything other than `s3`) to store files on local disk instead.
-- `FILE_STORAGE_S3_BUCKET`, `FILE_STORAGE_S3_REGION`, `FILE_STORAGE_S3_FORCE_PATH_STYLE`: Used when the S3 provider is selected.
-- `FILE_STORAGE_LOCAL_PATH`: Optional. Where the local storage provider writes files. Defaults to `./storage`.
+The same file contains the `FILE_STORAGE_*` settings. Those are explained in [File Storage](#file-storage).
 
 ### Secrets
 
 Secrets are never written to `env/.env.example`. They live in `env/secrets.enc.env`, which is encrypted with SOPS using an age identity, so the encrypted file can be committed while the key stays private. The following secrets are used:
 
-- `DATABASE_URL`: The PostgreSQL connection string, for example `postgresql://username:password@localhost:5432/lifeforge`.
-- `MASTER_KEY`: Encrypts and decrypts the API keys, OAuth client secrets, and 2FA secrets stored in the database. The API server refuses to start without it.
-- `JWT_SIGNING_KEY`: Signs the JWT access tokens used for authentication.
-- `CORS_ALLOWED_ORIGINS`: A **comma-separated** list of client origins allowed to call the API, for example `http://localhost:5173,https://app.example.com`. There is no default: when it is empty, browsers cannot call the API at all.
-- `FILE_STORAGE_S3_ACCESS_KEY`, `FILE_STORAGE_S3_SECRET_KEY`: Required while `FILE_STORAGE_PROVIDER=s3`. They are not required if you use local disk storage.
-- `FILE_STORAGE_S3_ENDPOINT`: Only needed for S3-compatible providers other than AWS.
+| Secret | Description |
+| --- | --- |
+| `DATABASE_URL` | The PostgreSQL connection string, for example `postgresql://username:password@localhost:5432/lifeforge`. |
+| `MASTER_KEY` | Encrypts and decrypts the API keys, OAuth client secrets, and 2FA secrets stored in the database. The API server refuses to start without it. |
+| `JWT_SIGNING_KEY` | Signs the JWT access tokens used for authentication. |
+| `CORS_ALLOWED_ORIGINS` | A **comma-separated** list of client origins allowed to call the API, for example `http://localhost:5173,https://app.example.com`. There is no default: when it is empty, browsers cannot call the API at all. |
+
+File storage credentials (`FILE_STORAGE_S3_*`) are covered in [File Storage](#file-storage).
 
 ### Setting up your secrets
 
@@ -76,12 +74,7 @@ pnpm forge secrets init
 
 This command generates an age identity at `~/.config/sops/age/keys.txt` if you don't have one yet, creates `env/secrets.enc.env` with every required key, and fills in random values for `MASTER_KEY` and `JWT_SIGNING_KEY`. `DATABASE_URL` and the S3 credentials (when using S3) are intentionally left empty.
 
-{/* TODO(screenshot): assets/configurations/secrets-init.webp
-  Capture: terminal output of `pnpm forge secrets init` on a fresh instance.
-  Must show: "Wrote env/secrets.enc.env (mode 600)", the generated age identity path, and the next-step hints.
-  Replace this comment with:
-  ![Secrets initialized](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/secrets-init.webp)
-*/}
+![Secrets initialized](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/secrets-init.webp)
 
 Now fill in the empty values:
 
@@ -89,7 +82,7 @@ Now fill in the empty values:
 pnpm forge secrets edit
 ```
 
-The command opens the encrypted file in the editor defined by your `EDITOR` environment variable. Add your `DATABASE_URL`, set `CORS_ALLOWED_ORIGINS` to the origin of your client, and fill in the S3 credentials if you use S3 storage. Save and close the editor to re-encrypt the file.
+The command opens the encrypted file in the editor defined by your `EDITOR` environment variable. Add your `DATABASE_URL`, set `CORS_ALLOWED_ORIGINS` to the origin of your client, and fill in the file storage credentials if you use S3 (see [File Storage](#file-storage)). Save and close the editor to re-encrypt the file.
 
 Then generate `env/.env.local`:
 
@@ -115,16 +108,50 @@ pnpm forge secrets paper
 
 By default the sheet is written to `~/Documents/lifeforge-recovery-sheet.html` and contains the private key in plain text, so delete it after printing. Pass `--open` to open it right away.
 
-{/* TODO(screenshot): assets/configurations/secrets-recovery-sheet.webp
-  Capture: the printed recovery sheet, or the `pnpm forge secrets paper` output showing the written path and fingerprint.
-  Must show: the fingerprint and the QR code, with the private key masked.
-  Replace this comment with:
-  ![Secrets recovery sheet](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/secrets-recovery-sheet.webp)
-*/}
+![Secrets recovery sheet](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/secrets-recovery-sheet.webp)
 
 <Alert mt="lg" type="caution">
   **DO NOT LOSE THE MASTER KEY!** It is stored inside `env/secrets.enc.env`. If you lose both the age key and the `MASTER_KEY`, all the encrypted data in the database becomes unrecoverable.
 </Alert>
+</section>
+
+<section id="file-storage">
+## File Storage
+
+Uploaded files, such as avatars, module attachments, and generated images, are handled by a storage provider. LifeForge supports two:
+
+- **S3-compatible object storage:** AWS S3, Cloudflare R2, MinIO, Backblaze B2, and anything else that speaks the S3 API.
+- **Local disk:** files are written to a directory on the server. This is the fallback when no S3 provider is configured.
+
+### S3-compatible storage
+
+The committed `env/.env.example` already selects S3. Set the non-secret values there:
+
+| Variable | Description |
+| --- | --- |
+| `FILE_STORAGE_PROVIDER` | Must be `s3` to enable S3 storage. |
+| `FILE_STORAGE_S3_BUCKET` | The bucket that stores uploaded files. |
+| `FILE_STORAGE_S3_REGION` | The bucket's region. Some providers use `auto`. |
+| `FILE_STORAGE_S3_FORCE_PATH_STYLE` | Set to `true` for providers that require path-style URLs instead of virtual-hosted-style URLs. |
+
+The credentials are secrets. Add them to `env/secrets.enc.env`:
+
+| Secret | Description |
+| --- | --- |
+| `FILE_STORAGE_S3_ACCESS_KEY` | The access key ID for the bucket. |
+| `FILE_STORAGE_S3_SECRET_KEY` | The secret access key for the bucket. |
+| `FILE_STORAGE_S3_ENDPOINT` | Only needed for S3-compatible providers other than AWS. |
+
+Edit them with `pnpm forge secrets edit`, then run `pnpm forge secrets hydrate`. `pnpm forge secrets check` reports a missing access key or secret key while `FILE_STORAGE_PROVIDER=s3`.
+
+### Local disk storage
+
+To keep uploads on the machine running the API server, remove `FILE_STORAGE_PROVIDER` from `env/.env.example` (or set it to anything other than `s3`). Files are written to `./storage`, or to `FILE_STORAGE_LOCAL_PATH` if you set it. No S3 secrets are required in this mode.
+
+<Alert mt="lg" type="important">
+Changing the provider does not move files that were already uploaded. Copy them to the new location if you need them to stay available.
+</Alert>
+
 </section>
 
 <section id="the-forge-cli">
@@ -138,12 +165,7 @@ pnpm forge
 
 After that, you should see the Forge CLI help menu.
 
-{/* TODO(screenshot): assets/configurations/forge-cli-help.webp
-  Capture: terminal output of `pnpm forge` (the Forge CLI help menu).
-  Must show: the command list, including dev, start, db, secrets, modules, locales, and project.
-  Replace this comment with:
-  ![Forge CLI Help Menu](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/forge-cli-help.webp)
-*/}
+![Forge CLI Help Menu](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/forge-cli-help.webp)
 
 With that out of the way, let's move on to the configuration.
 
@@ -154,13 +176,21 @@ With that out of the way, let's move on to the configuration.
 
 At this stage, you should already have your secrets configured, including `DATABASE_URL`, as well as a PostgreSQL database up and running.
 
+Before touching the schema, verify that the server can reach PostgreSQL:
+
+```bash
+pnpm forge db test
+```
+
+Run it after configuring `DATABASE_URL` to confirm the connection. It reports the database name, the connected user, and the PostgreSQL version; if the connection fails, check `DATABASE_URL` and make sure PostgreSQL is running before continuing.
+
 To generate the database schema from the Drizzle definitions, run:
 
 ```bash
 pnpm forge db generate
 ```
 
-This creates the SQL migration files with `drizzle-kit` in `apps/api/drizzle`. You need to run it again whenever a core schema or an installed module's schema changes.
+This creates the SQL migration files with `drizzle-kit` in `apps/api/drizzle`. Run it again when a core schema changes, or when you intentionally want to produce migration files for a module change.
 
 Next, apply the migrations to create the necessary tables and fields in the database:
 
@@ -170,22 +200,21 @@ pnpm forge db migrate
 
 If there are no errors, you should see a message indicating that the migrations have been applied successfully.
 
-<Alert mt="lg" type="tip">
-If you are iterating on schemas locally and don't need migration files, `pnpm forge db push` applies the current Drizzle schemas to the database directly. Don't use it in production, because it bypasses the migration history.
+<Alert mt="lg" type="note">
+Installing or upgrading a module through the Forge CLI applies that module's schema automatically. Manual `pnpm forge db generate` and `pnpm forge db migrate` runs are only needed when the automatic sync failed, or when you intentionally want explicit migration files, for example before deploying to production.
 </Alert>
 
-{/* TODO(screenshot): assets/configurations/db-generate-migrate.webp
-  Capture: terminal output of `pnpm forge db generate` followed by `pnpm forge db migrate`.
-  Must show: the generated migration files and the successful migration message.
-  Replace this comment with:
-  ![Database migrations applied](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/db-generate-migrate.webp)
-*/}
+<Alert mt="lg" type="tip">
+If you are iterating on schemas locally and don't need migration files, `pnpm forge db push` applies the current Drizzle schemas to the database directly. We strongly recommend against using it in production, because it bypasses the migration history.
+</Alert>
+
+![Database migrations applied](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/db-generate-migrate.webp)
 
 And that's it! Your database is now set up and ready to use.
 
 </section>
 
-<section id="running-the-server">
+<section id="run-the-server-and-create-the-first-user">
 ## Run The Server & Create The First User
 
 With all the steps above completed, start the development services:
@@ -198,12 +227,7 @@ This starts the API server on `http://localhost:3636` and the client application
 
 On the first run there are no users yet, so opening the client takes you straight to the user creation page. Fill in your email, username, display name, and a password of at least 8 characters. This account is the owner of the system and has full access to every module and setting.
 
-{/* TODO(screenshot): assets/configurations/first-user-setup.webp
-  Capture: browser window at http://localhost:5173 on a fresh instance.
-  Must show: the first-user creation form with the email, username, name, password, and confirm password fields.
-  Replace this comment with:
-  ![Create the first user](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/first-user-setup.webp)
-*/}
+![Create the first user](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/first-user-setup.webp)
 
 After the account is created, the page reloads and you can sign in with the credentials you just set.
 
@@ -222,12 +246,7 @@ pnpm forge dev server
 
 Once started, you should see an output similar to this:
 
-{/* TODO(screenshot): assets/configurations/server-start.webp
-  Capture: terminal output of `pnpm forge dev server`.
-  Must show: the API listening on port 3636 and the registered route count.
-  Replace this comment with:
-  ![API Server Started](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/server-start.webp)
-*/}
+![API Server Started](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/server-start.webp)
 
 ### Starting the client only
 
@@ -237,12 +256,7 @@ pnpm forge dev client
 
 If the UI package hasn't been built yet, the Forge CLI builds it first, then starts the development server. You should see an output similar to this:
 
-{/* TODO(screenshot): assets/configurations/client-start.webp
-  Capture: terminal output of `pnpm forge dev client`.
-  Must show: the UI build step and the Vite dev server URL.
-  Replace this comment with:
-  ![Client Started](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/client-start.webp)
-*/}
+![Client Started](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/configurations/client-start.webp)
 
 If everything is set up correctly, you will be able to see the login screen of your LifeForge system by navigating to <a href="http://localhost:5173" target="_blank" rel="noopener noreferrer">http://localhost:5173</a> (or whatever URL Vite tells you to use).
 
@@ -250,11 +264,6 @@ If everything is set up correctly, you will be able to see the login screen of y
 If the API server is running but the client reports that the API is offline, check `CORS_ALLOWED_ORIGINS`. It is empty by default, so no origin is allowed until you add one. Add your client origin (for example `http://localhost:5173`) to the secret, then run `pnpm forge secrets hydrate` and restart the services.
 </Alert>
 
-</section>
-
-<section id="setup-oauth2-providers">
-## Setting Up OAuth2 Providers
-*under construction*
 </section>
 
 ---
