@@ -18,9 +18,10 @@ function _OTPInputBox({
   lighter?: boolean
 }) {
   return (
-    <Flex centered direction="column" gap="md" maxWidth="24em" width="100%">
+    <Flex centered direction="column" gap="md" width="100%">
       <OtpInput
         shouldAutoFocus
+        inputType="tel"
         numInputs={6}
         renderInput={props => (
           <Box
@@ -31,15 +32,13 @@ function _OTPInputBox({
                 ? { base: 'bg-100', dark: 'bg-800' }
                 : { base: 'bg-50', dark: 'bg-900' }
             }
-            height="100%"
-            maxHeight={{ base: '3em', md: '4em' }}
-            maxWidth={{ base: '3em', md: '4em' }}
             mx="xs"
-            r="md"
+            p="sm"
+            r="sm"
             style={{
               aspectRatio: '1/1'
             }}
-            width="100%"
+            width="min-content"
           >
             <Text
               asChild
@@ -50,6 +49,7 @@ function _OTPInputBox({
               <input
                 {...props}
                 inputMode="numeric"
+                size={1}
                 style={undefined}
                 onKeyDown={e => {
                   if (e.key === 'Enter') {
@@ -65,22 +65,20 @@ function _OTPInputBox({
         value={otp}
         onChange={setOtp}
       />
-      <Box width="100%">
-        <Button
-          icon="tabler:arrow-right"
-          iconPosition="end"
-          loading={verifyOtpLoading}
-          namespace="common.vault"
-          width="100%"
-          onClick={() => {
-            verifyOTP(otp).catch(err => {
-              console.error(err)
-            })
-          }}
-        >
-          otp.buttons.verify
-        </Button>
-      </Box>
+      <Button
+        icon="tabler:arrow-right"
+        iconPosition="end"
+        loading={verifyOtpLoading}
+        namespace="common.vault"
+        width="100%"
+        onClick={() => {
+          verifyOTP(otp).catch(err => {
+            console.error(err)
+          })
+        }}
+      >
+        otp.buttons.verify
+      </Button>
     </Flex>
   )
 }

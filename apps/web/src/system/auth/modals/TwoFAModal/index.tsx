@@ -27,7 +27,7 @@ function TwoFAModal({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <Flex direction="column" minWidth="40vw">
+    <Flex direction="column">
       <ModalHeader
         icon="tabler:lock-access"
         namespace="common.auth"
