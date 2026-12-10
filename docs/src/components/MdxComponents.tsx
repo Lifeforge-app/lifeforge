@@ -29,7 +29,7 @@ export const components: MDXComponents = {
       <Text
         {...properties}
         as="h2"
-        mt={{ base: 'xl', sm: '2xl' }}
+        mt={{ base: 'lg', sm: 'xl' }}
         size={{ base: '2xl', sm: '3xl' }}
         weight="semibold"
       />
@@ -40,7 +40,7 @@ export const components: MDXComponents = {
       <Text
         {...properties}
         as="h3"
-        mt="2xl"
+        mt="xl"
         size={{ base: 'xl', sm: '2xl' }}
         weight="semibold"
       />
@@ -51,7 +51,7 @@ export const components: MDXComponents = {
       <Text
         {...properties}
         as="h4"
-        mt="xl"
+        mt="lg"
         size={{ base: 'lg', sm: 'xl' }}
         weight="semibold"
       />
