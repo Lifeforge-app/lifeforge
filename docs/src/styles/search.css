@@ -1,0 +1,68 @@
+/* --------------------------------- Search -------------------------------- */
+
+.search-dialog {
+  position: fixed;
+  top: 2rem;
+  right: 0;
+  left: 0;
+  margin: 0 auto;
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: min(70vh, 40rem);
+  border: none;
+  /* Dialogs get the UA `color: CanvasText`; the panel must inherit the page. */
+  color: inherit;
+}
+
+.search-dialog:not([open]) {
+  display: none;
+}
+
+.search-dialog[open] {
+  display: flex;
+  animation: search-dialog-in 160ms ease;
+}
+
+.search-dialog::backdrop {
+  background: rgb(0 0 0 / 25%);
+  animation: image-zoom-fade 160ms ease;
+}
+
+.dark .search-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.search-trigger,
+.search-body button {
+  cursor: pointer;
+}
+
+.search-body {
+  min-height: 9rem;
+  overflow-y: auto;
+}
+
+.search-body mark {
+  background: transparent;
+  color: var(--color-custom-500);
+  font-weight: 600;
+}
+
+@keyframes search-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (width <= 640px) {
+  .search-dialog {
+    top: 0;
+    width: 100%;
+    max-height: 100dvh;
+  }
+}

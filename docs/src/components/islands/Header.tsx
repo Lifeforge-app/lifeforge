@@ -52,44 +52,35 @@ function Header() {
             <Flex
               shadow
               align="center"
-              as="search"
+              aria-label="Search documentation"
+              as="button"
               bg={{ base: 'bg-50', dark: colorWithOpacity('bg-800', '50%') }}
+              className="search-trigger"
               display={{ base: 'none', md: 'flex' }}
               gap="sm"
+              id="search-open"
               mr="sm"
-              p="sm"
-              pl="md"
-              r="lg"
-              width={{ base: '20rem', lg: '24rem' }}
+              px="sm"
+              py="xs"
+              r="full"
+              type="button"
             >
-              <Flex align="center" gap="sm" width="100%">
-                <Icon color="muted" icon="tabler:search" size="1.25rem" />
-                <Box
-                  as="input"
-                  bg="transparent"
-                  placeholder="Search documentation..."
-                  style={{ outline: 'none', padding: '0.25rem' }}
-                  type="text"
-                  width="100%"
-                />
-              </Flex>
-              <Flex
-                shadow
-                align="center"
-                bg={{
-                  base: colorWithOpacity('bg-200', '50%'),
-                  dark: colorWithOpacity('bg-800', '90%')
-                }}
-                p="xs"
-                px="sm"
-                r="md"
-              >
+              <Icon color="muted" icon="tabler:search" size="1rem" />
+              <Flex centered>
                 <Icon color="muted" icon="tabler:command" size="1rem" />
                 <Text color="muted" ml="xs" size="sm">
                   K
                 </Text>
               </Flex>
             </Flex>
+            <Button
+              aria-label="Search documentation"
+              display={{ base: 'flex', md: 'none' }}
+              icon="tabler:search"
+              id="search-open-mobile"
+              p="sm"
+              variant="plain"
+            />
             <Box
               aria-label="Toggle theme"
               as="button"

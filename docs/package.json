@@ -14,7 +14,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -39,5 +39,7 @@
     "react-i18next": "^18.0.3",
     "remark-gfm": "^4.0.1"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "pagefind": "^1.6.0"
+  }
 }

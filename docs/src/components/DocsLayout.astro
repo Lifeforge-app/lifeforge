@@ -10,6 +10,7 @@ import Footer from '@/components/shell/Footer.astro'
 import Header from '@/components/islands/Header'
 import Pager from '@/components/shell/Pager.astro'
 import Rightbar from '@/components/shell/Rightbar.astro'
+import Search from '@/components/islands/Search'
 import Sidebar from '@/components/islands/Sidebar'
 import { ROUTES, getPager, type DocPage } from '@/lib/routes'
 import type { DocSectionLink } from '@/lib/content'
@@ -133,7 +134,12 @@ const structuredData = [
         <Sidebar pathname={page.href} routes={ROUTES} />
 
         <main class="main" id="main">
-          <article class="content" id="content">
+          <article
+            class="content"
+            data-pagefind-body
+            data-pagefind-meta={`title:${page.title}`}
+            id="content"
+          >
             <slot />
             <Pager previous={pager.previous} next={pager.next} />
             <Footer />
@@ -162,6 +168,8 @@ const structuredData = [
       </button>
       <img alt="" id="image-dialog-img" />
     </dialog>
+
+    <Search client:only="react" />
 
     <script>
       import '@/client/main'
