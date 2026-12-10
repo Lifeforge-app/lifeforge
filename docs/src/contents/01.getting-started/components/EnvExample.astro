@@ -1,0 +1,16 @@
+---
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
+const envPath = path.resolve(process.cwd(), '../env/.env.example')
+
+let envContent = ''
+
+try {
+  envContent = readFileSync(envPath, 'utf8')
+} catch (error) {
+  console.error('Failed to read env/.env.example:', error)
+}
+---
+
+<pre class="code-block" data-language="bash"><code>{envContent}</code></pre>

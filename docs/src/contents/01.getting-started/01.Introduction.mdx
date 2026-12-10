@@ -1,10 +1,8 @@
-import { Icon } from '@iconify/react'
-import GithubUser from "@/components/GithubUser"
+import { Alert } from '@lifeforge/ui'
+import CustomLink from '@/components/mdx/CustomLink.astro'
+import GithubUser from '@/components/mdx/GithubUser.astro'
 
-import CustomLink from '../../components/CustomLink'
-import { Alert, Text } from "@lifeforge/ui"
-
-<Alert className="my-6" type="warning">
+<Alert mt="lg" type="warning">
   <p>
     Due to the rapid development of LifeForge, the architecture of this system
     is constantly undergoing breaking changes. Therefore, the user guide section
@@ -14,7 +12,7 @@ import { Alert, Text } from "@lifeforge/ui"
     If you are looking for the latest information about LifeForge, please visit
     the [Changelog](/progress/changelog). (Welp, even that is outdated also lol)
   </p>
-  <Text as='p' mt="lg">*Sincerely,*</Text>
+  <p>*Sincerely,*</p>
   <p>*<GithubUser username="melvinchia3636"/>, Creator of LifeForge*</p>
 </Alert>
 
@@ -25,7 +23,12 @@ import { Alert, Text } from "@lifeforge/ui"
 
 Welcome to the official documentation for LifeForge, a comprehensive self-hosted all-in-one personal management system designed to simplify your daily life. LifeForge seamlessly organizes and manages all aspects of your personal and professional life. From task management, note-taking, habit tracking, to calendar scheduling, LifeForge's vast array of modules has got you covered. Install only the modules you need and customize your experience to fit your unique lifestyle.
 
-![LifeForge](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/mockup-new.webp)
+<img
+  alt="LifeForge"
+  class="no-shadow"
+  style="margin-top: 2em"
+  src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/mockup-new.webp"
+/>
 
 Before you begin, let's take a look at some background story of this project.
 
@@ -67,13 +70,19 @@ Every closed-source, subscription-based productivity suite shares the same struc
 - **Too Bloated**: Most mature tools become very powerful and very bloated at the same time, piling on features you may never use until the experience feels overwhelming. LifeForge only shows you the modules you choose to install.
 - **Paywall**: The full potential of most productivity software sits behind a subscription. With LifeForge, you get all the features for free. And if a feature does not exist yet? Develop it (~~or vibe~~) yourself.
 
-### The Subscription Industrial Complex
+### Don't We Have a Lot of Them Already?
 
-It is also worth zooming out from any single product for a moment. The App Store, the Play Store, and the open web are flooded with productivity apps: a new one every week, each laser-focused on doing one small thing, and each one built first and foremost to get money out of your pocket. Free until you have entered enough data to make leaving painful, then a subscription to unlock the export button, an AI add-on, a "Pro" tier for a feature that used to be standard, and a notification stream designed to keep you paying attention to the app rather than to your life. And as AI agents and models keep getting stronger and stronger nowadays, it has made the flood worse: anyone can vibe out an app in an afternoon now, so the stores fill up faster than anyone can sift through them. Honestly, I am sick of it.
+Every week brings another one. Another note-taking app, another habit tracker, another to-do list with a founder's story attached. The App Store, the Play Store, and the open web are already drowning in productivity software, so it is a fair question to ask LifeForge: don't we have a lot of them already?
+
+Yes. The world does not need another list of tasks. But look at what most of them are actually for. Each app is laser-focused on doing one small thing, and each one is built first and foremost to get money out of your pocket: free until you have entered enough data to make leaving painful, then a subscription to unlock the export button, an AI add-on, a "Pro" tier for a feature that used to be standard, and a notification stream designed to keep you paying attention to the app rather than to your life. And AI has made the flood worse — anyone can vibe out an app in an afternoon now, so the stores fill up faster than anyone can sift through them. Honestly, I am sick of it.
 
 That business model is not a conspiracy, it is just what happens when an app has to justify its existence to investors every quarter. But it does mean that the average "productivity" purchase is less about making you more productive and more about making the vendor's revenue more productive. The result is the same problem multiplied: dozens of subscriptions, dozens of data silos, and no single place where your life actually makes sense.
 
-LifeForge is a direct answer to that. One system instead of twenty, self-hosted instead of rented, open source instead of opaque, and no plan in which your own data is the leverage. There is nothing to upsell you on, because there is no one on the other side of the counter.
+So no, LifeForge is not "another one". It is not a new app that wants a slice of the same pie. It is one system instead of twenty, self-hosted instead of rented, open source instead of opaque, and it has no plan in which your own data is the leverage. There is nothing to upsell you on, because there is no one on the other side of the counter.
+
+![The status quo versus LifeForge](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/introduction/status-quo.webp)
+
+<p class="image-credit">Generated with Gemini Nano Banana 3.</p>
 
 ### How about Notion?
 
@@ -88,6 +97,10 @@ If you have never thought about it: in Notion, everything is a block. A paragrap
 That is a strange thing to do to a note-taking app — and especially strange for a tool that a lot of people use for life management and planning. Those are exactly the kinds of workspaces that are meant to grow: journals, annual reviews, habit logs, project archives, task backlogs built up over years. A planner gets better the longer you keep using it, and that is the whole point. Notion turned that growth into a meter.
 
 What makes it genuinely ridiculous is the accounting. The limit only ever goes up, you cannot give any of it back, and it is metered against precisely the behaviour a note-taking app exists to encourage. You are not paying for extra features when you upgrade — you are paying for permission to keep writing in the document you already started. It is like a gym that charges you by the total number of reps you have ever done, then asks for a subscription so you can do one more.
+
+![Writing should not have a taxi meter](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/introduction/notion-taxi-meter.webp)
+
+<p class="image-credit">Generated with Gemini Nano Banana 3.</p>
 
 This is where LifeForge's model shows its value:
 
@@ -122,6 +135,22 @@ Speaking of closed sourced programs, a lot of the downsides mentioned above also
 
 </section>
 
+<section id="who-lifeforge-is-for">
+## Who LifeForge Is For
+
+LifeForge is built for people who want to run their own life rather than rent a seat in someone else's system. In practice, that tends to be:
+
+- **The serial app collector.** You have a to-do app, a notes app, three budgeting apps, a habit tracker, a flashcard app, and a calendar, and none of them know about each other. LifeForge puts them under one roof, so your tasks, notes, money, and plans finally live in the same place.
+- **The privacy-conscious self-hoster.** You already run a server, or you are ready to learn. You would rather own the database than trust a privacy policy, and you like the idea of a system that keeps working even if the vendor behind it disappears.
+- **The tinkerer and module developer.** You look at a productivity tool and think "I could build the missing piece". LifeForge is designed for that: modules are ordinary packages with their own client and server code, and the API and UI library are documented for people who want to extend the system.
+- **The subscription-fatigued individual.** You are tired of paying monthly for features that used to come standard, and the idea of one free, open source system that covers most of your personal management is appealing.
+- **The student or lifelong learner.** Flashcards, notes, reading lists, projects, and a Pomodoro timer in one place make it easy to keep study material next to the rest of your life instead of in a separate app.
+- **The one-person operation.** Freelancers, solo founders, and anyone whose work and personal life blur together benefit from having tasks, invoices, projects, and notes in a single system that only they can access.
+
+If any of that sounds like you, the installation guide is one page away. If none of it does, the next section is honest about the other side.
+
+</section>
+
 <section id="who-lifeforge-is-not-for">
 ## Who LifeForge Is Not For
 
@@ -143,9 +172,43 @@ Honesty is cheaper than a refund, so here is the other side of the page. LifeFor
   The irony is that Apple's own rules would forbid the idea anyway. Guideline [2.5.2](https://developer.apple.com/app-store/review/guidelines/) requires apps to be self-contained and states that they may not "download, install, or execute code which introduces or changes features or functionality of the app". A module marketplace that installs new modules at runtime has no place on the App Store: every module would have to ship inside the binary and pass review first. A system built to be extended by its users is fundamentally incompatible with a store that says your app must stay exactly what was approved.
   </Alert>
 - **Paper people.** If you think best with a fountain pen, a paper planner, or a wall calendar, LifeForge is not going to replace that. It is a digital system through and through: it assumes you are happy typing, clicking, and syncing, and no amount of polish beats the feel of a physical notebook for some people. Hobonichi is good, and that is fine. It is not a failure of the software, it is just a different way of thinking.
+- **People whose attention span has been thoroughly cooked by short-form content.** LifeForge is quiet. There is no infinite feed, no algorithmic slot machine, and no reward for scrolling. It asks you to sit down, think about your life, and type the results out with your own hands — which is the entire point, but is also a lot to ask if your brain now measures time in 15-second intervals. Setting it up is no better: you have to read a few pages of documentation before anything works, and there is no onboarding wizard that will do the thinking for you. If opening a notes page feels like a physical effort, keep what you are doing; this is not the app that will fix that for you.
 - **Anyone who needs stability guarantees.** LifeForge is still in active development. The architecture has changed significantly more than once, breaking changes happen, and the documentation occasionally lags behind the code.
 
 None of this is permanent. Some of it — collaboration, a mature module marketplace — is on the roadmap, while native mobile apps are a deliberate trade-off rather than a pending feature, and the rest keeps the system simple and private. The point is to choose LifeForge because it fits how you actually work, not because it promises to become something else later.
+
+</section>
+
+---
+
+<section id="competitor-analysis">
+## Competitor Analysis, Just Because I Feel Like
+
+<Alert mt="lg" type="important">
+No harm intended. This is a comparison between two projects built by two people who want the same thing, not a takedown. Volmarg's system has been running for years, it solves real problems for real people, and it deserves the stars it has (LifeForge has a decent amount of stars too :D). Genuinely, good job to the author. Different stacks, different priorities, same goal: a personal system you actually own.
+</Alert>
+
+There is another project in this space worth naming: [Volmarg's Personal Management System](https://github.com/volmarg/personal-management-system). It is the closest thing LifeForge has to a sibling — a self-hosted, open source, modular system for managing your own life, built by one person who got tired of scattering their data across OneDrive, Google Cloud, and a dozen note apps. It has 4.2k stars, sixteen modules, Docker and Raspberry Pi deployments, and an MIT license.
+
+![Search results comparing Volmarg's Personal Management System and LifeForge](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/introduction/competitor-ai-overview.webp)
+
+Apparently the search engines agree. Ask Google about a self-hosted personal management system and the AI Overview puts these two side by side, one after the other, which is either a compliment or a warning depending on your mood.
+
+So how do the two compare? Roughly like this:
+
+| | Volmarg PMS | LifeForge |
+| --- | --- | --- |
+| Stack | PHP + Symfony | TypeScript: React client, Express API, PostgreSQL with Drizzle |
+| License | MIT | CC BY-NC-SA 4.0 (non-commercial) |
+| Maturity | Around since 2019, 1,400+ commits, stable modules | Third year, moving fast, occasional breaking changes |
+| Modules | 16 built-in areas: todo, notes, contacts, passwords, health, travels, shopping, files, and more | Modular packages you install individually, with a marketplace in development |
+| Extending it | Write Symfony extensions | Write TypeScript modules that share the core UI library and API contract |
+| Design | Functional, dense, built for getting things done | A custom design system with a more app-like feel |
+| Deployment | Docker, Raspberry Pi friendly, happy on a home network without internet | Docker or bare metal, PostgreSQL, secrets file |
+
+The honest summary is that these are two answers to the same question from two different stacks. If you are a PHP developer, or you like the idea of a project with years of history behind it and a permissive MIT license, Volmarg's system is a genuinely good choice — go look at it.
+
+LifeForge's bet is different: TypeScript end to end, a typed API contract, a shared UI library that makes a new module feel native, and a module marketplace that eventually lets you install what someone else built. Whether that bet pays off is exactly what the next few years are for. In the meantime, it is nice not to be the only person building this.
 
 </section>
 

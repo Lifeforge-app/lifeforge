@@ -1,0 +1,45 @@
+---
+import { Box, Flex, Icon, Text } from '@lifeforge/ui'
+
+interface Props {
+  previous: { href: string; title: string } | null
+  next: { href: string; title: string } | null
+}
+
+const { previous, next } = Astro.props
+---
+
+<nav aria-label="Page navigation">
+  <Flex align="center" justify="between" mt="2xl">
+    {previous ? (
+      <Text
+        as="a"
+        color={{ base: 'bg-800', dark: 'bg-100', hover: 'custom-500' }}
+        href={previous.href}
+        size="lg"
+        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+        weight="medium"
+      >
+        <Icon icon="tabler:arrow-left" size="1.25rem" />
+        {previous.title}
+      </Text>
+    ) : (
+      <Box />
+    )}
+    {next ? (
+      <Text
+        as="a"
+        color={{ base: 'bg-800', dark: 'bg-100', hover: 'custom-500' }}
+        href={next.href}
+        size="lg"
+        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+        weight="medium"
+      >
+        {next.title}
+        <Icon icon="tabler:arrow-right" size="1.25rem" />
+      </Text>
+    ) : (
+      <Box />
+    )}
+  </Flex>
+</nav>

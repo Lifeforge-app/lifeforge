@@ -1,0 +1,23 @@
+---
+import { Icon, Text } from '@lifeforge/ui'
+
+interface Props {
+  icon: string
+}
+
+const { icon } = Astro.props
+---
+
+<Text
+  as="span"
+  color={{ base: 'bg-800', dark: 'bg-100' }}
+  style={{
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.5rem',
+    transform: 'translateY(0.125rem)'
+  }}
+>
+  <Icon icon={icon} size="1em" />
+  <slot />
+</Text>

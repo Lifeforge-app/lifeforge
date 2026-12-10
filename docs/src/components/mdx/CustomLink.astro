@@ -1,0 +1,27 @@
+---
+import { Icon, Text } from '@lifeforge/ui'
+
+interface Props {
+  to: string
+  text: string
+}
+
+const { to, text } = Astro.props
+---
+
+<Text
+  as="a"
+  color={{ base: 'primary', hover: 'custom-600' }}
+  href={to}
+  size="lg"
+  style={{
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.5rem',
+    marginTop: '1rem'
+  }}
+  weight="medium"
+>
+  {text}
+  <Icon icon="tabler:arrow-right" size="1.25rem" />
+</Text>

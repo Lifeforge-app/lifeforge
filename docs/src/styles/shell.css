@@ -1,0 +1,108 @@
+/* ------------------------------- App shell ------------------------------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  width: 100%;
+  background: var(--color-bg-100);
+  color: var(--color-bg-800);
+}
+
+.dark .app {
+  background: var(--color-bg-900);
+  color: var(--color-bg-100);
+}
+
+@media (max-width: 640px) {
+}
+
+@media (min-width: 768px) {
+}
+
+.icon-moon {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+
+@media (min-width: 1280px) {
+}
+
+@media (max-width: 1279.98px) {
+}
+
+.sidebar-link {
+  position: relative;
+}
+
+.sidebar-link.active::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -2px;
+  width: 3px;
+  height: 100%;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background: var(--color-custom-500);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.content {
+  width: 100%;
+  padding: 2rem 1.5rem 0;
+  font-size: 1.1rem;
+}
+
+@media (min-width: 1024px) {
+  .content {
+    padding: 2rem 2rem 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 1.5rem 1.5rem 0;
+  }
+}
+
+@media (min-width: 1024px) {
+}
+
+.rightbar-link {
+  position: relative;
+}
+
+.rightbar-link.active {
+  color: var(--color-custom-500) !important;
+  font-weight: 600;
+}
+
+.rightbar-link.active::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -2px;
+  width: 3px;
+  height: 100%;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background: var(--color-custom-500);
+}

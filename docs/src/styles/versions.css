@@ -1,0 +1,18 @@
+/* --------------------------------- Versions ------------------------------ */
+
+.version-summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.version-summary::-webkit-details-marker {
+  display: none;
+}
+
+.version-chevron {
+  transition: transform 300ms ease;
+}
+
+details[open] > .version-summary .version-chevron {
+  transform: rotate(180deg);
+}
