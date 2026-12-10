@@ -36,7 +36,7 @@ function Header() {
               as="span"
               display="inline-block"
               leading="none"
-              size="2xl"
+              size="xl"
               weight="semibold"
             >
               <Text display={{ base: 'none', sm: 'inline' }}>
