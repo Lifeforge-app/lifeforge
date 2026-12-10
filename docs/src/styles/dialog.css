@@ -1,0 +1,87 @@
+/* -------------------------------- Dialog --------------------------------- */
+
+.image-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: fit-content;
+  height: fit-content;
+  max-width: 92vw;
+  max-height: 92vh;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  overflow: visible;
+}
+
+.image-dialog[open] {
+  animation: image-zoom-in 200ms ease;
+}
+
+.image-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  animation: image-zoom-fade 200ms ease;
+}
+
+.image-dialog img {
+  display: block;
+  width: auto;
+  max-width: 90vw;
+  max-height: 85vh;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  cursor: zoom-out;
+}
+
+.image-dialog-close {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.image-dialog-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.content img.zoomable {
+  cursor: zoom-in;
+  transition: opacity 150ms ease;
+}
+
+.content img.zoomable:hover {
+  opacity: 0.9;
+}
+
+@keyframes image-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes image-zoom-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

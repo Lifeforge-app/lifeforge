@@ -1,0 +1,170 @@
+---
+import '@/styles/index.css'
+
+import { ClientRouter } from 'astro:transitions'
+
+import '@/lib/i18n'
+import '@/lib/icons'
+
+import Footer from '@/components/shell/Footer.astro'
+import Header from '@/components/islands/Header'
+import Pager from '@/components/shell/Pager.astro'
+import Rightbar from '@/components/shell/Rightbar.astro'
+import Sidebar from '@/components/islands/Sidebar'
+import { ROUTES, getPager, type DocPage } from '@/lib/routes'
+import type { DocSectionLink } from '@/lib/content'
+
+interface Props {
+  page: DocPage
+  title: string
+  description: string
+  sections: DocSectionLink[]
+}
+
+const { page, title, description, sections } = Astro.props
+const canonical = new URL(page.href, Astro.site)
+const pager = getPager(page)
+const showRightbar = !page.href.startsWith('/progress/changelog')
+const fullTitle = `${title} · LifeForge Docs`
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    url: canonical.href,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'LifeForge Docs',
+      url: Astro.site?.href
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Docs',
+        item: Astro.site?.href
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: page.sectionTitle,
+        item: new URL(`/${page.section}`, Astro.site).href
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: title,
+        item: canonical.href
+      }
+    ]
+  }
+]
+---
+
+<!doctype html>
+<html lang="en" class="theme-lime bg-neutral">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="generator" content={Astro.generator} />
+    <ClientRouter />
+    <meta
+      name="google-site-verification"
+      content="TZJ491IH2SJMCtqd0p5KA6kUpy_KxkvKEH79HnKJz4w"
+    />
+
+    <title>{fullTitle}</title>
+    <meta name="title" content={fullTitle} />
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="lifeforge, documentation, productivity, life management, tools, self-hosted"
+    />
+    <meta name="author" content="LifeForge" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="LifeForge Docs" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonical.href} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('/og-image.png', Astro.site)} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+    <script is:inline>
+      ;(() => {
+        const stored = localStorage.getItem('theme') || 'system'
+        const prefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)'
+        ).matches
+
+        if (stored === 'dark' || (stored === 'system' && prefersDark)) {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
+  </head>
+
+  <body>
+    <div class="app" id="app">
+      <Header />
+
+      <div class="app-body">
+        <Sidebar pathname={page.href} routes={ROUTES} />
+
+        <main class="main" id="main">
+          <article class="content" id="content">
+            <slot />
+            <Pager previous={pager.previous} next={pager.next} />
+            <Footer />
+          </article>
+        </main>
+
+        {showRightbar && (
+          <Rightbar
+            sections={sections}
+            pathname={page.href}
+            source={page.source}
+          />
+        )}
+      </div>
+    </div>
+
+    <button
+      class="sidebar-backdrop"
+      id="sidebar-backdrop"
+      aria-hidden="true"
+    ></button>
+
+    <dialog class="image-dialog" id="image-dialog">
+      <button class="image-dialog-close" aria-label="Close image" type="button">
+        <span aria-hidden="true">×</span>
+      </button>
+      <img alt="" id="image-dialog-img" />
+    </dialog>
+
+    <script>
+      import '@/scripts/enhance'
+    </script>
+  </body>
+</html>

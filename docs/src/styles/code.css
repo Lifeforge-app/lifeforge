@@ -1,0 +1,47 @@
+/* ---------------------------------- Code --------------------------------- */
+
+.code-block-shell {
+  --code-border: var(--color-bg-200);
+  --code-bg: color-mix(in srgb, var(--color-bg-200) 30%, transparent);
+  --code-muted: var(--color-bg-500);
+  margin-top: 1.5rem;
+  border: 1.5px solid var(--code-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--code-bg);
+}
+
+.dark .code-block-shell {
+  --code-border: color-mix(in srgb, var(--color-bg-700) 30%, transparent);
+  --code-bg: color-mix(in srgb, var(--color-bg-800) 50%, transparent);
+}
+
+.content pre.astro-code {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  background-color: transparent !important;
+  color: var(--shiki-light);
+}
+
+.dark .content pre.astro-code {
+  color: var(--shiki-dark) !important;
+}
+
+.content pre.astro-code span {
+  color: var(--shiki-light);
+}
+
+.dark .content pre.astro-code span {
+  color: var(--shiki-dark) !important;
+}
+
+.content pre code,
+.code-block code {
+  font-family: 'JetBrains Mono', monospace;
+  background: transparent;
+  font-size: inherit;
+  white-space: pre;
+}

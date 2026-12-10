@@ -1,0 +1,37 @@
+/* The UI library resolves its palette through `--color-*-ch` variables that
+   are normally written by the PersonalizationProvider at runtime. The docs
+   are static, so the palettes are pinned here instead. */
+:root {
+  --custom-border-radius-multiplier: 1 !important;
+  --color-bg-50: #fafafa !important;
+  --color-bg-100: #f5f5f5 !important;
+  --color-bg-200: #e5e5e5 !important;
+  --color-bg-300: #d4d4d4 !important;
+  --color-bg-400: #a3a3a3 !important;
+  --color-bg-500: #737373 !important;
+  --color-bg-600: #525252 !important;
+  --color-bg-700: #404040 !important;
+  --color-bg-800: #262626 !important;
+  --color-bg-900: #171717 !important;
+  --color-bg-950: #0a0a0a !important;
+  --color-custom-50: #f2f8e9 !important;
+  --color-custom-100: #eaf4dc !important;
+  --color-custom-200: #daecc1 !important;
+  --color-custom-300: #c8e2a2 !important;
+  --color-custom-400: #b7d882 !important;
+  --color-custom-500: #a9d066 !important;
+  --color-custom-600: #809f48 !important;
+  --color-custom-700: #58712b !important;
+  --color-custom-800: #344610 !important;
+  --color-custom-900: #192600 !important;
+}
+
+body {
+  background: var(--color-bg-100);
+  color: var(--color-bg-800);
+}
+
+.dark body {
+  background: var(--color-bg-950);
+  color: var(--color-bg-100);
+}

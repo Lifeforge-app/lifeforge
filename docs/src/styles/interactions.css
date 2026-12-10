@@ -1,0 +1,65 @@
+/* ------------------------------ Responsive ------------------------------- */
+
+@media (max-width: 1023.98px) {
+  .content {
+    max-width: 100%;
+  }
+}
+
+/* ------------------------- Static shell interactions ------------------------- */
+
+.icon-moon {
+  display: none;
+}
+
+.dark .icon-sun {
+  display: none;
+}
+
+.dark .icon-moon {
+  display: inline-block;
+}
+
+.sidebar-panel {
+  transform: translateX(-100%);
+  transition: transform 250ms ease;
+}
+
+.sidebar-panel.open {
+  transform: translateX(0);
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: none;
+  padding: 0;
+  border: none;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(2px);
+  cursor: pointer;
+}
+
+.sidebar-backdrop.visible {
+  display: block;
+}
+
+@media (min-width: 1280px) {
+  .sidebar-panel {
+    transform: none !important;
+  }
+}
+
+/* --------------------------------- Footer --------------------------------- */
+
+.content footer {
+  width: 100%;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1.5px solid var(--color-bg-200);
+}
+
+.dark .content footer {
+  border-color: var(--color-bg-800);
+}

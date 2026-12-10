@@ -13,40 +13,31 @@
   },
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "types": "tsgo -b",
-    "build": "tsgo -b && vite build",
-    "preview": "vite preview"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "@iconify/react": "^6.0.0",
-    "@lifeforge/api": "workspace:*",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
+    "@iconify-json/octicon": "^1.2.41",
+    "@iconify-json/simple-icons": "^1.2.106",
+    "@iconify-json/svg-spinners": "^1.2.4",
+    "@iconify-json/tabler": "^1.2.49",
+    "@iconify-json/uil": "^1.2.3",
+    "@iconify/react": "^6.0.5",
     "@lifeforge/ui": "workspace:*",
-    "@mdx-js/mdx": "^3.1.0",
-    "@mdx-js/react": "^3.1.0",
-    "@mdx-js/rollup": "^3.1.1",
-    "autoprefixer": "^10.4.21",
-    "copy-to-clipboard": "^3.3.3",
+    "astro": "^7.4.14",
     "dayjs": "^1.11.18",
-    "lodash": "^4.17.21",
+    "i18next": "^27.2.11",
+    "lodash-es": "^4.18.1",
     "mermaid": "^11.12.2",
-    "postcss": "^8.5.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-error-boundary": "^6.0.0",
-    "react-medium-image-zoom": "^5.3.0",
-    "react-syntax-highlighter": "^15.6.1",
+    "react-i18next": "^18.0.3",
     "remark-gfm": "^4.0.1"
   },
-  "devDependencies": {
-    "@types/mdx": "^2.0.13",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.1.6",
-    "@types/react-syntax-highlighter": "^15.5.13",
-    "@typescript-eslint/eslint-plugin": "^7.18.0",
-    "@typescript-eslint/parser": "^7.18.0",
-    "@vitejs/plugin-react": "^4.7.0",
-    "typescript": "^5.8.3",
-    "vite": "^7.0.5"
-  }
+  "devDependencies": {}
 }

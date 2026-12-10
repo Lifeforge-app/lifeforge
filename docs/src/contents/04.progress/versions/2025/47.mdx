@@ -1,5 +1,5 @@
-import Commit from "../../components/Commit";
-import {Icon} from "@iconify/react";
+import Commit from '@/components/progress/Commit.astro';
+import { Icon } from '@lifeforge/ui'
 
 ### 🏗️ Infrastructure & Technical Improvements
 
@@ -33,9 +33,9 @@ import {Icon} from "@iconify/react";
 
 - <Commit hash="a5816d2bf82d28a8a859ece2a170770156414fca" />: Made `acceptedMimeTypes` prop in `FileInput` component optional.
 - <Commit hash="5b60d26530c7fb10acc377e1662fd7efa65b4cb2" />: Replaced <div className="inline-flex gap-1 items-center translate-y-0.5">
-    <Icon icon="svg-spinners:180-ring" className="size-5 ml-1" />`svg-spinners:180-ring`
+    <Icon icon="svg-spinners:180-ring" />`svg-spinners:180-ring`
   </div> loader with <div className="inline-flex gap-1 items-center translate-y-0.5">
-    <Icon icon="svg-spinners:ring-resize" className="size-5 ml-1" />`svg-spinners:ring-resize`</div> across all components for better visual appeal.
+    <Icon icon="svg-spinners:ring-resize" />`svg-spinners:ring-resize`</div> across all components for better visual appeal.
 - <Commit hash="f536bf575a28c2dfc89dafc7a427ab8bb0a968c8" />: Changed default scrollbar color to transparent to prevent overlapping with custom scrollbars.
 
 ### 🐛 Bug Fixes & Chores
