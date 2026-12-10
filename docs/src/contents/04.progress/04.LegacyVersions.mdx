@@ -1,0 +1,31 @@
+---
+description: "Previous implementations of LifeForge, preserved for historical reference, schema comparisons, and migration guidance."
+---
+
+###### Legacy Versions
+
+# Where the Old Builds Still Live
+
+LifeForge has been rewritten (almost) from the ground up more than once. Each of those milestones (if I remember) is preserved as a branch or a release tag, because reading the old code is often the fastest way to understand why the current architecture looks the way it does, and to cherish my growth of architectural mind as a software engineer.
+
+These branches are no longer actively maintained. They receive no new features, no bug fixes, no security patches, and no dependency updates. They remain accessible for historical reference, schema comparisons, or migration guidance, and for my future self to look back on with a healthy dose of humility.
+
+---
+
+## PocketBase Version (`pocketbase-final`)
+
+The final PocketBase backend implementation, preserved from before the migration to Drizzle and PostgreSQL.
+
+- Release: [pocketbase-final](https://github.com/LifeForge-app/lifeforge/releases/tag/pocketbase-final)
+- Branch: [pocketbase-final](https://github.com/LifeForge-app/lifeforge/tree/pocketbase-final)
+
+## Legacy Tailwind Version (`legacy-final`)
+
+The final Tailwind-based UI implementation, preserved from before the UI library rewrite that dropped Tailwind in favour of LifeForge's own styling system.
+
+- Release: [legacy-final](https://github.com/LifeForge-app/lifeforge/releases/tag/legacy-final)
+- Branch: [legacy-final](https://github.com/LifeForge-app/lifeforge/tree/legacy-final)
+
+---
+
+If you are migrating from either of these, the [changelog](/progress/changelog) documents what changed and when, and the [architectural graveyard](/progress/architectural-graveyard) explains why the old approaches were abandoned.
