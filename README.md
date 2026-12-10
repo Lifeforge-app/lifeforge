@@ -2,41 +2,17 @@
 >
 > Don't worry, LifeForge is still alive and kicking. 🚀
 >
-> ### Update · 14 Oct 2026
+> ### Update · 10 Dec 2026
 >
-> LifeForge is now fully independent from PocketBase and it is now fully embracing Drizzle and PostgresQL.
+> After 3 years of instability and constant changes, LifeForge is preparing for its first stable release, `0.1.0`, which will ship once the documentation is fully in place. How exciting!
 >
-> Yet, the sole maintainer (currently) has barely any free time to update the documentation. But bare with me, it will be updated soon.
->
-> ### Update · 31 May 2026
->
-> The UI library rewrite and the subsequent migration away from Tailwind CSS have been successfully completed.
->
-> The core client architecture now runs entirely on the new internal UI system. Remaining work primarily involves migrating existing modules and updating project documentation.
->
-> This milestone marks the completion of one of the largest architectural transitions in LifeForge's history.
->
-> Don't get too comfortable, though. This is definitely not the largest forever. If LifeForge has taught us anything, it's that every "final architecture" eventually becomes tomorrow's migration project. :)
-
+> Wait, are you asking about Forgistry? The marketplace? Don't worry, it will be there soon. But for now I'll settle the core system down first, cuz lots of people have started to question me already.
 
 > [!TIP]
 >
 > ## Looking for Legacy Versions?
 >
-> Previous implementations and architecture milestones have been preserved for reference:
->
-> ### PocketBase Version (`pocketbase-final`)
-> Contains the final PocketBase backend implementation prior to the migration to Drizzle and PostgreSQL.
->
-> - Branch: https://github.com/Lifeforge-app/lifeforge/tree/pocketbase-final
->
-> ### Legacy Tailwind Version (`legacy-final`)
-> The final Tailwind-based UI implementation.
->
-> - Release: https://github.com/Lifeforge-app/lifeforge/releases/tag/legacy-final
-> - Branch: https://github.com/Lifeforge-app/lifeforge/tree/legacy-final
->
-> Legacy branches are no longer actively maintained, but remain accessible for historical reference, schema comparisons, or migration guidance.
+> Previous implementations and architecture milestones — the PocketBase backend and the legacy Tailwind UI — are preserved for reference. See [Legacy Versions](https://docs.lifeforge.dev/progress/legacy-versions) in the documentation.
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/lifeforge-logo.svg" alt="LifeForge Logo" width="240" height="80"/></img>
@@ -85,6 +61,7 @@ A self-hosted solution to streamline and organize all aspects of your life.</p>
   - [Feature Requests \& Bug Reports](#feature-requests--bug-reports)
   - [Translation](#translation)
 - [💡 Credits](#-credits)
+- [⭐️ Star History](#️-star-history)
 - [📄 License](#-license)
 
 ## 🔥 Support the Author
