@@ -1,0 +1,166 @@
+import { Alert } from '@lifeforge/ui'
+
+###### User Guide
+
+# The Keys to the Forge
+
+Your account is the door to everything else in LifeForge. Sign in with a password by default, or add two-factor authentication, Google and GitHub login, and scan-to-login to make getting in faster, safer, or both. Everything is managed from **Account Settings → Account & Security**.
+
+---
+
+<section id="password-sign-in">
+## Password Sign-In
+
+On the login page, enter the email address or username you set up, then your password.
+
+- Passwords must be at least 8 characters long.
+- The first user created during setup owns the instance; there is one account per instance.
+</section>
+
+<section id="two-factor-authentication">
+## Two-Factor Authentication
+
+Two-factor authentication adds a one-time code from an authenticator app on top of your password. It is optional and can be turned on or off at any time.
+
+### Enable two-factor authentication
+
+1. Sign in and open **Account Settings → Account & Security**.
+2. In the **Two-Factor Authentication** section, turn the switch on.
+3. Scan the QR code with an authenticator app such as Google Authenticator, Microsoft Authenticator, or 1Password.
+4. Click **Proceed**, then enter the 6-digit code shown in the app to confirm.
+
+![Two-factor authentication setup](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/user-auth/two-factor-setup.webp)
+
+### Signing in with two-factor authentication
+
+After entering a correct password, LifeForge asks for the current 6-digit code from your authenticator app. Enter it to finish signing in.
+
+### Disable two-factor authentication
+
+Turn the same switch off and confirm. The next sign-in only requires your password.
+
+<Alert mt="lg" type="caution">
+Two-factor authentication currently supports authenticator apps only, and there are no backup or recovery codes. Keep the authenticator app and its secret available: if you lose access to it, you cannot complete the sign-in prompt. Disable 2FA while still signed in if you plan to replace the device.
+</Alert>
+
+</section>
+
+<section id="oauth2-providers">
+## OAuth2 Providers
+
+OAuth2 lets you sign in with Google or GitHub instead of a password. It is optional, and you can enable one or both providers whenever you want. Provider credentials are stored encrypted in the database with `MASTER_KEY`, so they are managed from the app rather than through environment variables.
+
+<Alert mt="lg" type="note">
+Only **Google** and **GitHub** are supported for now. Future versions may introduce a plug-and-play, hot-swappable OAuth provider system so more providers can be added without changing the core.
+</Alert>
+
+### Prerequisites
+
+Before configuring a provider, make sure that:
+
+- Your client origin is listed in `CORS_ALLOWED_ORIGINS` in `env/secrets.enc.env`. The authorize endpoint rejects requests from origins that are not in the list. For local development that is `http://localhost:5173`.
+- You have signed in to LifeForge at least once.
+- You can access the provider's developer console.
+
+After changing `CORS_ALLOWED_ORIGINS`, regenerate the environment file and restart the server:
+
+```bash
+pnpm forge secrets hydrate
+```
+
+### Create the provider app
+
+The redirect URI you register with the provider is always:
+
+```text
+<client origin>/auth
+```
+
+For local development, that is `http://localhost:5173/auth`.
+
+#### Google
+
+1. Open the [Google Cloud Console](https://console.cloud.google.com/), select or create a project, and go to **APIs & Services → Credentials**.
+2. Click **Create credentials → OAuth client ID** and choose **Web application**.
+3. Under **Authorized redirect URIs**, add `<client origin>/auth`.
+4. Create the client and copy the **Client ID** and **Client secret**.
+
+#### GitHub
+
+1. Open **Settings → Developer settings → OAuth Apps** on GitHub and click **New OAuth App**.
+2. Set **Homepage URL** to your client origin, for example `http://localhost:5173`.
+3. Set **Authorization callback URL** to `<client origin>/auth`.
+4. Register the app, then generate a **Client secret**. Copy the **Client ID** and the secret.
+
+### Configure in LifeForge
+
+1. Sign in, open **Account Settings**, then go to **Account & Security**.
+2. In the **OAuth** section, click **Configure**.
+3. Enter the provider's **Client ID** and **Client secret** and save.
+
+![OAuth providers configuration](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/user-oauth/oauth-config.webp)
+
+Saving enables the provider immediately. The same list lets you toggle a provider off without deleting its credentials, or delete it entirely.
+
+### Signing in with OAuth
+
+Enabled providers appear as buttons on the login page.
+
+![Signing in with OAuth](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/user-oauth/login.webp)
+
+<Alert mt="lg" type="important">
+LifeForge does not create accounts from OAuth sign-ins. The email returned by the provider must match an existing LifeForge user; otherwise the sign-in is rejected. Create the user first (for example the first user during setup) with that email address.
+</Alert>
+
+If the matched user has two-factor authentication enabled, the usual 2FA step is still required.
+
+</section>
+
+<section id="scan-to-login">
+## Scan to Login
+
+Scan to Login lets you sign in on a new device by scanning a QR code with a device that is already signed in. It is optional and can be enabled or disabled for the whole instance.
+
+### Enable or disable scan-to-login
+
+Sign in, open **Account Settings → Account & Security**, and use the **Scan to Login** switch.
+
+- When enabled, the login page shows a **Scan to Login** button.
+- When disabled, the button is hidden, the **Scan QR Code to Login** row in Account Settings disappears, and the API rejects new QR sessions and approvals.
+
+![Scan to Login setting](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/user-auth/scan-to-login-toggle.webp)
+
+### Sign in from another device
+
+1. On the device you want to sign in on, open the login page and click **Scan to Login**. A QR code appears.
+2. On a device that is already signed in, open **Account Settings → Account & Security** and click **Scan QR Code to Login**.
+3. Point the camera at the QR code, review the device information, and click **Approve Login**.
+
+The new device signs in automatically. QR codes expire after 5 minutes, so generate a fresh one if it expires.
+
+![Approve QR login](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/user-auth/qr-approval.webp)
+
+</section>
+
+<section id="troubleshooting">
+## Troubleshooting
+
+### Two-factor authentication
+
+- **The code is rejected:** make sure the device's clock is set automatically; codes rotate every 30 seconds and a stale code fails.
+- **You lost access to the authenticator:** there are no recovery codes. If you are still signed in on another device, disable 2FA there; otherwise you cannot complete the sign-in prompt.
+
+### OAuth2 providers
+
+- **`redirect_uri_mismatch` or a similar provider error:** the redirect URI registered with the provider does not exactly match `<client origin>/auth`.
+- **"Invalid origin" or the API appears offline:** the client origin is missing from `CORS_ALLOWED_ORIGINS`. Add it, run `pnpm forge secrets hydrate`, and restart the server.
+- **The provider does not appear on the login page:** make sure it is enabled under Account Settings and that its client ID and secret were saved.
+- **The provider sign-in is rejected:** the provider's email does not match any existing user. Create the user with that email address first.
+
+### Scan to Login
+
+- **The button is missing from the login page:** scan-to-login is disabled in Account Settings.
+- **The camera does not open:** allow camera access for the site in your browser.
+- **The QR code expired:** close the modal and generate a new code; codes are valid for 5 minutes.
+
+</section>
