@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { QRCodeSVG } from 'qrcode.react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
-import executeCommand from '@/utils/commands'
 import { ROOT_DIR } from '@/utils/constants'
 
 import { RecoverySheet } from '../components/RecoverySheet'
@@ -17,25 +17,19 @@ export interface RecoverySheetData {
 const UI_CSS_PATH = path.join(ROOT_DIR, 'packages/ui/dist/index.css')
 
 /**
- * Renders the private key as an inline SVG QR code. `qrencode` is optional so
- * the sheet still prints (with the key as text) on machines without it.
+ * Renders the private key as an inline SVG QR code, entirely in JavaScript so
+ * the recovery sheet does not depend on an external `qrencode` binary.
  */
 export function renderQr(secretKey: string): string {
-  try {
-    return executeCommand('qrencode', { exitOnError: false }, [
-      '-t',
-      'SVG',
-      '-l',
-      'M',
-      '-o',
-      '-',
-      secretKey
-    ])
-      .replace(/^<\?xml[^>]*\?>\s*/, '')
-      .replace(/^<!--[\s\S]*?-->\s*/, '')
-  } catch {
-    return ''
-  }
+  return renderToStaticMarkup(
+    <QRCodeSVG
+      bgColor="#ffffff"
+      fgColor="#000000"
+      level="M"
+      size={256}
+      value={secretKey}
+    />
+  )
 }
 
 /**

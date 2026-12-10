@@ -41,7 +41,7 @@ export function RecoverySheet({
   host: string
   /** Compiled stylesheet from `@lifeforge/ui` (packages/ui/dist/index.css). */
   uiCss: string
-  /** Inline SVG produced by `qrencode`; omitted when it is not installed. */
+  /** Inline SVG markup for the QR code encoded with the private key. */
   qr: string
 }) {
   return (
