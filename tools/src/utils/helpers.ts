@@ -121,9 +121,13 @@ export function findProcessIdsByCommandLine(keyword: string): string[] {
         .filter(Boolean)
     }
 
-    const output = executeCommand(`pgrep -f "${keyword}"`, {
-      exitOnError: false
-    })
+    const output = executeCommand(
+      'pgrep',
+      {
+        exitOnError: false
+      },
+      ['-f', keyword]
+    )
 
     return output
       .trim()

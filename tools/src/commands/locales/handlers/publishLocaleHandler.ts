@@ -42,13 +42,15 @@ export async function publishLocaleHandler(langCode: string): Promise<void> {
   startSpinner(`Publishing ${chalk.blue(shortName)}...`)
 
   try {
-    executeCommand('git add package.json', { cwd: targetDir })
-    executeCommand(`git commit -m "chore: release v${newVersion}"`, {
-      cwd: targetDir
-    })
-    executeCommand(`git tag v${newVersion}`, { cwd: targetDir })
-    executeCommand('git push', { cwd: targetDir })
-    executeCommand('git push --tags', { cwd: targetDir })
+    executeCommand('git', { cwd: targetDir }, ['add', 'package.json'])
+    executeCommand('git', { cwd: targetDir }, [
+      'commit',
+      '-m',
+      `chore: release v${newVersion}`
+    ])
+    executeCommand('git', { cwd: targetDir }, ['tag', `v${newVersion}`])
+    executeCommand('git', { cwd: targetDir }, ['push'])
+    executeCommand('git', { cwd: targetDir }, ['push', '--tags'])
 
     const repo = getRepoSlug(targetDir)
 

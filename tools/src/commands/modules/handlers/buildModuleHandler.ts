@@ -90,12 +90,16 @@ export async function buildModuleHandler(
           await withSpinner(
             `Building ${chalk.blue(shortName)} client...`,
             () =>
-              executeCommand('pnpm run build:client', {
-                cwd: targetDir,
-                env: isDocker
-                  ? { ...process.env, DOCKER_BUILD: 'true' }
-                  : undefined
-              }),
+              executeCommand(
+                'pnpm',
+                {
+                  cwd: targetDir,
+                  env: isDocker
+                    ? { ...process.env, DOCKER_BUILD: 'true' }
+                    : undefined
+                },
+                ['run', 'build:client']
+              ),
             {
               success: `Built ${chalk.blue(shortName)} client`,
               fail: `Failed to build ${chalk.blue(shortName)} client`
@@ -113,7 +117,8 @@ export async function buildModuleHandler(
       try {
         await withSpinner(
           `Building ${chalk.blue(shortName)} server...`,
-          () => executeCommand('pnpm run build:server', { cwd: targetDir }),
+          () =>
+            executeCommand('pnpm', { cwd: targetDir }, ['run', 'build:server']),
           {
             success: `Built ${chalk.blue(shortName)} server`,
             fail: `Failed to build ${chalk.blue(shortName)} server`

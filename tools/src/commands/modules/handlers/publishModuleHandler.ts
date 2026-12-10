@@ -49,13 +49,15 @@ export async function publishModuleHandler(moduleName: string): Promise<void> {
   startSpinner(`Publishing ${chalk.blue(shortName)}...`)
 
   try {
-    executeCommand(`git add package.json`, { cwd: dir })
-    executeCommand(`git commit -m "chore: release v${newVersion}"`, {
-      cwd: dir
-    })
-    executeCommand(`git tag v${newVersion}`, { cwd: dir })
-    executeCommand('git push', { cwd: dir })
-    executeCommand('git push --tags', { cwd: dir })
+    executeCommand('git', { cwd: dir }, ['add', 'package.json'])
+    executeCommand('git', { cwd: dir }, [
+      'commit',
+      '-m',
+      `chore: release v${newVersion}`
+    ])
+    executeCommand('git', { cwd: dir }, ['tag', `v${newVersion}`])
+    executeCommand('git', { cwd: dir }, ['push'])
+    executeCommand('git', { cwd: dir }, ['push', '--tags'])
 
     const commitSha = getTagCommit(repo, `v${newVersion}`)
 

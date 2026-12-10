@@ -52,7 +52,16 @@ export async function startSingleService(
       }
     }
 
-    executeCommand(command, { cwd, stdio: 'inherit' }, finalExtraArgs)
+    const [bin, ...baseArgs] = command
+
+    if (!bin) {
+      throw new Error(`Empty command for service: ${service}`)
+    }
+
+    executeCommand(bin, { cwd, stdio: 'inherit' }, [
+      ...baseArgs,
+      ...finalExtraArgs
+    ])
 
     return
   }
@@ -61,7 +70,7 @@ export async function startSingleService(
   if (service in PROJECTS) {
     const projectPath = PROJECTS[service as keyof typeof PROJECTS]
 
-    executeCommand('pnpm run dev', { cwd: projectPath }, extraArgs)
+    executeCommand('pnpm', { cwd: projectPath }, ['run', 'dev', ...extraArgs])
 
     return
   }

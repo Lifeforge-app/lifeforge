@@ -8,7 +8,7 @@ import { checkPortInUse, delay, killExistingProcess } from '@/utils/helpers'
  * Service command configurations
  */
 interface ServiceConfig {
-  command: string | (() => Promise<string>) | (() => string)
+  command: string[] | (() => Promise<string[]>) | (() => string[])
   cwd?: string | (() => string)
   requiresEnv?: string[]
 }
@@ -29,7 +29,7 @@ export const SERVICE_COMMANDS: Record<string, ServiceConfig> = {
         process.exit(1)
       }
 
-      return 'pnpm run dev'
+      return ['pnpm', 'run', 'dev']
     },
     cwd: 'apps/api'
   },
@@ -37,7 +37,7 @@ export const SERVICE_COMMANDS: Record<string, ServiceConfig> = {
     command: () => {
       killExistingProcess('vite.*docs')
 
-      return 'pnpm run dev'
+      return ['pnpm', 'run', 'dev']
     },
     cwd: 'docs'
   },
@@ -46,10 +46,10 @@ export const SERVICE_COMMANDS: Record<string, ServiceConfig> = {
       killExistingProcess('vite.*apps/web')
 
       if (!fs.existsSync('packages/ui/dist')) {
-        executeCommand('pnpm forge build ui')
+        executeCommand('pnpm', {}, ['forge', 'build', 'ui'])
       }
 
-      return 'pnpm run dev'
+      return ['pnpm', 'run', 'dev']
     },
     cwd: 'apps/web'
   },
@@ -57,7 +57,7 @@ export const SERVICE_COMMANDS: Record<string, ServiceConfig> = {
     command: () => {
       killExistingProcess('storybook.*packages/ui')
 
-      return 'pnpm run dev'
+      return ['pnpm', 'run', 'dev']
     },
     cwd: 'packages/ui'
   }

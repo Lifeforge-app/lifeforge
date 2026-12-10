@@ -50,10 +50,12 @@ export function startHandler(
         : Object.values(SERVICE_COMMANDS).map(config => config.buildFilter)
     ).filter((filter): filter is string => Boolean(filter))
 
-    executeCommand(
-      `pnpm exec turbo build ${buildFilters.map(filter => `--filter=${filter}`).join(' ')}`,
-      { cwd: ROOT_DIR, stdio: 'inherit' }
-    )
+    executeCommand('pnpm', { cwd: ROOT_DIR, stdio: 'inherit' }, [
+      'exec',
+      'turbo',
+      'build',
+      ...buildFilters.map(filter => `--filter=${filter}`)
+    ])
   }
 
   if (process.stdout.isTTY) {

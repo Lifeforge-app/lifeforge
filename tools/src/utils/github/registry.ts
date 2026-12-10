@@ -85,9 +85,14 @@ export function updateRegistryIndex(
   )
 
   try {
-    run(
-      `gh api -X PUT repos/${REGISTRY_REPO}/contents/${file} --input "${bodyFile}"`
-    )
+    run('gh', [
+      'api',
+      '-X',
+      'PUT',
+      `repos/${REGISTRY_REPO}/contents/${file}`,
+      '--input',
+      bodyFile
+    ])
   } finally {
     fs.rmSync(bodyFile, { force: true })
   }

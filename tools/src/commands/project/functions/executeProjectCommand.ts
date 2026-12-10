@@ -17,8 +17,6 @@ export function executeProjectCommand(
   for (const projectType of finalProjects) {
     const projectPath = PROJECTS[projectType as ProjectType]
 
-    executeCommand(`pnpm run ${commandType}`, {
-      cwd: projectPath
-    })
+    executeCommand('pnpm', { cwd: projectPath }, ['run', commandType])
   }
 }

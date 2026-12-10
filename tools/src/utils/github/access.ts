@@ -6,9 +6,10 @@ import executeCommand from '@/utils/commands'
 export function validateMaintainerAccess(username: string): void {
   try {
     // Check permission level on the official repo
-    const result = executeCommand(
-      `gh api repos/lifeforge-app/lifeforge/collaborators/${username}/permission`
-    )
+    const result = executeCommand('gh', {}, [
+      'api',
+      `repos/lifeforge-app/lifeforge/collaborators/${username}/permission`
+    ])
 
     const response = JSON.parse(result) as {
       permission: string

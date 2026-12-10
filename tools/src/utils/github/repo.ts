@@ -49,5 +49,5 @@ export function getRepoSlug(packageDir: string): string {
 
 /** Resolves a git tag/ref to its commit SHA. */
 export function getTagCommit(repo: string, tag: string): string {
-  return run(`gh api repos/${repo}/commits/${tag} --jq .sha`)
+  return run('gh', ['api', `repos/${repo}/commits/${tag}`, '--jq', '.sha'])
 }

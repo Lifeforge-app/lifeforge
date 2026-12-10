@@ -32,7 +32,7 @@ export default function validateModuleRepo(modulePath: string): string {
   assertKebabRepo(repo)
 
   try {
-    executeCommand(`gh api repos/${repo} --jq .full_name`)
+    executeCommand('gh', {}, ['api', `repos/${repo}`, '--jq', '.full_name'])
   } catch {
     log.error(
       `Cannot access ${chalk.blue(repo)}. Check the "repository" URL in package.json and your GitHub access.`
@@ -41,9 +41,12 @@ export default function validateModuleRepo(modulePath: string): string {
   }
 
   try {
-    executeCommand('git rev-parse --abbrev-ref --symbolic-full-name "@{u}"', {
-      cwd: modulePath
-    })
+    executeCommand('git', { cwd: modulePath }, [
+      'rev-parse',
+      '--abbrev-ref',
+      '--symbolic-full-name',
+      '@{u}'
+    ])
   } catch {
     log.error(
       'The current branch has no upstream. Push it once with "git push -u origin <branch>" before publishing.'

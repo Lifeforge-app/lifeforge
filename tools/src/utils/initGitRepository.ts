@@ -33,25 +33,33 @@ export default function initGitRepository(targetDir: string): void {
   startSpinner('Initializing git repository...')
 
   try {
-    executeCommand('git init', { cwd: targetDir, exitOnError: false })
-    executeCommand(`git remote add origin ${repoUrl}`, {
-      cwd: targetDir,
-      exitOnError: false
-    })
-    executeCommand('git fetch origin', { cwd: targetDir, exitOnError: false })
-    executeCommand('git checkout -b main', {
-      cwd: targetDir,
-      exitOnError: false
-    })
-    executeCommand('git reset origin/main', {
-      cwd: targetDir,
-      exitOnError: false
-    })
-    executeCommand('git add .', { cwd: targetDir, exitOnError: false })
-    executeCommand(
-      'git commit --allow-empty -m "feat: update to latest version from forgistry"',
-      { cwd: targetDir, exitOnError: false }
-    )
+    executeCommand('git', { cwd: targetDir, exitOnError: false }, ['init'])
+    executeCommand('git', { cwd: targetDir, exitOnError: false }, [
+      'remote',
+      'add',
+      'origin',
+      repoUrl
+    ])
+    executeCommand('git', { cwd: targetDir, exitOnError: false }, [
+      'fetch',
+      'origin'
+    ])
+    executeCommand('git', { cwd: targetDir, exitOnError: false }, [
+      'checkout',
+      '-b',
+      'main'
+    ])
+    executeCommand('git', { cwd: targetDir, exitOnError: false }, [
+      'reset',
+      'origin/main'
+    ])
+    executeCommand('git', { cwd: targetDir, exitOnError: false }, ['add', '.'])
+    executeCommand('git', { cwd: targetDir, exitOnError: false }, [
+      'commit',
+      '--allow-empty',
+      '-m',
+      'feat: update to latest version from forgistry'
+    ])
 
     stopSpinner('Initialized git repository')
   } catch {

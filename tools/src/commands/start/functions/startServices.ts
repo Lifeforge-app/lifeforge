@@ -47,7 +47,16 @@ export async function startSingleService(
     }
   }
 
-  executeCommand(command, { cwd, stdio: 'inherit' }, finalExtraArgs)
+  const [bin, ...baseArgs] = command
+
+  if (!bin) {
+    throw new Error(`Empty command for service: ${service}`)
+  }
+
+  executeCommand(bin, { cwd, stdio: 'inherit' }, [
+    ...baseArgs,
+    ...finalExtraArgs
+  ])
 }
 
 /**

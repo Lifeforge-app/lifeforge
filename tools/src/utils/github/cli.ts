@@ -1,11 +1,15 @@
-import { execSync } from 'node:child_process'
+import executeCommand from '@/utils/commands'
 
-/** Runs a shell command synchronously and returns trimmed stdout. */
-export function run(command: string, cwd?: string): string {
-  return execSync(command, { cwd, encoding: 'utf-8' }).trim()
+/** Runs a command synchronously and returns trimmed stdout. */
+export function run(
+  command: string,
+  args: string[] = [],
+  cwd?: string
+): string {
+  return executeCommand(command, { cwd }, args)
 }
 
 /** Calls the GitHub API via the `gh` CLI and parses the JSON response. */
 export function ghApi<T = unknown>(endpoint: string): T {
-  return JSON.parse(run(`gh api ${endpoint}`)) as T
+  return JSON.parse(run('gh', ['api', endpoint])) as T
 }

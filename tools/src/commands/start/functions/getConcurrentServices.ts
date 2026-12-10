@@ -2,15 +2,17 @@ import { getEnvVars } from '@/utils/helpers'
 
 import { SERVICE_COMMANDS } from '../config/commands'
 
-interface ConcurrentServiceConfig<T extends string | (() => string) = string> {
+interface ConcurrentServiceConfig {
   name: string
-  command: T
+  command: string
   cwd?: string
   color?: string
 }
 
 /**
- * Creates service configurations for concurrent execution.
+ * Creates service configurations for concurrent execution. `concurrently`
+ * spawns its commands through a shell, so the argument array is joined into a
+ * command line here.
  */
 export default async function getConcurrentServices(
   host?: boolean,
@@ -37,11 +39,9 @@ export default async function getConcurrentServices(
     }
 
     // Add --host and --port flags for client service if provided
-    let finalCommand = command
+    const args = [...command]
 
     if (service === 'client') {
-      const args = []
-
       if (host) {
         args.push('--host')
       }
@@ -49,15 +49,11 @@ export default async function getConcurrentServices(
       if (port) {
         args.push('--port', port)
       }
-
-      if (args.length > 0) {
-        finalCommand = `${command} ${args.join(' ')}`
-      }
     }
 
     concurrentServices.push({
       name: service,
-      command: finalCommand,
+      command: args.join(' '),
       cwd
     })
   }
