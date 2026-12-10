@@ -18,7 +18,7 @@ function _OTPInputBox({
   lighter?: boolean
 }) {
   return (
-    <Flex centered direction="column" gap="md">
+    <Flex centered direction="column" gap="md" maxWidth="24em" width="100%">
       <OtpInput
         shouldAutoFocus
         numInputs={6}
