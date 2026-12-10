@@ -2,7 +2,7 @@ import { Icon } from '@iconify/react'
 import GithubUser from "@/components/GithubUser"
 
 import CustomLink from '../../components/CustomLink'
-import { Alert } from "@lifeforge/ui"
+import { Alert, Text } from "@lifeforge/ui"
 
 <Alert className="my-6" type="warning">
   <p>
@@ -12,10 +12,10 @@ import { Alert } from "@lifeforge/ui"
   </p>
   <p>
     If you are looking for the latest information about LifeForge, please visit
-    the [Changelog](/progress/changelog).
+    the [Changelog](/progress/changelog). (Welp, even that is outdated also lol)
   </p>
-  <p className="mt-6">*Sincerely,*</p>
-  <p>*Melvin Chia, Creator of LifeForge*</p>
+  <Text as='p' mt="lg">*Sincerely,*</Text>
+  <p>*<GithubUser username="melvinchia3636"/>, Creator of LifeForge*</p>
 </Alert>
 
 <section id="introduction">
@@ -35,6 +35,117 @@ Before becoming so popular today, LifeForge started as just a little personal pr
 
 This page mostly contains the stories behind the creation of LifeForge. If you are not interested and just want to get started, feel free to skip to the next page.
 </Alert>
+
+</section>
+
+---
+
+<section id="what-is-lifeforge">
+## What is LifeForge?
+
+LifeForge is a self-hosted, all-in-one **personal management system**: one application that replaces the scattered pile of apps you use to run your own life. Tasks, notes, projects, finances, habits, calendars, and study material all live in the same place, under the same account, on a server you control.
+
+It is built around three ideas:
+
+- **Everything in one place.** Instead of jumping between a to-do app, a notes app, a budget spreadsheet, and a calendar, you open one dashboard. Your data is related rather than scattered across services that do not talk to each other.
+- **Modular by design.** LifeForge is not one giant app with every feature bolted on. Each area of life is a module — a Todo List, Wallet, Journal, Flashcards, Books Library, and more — and you install only the ones you actually use. Unused features never show up in your navigation.
+- **Yours, end to end.** Both the client and the API are open source, and the whole stack runs on your own machine or server with a PostgreSQL database. There are no vendor servers, no telemetry, and no subscription: once it is running, nobody else has a say in what it does with your data.
+
+Under the hood, LifeForge is a TypeScript monorepo: a React client, an Express-based API, a PostgreSQL database managed with Drizzle ORM, and a shared internal UI library that every module is built on. Because the modules are real packages with their own client and server code, anyone can write a new one without touching the core — and Forgistry, the in-progress module marketplace, will let you browse and install third-party modules from within the app.
+
+> LifeForge is made for individuals who want one coherent system for their personal life and are comfortable running it themselves. If you can start a Docker container, you are qualified.
+
+</section>
+
+<section id="why-life-forge">
+## Why LifeForge?
+
+Every closed-source, subscription-based productivity suite shares the same structural problems, whatever its logo looks like. The details differ, the business model does not. Primarily:
+
+- **Open Source vs Closed Source**: LifeForge is completely open source. Closed-source products give you no way to know what they do with your data, which makes every promise of privacy unverifiable.
+- **Data Control**: Your data lives on someone else's servers. You have no control over it, and if the service shuts down, you lose everything. LifeForge is self-hosted, on your own server or even your local machine, so the data is yours to keep.
+- **Too Bloated**: Most mature tools become very powerful and very bloated at the same time, piling on features you may never use until the experience feels overwhelming. LifeForge only shows you the modules you choose to install.
+- **Paywall**: The full potential of most productivity software sits behind a subscription. With LifeForge, you get all the features for free. And if a feature does not exist yet? Develop it (~~or vibe~~) yourself.
+
+### The Subscription Industrial Complex
+
+It is also worth zooming out from any single product for a moment. The App Store, the Play Store, and the open web are flooded with productivity apps: a new one every week, each laser-focused on doing one small thing, and each one built first and foremost to get money out of your pocket. Free until you have entered enough data to make leaving painful, then a subscription to unlock the export button, an AI add-on, a "Pro" tier for a feature that used to be standard, and a notification stream designed to keep you paying attention to the app rather than to your life. And as AI agents and models keep getting stronger and stronger nowadays, it has made the flood worse: anyone can vibe out an app in an afternoon now, so the stores fill up faster than anyone can sift through them. Honestly, I am sick of it.
+
+That business model is not a conspiracy, it is just what happens when an app has to justify its existence to investors every quarter. But it does mean that the average "productivity" purchase is less about making you more productive and more about making the vendor's revenue more productive. The result is the same problem multiplied: dozens of subscriptions, dozens of data silos, and no single place where your life actually makes sense.
+
+LifeForge is a direct answer to that. One system instead of twenty, self-hosted instead of rented, open source instead of opaque, and no plan in which your own data is the leverage. There is nothing to upsell you on, because there is no one on the other side of the counter.
+
+### How about Notion?
+
+Notion is often called the GOAT of personal management, and for good reason: it is polished, flexible, and genuinely capable. But it is also the clearest example of everything above — closed source, hosted on their servers, endlessly expanding, and increasingly paywalled. In 2026, that last point became concrete.
+
+In November 2026, Notion extended its block limit to solo workspaces, making the free tier considerably less free ([Nuclino's breakdown](https://www.nuclino.com/articles/notion-pricing-changes-2026)). Solo workspaces are now capped at 5,000 blocks, while workspaces with two or more members stay capped at 1,000 blocks in total. It is not a monthly allowance — deleting blocks or emptying the trash does not give the space back, and blocks created through the API or an integration count too. Once you hit the cap, you can still read, edit, and export what you already have, but you cannot add anything new until you upgrade to Plus at $10 per seat per month.
+
+<Alert mt="lg" type="note">
+If you have never thought about it: in Notion, everything is a block. A paragraph is a block. A heading, an image, a to-do checkbox, a table row, a single database entry — all blocks. So "5,000 blocks" does not mean 5,000 pages. It means 5,000 pieces of content of any size, counted from the day you signed up: a normal journal entry easily eats thirty or forty of them.
+</Alert>
+
+That is a strange thing to do to a note-taking app — and especially strange for a tool that a lot of people use for life management and planning. Those are exactly the kinds of workspaces that are meant to grow: journals, annual reviews, habit logs, project archives, task backlogs built up over years. A planner gets better the longer you keep using it, and that is the whole point. Notion turned that growth into a meter.
+
+What makes it genuinely ridiculous is the accounting. The limit only ever goes up, you cannot give any of it back, and it is metered against precisely the behaviour a note-taking app exists to encourage. You are not paying for extra features when you upgrade — you are paying for permission to keep writing in the document you already started. It is like a gym that charges you by the total number of reps you have ever done, then asks for a subscription so you can do one more.
+
+This is where LifeForge's model shows its value:
+
+|  | Notion Free (since Nov 2026) | LifeForge (self-hosted) |
+| --- | --- | --- |
+| Price | Free until you actually use it | Free. That's it. |
+| Content limit | 5,000 blocks solo, 1,000 for a team — forever | However much your disk can hold |
+| Deleting content | Doesn't give your quota back | Deleting actually deletes |
+| Where your data lives | Their servers, their rules | Your server, your rules |
+| Who owns your data | They do. You rent a seat. | You do. All of it. |
+| Source code | "Trust us, bro" | Read it yourself |
+| Users per instance | Your whole team | Just you (sorry) |
+
+<Alert mt="lg" type="note">
+Strictly speaking, "however much your disk can hold" is the honest answer: the only ceiling is your own hardware. Disk space, memory, and CPU decide how far your instance can go, and those are limits you can measure, budget for, and raise yourself — not a counter owned by someone else's billing system.
+</Alert>
+
+To be fair, that last row is the trade-off in the other direction: Notion is built for teams, and LifeForge is not — yet. But if your "second brain" is just your own brain, the thing you actually need is a place to write without a counter running in the background.
+
+The block limit is also not the only 2026 change. Notion ended several legacy discounts — one user reported their annual bill jumping from $96 to $240 — and replaced flat AI usage with monthly credit allowances (1,500 Standard and 500 Select credits per member) that do not roll over, with extra usage sold at $10 per 1,000 credits. The trend is clear: the software you depend on is being repriced underneath you. Self-hosting is how you stop being the person those emails are sent to.
+
+*Pricing details are sourced from [Notion pricing changes (2026): What users need to know](https://www.nuclino.com/articles/notion-pricing-changes-2026) by Björn Michelsen, Nuclino, last updated November 25, 2026.*
+
+Speaking of closed sourced programs, a lot of the downsides mentioned above also apply to other software. With the trend of software becoming more and more subscription-based, people are starting to realize the importance of actually owning their software and data. LifeForge is here to provide an alternative for those who value freedom and control over their digital lives.
+
+<Alert className="mt-6" type="important">
+
+  #### Disclaimer
+
+  All of the comparisons made above are purely my personal opinions based on my own experiences and research. They are not meant to discredit or undermine the value of any other software or service. Different people have different needs and preferences, and what works for one person may not work for another. I encourage you to do your own research and make your own decisions based on your own needs and preferences.
+</Alert>
+
+</section>
+
+<section id="who-lifeforge-is-not-for">
+## Who LifeForge Is Not For
+
+Honesty is cheaper than a refund, so here is the other side of the page. LifeForge is a good fit for a lot of people, but it is not a good fit for everyone.
+
+- **Teams and shared workspaces.** One account per instance means there is no sharing, no guest links, and no real-time collaboration. If several people need to edit the same page or database, Notion, Nuclino, and their peers do that better today.
+- **Anyone who wants to sign up and start working.** LifeForge is self-hosted: you need a server, a PostgreSQL database, a secrets file, and someone to keep it updated and backed up. If setting that up sounds like a chore rather than a weekend project, a hosted alternative is the better deal today.
+
+  <Alert mt="lg" type="note">
+  A hosted LifeForge is in the works: a small-fee SaaS platform where the infrastructure is provisioned for you in minutes, no server, database, or secrets file to manage. It is not available yet, so self-hosting is the only option for now.
+  </Alert>
+- **Notion power users with heavy databases and integrations.** Notion's databases, relations, rollups, formulas, and API ecosystem are deep. LifeForge's modules cover specific areas of life rather than offering a general-purpose database builder, and the third-party module marketplace is still in development. The counterpoint: modern AI is powerful enough to write the module for you. Since every module is just a package with its own client and server code, you are free to just vibe out the modules tailored to your daily needs, rather than bending a general-purpose database into shape.
+- **People who need enterprise features.** There is no SSO/SAML, no audit trail, no role-based access control, and no compliance certification, because there is no organization to administer — just you.
+- **Mobile-first users.** LifeForge runs in the browser; there are no native iOS or Android apps, and there most likely never will be. Shipping to the App Store and Play Store means ongoing compliance work, review cycles, and fees — and building on those proprietary ecosystems would tie a free, open source project to closed platforms and their rules. Phones and tablets get the responsive web client instead.
+
+  That is not a consolation prize, though. LifeForge works remarkably well on a phone: as long as a module developer puts some care into the responsive view, the whole system is perfectly usable on a small screen. And the UI library is built for exactly that — responsive values and breakpoints are part of the core props — so building a good mobile experience is the default path rather than an afterthought.
+
+  <Alert mt="lg" type="note">
+  The irony is that Apple's own rules would forbid the idea anyway. Guideline [2.5.2](https://developer.apple.com/app-store/review/guidelines/) requires apps to be self-contained and states that they may not "download, install, or execute code which introduces or changes features or functionality of the app". A module marketplace that installs new modules at runtime has no place on the App Store: every module would have to ship inside the binary and pass review first. A system built to be extended by its users is fundamentally incompatible with a store that says your app must stay exactly what was approved.
+  </Alert>
+- **Paper people.** If you think best with a fountain pen, a paper planner, or a wall calendar, LifeForge is not going to replace that. It is a digital system through and through: it assumes you are happy typing, clicking, and syncing, and no amount of polish beats the feel of a physical notebook for some people. Hobonichi is good, and that is fine. It is not a failure of the software, it is just a different way of thinking.
+- **Anyone who needs stability guarantees.** LifeForge is still in active development. The architecture has changed significantly more than once, breaking changes happen, and the documentation occasionally lags behind the code.
+
+None of this is permanent. Some of it — collaboration, a mature module marketplace — is on the roadmap, while native mobile apps are a deliberate trade-off rather than a pending feature, and the rest keeps the system simple and private. The point is to choose LifeForge because it fits how you actually work, not because it promises to become something else later.
 
 </section>
 
@@ -62,8 +173,8 @@ As I was grinding hard on the LifeForge, they are the ones I can meet with face-
 Huge thanks to both of them for their continuous support and help throughout the journey of LifeForge. Couldn't have done it without you guys! 🔥
 </section>
 
-<section id="the-best-christmas-gift">
-## The Best Christmas Gift
+<section id="the-best-christmas-gift-of-2025">
+## The Best Christmas Gift of 2025
 
 In the Christmas Eve of the year 2025, I woke up early in the morning, checked my phone, and was surprised with an email notification from GitHub saying that someone had opened a pull request to contribute a Turkish translation for the LifeForge project. I was overjoyed. However, my excitement reached a new high when I saw that the repository had suddenly surged past 300 stars. It was a surreal moment for me, as I never expected that my little project would gain such recognition and appreciation from the community.
 
@@ -88,27 +199,6 @@ Heading into the third year of the project, LifeForge is still being actively wo
 A good beginning is half done. Now that half is done, i.e. the basis of the system, it is time for the system to become bigger. As the saying goes: many hands make light work. What one can achieve is always limited. If you are reading this documentation and are a web developer, I call on you to contribute to this project. Let us make the system the next Notion, but better!
 
 <CustomLink to="/contribution" text="Learn more about contributing" />
-</section>
-
-<section id="why-life-forge">
-## Why LifeForge?
-
-Did I just mention Notion? The absolute GOAT for personal management? Why should you choose LifeForge instead of Notion? Notion is good, but it has its downsides. Primarily:
-
-- **Open Source vs Closed Source**: First, unlike the completely open sourced LifeForge, it's a closed sourced program, which means you have absolutely no idea what it's doing with your data.
-- **Data Control**: With Notion, your data is stored on their servers. You have no control over your data. If they decide to shut down their service, you lose everything. With LifeForge, you can self-host it on your own server or even on your local machine. You have complete control over your data.
-- **Too Bloated**: Notion is a very powerful tool, but it is also very bloated. It has a lot of features that you may never use. This can make the user experience overwhelming and confusing. LifeForge, on the other hand, you can choose to install only the modules you need.
-- **Paywall**: Notion has a paywall for many of its features. If you want to use the full potential of Notion, you have to pay for it. With LifeForge, you get all the features for free.
-
-Speaking of closed sourced programs, a lot of the downsides mentioned above also apply to other software. With the trend of software becoming more and more subscription-based, people are starting to realize the importance of actually owning their software and data. LifeForge is here to provide an alternative for those who value freedom and control over their digital lives.
-
-<Alert className="mt-6" type="important">
-
-  #### Disclaimer
-
-  All of the comparisons made above are purely my personal opinions based on my own experiences and research. They are not meant to discredit or undermine the value of any other software or service. Different people have different needs and preferences, and what works for one person may not work for another. I encourage you to do your own research and make your own decisions based on your own needs and preferences.
-</Alert>
-
 </section>
 
 <section id="however">
