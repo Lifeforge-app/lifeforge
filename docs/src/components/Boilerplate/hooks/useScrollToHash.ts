@@ -12,11 +12,22 @@ function useScrollToHash() {
 
       if (element) {
         element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
+        return
       }
+    }
+
+    // The article body is rendered inside an OverlayScrollbars viewport, which
+    // is a descendant of the article rather than one of its ancestors.
+    const viewport =
+      document.querySelector<HTMLElement>(
+        'article [data-overlayscrollbars-viewport]'
+      ) ?? null
+
+    if (viewport) {
+      viewport.scrollTo({ top: 0 })
     } else {
-      document
-        .querySelector('section')
-        ?.parentElement?.parentElement?.scrollTo(0, 0)
+      window.scrollTo({ top: 0 })
     }
   }, [location])
 }
