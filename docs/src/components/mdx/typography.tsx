@@ -103,7 +103,7 @@ export const MDX_COMPONENTS: Record<string, ComponentType<Props>> = {
       as="table"
       borderColor={{ base: 'bg-200', dark: 'bg-800' }}
       borderSide="all"
-      borderWidth="1.5px"
+      borderWidth="1px"
       mt="lg"
       r="sm"
       style={{
@@ -120,7 +120,7 @@ export const MDX_COMPONENTS: Record<string, ComponentType<Props>> = {
       bg={{ base: 'bg-200', dark: 'bg-800' }}
       borderColor={{ base: 'bg-200', dark: 'bg-800' }}
       borderSide="all"
-      borderWidth="1.5px"
+      borderWidth="1px"
     >
       <Text {...props} align="left" as="th" px="md" py="sm" />
     </Bordered>
@@ -130,7 +130,7 @@ export const MDX_COMPONENTS: Record<string, ComponentType<Props>> = {
       asChild
       borderColor={{ base: 'bg-200', dark: 'bg-800' }}
       borderSide="all"
-      borderWidth="1.5px"
+      borderWidth="1px"
     >
       <Text {...props} align="left" as="td" px="md" py="sm" />
     </Bordered>
