@@ -15,6 +15,8 @@ export function requiredSecretKeys(template: Record<string, string>): string[] {
 
 /**
  * Fails when a required secret is missing or empty, before anything is written.
+ * When the S3 provider is selected, explains that the missing values are the
+ * storage credentials rather than leaving a bare list of key names.
  */
 export function validateSecrets(
   secrets: Record<string, string>,
@@ -24,9 +26,20 @@ export function validateSecrets(
     key => !secrets[key]?.trim()
   )
 
-  if (missing.length > 0) {
-    throw new Error(`Missing or empty secrets: ${missing.join(', ')}`)
+  if (missing.length === 0) {
+    return
   }
+
+  const missingS3Keys = missing.filter(key =>
+    (S3_SECRET_KEYS as readonly string[]).includes(key)
+  )
+
+  const hint =
+    missingS3Keys.length > 0
+      ? ' FILE_STORAGE_PROVIDER=s3 is set in env/.env.example, so the S3 credentials are required. Add them with `pnpm forge secrets edit`, or remove FILE_STORAGE_PROVIDER to use local disk storage.'
+      : ''
+
+  throw new Error(`Missing or empty secrets: ${missing.join(', ')}.${hint}`)
 }
 
 /**
