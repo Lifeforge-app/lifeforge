@@ -72,6 +72,7 @@
     "globals": "^17.7.0",
     "jiti": "^2.7.0",
     "prettier": "^3.8.0",
+    "prettier-plugin-astro": "^1.1.2",
     "rimraf": "^5.0.10",
     "turbo": "^2.0.4",
     "typescript": "^7.0.2",

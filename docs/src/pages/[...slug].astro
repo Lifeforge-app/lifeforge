@@ -1,0 +1,34 @@
+---
+import DocsLayout from '@/components/DocsLayout.astro'
+import { MDX_COMPONENTS } from '@/components/mdx/typography'
+import { getDescription, getSections } from '@/lib/content'
+import { PAGES, type DocPage } from '@/lib/routes'
+
+const pages = import.meta.glob('../contents/*/*.mdx', {
+  eager: true
+}) as Record<string, { default: any }>
+
+export function getStaticPaths() {
+  return PAGES.map(page => ({
+    params: { slug: `${page.section}/${page.slug}` },
+    props: { page }
+  }))
+}
+
+const { page } = Astro.props as { page: DocPage }
+
+const Page = pages[page.source]?.default
+
+if (!Page) {
+  throw new Error(`No MDX module found for ${page.source}`)
+}
+---
+
+<DocsLayout
+  description={getDescription(page.source)}
+  page={page}
+  sections={getSections(page.source)}
+  title={page.title}
+>
+  <Page components={MDX_COMPONENTS} />
+</DocsLayout>

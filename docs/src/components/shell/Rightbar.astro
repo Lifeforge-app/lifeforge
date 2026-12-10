@@ -1,0 +1,88 @@
+---
+import { Bordered, Box, Flex, Icon, Stack, Text } from '@lifeforge/ui'
+
+import type { DocSectionLink } from '@/lib/content'
+
+interface Props {
+  sections: DocSectionLink[]
+  pathname: string
+  source: string
+}
+
+const { sections, source } = Astro.props
+
+const editUrl = `https://github.com/LifeForge-app/lifeforge/edit/main/docs/src/${source.replace('../', '')}`
+
+const links = [
+  { label: 'Edit this page', to: editUrl },
+  {
+    label: 'Issue Report',
+    to: 'https://github.com/LifeForge-app/lifeforge/issues/new'
+  },
+  { label: 'Star on GitHub', to: 'https://github.com/LifeForge-app/lifeforge' }
+]
+---
+
+<Box display={{ base: 'none', lg: 'block' }} height="100%" p="2xl" width="20em">
+  <Flex direction="column" height="100%" overflowY="auto">
+    <Text as="h2" size="lg" weight="semibold">
+      On This Page
+    </Text>
+    <Bordered
+      as="ul"
+      borderColor={{ base: 'bg-200', dark: 'bg-800' }}
+      borderSide="left"
+      borderWidth="1.5px"
+      mt="md"
+      position="relative"
+      style={{ isolation: 'isolate' }}
+    >
+      {sections.map(section => (
+        <li>
+          <Text
+            as="a"
+            className="rightbar-link"
+            color={{
+              base: 'bg-600',
+              dark: 'bg-400',
+              hover: 'bg-800',
+              darkHover: 'bg-100'
+            }}
+            display="block"
+            href={`#${section.id}`}
+            id={`link-${section.id}`}
+            px="md"
+            py="sm"
+          >
+            {section.title}
+          </Text>
+        </li>
+      ))}
+    </Bordered>
+    <Stack gap="md" mt="lg">
+      {links.map(link => (
+        <Text
+          as="a"
+          color={{
+            base: 'bg-600',
+            dark: 'bg-400',
+            hover: 'bg-900',
+            darkHover: 'bg-100'
+          }}
+          href={link.to}
+          rel="noreferrer"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem'
+          }}
+          target="_blank"
+          weight="medium"
+        >
+          {link.label}
+          <Icon icon="tabler:arrow-up-right" size="1rem" />
+        </Text>
+      ))}
+    </Stack>
+  </Flex>
+</Box>

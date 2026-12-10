@@ -1,0 +1,70 @@
+---
+import dayjs from 'dayjs'
+import weekOfYear from 'dayjs/plugin/weekOfYear'
+
+import { Box, Card, Flex, Icon, Text } from '@lifeforge/ui'
+
+dayjs.extend(weekOfYear)
+
+interface Props {
+  year?: number
+  week: number
+  isLatest?: boolean
+  liCount?: number
+  prefix?: string
+}
+
+const { year = dayjs().year(), week, isLatest = false, liCount } = Astro.props
+
+const versionYear = dayjs()
+  .year(year as number)
+  .format('YY')
+const version = `dev ${versionYear}w${week.toString().padStart(2, '0')}`
+
+const weekDate = dayjs(`${year}-01-04`).week(week)
+const startOfWeek = weekDate.startOf('week').format('DD MMM YYYY')
+const endOfWeek = weekDate.endOf('week').format('DD MMM YYYY')
+---
+
+<Card id={`dev-${versionYear}-w-${week.toString().padStart(2, '0')}`} p="none">
+  <details open={isLatest}>
+    <summary class="version-summary">
+      <Flex align="center" gap="md" justify="between" p="md">
+        <Flex align="center" gap="md">
+          <Flex
+            align="center"
+            bg={{ base: 'bg-200', dark: 'bg-800' }}
+            color="muted"
+            justify="center"
+            r="sm"
+            style={{ height: '3.25rem', width: '3.25rem' }}
+          >
+            <Icon icon="tabler:history" size="2rem" />
+          </Flex>
+          <Box>
+            <Text as="h2" size={{ base: 'xl', sm: '2xl' }} weight="medium">
+              {version}
+            </Text>
+            <Text color="muted" size="sm">
+              {liCount} entries
+            </Text>
+          </Box>
+        </Flex>
+        <Flex align="center" gap="sm">
+          <Text color="muted" display={{ base: 'none', sm: 'block' }} size="sm">
+            {startOfWeek} - {endOfWeek}
+          </Text>
+          <Icon
+            className="version-chevron"
+            color="muted"
+            icon="tabler:chevron-down"
+            size="1.25rem"
+          />
+        </Flex>
+      </Flex>
+    </summary>
+    <Box px="md" pb="xl">
+      <slot />
+    </Box>
+  </details>
+</Card>

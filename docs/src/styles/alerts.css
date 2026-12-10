@@ -1,0 +1,17 @@
+/* --------------------------------- Alerts -------------------------------- */
+
+._alert {
+  gap: 0.5rem !important;
+}
+
+._alert p {
+  margin-top: 0.5rem !important;
+}
+
+._alert p:empty {
+  display: none;
+}
+
+._alert p:first-child {
+  margin-top: 0 !important;
+}

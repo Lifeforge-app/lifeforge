@@ -1,8 +1,16 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/(.*)",
-      "destination": "/"
+      "source": "/",
+      "destination": "/getting-started/introduction",
+      "permanent": false
+    },
+    {
+      "source": "/user-guide/oauth2-providers",
+      "destination": "/user-guide/signing-in",
+      "permanent": true
     }
   ]
 }

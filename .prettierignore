@@ -11,3 +11,5 @@ packages/api/src/contract.ts
 pnpm-lock.yaml
 README.md
 .opencode/
+docs/.astro/
+docs/dist/

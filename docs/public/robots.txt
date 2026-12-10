@@ -1,0 +1,25 @@
+# LifeForge Docs is CC BY-NC-SA 4.0 and meant to be read, quoted, and linked.
+# Answer engines are welcome to cite these pages. Model training crawlers are not.
+
+User-agent: *
+Allow: /
+
+# Answer engines and citation crawlers
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+
+# Model training crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Disallow: /
+
+# LLM index: https://docs.lifeforge.dev/llms.txt
+Sitemap: https://docs.lifeforge.dev/sitemap-index.xml

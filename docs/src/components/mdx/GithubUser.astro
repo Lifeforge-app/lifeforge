@@ -1,0 +1,28 @@
+---
+import { Text } from '@lifeforge/ui'
+
+interface Props {
+  username: string
+}
+
+const { username } = Astro.props
+const avatarUrl = `https://github.com/${username}.png?size=48`
+---
+
+<span style="display:inline-flex;align-items:center;gap:0.5rem;transform:translateY(5px)">
+  <img
+    alt={`${username}'s avatar`}
+    src={avatarUrl}
+    style="width:1.5em;height:1.5em;border-radius:9999px;box-shadow:none;margin:0"
+  />
+  <Text
+    as="a"
+    color={{ base: 'bg-900', dark: 'bg-100', hover: 'custom-500' }}
+    href={`https://github.com/${username}`}
+    rel="noreferrer"
+    target="_blank"
+    weight="medium"
+  >
+    {username}
+  </Text>
+</span>

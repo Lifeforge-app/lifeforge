@@ -1,0 +1,61 @@
+---
+import '@/styles/index.css'
+
+import { DEFAULT_PAGE } from '@/lib/routes'
+
+const title = 'Page not found · LifeForge Docs'
+---
+
+<!doctype html>
+<html lang="en" class="theme-lime bg-neutral">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main class="not-found">
+      <p class="not-found-code">404</p>
+      <h1>Page not found</h1>
+      <p>Seems like the page you are looking for does not exist.</p>
+      <a href={DEFAULT_PAGE}>Back to the documentation</a>
+    </main>
+  </body>
+</html>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 100dvh;
+    padding: 2rem;
+    text-align: center;
+    background: var(--color-bg-100);
+    color: var(--color-bg-800);
+    font-family: 'Albert Sans', sans-serif;
+  }
+
+  .not-found-code {
+    margin: 0;
+    color: var(--color-custom-500);
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .not-found h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  .not-found a {
+    margin-top: 1rem;
+    color: var(--color-custom-500);
+    font-weight: 500;
+  }
+</style>

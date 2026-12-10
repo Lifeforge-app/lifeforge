@@ -1,0 +1,54 @@
+---
+import { MDX_COMPONENTS } from '@/components/mdx/typography'
+
+import Version from './Version.astro'
+
+const modules = import.meta.glob(
+  '../../contents/04.progress/versions/**/*.mdx',
+  { eager: true }
+) as Record<string, { default: any }>
+
+const rawModules = import.meta.glob(
+  '../../contents/04.progress/versions/**/*.mdx',
+  { query: '?raw', import: 'default', eager: true }
+) as Record<string, string>
+
+function countListItems(source: string): number {
+  return (source.match(/^[\t ]*- /gm) ?? []).length
+}
+
+const entries = Object.entries(modules)
+  .map(([source, module]) => {
+    const match = source.match(/versions\/(\d+)\/(\d+)\.mdx$/)
+
+    if (!match) return null
+
+    return {
+      year: Number(match[1]),
+      week: Number(match[2]),
+      Content: module.default,
+      liCount: countListItems(rawModules[source] ?? '')
+    }
+  })
+  .filter((entry): entry is NonNullable<typeof entry> => entry !== null)
+  .sort((a, b) => b.year - a.year || b.week - a.week)
+
+const latest = entries[0]
+---
+
+<div class="changelog-entries">
+  {entries.map(entry => {
+    const Content = entry.Content
+
+    return (
+      <Version
+        liCount={entry.liCount}
+        isLatest={entry === latest}
+        week={entry.week}
+        year={entry.year}
+      >
+        <Content components={MDX_COMPONENTS} />
+      </Version>
+    )
+  })}
+</div>
