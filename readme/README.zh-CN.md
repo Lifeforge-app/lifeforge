@@ -241,4 +241,6 @@ LifeForge 的诞生，源于对一体化个人管理工具的渴望，并深受 
 
 ## 📄 开源许可
 
-<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/LifeForge-app/lifeforge">LifeForge</a> 由 <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/melvinchia3636">Melvin Chia</a> 创建，采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">知识共享 署名-非商业性使用-相同方式共享 4.0 国际 许可协议</a>。</p>
+<a href="https://github.com/LifeForge-app/lifeforge">LifeForge</a> 由 <a href="https://github.com/melvinchia3636">Melvin Chia</a> 创建，采用 <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0 许可协议</a>。你可以自由地将其用于任何非商业目的，包括使用、修改和分享。
+
+商业用途——包括销售 LifeForge、将其作为付费或广告支持的服务提供，或在营利性组织内部署——需要单独授权。请联系 <a href="https://melvinchia.dev">melvinchia.dev</a>。

@@ -3,7 +3,7 @@
   "private": true,
   "description": "The backend server for the LifeForge system",
   "version": "0.0.0",
-  "license": "CC BY-NC-SA 4.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "author": "LifeForge (https://github.com/LifeForge-app)",
   "homepage": "https://docs.lifeforge.dev",
   "repository": {

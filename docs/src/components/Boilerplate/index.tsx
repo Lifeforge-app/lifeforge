@@ -55,11 +55,11 @@ function Boilerplate({ children }: { children: React.ReactNode }) {
               licensed under{' '}
               <a
                 className="text-custom-500 underline"
-                href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+                href="https://polyformproject.org/licenses/noncommercial/1.0.0"
                 rel="noreferrer"
                 target="_blank"
               >
-                CC BY-NC-SA 4.0
+                PolyForm Noncommercial 1.0.0
               </a>
               .
             </p>

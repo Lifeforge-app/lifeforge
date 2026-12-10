@@ -238,4 +238,6 @@ Pertumbuhan eksponen yang luar biasa. Terima kasih banyak kepada semua yang meny
 
 ## 📄 Lesen
 
-<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/LifeForge-app/lifeforge">LifeForge</a> adalah projek yang dimulakan oleh <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/melvinchia3636">Melvin Chia</a>, dan dilesenkan di bawah <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0</a></p>
+<a href="https://github.com/LifeForge-app/lifeforge">LifeForge</a> adalah projek yang dimulakan oleh <a href="https://github.com/melvinchia3636">Melvin Chia</a>, dan dilesenkan di bawah <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">Lesen PolyForm Noncommercial 1.0.0</a>. Anda bebas menggunakan, mengubah suai, dan berkongsinya untuk sebarang tujuan bukan komersial.
+
+Penggunaan komersial — termasuk menjual LifeForge, menawarkannya sebagai perkhidmatan berbayar atau disokong iklan, atau menggunakannya dalam organisasi berorientasikan keuntungan — memerlukan lesen berasingan. Hubungi <a href="https://melvinchia.dev">melvinchia.dev</a>.
