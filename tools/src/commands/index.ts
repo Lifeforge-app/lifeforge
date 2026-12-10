@@ -7,6 +7,7 @@ import help from './help'
 import locales from './locales'
 import modules from './modules'
 import project from './project'
+import secrets from './secrets'
 import start from './start'
 import whoami from './whoami'
 
@@ -18,6 +19,7 @@ const COMMANDS: ((program: Command) => void)[] = [
   locales,
   modules,
   project,
+  secrets,
   start,
   whoami
 ]
