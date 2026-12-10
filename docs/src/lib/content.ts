@@ -4,6 +4,11 @@ const rawModules = import.meta.glob('../contents/*/*.mdx', {
   eager: true
 })
 
+const mdxModules: Record<string, { frontmatter?: { description?: string } }> =
+  import.meta.glob('../contents/*/*.mdx', {
+    eager: true
+  })
+
 export interface DocSectionLink {
   id: string
   title: string
@@ -50,36 +55,16 @@ export function getSections(source: string): DocSectionLink[] {
   return sections
 }
 
-/** Derives a meta description from the first real paragraph of a page. */
-export function getDescription(source: string): string {
-  const raw = rawModules[source]
+/** The authored `description` frontmatter. Pages must declare one. */
+export function getPageDescription(source: string): string {
+  const description = mdxModules[source]?.frontmatter?.description?.trim()
 
-  if (!raw) return ''
-
-  const withoutFrontmatter = raw
-    .replace(/^---[\s\S]*?---\s*/, '')
-    .replace(/<Alert[\s\S]*?<\/Alert>/g, '')
-
-  const paragraphs = withoutFrontmatter
-    .split('\n')
-    .map(line => line.trim())
-    .filter(
-      line =>
-        line &&
-        !line.startsWith('import ') &&
-        !line.startsWith('#') &&
-        !line.startsWith('<') &&
-        !line.startsWith('```') &&
-        !line.startsWith('|')
+  if (!description) {
+    throw new Error(
+      `[docs] ${source} has no \`description\` in its frontmatter. ` +
+        'Every docs page must declare one; there is no fallback.'
     )
+  }
 
-  const paragraph = paragraphs.find(line => line.length > 40)
-
-  if (!paragraph) return ''
-
-  const text = stripMarkdown(paragraph)
-
-  return text.length > 160
-    ? `${text.slice(0, 157).replace(/[.,;:\s]+$/, '')}…`
-    : text
+  return description
 }
