@@ -4,18 +4,22 @@ import fs from 'node:fs'
 import { failSpinner, startSpinner, stopSpinner } from '@/utils/spinner'
 
 import { ENV_OUTPUT_PATH, TEMPLATE_PATH } from '../constants'
-import { validateSecrets } from '../functions/buildEnvFile'
-import { readSecrets } from '../functions/readSecrets'
+import { assertSecretsFileExists } from '../functions/assertions'
+import { validateSecrets } from '../functions/envFile'
+import { readSecrets } from '../functions/secretsFile'
 
 export async function checkSecretsHandler(): Promise<void> {
+  assertSecretsFileExists()
+
   startSpinner('Checking secrets...')
 
   try {
     const secrets = readSecrets()
 
-    validateSecrets(secrets)
-
     const template = dotenv.parse(fs.readFileSync(TEMPLATE_PATH, 'utf8'))
+
+    validateSecrets(secrets, template)
+
     const leaked = Object.keys(secrets).filter(key => key in template)
 
     if (leaked.length > 0) {

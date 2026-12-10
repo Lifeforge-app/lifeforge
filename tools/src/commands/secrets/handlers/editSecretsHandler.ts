@@ -4,8 +4,11 @@ import executeCommand from '@/utils/commands'
 import { ROOT_DIR } from '@/utils/constants'
 
 import { SECRETS_PATH, getAgeKeyFile } from '../constants'
+import { assertSecretsFileExists } from '../functions/assertions'
 
 export async function editSecretsHandler(): Promise<void> {
+  assertSecretsFileExists()
+
   executeCommand(
     'sops',
     {

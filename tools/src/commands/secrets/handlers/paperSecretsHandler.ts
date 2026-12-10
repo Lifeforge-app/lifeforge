@@ -1,13 +1,13 @@
 import { log } from '@clack/prompts'
-import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
+import executeCommand from '@/utils/commands'
 import { failSpinner, startSpinner, stopSpinner } from '@/utils/spinner'
 
-import { readAgeIdentity } from '../functions/readAgeIdentity'
-import { renderRecoverySheet } from '../functions/renderRecoverySheet'
+import { readAgeIdentity } from '../functions/ageIdentity'
+import { renderRecoverySheet } from '../functions/recoverySheet'
 
 export interface PaperSecretsOptions {
   output?: string
@@ -47,7 +47,9 @@ export async function paperSecretsHandler(
 
     if (options.open) {
       try {
-        execFileSync('open', [outputPath], { stdio: 'ignore' })
+        executeCommand('open', { stdio: 'ignore', exitOnError: false }, [
+          outputPath
+        ])
       } catch {
         log.info('Could not open the sheet automatically - open it manually.')
       }

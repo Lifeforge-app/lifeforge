@@ -1,14 +1,28 @@
 import type { Command } from 'commander'
 
+import { assertSecretsToolsAvailable } from './functions/assertions'
 import { checkSecretsHandler } from './handlers/checkSecretsHandler'
 import { editSecretsHandler } from './handlers/editSecretsHandler'
 import { hydrateSecretsHandler } from './handlers/hydrateSecretsHandler'
+import { initSecretsHandler } from './handlers/initSecretsHandler'
 import { paperSecretsHandler } from './handlers/paperSecretsHandler'
 
 export default function setup(program: Command): void {
   const command = program
     .command('secrets')
     .description('Manage secrets stored in env/secrets.enc.env (SOPS + age)')
+
+  command.hook('preAction', () => {
+    assertSecretsToolsAvailable()
+  })
+
+  command
+    .command('init')
+    .description(
+      'Create an age identity and a new encrypted env/secrets.enc.env'
+    )
+    .option('-f, --force', 'overwrite an existing env/secrets.enc.env')
+    .action(initSecretsHandler)
 
   command
     .command('hydrate')

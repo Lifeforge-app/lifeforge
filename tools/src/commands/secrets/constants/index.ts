@@ -9,13 +9,16 @@ export const SECRETS_PATH = path.join(ROOT_DIR, 'env/secrets.enc.env')
 
 export const ENV_OUTPUT_PATH = path.join(ROOT_DIR, 'env/.env.local')
 
-export const REQUIRED_SECRET_KEYS = [
+export const CORE_SECRET_KEYS = [
   'DATABASE_URL',
   'MASTER_KEY',
-  'JWT_SIGNING_KEY',
+  'JWT_SIGNING_KEY'
+] as const
+
+export const S3_SECRET_KEYS = [
   'FILE_STORAGE_S3_ACCESS_KEY',
   'FILE_STORAGE_S3_SECRET_KEY'
-]
+] as const
 
 /**
  * SOPS no longer discovers the age identity implicitly, so the CLI always

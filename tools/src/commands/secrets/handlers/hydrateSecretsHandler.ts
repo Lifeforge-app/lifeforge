@@ -1,22 +1,31 @@
 import { log } from '@clack/prompts'
+import dotenv from 'dotenv'
 import fs from 'node:fs'
 
 import { failSpinner, startSpinner, stopSpinner } from '@/utils/spinner'
 
 import { TEMPLATE_PATH } from '../constants'
-import { buildEnvFile, validateSecrets } from '../functions/buildEnvFile'
-import { readSecrets } from '../functions/readSecrets'
-import { writeEnvFile } from '../functions/writeEnvFile'
+import { assertSecretsFileExists } from '../functions/assertions'
+import {
+  buildEnvFile,
+  validateSecrets,
+  writeEnvFile
+} from '../functions/envFile'
+import { readSecrets } from '../functions/secretsFile'
 
 export async function hydrateSecretsHandler(): Promise<void> {
+  assertSecretsFileExists()
+
   startSpinner('Hydrating env/.env.local...')
 
   try {
     const secrets = readSecrets()
 
-    validateSecrets(secrets)
+    const template = fs.readFileSync(TEMPLATE_PATH, 'utf8')
 
-    writeEnvFile(buildEnvFile(fs.readFileSync(TEMPLATE_PATH, 'utf8'), secrets))
+    validateSecrets(secrets, dotenv.parse(template))
+
+    writeEnvFile(buildEnvFile(template, secrets))
 
     stopSpinner('Wrote env/.env.local (mode 600)')
 
