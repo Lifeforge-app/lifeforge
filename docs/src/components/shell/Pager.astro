@@ -9,7 +9,7 @@ interface Props {
 const { previous, next } = Astro.props
 ---
 
-<nav aria-label="Page navigation">
+<nav aria-label="Page navigation" data-pagefind-ignore>
   <Flex align="center" justify="between" mt="2xl">
     {previous ? (
       <Text
