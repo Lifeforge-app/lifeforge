@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro'
 
-import { getDescription } from '@/lib/content'
+import { getPageDescription } from '@/lib/content'
 import { PAGES, ROUTES } from '@/lib/routes'
 
 export const GET: APIRoute = () => {
@@ -19,7 +19,7 @@ export const GET: APIRoute = () => {
     lines.push(`## ${section.title}`, '')
 
     for (const page of section.children) {
-      const description = getDescription(page.source)
+      const description = getPageDescription(page.source)
 
       lines.push(
         `- [${page.title}](${site}${page.href})${description ? `: ${description}` : ''}`
