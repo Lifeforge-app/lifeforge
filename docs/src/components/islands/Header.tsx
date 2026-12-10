@@ -129,11 +129,13 @@ function Header() {
                 icon="uil:github"
                 size="1.5rem"
               />
-              <img
-                alt="GitHub stars"
-                height="20"
-                src="https://img.shields.io/github/stars/LifeForge-app/lifeforge?style=for-the-badge&color=%2396b85a"
-              />
+              <Box asChild display={{ base: 'none', md: 'block' }}>
+                <img
+                  alt="GitHub stars"
+                  height="20"
+                  src="https://img.shields.io/github/stars/LifeForge-app/lifeforge?style=for-the-badge&color=%2396b85a"
+                />
+              </Box>
             </Flex>
             <Button
               aria-label="Open navigation"
