@@ -68,12 +68,7 @@
 >
 > ## 寻找旧版？
 >
-> 基于 Tailwind 的最终实现已被保留，可供参考。
->
-> - 旧版发布：https://github.com/Lifeforge-app/lifeforge/releases/tag/legacy-final
-> - 旧版分支：https://github.com/Lifeforge-app/lifeforge/tree/legacy-final
->
-> 旧版不再积极开发，但仍可作为历史参考、迁移指南或回顾先前实现的资料。
+> 先前的实现与架构里程碑——PocketBase 后端与旧版 Tailwind UI——已被保留以供参考。请参阅文档中的[旧版](https://docs.lifeforge.dev/progress/legacy-versions)。
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/lifeforge-logo.svg" alt="LifeForge Logo" width="240" height="80"/>

@@ -68,12 +68,7 @@
 >
 > ## Mencari Versi Legacy?
 >
-> Pelaksanaan terakhir berasaskan Tailwind telah dipelihara dan kekal tersedia untuk rujukan.
->
-> - Keluaran Legacy: https://github.com/Lifeforge-app/lifeforge/releases/tag/legacy-final
-> - Cawangan Legacy: https://github.com/Lifeforge-app/lifeforge/tree/legacy-final
->
-> Versi legacy tidak lagi dibangunkan secara aktif, tetapi ia mungkin masih berguna untuk rujukan sejarah, panduan migrasi, atau menyemak pelaksanaan sebelumnya.
+> Pelaksanaan terdahulu dan pencapaian seni bina — backend PocketBase dan UI Tailwind legacy — telah dipelihara untuk rujukan. Lihat [Versi Legacy](https://docs.lifeforge.dev/progress/legacy-versions) dalam dokumentasi.
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/lifeforge-logo.svg" alt="LifeForge Logo" width="240" height="80"/>
