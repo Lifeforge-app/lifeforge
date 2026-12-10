@@ -10,9 +10,21 @@ import { Text, type TextProps } from '../Text'
 export type IconProps = Omit<TextProps, 'size'> & {
   icon: string
   size?: ResponsiveProp<string | number>
+  /**
+   * Render the SVG immediately when the icon data is already registered
+   * (e.g. with `addIcon`) instead of waiting for a client mount. Defaults to
+   * `true` during SSR, which is what static/print exports need.
+   */
+  ssr?: boolean
 }
 
-export function Icon({ icon, size = '1.25em', color, ...rest }: IconProps) {
+export function Icon({
+  icon,
+  size = '1.25em',
+  color,
+  ssr,
+  ...rest
+}: IconProps) {
   const resolvedSize = getResponsiveStyles(
     {
       className: 'lf-size',
@@ -31,7 +43,7 @@ export function Icon({ icon, size = '1.25em', color, ...rest }: IconProps) {
         className={clsx(resolvedSize?.className, rest.className)}
         style={{ ...resolvedSize?.style, ...rest.style }}
       >
-        <IconifyIcon icon={icon} />
+        <IconifyIcon icon={icon} ssr={ssr ?? typeof document === 'undefined'} />
       </Text>
     </Box>
   )
