@@ -87,8 +87,15 @@ hr + section > h2 {
   margin-top: 1em;
 }
 
+/* The first paragraph inside an alert sits flush with the block above it,
+   including when it is the first paragraph nested inside the wrapped <p>.
+   Paragraphs that follow a heading keep their spacing via `h4 + p` below. */
+._alert p:first-child {
+  margin-top: 0 !important;
+}
+
 ._alert p p:first-child {
-  margin-top: 0.5em !important;
+  margin-top: 0 !important;
 }
 
 /* Documentation content is meant to be read and copied. The UI library
