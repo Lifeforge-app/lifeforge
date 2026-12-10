@@ -9,8 +9,13 @@ import {
 } from 'react'
 import { useLocation } from 'react-router'
 
+export interface SectionInfo {
+  id: string
+  title: string
+}
+
 interface ActiveSectionContextValue {
-  allSections: string[]
+  sections: SectionInfo[]
   activeSection: string
   handleSectionClick: (itemId: string) => void
 }
@@ -24,14 +29,10 @@ export function ActiveSectionProvider({
 }: {
   children: React.ReactNode
 }) {
-  const [allSections, setAllSections] = useState<string[]>([])
-
+  const [sections, setSections] = useState<SectionInfo[]>([])
   const [activeSection, setActiveSection] = useState<string>('')
-
   const location = useLocation()
-
   const userClickedRef = useRef(false)
-
   const userClickTimeoutRef = useRef<number | null>(null)
 
   useEffect(() => {
@@ -49,14 +50,23 @@ export function ActiveSectionProvider({
   }, [activeSection])
 
   useEffect(() => {
-    const sections = document.querySelectorAll('article section')
+    const sectionElements = Array.from(
+      document.querySelectorAll<HTMLElement>('article section')
+    )
 
-    const _allSections: string[] = []
+    const sectionInfos: SectionInfo[] = sectionElements
+      .map(section => {
+        const title = section.querySelector('h2,h6')?.textContent ?? ''
 
-    sections.forEach(heading => {
-      _allSections.push(heading.querySelector('h2,h6')?.textContent || '')
-    })
-    setAllSections(_allSections)
+        if (!section.id && title) {
+          section.id = _.kebabCase(title.replace(/\./g, ''))
+        }
+
+        return section.id ? { id: section.id, title } : null
+      })
+      .filter((section): section is SectionInfo => section !== null)
+
+    setSections(sectionInfos)
 
     setActiveSection('')
 
@@ -67,11 +77,10 @@ export function ActiveSectionProvider({
         if (userClickedRef.current) return
 
         entries.forEach(entry => {
-          const id = entry.target.id || ''
-
-          const sanitizedId = _.kebabCase(id)
-
-          sectionIntersectionRatios.set(sanitizedId, entry.intersectionRatio)
+          sectionIntersectionRatios.set(
+            entry.target.id,
+            entry.intersectionRatio
+          )
         })
 
         let highestRatio = 0
@@ -94,23 +103,16 @@ export function ActiveSectionProvider({
       }
     )
 
-    sections.forEach(section => {
+    sectionElements.forEach(section => {
       if (section.id) {
         observer.observe(section)
-      } else {
-        const heading = section.querySelector('h2,h6')
-
-        if (heading && heading.textContent) {
-          section.id = _.kebabCase(heading.textContent.replace(/\./g, ''))
-          observer.observe(section)
-        }
       }
     })
 
-    if (_allSections.length > 0) {
-      const firstSectionId = _.kebabCase(_allSections[0].replace(/\./g, ''))
+    const firstSection = sectionInfos[0]
 
-      setActiveSection(firstSectionId)
+    if (firstSection) {
+      setActiveSection(firstSection.id)
     }
 
     return () => {
@@ -149,7 +151,7 @@ export function ActiveSectionProvider({
 
   return (
     <ActiveSectionContext
-      value={{ allSections, activeSection, handleSectionClick }}
+      value={{ sections, activeSection, handleSectionClick }}
     >
       {children}
     </ActiveSectionContext>

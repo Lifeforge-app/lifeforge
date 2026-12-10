@@ -1,5 +1,4 @@
 import clsx from 'clsx'
-import _ from 'lodash'
 import { Link, useLocation } from 'react-router'
 
 import {
@@ -61,10 +60,10 @@ function Sidebar({
         >
           <Scrollbar>
             <Stack gap="lg" p="2xl">
-              {ROUTES.map(({ path, children }) => (
+              {ROUTES.map(({ path, title, children }) => (
                 <Box key={path}>
                   <Text size="lg" weight="semibold">
-                    {_.startCase(path?.slice(1).replace(/-/g, ' '))}
+                    {title}
                   </Text>
                   <Bordered
                     borderColor={{
@@ -79,7 +78,7 @@ function Sidebar({
                       isolation: 'isolate'
                     }}
                   >
-                    {children!.map(({ path: subpath }) => (
+                    {children.map(({ path: subpath, title: pageTitle }) => (
                       <Transition key={`${path}-${subpath}`}>
                         <Text
                           as={Link}
@@ -112,7 +111,7 @@ function Sidebar({
                             setSidebarOpen(false)
                           }}
                         >
-                          {_.startCase(subpath!.replace(/-/g, ' '))}
+                          {pageTitle}
                         </Text>
                       </Transition>
                     ))}

@@ -1,13 +1,14 @@
-import _ from 'lodash'
 import { Link } from 'react-router'
 
 import { Box, Flex, Icon, Text, Transition } from '@lifeforge/ui'
+
+import type { NavTarget } from '../hooks/useNavigation'
 
 function NavigationLink({
   section,
   direction
 }: {
-  section: { group: string; section: string } | null
+  section: NavTarget | null
   direction: 'previous' | 'next'
 }) {
   if (!section) return <Box />
@@ -28,7 +29,7 @@ function NavigationLink({
         >
           {isLeft && <Icon icon="tabler:arrow-left" size="1.25rem" />}
           <Text size="lg" weight="medium">
-            {_.startCase(section.section.replace(/-/g, ' '))}
+            {section.title}
           </Text>
           {!isLeft && <Icon icon="tabler:arrow-right" size="1.25rem" />}
         </Text>
