@@ -11,6 +11,7 @@
 7. **Always re-read the file before making any changes.** Make edits based on the latest version of the file, not a stale read.
 8. **Never do or think anything outside the scope of the latest instruction given by the user, unless otherwise instructed.** Do not add, remove, refactor, restructure, create, delete, or investigate anything beyond what the user's most recent message explicitly asks for, unless otherwise instructed. Do not explore or think about future steps, related files, or broader context.
 9. **When refactoring with breaking changes, do not update consumer files unless explicitly told to.** Only modify the files the user directly asks you to change. Consumer-side updates are a separate task.
+10. **Do not run ESLint or Prettier.** Never run `eslint`, `prettier --write`, or `prettier --check` as part of a task, and do not reformat files as a side effect. The user runs linting and formatting themselves.
 
 ## Package Manager
 
