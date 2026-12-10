@@ -4,11 +4,17 @@ import executeCommand from '@/utils/commands'
 import { ROOT_DIR } from '@/utils/constants'
 
 import { pushSchemaHandler } from './handlers/pushSchemaHandler'
+import { testDatabaseHandler } from './handlers/testDatabaseHandler'
 
 export default function setup(program: Command): void {
   const command = program
     .command('db')
     .description('Manage database schemas and migrations')
+
+  command
+    .command('test')
+    .description('Test the database connection')
+    .action(testDatabaseHandler)
 
   command
     .command('push')
@@ -19,19 +25,21 @@ export default function setup(program: Command): void {
     .command('generate')
     .description('Generate SQL migrations from Drizzle schemas')
     .action(() => {
-      executeCommand('pnpm --filter @lifeforge/server db:generate', {
-        cwd: ROOT_DIR,
-        stdio: 'inherit'
-      })
+      executeCommand('pnpm', { cwd: ROOT_DIR, stdio: 'inherit' }, [
+        '--filter',
+        '@lifeforge/server',
+        'db:generate'
+      ])
     })
 
   command
     .command('migrate')
     .description('Apply generated SQL migrations')
     .action(() => {
-      executeCommand('pnpm --filter @lifeforge/server db:migrate', {
-        cwd: ROOT_DIR,
-        stdio: 'inherit'
-      })
+      executeCommand('pnpm', { cwd: ROOT_DIR, stdio: 'inherit' }, [
+        '--filter',
+        '@lifeforge/server',
+        'db:migrate'
+      ])
     })
 }
