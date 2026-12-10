@@ -1,19 +1,18 @@
-import _ from 'lodash'
-
 import { Text, Transition } from '@lifeforge/ui'
 
 import { sectionLink } from '../Rightbar.css'
-import { useActiveSection } from '../contexts/ActiveSectionProvider'
+import {
+  type SectionInfo,
+  useActiveSection
+} from '../contexts/ActiveSectionProvider'
 
-function SectionItem({ item }: { item: string }) {
+function SectionItem({ section }: { section: SectionInfo }) {
   const { activeSection, handleSectionClick } = useActiveSection()
-
-  const itemId = _.kebabCase(item.replace(/\./g, ''))
 
   return (
     <Transition>
       <Text
-        aria-current={activeSection === itemId ? 'page' : undefined}
+        aria-current={activeSection === section.id ? 'page' : undefined}
         as="a"
         className={sectionLink}
         color={{
@@ -23,17 +22,17 @@ function SectionItem({ item }: { item: string }) {
           darkHover: 'bg-100'
         }}
         display="block"
-        href={`#${itemId}`}
-        id={itemId}
+        href={`#${section.id}`}
+        id={section.id}
         position="relative"
         px="md"
         py="sm"
         onClick={e => {
           e.preventDefault()
-          handleSectionClick(itemId)
+          handleSectionClick(section.id)
         }}
       >
-        {item}
+        {section.title}
       </Text>
     </Transition>
   )
