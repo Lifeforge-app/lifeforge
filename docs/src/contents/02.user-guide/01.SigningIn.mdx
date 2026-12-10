@@ -17,6 +17,16 @@ On the login page, enter the email address or username you set up, then your pas
 - The first user created during setup owns the instance; there is one account per instance.
 </section>
 
+<section id="password-reset">
+## Password Reset
+
+<Alert mt="lg" type="note">
+LifeForge does not send email yet, so there is no "forgot password" link and no reset code: nothing is emailed, and no external service is contacted. Changing or resetting your password requires entering your **current password** as verification. A future version plans to confirm password changes with a one-time code instead.
+</Alert>
+
+To change your password, sign in and open **Account Settings → Account & Security**, then enter your current password, the new password, and the confirmation. If you have forgotten the current password and cannot sign in, you cannot reset it from the app.
+</section>
+
 <section id="two-factor-authentication">
 ## Two-Factor Authentication
 
@@ -34,6 +44,8 @@ Two-factor authentication adds a one-time code from an authenticator app on top 
 ### Signing in with two-factor authentication
 
 After entering a correct password, LifeForge asks for the current 6-digit code from your authenticator app. Enter it to finish signing in.
+
+![Two-factor authentication prompt](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/user-auth/two-factor-login.webp)
 
 ### Disable two-factor authentication
 
@@ -139,6 +151,10 @@ Sign in, open **Account Settings → Account & Security**, and use the **Scan to
 The new device signs in automatically. QR codes expire after 5 minutes, so generate a fresh one if it expires.
 
 ![Approve QR login](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/user-auth/qr-approval.webp)
+
+<Alert mt="lg" type="warning">
+Scanning from an already signed-in device skips the two-factor prompt: the approving device proves who you are, so the new device is signed in directly. Approve only QR codes you generated yourself.
+</Alert>
 
 </section>
 
