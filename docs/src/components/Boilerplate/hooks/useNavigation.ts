@@ -1,93 +1,44 @@
-import _ from 'lodash'
 import { useMemo } from 'react'
 import { useLocation } from 'react-router'
 
 import ROUTES from '../../../Router'
 
-function buildSectionLinkCase() {
-  return Object.fromEntries(
-    ROUTES.map(({ path, children }) => [
-      _.kebabCase(path),
-      children!.map(({ path }) => _.kebabCase(path))
-    ])
-  )
+export interface NavTarget {
+  group: string
+  section: string
+  title: string
 }
 
 function useNavigation() {
   const location = useLocation()
 
-  const currentGroup = useMemo(
-    () => location.pathname.split('/')[1],
-    [location]
+  const pages = useMemo<NavTarget[]>(
+    () =>
+      ROUTES.flatMap(group =>
+        group.children.map(child => ({
+          group: group.path.slice(1),
+          section: child.path,
+          title: child.title
+        }))
+      ),
+    []
   )
 
-  const currentSection = useMemo(
-    () => location.pathname.split('/')[2],
-    [location]
-  )
+  const currentIndex = useMemo(() => {
+    const [, group, section] = location.pathname.split('/')
 
-  const nextSection = useMemo(() => {
-    const sectionLinkCase = buildSectionLinkCase()
+    return pages.findIndex(
+      page => page.group === group && page.section === section
+    )
+  }, [location.pathname, pages])
 
-    const groupKeys = Object.keys(sectionLinkCase)
+  const lastSection =
+    currentIndex > 0 ? (pages[currentIndex - 1] ?? null) : null
 
-    const currentGroupIndex = groupKeys.indexOf(currentGroup)
-
-    if (currentGroupIndex === -1) return null
-
-    const sections = sectionLinkCase[currentGroup]
-
-    const currentSectionIndex = sections.indexOf(currentSection)
-
-    if (currentSectionIndex === -1) return null
-
-    if (currentSectionIndex === sections.length - 1) {
-      if (currentGroupIndex === groupKeys.length - 1) return null
-
-      return {
-        group: groupKeys[currentGroupIndex + 1],
-        section: sectionLinkCase[groupKeys[currentGroupIndex + 1]][0]
-      }
-    }
-
-    return {
-      group: currentGroup,
-      section: sections[currentSectionIndex + 1]
-    }
-  }, [currentGroup, currentSection])
-
-  const lastSection = useMemo(() => {
-    const sectionLinkCase = buildSectionLinkCase()
-
-    const groupKeys = Object.keys(sectionLinkCase)
-
-    const currentGroupIndex = groupKeys.indexOf(currentGroup)
-
-    if (currentGroupIndex === -1) return null
-
-    const sections = sectionLinkCase[currentGroup]
-
-    const currentSectionIndex = sections.indexOf(currentSection)
-
-    if (currentSectionIndex === -1) return null
-
-    if (currentSectionIndex === 0) {
-      if (currentGroupIndex === 0) return null
-
-      return {
-        group: groupKeys[currentGroupIndex - 1],
-        section:
-          sectionLinkCase[groupKeys[currentGroupIndex - 1]][
-            sectionLinkCase[groupKeys[currentGroupIndex - 1]].length - 1
-          ]
-      }
-    }
-
-    return {
-      group: currentGroup,
-      section: sections[currentSectionIndex - 1]
-    }
-  }, [currentGroup, currentSection])
+  const nextSection =
+    currentIndex >= 0 && currentIndex < pages.length - 1
+      ? (pages[currentIndex + 1] ?? null)
+      : null
 
   return { nextSection, lastSection }
 }

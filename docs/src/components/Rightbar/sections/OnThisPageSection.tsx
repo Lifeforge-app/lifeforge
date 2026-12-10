@@ -4,7 +4,7 @@ import SectionItem from '../components/SectionItem'
 import { useActiveSection } from '../contexts/ActiveSectionProvider'
 
 function OnThisPageSection() {
-  const { allSections } = useActiveSection()
+  const { sections } = useActiveSection()
 
   return (
     <>
@@ -25,8 +25,8 @@ function OnThisPageSection() {
           isolation: 'isolate'
         }}
       >
-        {allSections.map((item, index) => (
-          <SectionItem key={`${item}-${index}`} item={item} />
+        {sections.map(section => (
+          <SectionItem key={section.id} section={section} />
         ))}
       </Bordered>
     </>
