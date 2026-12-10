@@ -90,3 +90,17 @@ hr + section > h2 {
 ._alert p p:first-child {
   margin-top: 0.5em !important;
 }
+
+/* Documentation content is meant to be read and copied. The UI library
+   disables selection globally, so re-enable it for the article body only. */
+article,
+article * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Keep interactive controls non-selectable. */
+article button {
+  -webkit-user-select: none;
+  user-select: none;
+}
