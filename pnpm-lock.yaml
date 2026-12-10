@@ -2304,9 +2304,15 @@ importers:
       '@clack/prompts':
         specifier: ^1.8.1
         version: 1.8.1
+      '@iconify/react':
+        specifier: ^6.0.2
+        version: 6.0.2(react@19.2.7)
       '@lifeforge/configs':
         specifier: workspace:*
         version: link:../packages/configs
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../packages/ui
       chalk:
         specifier: ^5.6.2
         version: 5.6.2
@@ -2328,6 +2334,9 @@ importers:
       handlebars:
         specifier: ^4.7.8
         version: 4.7.9
+      marked:
+        specifier: ^18.4.1
+        version: 18.4.1
       openai:
         specifier: ^6.7.0
         version: 6.48.0(@aws-sdk/credential-provider-node@3.972.84)(@smithy/signature-v4@5.7.4)(ws@8.21.1)(zod@4.3.5)
@@ -8951,6 +8960,11 @@ packages:
 
   marked@16.4.2:
     resolution: {integrity: sha512-TI3V8YYWvkVf3KJe1dRkpnjs68JUPyEa5vjKrp1XEEJUAOaQc+Qj+L1qWbPd0SJuAdQkFU0h73sXXqwDYxsiDA==}
+    engines: {node: '>= 20'}
+    hasBin: true
+
+  marked@18.4.1:
+    resolution: {integrity: sha512-t0LCLuEv9HH38OZDnLhwUQZ/bwCeg0tK8eY3ssZHKEtiYW0nS5CKWqwETSt/pP6OC46Zwa26S1m5bwbjKTJgPA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -18846,6 +18860,8 @@ snapshots:
   markdown-table@3.0.4: {}
 
   marked@16.4.2: {}
+
+  marked@18.4.1: {}
 
   math-intrinsics@1.1.0: {}
 
