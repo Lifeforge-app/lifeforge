@@ -38,6 +38,7 @@ export const users = pgTable('users', {
   bordered: boolean('bordered').default(false).notNull(),
   language: varchar('language', { length: 50 }).default('en').notNull(),
   auth_password_hash: varchar('auth_password_hash', { length: 255 }),
+  qrLoginEnabled: boolean('qr_login_enabled').default(true).notNull(),
   created: timestamp('created', { mode: 'date' }).defaultNow().notNull(),
   updated: timestamp('updated', { mode: 'date' }).defaultNow().notNull()
 })

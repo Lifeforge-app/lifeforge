@@ -10,7 +10,8 @@
       "password": "Password",
       "dateOfBirth": "Date of Birth",
       "twoFA": "Two-Factor Authentication",
-      "oauth": "OAuth Providers"
+      "oauth": "OAuth Providers",
+      "scanToLogin": "Scan to Login"
     },
     "desc": {
       "profilePicture": "Upload a profile picture to personalize your account.",
@@ -20,7 +21,8 @@
       "password": "Set a strong password to protect your account.",
       "dateOfBirth": "Set your date of birth, and we'll give you a surprise!",
       "twoFA": "Enable two-factor authentication when logging into the system.",
-      "oauth": "Configure OAuth providers to enable third-party logins."
+      "oauth": "Configure OAuth providers to enable third-party logins.",
+      "scanToLogin": "Allow signing in by scanning a QR code from an authenticated device."
     },
     "empty": "Not Set"
   },

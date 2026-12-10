@@ -4,6 +4,7 @@ import z from 'zod'
 import { getCookieOptions } from '../constants/cookie'
 import forge from '../forge'
 import { sessions } from '../utils/qrLogin'
+import { isQrLoginEnabled, setQrLoginEnabled } from '../utils/qrLoginSettings'
 import { storeRefreshToken } from '../utils/refreshTokenStore'
 import {
   generateFamily,
@@ -29,6 +30,10 @@ export const register = forge
     }
   })
   .callback(async ({ body: { browserInfo }, response }) => {
+    if (!(await isQrLoginEnabled())) {
+      return response.forbidden()
+    }
+
     const sessionId = v4()
 
     sessions.set(sessionId, {
@@ -62,6 +67,10 @@ export const approve = forge
     }
   })
   .callback(async ({ db, body: { sessionId }, req, response }) => {
+    if (!(await isQrLoginEnabled())) {
+      return response.forbidden()
+    }
+
     const session = sessions.get(sessionId)
 
     if (!session) {
@@ -199,4 +208,38 @@ export const claim = forge
     sessions.del(sessionId)
 
     return response.ok({ accessToken })
+  })
+
+export const settings = forge
+  .query({
+    description: 'Get whether scan-to-login is enabled',
+    noAuth: true,
+    encrypted: false,
+    input: {},
+    output: {
+      OK: z.object({
+        enabled: z.boolean()
+      })
+    }
+  })
+  .callback(async ({ response }) =>
+    response.ok({ enabled: await isQrLoginEnabled() })
+  )
+
+export const updateSettings = forge
+  .mutation({
+    description: 'Enable or disable scan-to-login',
+    input: {
+      body: z.object({
+        enabled: z.boolean()
+      })
+    },
+    output: {
+      NO_CONTENT: true
+    }
+  })
+  .callback(async ({ body: { enabled }, response }) => {
+    await setQrLoginEnabled(enabled)
+
+    return response.noContent()
   })

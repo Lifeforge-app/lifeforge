@@ -99,6 +99,7 @@ export type EndpointAuthQrLoginStatus_OutputOK =
   | {
       status: "not_found";
     };
+export type EndpointAuthQrLoginUpdateSettings_OutputNO_CONTENT = void;
 export type EndpointLocationsSearch_OutputOK = {
   name: string;
   formattedAddress: string;
@@ -211,7 +212,9 @@ export interface Contract {
       approve: EndpointAuthQrLoginApprove;
       claim: EndpointAuthQrLoginClaim;
       register: EndpointAuthQrLoginRegister;
+      settings: EndpointAuthQrLoginSettings;
       status: EndpointAuthQrLoginStatus;
+      updateSettings: EndpointAuthQrLoginUpdateSettings;
     };
     refresh: EndpointAuthRefresh;
   };
@@ -1024,6 +1027,17 @@ export interface EndpointAuthQrLoginRegister_OutputCREATED {
   sessionId: string;
   expiresAt: string;
 }
+export interface EndpointAuthQrLoginSettings {
+  method: "get";
+  input: {};
+  output: {
+    OK: EndpointAuthQrLoginSettings_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointAuthQrLoginSettings_OutputOK {
+  enabled: boolean;
+}
 export interface EndpointAuthQrLoginStatus {
   method: "get";
   input: {
@@ -1036,6 +1050,19 @@ export interface EndpointAuthQrLoginStatus {
 }
 export interface EndpointAuthQrLoginStatus_InputQuery {
   sessionId: string;
+}
+export interface EndpointAuthQrLoginUpdateSettings {
+  method: "post";
+  input: {
+    body?: EndpointAuthQrLoginUpdateSettings_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointAuthQrLoginUpdateSettings_OutputNO_CONTENT;
+  };
+  media: null;
+}
+export interface EndpointAuthQrLoginUpdateSettings_InputBody {
+  enabled: boolean;
 }
 export interface EndpointAuthRefresh {
   method: "post";

@@ -20,6 +20,7 @@ export const me = forge
             APIKeysMasterPasswordHash: true,
             twoFASecret: true,
             auth_password_hash: true,
+            qrLoginEnabled: true,
             avatar: true,
             bgImage: true,
             created: true,
