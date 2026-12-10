@@ -7,7 +7,6 @@ import {
   coreLogger,
   createServiceLogger
 } from '@functions/logging'
-import createSocketServer from '@functions/socketio/createSocketServer'
 import chalk from 'chalk'
 import { program } from 'commander'
 import dotenv from 'dotenv'
@@ -66,6 +65,10 @@ function startServer(
 }
 
 async function main(): Promise<void> {
+  // Validate configuration before importing the app: route modules read
+  // required environment variables (JWT secret, database URL) at load time.
+  ensureCredentials()
+
   createServiceLogger('Database').info(`DB initialization successful`)
 
   await sweepStagingDir()
@@ -74,8 +77,12 @@ async function main(): Promise<void> {
   // are populated regardless of how the server is spawned.
   const { default: app } = await import('./core/app')
 
+  // Import the socket server here as well, so modules that read environment
+  // variables at load time (CORS origins, JWT secret) see the loaded config.
+  const { default: createSocketServer } =
+    await import('@functions/socketio/createSocketServer')
+
   LocaleService.validateAndLoad()
-  ensureCredentials()
 
   const server = createSocketServer(app)
 
@@ -88,4 +95,8 @@ async function main(): Promise<void> {
   startWatchers()
 }
 
-main()
+main().catch((error: unknown) => {
+  coreLogger.error(error instanceof Error ? error.message : String(error))
+
+  process.exit(1)
+})

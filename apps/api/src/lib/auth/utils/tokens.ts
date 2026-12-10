@@ -1,12 +1,16 @@
 import jwt from 'jsonwebtoken'
 import crypto from 'node:crypto'
 
-export const JWT_SECRET = process.env.JWT_SIGNING_KEY!
+function getJwtSecret(): string {
+  const secret = process.env.JWT_SIGNING_KEY
 
-if (!JWT_SECRET) {
-  throw new Error(
-    'No JWT_SIGNING_KEY found. Please make sure it is set in environment variable.'
-  )
+  if (!secret) {
+    throw new Error(
+      'JWT_SIGNING_KEY is not set. Run `pnpm forge secrets hydrate` to generate env/.env.local.'
+    )
+  }
+
+  return secret
 }
 
 export const ACCESS_TOKEN_DURATION = 15 * 60 // 15 minutes in seconds
@@ -25,14 +29,14 @@ export interface AccessTokenPayload {
 }
 
 export function signAccessToken(userId: string): string {
-  return jwt.sign({ sub: userId, jti: crypto.randomUUID() }, JWT_SECRET, {
+  return jwt.sign({ sub: userId, jti: crypto.randomUUID() }, getJwtSecret(), {
     algorithm: 'HS512',
     expiresIn: ACCESS_TOKEN_DURATION
   })
 }
 
 export function verifyAccessToken(token: string): AccessTokenPayload {
-  return jwt.verify(token, JWT_SECRET, {
+  return jwt.verify(token, getJwtSecret(), {
     algorithms: ['HS512']
   }) as AccessTokenPayload
 }
