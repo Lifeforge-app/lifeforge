@@ -20,34 +20,24 @@ interface InstallOptions {
   dev?: boolean
 }
 
-interface InstalledModule {
-  id: string
-  version: string
-  repo: string
-  commitSha: string
-}
-
 /**
  * Installs one or more modules from the LifeForge registry (a GitHub-hosted index).
  *
- * For each module:
+ * Each module is installed and finalized independently, in order, so one
+ * failure never leaves the remaining modules half-installed. For each module:
  * 1. Validates it doesn't already exist locally
  * 2. Resolves it in the registry index
  * 3. Downloads the GitHub archive at the pinned release commit
  * 4. Verifies identity, links it, and (optionally) initializes git
- *
- * After installation:
- * - Builds module client bundles for federation (both modes)
- * - Pushes the database schema if a schema exists
- * - Removes source (unless --dev) and records the lockfile entry
+ * 5. Builds module client bundles for federation (both modes)
+ * 6. Pushes the database schema if a schema exists
+ * 7. Removes source (unless --dev) and records the lockfile entry
  */
 export async function installModuleHandler(
   moduleNames: string[],
   options?: InstallOptions
 ): Promise<void> {
   const isDevMode = options?.dev ?? false
-
-  const installed: InstalledModule[] = []
 
   for (const moduleName of moduleNames) {
     if (!/^[a-z0-9-_]+--[a-z0-9-_]+$/i.test(moduleName)) {
@@ -97,53 +87,40 @@ export async function installModuleHandler(
         initGitRepository(targetDir)
       }
 
-      installed.push({ id: shortName, version, repo: entry.repo, commitSha })
-
       stopSpinner(`Installed ${chalk.blue(fullName)} v${version}`)
     } catch {
       failSpinner(`Failed to install ${chalk.blue(fullName)}`)
-    }
-  }
-
-  if (installed.length === 0) {
-    return
-  }
-
-  // Build module client bundles for federation (both modes)
-  for (const { id } of installed) {
-    await buildModuleHandler(id)
-
-    await buildModuleHandler(id, { docker: true, buildServer: false })
-  }
-
-  // Sync the database schema for new modules (only their own objects)
-  for (const { id } of installed) {
-    const { targetDir } = normalizePackage(id)
-
-    if (!resolveModuleSchemaFile(targetDir)) {
       continue
     }
 
-    startSpinner(`Syncing database schema for ${chalk.blue(id)}...`)
+    // Build module client bundles for federation (both modes)
+    await buildModuleHandler(shortName)
 
-    try {
-      await syncModuleSchema(targetDir)
-      stopSpinner(`Synced database schema for ${chalk.blue(id)}`)
-    } catch {
-      failSpinner(`Could not sync the database schema for ${id} automatically.`)
+    await buildModuleHandler(shortName, { docker: true, buildServer: false })
+
+    // Sync the database schema for the module (only its own objects)
+    if (resolveModuleSchemaFile(targetDir)) {
+      startSpinner(`Syncing database schema for ${chalk.blue(shortName)}...`)
+
+      try {
+        await syncModuleSchema(targetDir)
+        stopSpinner(`Synced database schema for ${chalk.blue(shortName)}`)
+      } catch {
+        failSpinner(
+          `Could not sync the database schema for ${shortName} automatically.`
+        )
+      }
     }
-  }
 
-  // Clean source code if not in dev mode
-  if (!isDevMode) {
-    for (const { id } of installed) {
-      cleanModuleSource(normalizePackage(id).targetDir)
+    // Clean source code if not in dev mode
+    if (!isDevMode) {
+      cleanModuleSource(targetDir)
+
+      log.step(
+        `Source code removed for ${chalk.blue(shortName)}. Only built bundles retained.`
+      )
     }
 
-    log.step('Source code removed. Only built bundles retained.')
-  }
-
-  for (const { id, version, repo, commitSha } of installed) {
-    setLocked('modules', id, { repo, version, commitSha })
+    setLocked('modules', shortName, { repo: entry.repo, version, commitSha })
   }
 }
