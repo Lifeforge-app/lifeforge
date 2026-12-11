@@ -8,7 +8,7 @@ import {
   resolveModuleSchemaFile,
   syncModuleSchema
 } from '@/commands/db/functions/schema'
-import { isDockerMode } from '@/utils/helpers'
+import { installDeps } from '@/utils/commands'
 import initGitRepository from '@/utils/initGitRepository'
 import { installFromGithub } from '@/utils/installSource'
 import { setLocked, verifyLocked } from '@/utils/moduleLock'
@@ -22,24 +22,46 @@ import listModules, {
 } from '../functions/listModules'
 import { buildModuleHandler } from './buildModuleHandler'
 
-interface UpgradeResult {
-  version: string
-  repo: string
-  commitSha: string
-  isDevMode: boolean
+/**
+ * Whether a module still has its source on disk, which is what `--dev` keeps.
+ * Presence of `.git` is not a reliable signal, since users can initialise a
+ * repository themselves.
+ */
+function isDevModeModule(targetDir: string): boolean {
+  return (
+    fs.existsSync(path.join(targetDir, 'client', 'manifest.ts')) ||
+    fs.existsSync(path.join(targetDir, 'server', 'index.ts'))
+  )
+}
+
+/**
+ * Restores a module from its backup after a failed upgrade and reinstalls
+ * dependencies, so the previous working version keeps running.
+ */
+function restoreBackup(targetDir: string, backupPath: string): void {
+  fs.rmSync(targetDir, { recursive: true, force: true })
+  fs.renameSync(backupPath, targetDir)
+
+  try {
+    installDeps()
+  } catch {
+    log.error('Failed to reinstall dependencies after restoring the backup')
+  }
 }
 
 /**
  * Upgrades a single module to its latest registry version.
  *
- * Creates a backup before upgrading and restores it if the upgrade fails.
+ * Everything happens as one transaction: download, build, schema sync and
+ * cleanup. The backup is only discarded once all of it succeeded.
  *
- * @returns the upgrade result, or `false` if already up to date / failed
+ * @returns `'upgraded'` on success, `'skipped'` when there was nothing to do,
+ * and `'failed'` when the upgrade was attempted but restored
  */
 async function upgradeModule(
   mod: ModuleBasicInfo,
   currentVersion: string
-): Promise<UpgradeResult | false> {
+): Promise<'upgraded' | 'skipped' | 'failed'> {
   const { id: shortName, dir: targetDir } = mod
 
   const entry = await resolveEntry('modules', shortName)
@@ -47,7 +69,7 @@ async function upgradeModule(
   if (!entry) {
     log.warn(`Could not find ${chalk.blue(shortName)} in the registry`)
 
-    return false
+    return 'skipped'
   }
 
   const latestVersion = entry.latest
@@ -58,7 +80,7 @@ async function upgradeModule(
       `Registry has no release commit for ${chalk.blue(shortName)}@${latestVersion}`
     )
 
-    return false
+    return 'skipped'
   }
 
   if (semver.eq(currentVersion, latestVersion)) {
@@ -66,12 +88,14 @@ async function upgradeModule(
       `  ${chalk.dim('•')} ${chalk.blue(shortName)} ${chalk.dim(`v${currentVersion} is up to date`)}`
     )
 
-    return false
+    return 'skipped'
   }
 
-  verifyLocked('modules', shortName, latestVersion, commitSha)
+  if (!verifyLocked('modules', shortName, latestVersion, commitSha)) {
+    return 'failed'
+  }
 
-  const isDevMode = fs.existsSync(path.join(targetDir, '.git'))
+  const isDevMode = isDevModeModule(targetDir)
 
   const backupPath = path.join(path.dirname(targetDir), `${shortName}.backup`)
 
@@ -95,35 +119,79 @@ async function upgradeModule(
     if (isDevMode) {
       initGitRepository(targetDir)
     }
-
-    fs.rmSync(backupPath, { recursive: true, force: true })
-
-    stopSpinner(
-      `  ${chalk.green('↑')} ${chalk.blue(shortName)} ${chalk.dim(`${currentVersion} →`)} ${chalk.green(latestVersion)}`
-    )
-
-    return { version: latestVersion, repo: entry.repo, commitSha, isDevMode }
   } catch {
     failSpinner(`Failed to upgrade ${chalk.blue(shortName)}.`)
 
     if (fs.existsSync(backupPath)) {
-      fs.renameSync(backupPath, targetDir)
+      restoreBackup(targetDir, backupPath)
     }
 
-    return false
+    return 'failed'
   }
+
+  const build = await buildModuleHandler(shortName)
+
+  if (build !== true) {
+    failSpinner(`Failed to build ${chalk.blue(shortName)}.`)
+
+    restoreBackup(targetDir, backupPath)
+
+    log.warn(
+      `Restored ${chalk.blue(shortName)} v${currentVersion} after the failed build.`
+    )
+
+    return 'failed'
+  }
+
+  if (resolveModuleSchemaFile(targetDir)) {
+    startSpinner(`Syncing database schema for ${chalk.blue(shortName)}...`)
+
+    try {
+      await syncModuleSchema(targetDir)
+      stopSpinner(`Synced database schema for ${chalk.blue(shortName)}`)
+    } catch {
+      failSpinner(
+        `Could not sync the database schema for ${chalk.blue(shortName)}.`
+      )
+
+      restoreBackup(targetDir, backupPath)
+
+      log.warn(
+        `Restored ${chalk.blue(shortName)} v${currentVersion} after the failed schema sync.`
+      )
+
+      return 'failed'
+    }
+  }
+
+  if (!isDevMode) {
+    cleanModuleSource(targetDir)
+  }
+
+  fs.rmSync(backupPath, { recursive: true, force: true })
+
+  setLocked('modules', shortName, {
+    repo: entry.repo,
+    version: latestVersion,
+    commitSha
+  })
+
+  stopSpinner(
+    `  ${chalk.green('↑')} ${chalk.blue(shortName)} ${chalk.dim(`${currentVersion} →`)} ${chalk.green(latestVersion)}`
+  )
+
+  return 'upgraded'
 }
 
 /**
  * Upgrades one or all installed modules to their latest versions.
  *
- * After successful upgrades:
- * - Builds module client bundles for federation (both dist and dist-docker)
- * - Pushes the database schema if a schema exists
- * - Removes source and updates the lockfile
+ * Each module is upgraded independently, so a failure on one restores only that
+ * module and the rest continue.
  */
 export async function upgradeModuleHandler(moduleName?: string): Promise<void> {
-  const upgraded: { mod: ModuleBasicInfo; result: UpgradeResult }[] = []
+  const upgraded: string[] = []
+  const failed: string[] = []
 
   if (moduleName) {
     const mod = resolveModule(moduleName)
@@ -135,8 +203,10 @@ export async function upgradeModuleHandler(moduleName?: string): Promise<void> {
 
     const result = await upgradeModule(mod, mod.version)
 
-    if (result) {
-      upgraded.push({ mod, result })
+    if (result === 'upgraded') {
+      upgraded.push(mod.id)
+    } else if (result === 'failed') {
+      failed.push(mod.id)
     }
   } else {
     const modules = Object.values(listModules())
@@ -148,68 +218,40 @@ export async function upgradeModuleHandler(moduleName?: string): Promise<void> {
     for (const mod of modules) {
       const result = await upgradeModule(mod, mod.version)
 
-      if (result) {
-        upgraded.push({ mod, result })
+      if (result === 'upgraded') {
+        upgraded.push(mod.id)
+      } else if (result === 'failed') {
+        failed.push(mod.id)
       }
     }
   }
 
   if (upgraded.length === 0) {
-    if (!moduleName) {
+    if (!moduleName && failed.length === 0) {
       log.message('')
       log.success('All modules are up to date')
+    }
+
+    if (failed.length > 0) {
+      log.error(
+        `Finished with ${failed.length} failed module${failed.length > 1 ? 's' : ''}: ${failed.map(name => chalk.blue(name)).join(', ')}`
+      )
+
+      process.exitCode = 1
     }
 
     return
   }
 
-  // Build module client bundles for federation (both dist and dist-docker)
-  for (const { mod } of upgraded) {
-    await buildModuleHandler(mod.id)
-
-    await buildModuleHandler(mod.id, { docker: true, buildServer: false })
-  }
-
-  // Sync the database schema for upgraded modules (only their own objects)
-  if (!isDockerMode()) {
-    for (const { mod } of upgraded) {
-      if (!resolveModuleSchemaFile(mod.dir)) {
-        continue
-      }
-
-      startSpinner(`Syncing database schema for ${chalk.blue(mod.id)}...`)
-
-      try {
-        await syncModuleSchema(mod.dir)
-        stopSpinner(`Synced database schema for ${chalk.blue(mod.id)}`)
-      } catch {
-        failSpinner(
-          `Could not sync the database schema for ${mod.id} automatically.`
-        )
-      }
-    }
-  }
-
-  // Clean source code for production modules (dev modules keep their source)
-  for (const { mod, result } of upgraded) {
-    if (!result.isDevMode) {
-      cleanModuleSource(mod.dir)
-    }
-  }
-
-  for (const { mod, result } of upgraded) {
-    setLocked('modules', mod.id, {
-      repo: result.repo,
-      version: result.version,
-      commitSha: result.commitSha
-    })
-  }
-
-  if (upgraded.some(({ result }) => !result.isDevMode)) {
-    log.step('Source code removed. Only built bundles retained.')
-  }
-
   log.success(
     `Upgraded ${chalk.blue(String(upgraded.length))} module${upgraded.length > 1 ? 's' : ''}`
   )
+
+  if (failed.length > 0) {
+    log.error(
+      `Finished with ${failed.length} failed module${failed.length > 1 ? 's' : ''}: ${failed.map(name => chalk.blue(name)).join(', ')}`
+    )
+
+    process.exitCode = 1
+  }
 }

@@ -6,6 +6,7 @@ import {
   resolveModuleSchemaFile,
   syncModuleSchema
 } from '@/commands/db/functions/schema'
+import { installDeps } from '@/utils/commands'
 import initGitRepository from '@/utils/initGitRepository'
 import { installFromGithub } from '@/utils/installSource'
 import { setLocked, verifyLocked } from '@/utils/moduleLock'
@@ -29,9 +30,13 @@ interface InstallOptions {
  * 2. Resolves it in the registry index
  * 3. Downloads the GitHub archive at the pinned release commit
  * 4. Verifies identity, links it, and (optionally) initializes git
- * 5. Builds module client bundles for federation (both modes)
+ * 5. Builds the module bundles
  * 6. Pushes the database schema if a schema exists
  * 7. Removes source (unless --dev) and records the lockfile entry
+ *
+ * A module whose build fails is removed from disk so a broken install cannot be
+ * mistaken for a working one. In `--dev` mode the source is kept for debugging,
+ * but the module is still not locked.
  */
 export async function installModuleHandler(
   moduleNames: string[],
@@ -39,11 +44,15 @@ export async function installModuleHandler(
 ): Promise<void> {
   const isDevMode = options?.dev ?? false
 
+  const failedModules: string[] = []
+
   for (const moduleName of moduleNames) {
     if (!/^[a-z0-9-_]+--[a-z0-9-_]+$/i.test(moduleName)) {
       log.error(
         `Invalid module id: ${chalk.blue(moduleName)}. Pass the package id (e.g. lifeforge--calendar).`
       )
+
+      failedModules.push(moduleName)
       continue
     }
 
@@ -51,6 +60,8 @@ export async function installModuleHandler(
 
     if (fs.existsSync(targetDir)) {
       log.error(`Module already exists at modules/${shortName}`)
+
+      failedModules.push(shortName)
       continue
     }
 
@@ -58,6 +69,8 @@ export async function installModuleHandler(
 
     if (!entry) {
       log.error(`Module ${chalk.blue(shortName)} was not found in the registry`)
+
+      failedModules.push(shortName)
       continue
     }
 
@@ -68,10 +81,15 @@ export async function installModuleHandler(
       log.error(
         `Registry has no release commit for ${chalk.blue(shortName)}@${version}`
       )
+
+      failedModules.push(shortName)
       continue
     }
 
-    verifyLocked('modules', shortName, version, commitSha)
+    if (!verifyLocked('modules', shortName, version, commitSha)) {
+      failedModules.push(shortName)
+      continue
+    }
 
     startSpinner(`Installing ${chalk.blue(fullName)} v${version}...`)
 
@@ -90,13 +108,38 @@ export async function installModuleHandler(
       stopSpinner(`Installed ${chalk.blue(fullName)} v${version}`)
     } catch {
       failSpinner(`Failed to install ${chalk.blue(fullName)}`)
+
+      failedModules.push(shortName)
       continue
     }
 
-    // Build module client bundles for federation (both modes)
-    await buildModuleHandler(shortName)
+    // Build module bundles before touching the database or the lockfile
+    const build = await buildModuleHandler(shortName)
 
-    await buildModuleHandler(shortName, { docker: true, buildServer: false })
+    if (build !== true) {
+      log.error(
+        `${chalk.blue(shortName)} was installed but failed to build, so it was not locked.`
+      )
+
+      if (isDevMode) {
+        log.step(
+          `Source kept at modules/${shortName} because --dev was passed. Investigate the build failure and fix it, publishing the fix if you maintain the module. Only remove the directory before retrying if you cannot.`
+        )
+      } else {
+        fs.rmSync(targetDir, { recursive: true, force: true })
+
+        try {
+          installDeps()
+        } catch {
+          log.error('Failed to reinstall dependencies after cleanup')
+        }
+
+        log.step(`Removed modules/${shortName} so the failed install can be retried.`)
+      }
+
+      failedModules.push(shortName)
+      continue
+    }
 
     // Sync the database schema for the module (only its own objects)
     if (resolveModuleSchemaFile(targetDir)) {
@@ -108,6 +151,9 @@ export async function installModuleHandler(
       } catch {
         failSpinner(
           `Could not sync the database schema for ${shortName} automatically.`
+        )
+        log.warn(
+          `The module still works without its tables. Run "pnpm forge db push" once the database is reachable.`
         )
       }
     }
@@ -122,5 +168,13 @@ export async function installModuleHandler(
     }
 
     setLocked('modules', shortName, { repo: entry.repo, version, commitSha })
+  }
+
+  if (failedModules.length > 0) {
+    log.error(
+      `Finished with ${failedModules.length} failed module${failedModules.length > 1 ? 's' : ''}: ${failedModules.map(name => chalk.blue(name)).join(', ')}`
+    )
+
+    process.exitCode = 1
   }
 }

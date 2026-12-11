@@ -11,10 +11,9 @@ import listModules, {
   resolveModule
 } from '../functions/listModules'
 
-interface BuildOptions {
-  docker?: boolean
-  buildClient?: boolean
-  buildServer?: boolean
+export interface BuildFailure {
+  id: string
+  stage: 'client' | 'server'
 }
 
 /**
@@ -24,20 +23,18 @@ interface BuildOptions {
  * - If client/vite.config.ts exists: Runs `pnpm run build:client`
  * - If server/index.ts exists: Runs `pnpm run build:server`
  *
+ * A missing `VITE_API_HOST` is reported as a failure rather than a skip,
+ * because the API only serves `client/dist`, so a skipped build produces a
+ * module that can never load.
+ *
  * @param moduleName - Optional module id to build (builds all if omitted)
- * @param options.docker - If true, builds for Docker (outputs to dist-docker with /api base)
  */
 export async function buildModuleHandler(
-  moduleName?: string,
-  options?: BuildOptions
-): Promise<void> {
-  const isDocker = options?.docker ?? false
-
-  const buildClient = options?.buildClient ?? true
-
-  const buildServer = options?.buildServer ?? true
-
+  moduleName?: string
+): Promise<true | BuildFailure[]> {
   let targets: ModuleBasicInfo[]
+
+  const failures: BuildFailure[] = []
 
   if (moduleName) {
     const mod = resolveModule(moduleName)
@@ -45,7 +42,7 @@ export async function buildModuleHandler(
     if (!mod) {
       log.error(`Module ${chalk.blue(moduleName)} is not installed`)
 
-      return
+      return [{ id: moduleName, stage: 'client' }]
     }
 
     targets = [mod]
@@ -53,18 +50,13 @@ export async function buildModuleHandler(
     targets = Object.values(listModules())
   }
 
-  let clientBuiltCount = 0
-  let serverBuiltCount = 0
-  let skippedCount = 0
-
-  if (isDocker) {
-    log.step('Building for Docker (output: dist-docker, base: /api)')
-  }
-
   for (const { id: shortName, dir: targetDir } of targets) {
     // Check if module folder exists
     if (!fs.existsSync(targetDir)) {
       log.error(`Module ${chalk.blue(shortName)} not found at ${targetDir}`)
+
+      failures.push({ id: shortName, stage: 'client' })
+
       continue
     }
 
@@ -77,14 +69,19 @@ export async function buildModuleHandler(
     const hasServer = fs.existsSync(serverIndexPath)
 
     if (!hasClient && !hasServer) {
-      skippedCount++
+      log.step(`Skipped ${chalk.blue(shortName)}: no client or server build`)
+
       continue
     }
 
     // Build client
-    if (hasClient && buildClient) {
-      if (!isDocker && !process.env.VITE_API_HOST) {
-        log.warn(`VITE_API_HOST not set. Skipping local build.`)
+    if (hasClient) {
+      if (!process.env.VITE_API_HOST) {
+        log.error(
+          `${chalk.blue(shortName)} cannot be built for the client: VITE_API_HOST is not set. Run "pnpm forge secrets hydrate" first.`
+        )
+
+        failures.push({ id: shortName, stage: 'client' })
       } else {
         try {
           await withSpinner(
@@ -92,12 +89,7 @@ export async function buildModuleHandler(
             () =>
               executeCommand(
                 'pnpm',
-                {
-                  cwd: targetDir,
-                  env: isDocker
-                    ? { ...process.env, DOCKER_BUILD: 'true' }
-                    : undefined
-                },
+                { cwd: targetDir },
                 ['run', 'build:client']
               ),
             {
@@ -105,15 +97,29 @@ export async function buildModuleHandler(
               fail: `Failed to build ${chalk.blue(shortName)} client`
             }
           )
-          clientBuiltCount++
+
+          const remoteEntryPath = path.join(
+            targetDir,
+            'client',
+            'dist',
+            'remoteEntry.js'
+          )
+
+          if (!fs.existsSync(remoteEntryPath)) {
+            log.error(
+              `${chalk.blue(shortName)} built, but client/dist/remoteEntry.js is missing.`
+            )
+
+            failures.push({ id: shortName, stage: 'client' })
+          }
         } catch {
-          // Already reported by the spinner
+          failures.push({ id: shortName, stage: 'client' })
         }
       }
     }
 
     // Build server
-    if (hasServer && buildServer) {
+    if (hasServer) {
       try {
         await withSpinner(
           `Building ${chalk.blue(shortName)} server...`,
@@ -124,20 +130,21 @@ export async function buildModuleHandler(
             fail: `Failed to build ${chalk.blue(shortName)} server`
           }
         )
-        serverBuiltCount++
       } catch {
-        // Already reported by the spinner
+        failures.push({ id: shortName, stage: 'server' })
       }
     }
   }
 
-  if (clientBuiltCount > 0 || serverBuiltCount > 0) {
-    log.success(
-      `Built ${chalk.blue(String(clientBuiltCount))} client bundle${clientBuiltCount !== 1 ? 's' : ''}, ${chalk.blue(String(serverBuiltCount))} server bundle${serverBuiltCount !== 1 ? 's' : ''}`
+  if (failures.length > 0) {
+    log.error(
+      `Failed to build ${failures.length} bundle${failures.length > 1 ? 's' : ''}: ${failures
+        .map(failure => chalk.blue(`${failure.id} (${failure.stage})`))
+        .join(', ')}`
     )
+
+    return failures
   }
 
-  if (skippedCount > 0 && !moduleName) {
-    log.step(`Skipped ${skippedCount} modules without builds`)
-  }
+  return true
 }

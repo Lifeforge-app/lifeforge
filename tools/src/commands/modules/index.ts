@@ -69,7 +69,11 @@ export default function setup(program: Command): void {
       'Module id to build (optional, builds all if omitted)'
     )
     .action(async (moduleName?: string) => {
-      await buildModuleHandler(moduleName)
+      const result = await buildModuleHandler(moduleName)
+
+      if (result !== true) {
+        process.exitCode = 1
+      }
     })
 
   command
