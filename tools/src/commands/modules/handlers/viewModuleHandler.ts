@@ -2,7 +2,7 @@ import { log } from '@clack/prompts'
 import chalk from 'chalk'
 import _ from 'lodash'
 
-import { run } from '@/utils/github'
+import { fetchJson } from '@/utils/github'
 import { resolveEntry } from '@/utils/registryIndex'
 import { startSpinner, stopSpinner } from '@/utils/spinner'
 
@@ -26,14 +26,11 @@ export async function viewModuleHandler(moduleName: string): Promise<void> {
   startSpinner('Fetching package info...')
 
   try {
-    const content = run('gh', [
-      'api',
-      `repos/${entry.repo}/contents/package.json`,
-      '--jq',
-      '.content'
-    ])
+    const commitSha = entry.versions[entry.latest]
 
-    pkg = JSON.parse(Buffer.from(content, 'base64').toString('utf-8'))
+    pkg = await fetchJson<Record<string, unknown>>(
+      `https://raw.githubusercontent.com/${entry.repo}/${commitSha}/package.json`
+    )
   } catch {
     // Could not fetch package.json from GitHub; show index info only
   }
