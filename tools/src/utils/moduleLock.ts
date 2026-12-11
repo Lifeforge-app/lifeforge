@@ -59,21 +59,26 @@ export function removeLocked(kind: LockKind, id: string): void {
 /**
  * Verifies the index-pinned commit against the lockfile. If the same version was
  * previously locked to a different commit, the source has been tampered with
- * (or a tag was moved) - abort. First-time versions are trust-on-first-use.
+ * (or a tag was moved). First-time versions are trust-on-first-use.
+ *
+ * Returns a result instead of exiting so a single bad module cannot abort the
+ * rest of a batch.
  */
 export function verifyLocked(
   kind: LockKind,
   id: string,
   version: string,
   commitSha: string
-): void {
+): boolean {
   const locked = getLocked(kind, id)
 
   if (locked && locked.version === version && locked.commitSha !== commitSha) {
     log.error(
-      `Integrity check failed for ${id}@${version}: lockfile pins ${locked.commitSha}, registry has ${commitSha}`
+      `integrity check failed for ${id}@${version}: lockfile pins ${locked.commitSha}, registry has ${commitSha}`
     )
 
-    process.exit(1)
+    return false
   }
+
+  return true
 }
