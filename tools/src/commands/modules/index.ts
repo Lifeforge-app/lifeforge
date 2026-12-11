@@ -68,11 +68,9 @@ export default function setup(program: Command): void {
       '[module]',
       'Module id to build (optional, builds all if omitted)'
     )
-    .option(
-      '--docker',
-      'Build for Docker (outputs to dist-docker with /api base)'
-    )
-    .action(buildModuleHandler)
+    .action(async (moduleName?: string) => {
+      await buildModuleHandler(moduleName)
+    })
 
   command
     .command('publish')
