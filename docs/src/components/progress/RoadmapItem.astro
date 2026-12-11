@@ -1,0 +1,24 @@
+---
+import { Card, Text, surface } from '@lifeforge/ui'
+
+interface Props {
+  title: string
+  module?: string
+}
+
+const { title, module } = Astro.props
+---
+
+<Card bg={surface.light} gap="xs" mb="sm">
+  <Text size="lg" weight="semibold">
+    {module && (
+      <Text as="span" color="muted" weight="medium">{`${module}: `}</Text>
+    )}
+    {title}
+  </Text>
+  <Text as="div" style={{
+    marginTop: "-1.5em"
+  }} color="muted">
+    <slot />
+  </Text>
+</Card>
