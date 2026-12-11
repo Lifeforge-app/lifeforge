@@ -13,13 +13,6 @@ export interface RegistryEntry {
   versions: Record<string, string>
 }
 
-/** Fetches the full module/locale index from the registry repo. */
-export async function fetchRegistry(
-  kind: RegistryKind
-): Promise<RegistryEntry[]> {
-  return fetchJson<RegistryEntry[]>(rawRegistryUrl(`${kind}.json`))
-}
-
 /** Resolves a registry entry by module/locale id (with or without scope). */
 export async function resolveEntry(
   kind: RegistryKind,
@@ -27,7 +20,7 @@ export async function resolveEntry(
 ): Promise<RegistryEntry | undefined> {
   const shortId = id.replace(/^@lifeforge\//, '')
 
-  const list = await fetchRegistry(kind)
+  const list = await fetchJson<RegistryEntry[]>(rawRegistryUrl(`${kind}.json`))
 
   return list.find(entry => entry.id === shortId || entry.id === id)
 }
