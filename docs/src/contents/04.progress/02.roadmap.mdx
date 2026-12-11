@@ -2,16 +2,313 @@
 description: "Planned features and long-term ideas for LifeForge, and how the direction of the project may change over time."
 ---
 
-import { Alert } from '@lifeforge/ui'
+import { Alert, Box } from '@lifeforge/ui'
+
+import RoadmapItem from '@/components/progress/RoadmapItem.astro'
 
 ###### Roadmap
 
-# Exiting Plans for Future to Come
+# Exciting Plans for the Future to Come
 
-LifeForge is an ambitious project with a long-term vision. Below are some of the big brain ideas and plans that I have for the future of LifeForge. Please note that these are just ideas and plans, and may not be implemented in the future. However, these should be enough to get yourself excited for what's to come!
+LifeForge is an ambitious project with a long-term vision. What follows is what I am working towards. It is not a schedule, and definitely not a promise. The order is not a priority, and anything here can change or disappear as the project learns.
 
 The development of LifeForge is heavily dependent on the contributions from the community, so if you are interested in contributing to the project, please feel free to reach out!
 
+<Alert type="note">
+There are no dates on purpose. The [Changelog](/progress/changelog) is the record of what actually shipped; this page is only the direction of travel.
+</Alert>
+
 ---
 
-Exciting ideas coming soon... from my idea box filled to the brim with crazy thoughts!
+<section id="in-progress">
+## Brain Cells Currently Burning
+
+Stuff that is currently hogging my evenings. Welp, let's see if I can crank them out after a few more cups of tea and the honourable death of some more brain cells.
+<Box height="1em" />
+
+<RoadmapItem title="Documentation rewrite">
+The docs you are reading right now: new site, new structure, and hopefully far fewer pages that end in "coming soon".
+</RoadmapItem>
+
+<RoadmapItem title="Architectural Graveyard">
+A corner of the docs for the ideas LifeForge adopted and later buried, along with the reasoning that led to dropping them. TailwindCSS is only the first headstone.
+</RoadmapItem>
+
+<RoadmapItem title="Charting documentation">
+A section on charting: which library to reach for, how modules should feed it data, and the theme colours that keep every chart looking like it belongs in the system.
+</RoadmapItem>
+
+</section>
+
+<section id="planned">
+## Big Brain, But Later
+
+Things I am fairly sure about, in no particular order. But still, there might be a tiny chance that some of them might land in a slightly different way. You know... Life is full of uncertainty sometimes.
+<Box height="1em" />
+
+<RoadmapItem title="Server resource dashboard">
+A page that shows what the box behind LifeForge is actually doing: CPU, memory, disk and uptime at a glance, so you can tell whether the lag is the app or the hardware. It already existed once as the Server Status module back in early 2024, and it deserves a comeback.
+</RoadmapItem>
+
+<RoadmapItem title="Setup wizard">
+Skip the env files: open LifeForge for the first time and get walked through the database, the admin account, the master key and the optional extras, with a real check after every step.
+</RoadmapItem>
+
+<RoadmapItem title="Module README skill">
+An AI skill that boots a module, captures its own screenshots, reads the manifest and routes, then drafts the README in the house style, so a new module can document itself before anyone opens a text editor.
+</RoadmapItem>
+
+<RoadmapItem title="Test coverage">
+Testing is the weak spot: a few dozen test files clustered around auth and the shared packages, and almost nothing for the modules themselves. Start where failure actually hurts, then hold the line in CI.
+</RoadmapItem>
+
+<RoadmapItem title="Unsaved changes prompt">
+Closing a modal with anything typed in it should ask first, instead of silently eating the form. Build it once in the UI library and every module inherits the guard.
+</RoadmapItem>
+
+<RoadmapItem title="Biometric sign-in">
+Unlock LifeForge with a fingerprint or a face instead of typing the password again, using WebAuthn passkeys so the secret never leaves the device.
+</RoadmapItem>
+
+<RoadmapItem title="UI library enhancement pass">
+Go through the UI library with shadcn and other references in hand, tightening the primitives, the form ergonomics and the accessibility, so every module gets better defaults without asking for them.
+</RoadmapItem>
+
+<RoadmapItem title="Custom event banner">
+Let me define my own dates: a message, an icon and a colour, shown in the sidebar on the day. Christmas and birthdays are hardcoded right now, and the rest of my calendar deserves the same treatment.
+</RoadmapItem>
+
+<RoadmapItem title="Better pagination">
+Make paging pleasant instead of tolerable: a page size picker, a jump box, keyboard shortcuts and a URL that remembers where you were, so coming back from a record does not dump you on page one.
+</RoadmapItem>
+
+<RoadmapItem title="Cross-module integration">
+Let modules talk to each other: a task that knows which project it belongs to, a transaction tied to a trip, a book linked to the notes you took. One shared reference system instead of ten islands.
+</RoadmapItem>
+
+<RoadmapItem title="Choose the AI model">
+Pick the provider and model behind every AI feature: something small and fast for tagging, something bigger for writing, and a different one again for images, instead of whatever default is baked into the server.
+</RoadmapItem>
+
+<RoadmapItem title="Database backup">
+Scheduled backups that actually come back clean: dump the database on a timer, rotate a few copies, and offer a restore path that has been tested rather than a file sitting hopefully in a folder.
+</RoadmapItem>
+
+</section>
+
+<section id="god-tier-big-brain">
+## God-tier Big Brain
+
+The idea box under the bed, full of big-brain stuff. Some of this may never see the light of day.
+<Box height="1em" />
+
+<RoadmapItem title="Forgistry">
+A marketplace for modules, presets and capabilities: install a module, swap in a whole look, or add a capability that other modules can build on. Each listing says what it provides and what it depends on.
+</RoadmapItem>
+
+<RoadmapItem title="Android-style module permissions">
+Run each module in its own process with a declared list of capabilities: at install, Forgistry shows exactly what it wants, files, network, camera or your wallet data, and you approve or refuse each one.
+</RoadmapItem>
+
+<RoadmapItem title="SSH and CLI access">
+SSH into your own LifeForge and drive it from a terminal, with a text UI for the same modules. For those of us who would rather live in the shell.
+</RoadmapItem>
+
+<RoadmapItem title="Public sharing">
+A share button that actually publishes: books, photos, moments, notes, each with its own public link and an obvious off switch. Some things belong on the internet, and it should be easy to send them there without also leaking the rest.
+</RoadmapItem>
+
+<RoadmapItem title="Offline availability">
+Use LifeForge with no connection at all: cached reads, writes queued until the network returns, and a sensible merge when it does. TanStack DB, Tanner Linsley's local-first store, is the likely tool for the job, given the query layer is already TanStack. Great on a plane, and genuinely difficult to get right. Thanks, Tanner.
+</RoadmapItem>
+
+<RoadmapItem title="Forgent">
+An agent that lives inside LifeForge and actually gets things done: reschedule the week, file the receipts, find the note you wrote about someone two years ago, all from one chat box. Reachable through a Telegram bot too, so the chat box follows you out of the browser.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Start page">
+A new tab page in the spirit of Tabliss, except the widgets are simply the ones already on your LifeForge dashboard, plus the usual search bar, because nobody is giving that up.
+</RoadmapItem>
+
+<RoadmapItem title="Sign In With LifeForge">
+Your own version of Sign in with Google: register an external app, approve it once, and LifeForge vouches for you. The same grid is where access gets revoked.
+</RoadmapItem>
+
+</section>
+
+<section id="big-brain-module-ideas">
+## Big-Brain Module Ideas
+
+Modules that exist only in my head so far. A few might turn out brilliant, most probably will not. If one of them sparks something, feel free to steal it and build your own version. I would much rather see it exist as an actual LifeForge module than keep it in my head.
+<Box height="1em" />
+
+<RoadmapItem module="New Module" title="Pastebin">
+A place to dump code, logs and the occasional wall of text, share a short link, and let it expire. Basically a pastebin that lives on your own system instead of someone else's.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Randomizer">
+A reusable randomizer you can point at anything: today's lunch, the next movie, who pays the bill. Set the options once, then spin whenever the indecision hits.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="GitHub skyline generator">
+Feed it a GitHub username and get back a little 3D city built from their contribution graph, ready to spin around and screenshot. Purely for the aesthetic, and it should live on the dashboard as a widget too, so the skyline greets you every morning.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Contacts">
+The address book you actually keep using: people, numbers, emails, birthdays, tags, notes, and maybe the odd reminder that you still owe someone a reply. Linked to the calendar too, so birthdays and meetups show up where you actually look.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Health">
+A place for steps, heart rate, sleep and workouts, with wearable sync built in from day one: Apple Health, Health Connect, Fitbit or Garmin, so the numbers fill themselves in.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="F-Droid explorer">
+Browse and search the F-Droid catalogue from inside LifeForge: app pages, version history, permissions and direct APK links, without opening a browser tab.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="ASCII art builder">
+A canvas for drawing with text: fonts, shading, boxes, arrows and the odd wizard, with an export button that drops the result straight into a README. Purely because it is cool.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Unicode table">
+A searchable table of every character Unicode has ever shipped: names, code points, categories and a copy button, for when you need that one arrow you can never remember.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Stock market charts">
+Keep a watchlist and watch it move: price history, candles, daily change and a portfolio view, without signing into a brokerage just to check a number.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Lyrics collection">
+Keep lyrics for the songs in your library: fetch them by title and artist, fix the messy ones by hand, and follow along with synced lines while something plays.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="LiveATC client">
+Tune into live air traffic control feeds from airports around the world: pick a tower, press play, and listen to pilots and controllers work it out in real time.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="SG and MY road cameras">
+A wall of live road cameras across Singapore and Malaysia, so you can check the jam before committing to it instead of after.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="History archive">
+A vault for the trails you leave: exported chat histories, browser history, shell history, searchable and kept in one place instead of scattered across devices and dead apps.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="3D model library">
+Store STL and 3MF files in one place and spin them around before printing: tags for printer and material, a cover thumbnail, and no more hunting through folders for that one bracket.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="File vault">
+One central store for every file LifeForge keeps: folders, quotas and permissions in a single place, instead of each module quietly owning its own upload folder.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Resume builder">
+Build and keep a CV inside LifeForge: reorderable sections, separate versions for different jobs, and a clean PDF at the end instead of another fight with a word processor.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Grocery list">
+A shopping list that behaves like one: aisles and categories, quantities, the usual weekly items, and a check-off mode that works one-thumbed in the middle of a supermarket.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Habit tracker">
+Keep streaks and routines without another subscription: daily and weekly habits, a heatmap of the year so far, and a gentle nudge instead of a guilt trip.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Weather">
+A proper weather module, not just a number on the dashboard: hourly and weekly forecasts, several saved locations, and a handful of widget layouts to pick from.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Travel planner">
+Plan a trip end to end: a day by day itinerary, flights and stays, a budget, and the documents collected in one place before you get to the airport.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Blog studio">
+A writing desk for blog posts: drafts, a distraction-free editor, covers, tags and a publish date, so putting something out there does not require four separate tools.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Purchase tracker">
+Keep a record of what you bought and when: price, shop, receipt photo, warranty end and return window, so the next claim is not an archaeology project.
+</RoadmapItem>
+
+<RoadmapItem module="New Module" title="Torrent manager">
+A web UI for the torrent client on your box: add a magnet, watch the progress, pause and resume, check the ratio, and stop SSHing into a second terminal to do it.
+</RoadmapItem>
+
+</section>
+
+
+<section id="module-enhancements">
+## Existing Module Upgrades
+
+The modules already here deserve nice things too: upgrades to what exists, rather than another shiny new thing.
+<Box height="1em" />
+
+<Alert type="note">
+This lane only covers modules maintained officially by the LifeForge team. Community modules are welcome to keep their own roadmap, and nothing here is a promise about them.
+</Alert>
+<Box height="1em" />
+
+<RoadmapItem module="Personalization" title="Customization presets">
+Save the whole look as a named preset, then flip between them instead of redoing every switch by hand. Colour, font, radius, background, the lot.
+</RoadmapItem>
+
+<RoadmapItem module="Personalization" title="Background images">
+It got quietly left behind in the move to the new UI library. Time to bring it back, filters, overlays and all.
+</RoadmapItem>
+
+<RoadmapItem module="Passwords" title="Bitwarden import and export">
+Bring an existing vault in from a Bitwarden export, and let it back out the same way, so nobody has to hand-type 200 logins just to move either direction.
+</RoadmapItem>
+
+<RoadmapItem module="Passwords" title="Browser extension">
+A small extension that fills in logins from the vault and offers to generate a strong password whenever a site asks for a new one. It is the one thing a web app cannot do for itself, no matter how good the vault is.
+</RoadmapItem>
+
+<RoadmapItem module="Moment Vault" title="On this day across years">
+See what you were writing on the same date one, three or five years ago, laid out side by side. The five-year journal trick, except the archive already exists and just needs a way back in.
+</RoadmapItem>
+
+<RoadmapItem module="Moment Vault" title="Merge audio entries">
+Select a handful of voice notes and stitch them into one recording, so a week of scattered thoughts becomes a single listen instead of twelve taps.
+</RoadmapItem>
+
+<RoadmapItem module="Calendar" title="Countdown widget">
+Pin the next big thing to the dashboard and watch the days tick down: a holiday, a deadline, or the release of a game you have been waiting two years for.
+</RoadmapItem>
+
+<RoadmapItem module="Calendar" title="Time blocking">
+Plan the day in blocks instead of a list: drag a chunk of time onto the calendar, label it deep work, and let it defend that slot against everything else.
+</RoadmapItem>
+
+<RoadmapItem module="Todo List" title="Tag categories">
+Group tags under categories so a long tag list stays navigable, then filter by the category instead of hunting for the right tag every time.
+</RoadmapItem>
+
+<RoadmapItem module="Todo List" title="Recurring tasks">
+Repeat the things that actually repeat: daily, weekly, the 3rd of every month or every second Tuesday, described as a rule instead of cloned by hand.
+</RoadmapItem>
+
+<RoadmapItem module="Dashboard" title="Quote favourites and providers">
+Keep the lines that actually land: star a quote and it stays in a collection you can browse later, and pick where the daily quote comes from instead of whatever the widget happens to fetch.
+</RoadmapItem>
+
+<RoadmapItem module="Wallet" title="Multi-currency support">
+Hold accounts in more than one currency and let the totals make sense: store each transaction in its own currency, convert with a rate fetched once, and stop pretending 100 JPY is 100 MYR.
+</RoadmapItem>
+
+<RoadmapItem module="Music" title="Spotify playlist downloads">
+Paste a Spotify playlist and download the tracks into your library: Spotify supplies the names, artists, covers and running order, and the audio comes from the sources the module already knows how to fetch. If you know, you know. :)
+</RoadmapItem>
+
+<RoadmapItem module="Codetime" title="Skyscraper from coding hours">
+Turn your logged coding hours into a 3D skyscraper, one floor per day, so a productive year looks like a tower and a dead week shows up as an empty lot.
+</RoadmapItem>
+
+</section>
+
+<section id="influencing">
+## Influencing the Roadmap
+
+Every item here came from someone using the system and finding it lacking. Open an issue on [GitHub](https://github.com/LifeForge-app/lifeforge/issues), start a discussion, or send a pull request. Things move between the bands above mostly because someone cared enough to ask.
+
+</section>
