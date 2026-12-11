@@ -1,11 +1,10 @@
 ---
-description: "Install LifeForge manually or with Docker, from cloning the repository to a running instance with all of its dependencies."
+description: "Install LifeForge manually, from cloning the repository to a running instance with all of its dependencies."
 ---
 
 import { Alert } from '@lifeforge/ui'
 
 import TextWithIcon from '@/components/mdx/TextWithIcon.astro'
-import GithubUser from '@/components/mdx/GithubUser.astro'
 
 ###### Installation
 
@@ -20,17 +19,6 @@ LifeForge has undergone a massive amount of restructuring from time to time. But
 
 This method gives you more control over the environment and allows you to customize the setup to your liking. However, do note that it requires more technical knowledge and effort to set up. 
 
-<Alert mt="lg" type="tip">
-
-#### We Recommend Manual Installation, Why?
-
-Manual Installation is the most rigorously tested method of installation. It is the method that I use to develop and test LifeForge, and it is the method that I recommend to all users. It is also the method that I use to deploy LifeForge to production servers.
-
-Since LifeForge has been undergoing rapid development, most user reports that Docker installation is not working are actually caused by rapid changes in the codebase that breaks the current build structure. To have a quick start, I recommend using the manual installation method, as this is the most stable and reliable method of installation.
-
-— <GithubUser username="lukashow" />, Spare-time maintainer of LifeForge.
-
-</Alert>
 
 ### Prerequisites
 
@@ -74,15 +62,3 @@ pnpm install
 
 And that's it! You're all set for the installation process. But before you can fire up the LifeForge system, you'll need to configure it. Let's move on to the **next page** to learn how to do that.
 </section>
-
----
-
-<section id="docker-installation">
-## Docker Installation
-
-<Alert type="important">
-Despite LifeForge reaching its stable state, we're still figuring out the most optimistic way for a reusable Docker configuration that can be reused across different instances with minimal effort required to setup and customize. Please give us some time, life is often busy for us, but I promise it will be here soon. 
-</Alert>
-
-</section>
-
