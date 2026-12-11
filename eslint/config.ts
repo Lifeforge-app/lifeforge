@@ -24,7 +24,6 @@ const config: Linter.Config[] = [
       'tools/src/templates/**',
       '**/storybook-static/',
       '**/tsbuild/',
-      '**/dist-docker/',
       '**/client/contract.ts',
       'packages/api/src/contract.ts',
       '.pnpmfile.cjs',

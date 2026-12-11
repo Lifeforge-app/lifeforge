@@ -26,11 +26,7 @@ function getVersion(): string {
 // Load environment variables
 const envPath = path.resolve(ROOT_DIR, 'env/.env.local')
 
-const dockerEnvPath = path.resolve(ROOT_DIR, 'env/.env.docker')
-
-const paths = [envPath, dockerEnvPath].filter(fs.existsSync)
-
-dotenv.config({ path: paths, quiet: true })
+dotenv.config({ path: envPath, quiet: true })
 
 // Setup and run CLI
 try {

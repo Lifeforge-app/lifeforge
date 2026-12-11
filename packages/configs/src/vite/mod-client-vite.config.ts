@@ -51,10 +51,6 @@ export function defineModuleClientConfig(
   { dirname, pkg: customPkg }: ModuleConfigOptions,
   overrides: UserConfig | ((env: any) => UserConfig) = {}
 ) {
-  const isDocker = process.env.DOCKER_BUILD === 'true'
-
-  const outDir = isDocker ? 'dist-docker' : 'dist'
-
   const pkg =
     customPkg ||
     JSON.parse(
@@ -73,7 +69,7 @@ export function defineModuleClientConfig(
 
     const env = loadEnv(configEnv.mode, envDir, '')
 
-    const apiHost = isDocker ? '/api' : env.VITE_API_HOST || ''
+    const apiHost = env.VITE_API_HOST || ''
 
     // 2. Base default configuration
     const baseConfig: UserConfig = {
@@ -129,7 +125,7 @@ export function defineModuleClientConfig(
         ]
       },
       build: {
-        outDir,
+        outDir: 'dist',
         target: 'esnext',
         modulePreload: false
       }

@@ -187,8 +187,6 @@ LifeForge 的模塊化架構提供了豐富的工具集，每個模塊專注於�
 
 ## ⌨️ 開始使用
 
-**🐳 LifeForge 現已支持 Docker 部署！只需幾條命令即可快速運行。當然，你也可以選擇按照文檔進行手動安裝。**
-
 詳細的安裝與配置指南，請查閱官方文檔：
 
 - [https://docs.lifeforge.dev](https://docs.lifeforge.dev)

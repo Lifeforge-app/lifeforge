@@ -187,8 +187,6 @@ LifeForge 的模块化架构提供了丰富的工具集，每个模块专注于�
 
 ## ⌨️ 开始使用
 
-**🐳 LifeForge 现已支持 Docker 部署！只需几条命令即可快速运行。当然，你也可以选择按照文档进行手动安装。**
-
 详细的安装与配置指南，请查阅官方文档：
 
 - [https://docs.lifeforge.dev](https://docs.lifeforge.dev)

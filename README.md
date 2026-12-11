@@ -149,8 +149,6 @@ explore and discover within the project.
 
 ## ⌨️ Setup
 
-**LifeForge now supports Docker for easy deployment! 🐳 You can get up and running with just a few commands. For those who prefer manual installation, that option is still available.**
-
 Visit the [Documentation](https://docs.lifeforge.dev) to see how to install and setup.
 
 ## Contributing

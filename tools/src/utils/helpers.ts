@@ -309,22 +309,13 @@ export async function delay(ms: number): Promise<void> {
 }
 
 /**
- * Checks if the CLI is running inside a Docker container.
- *
- * @returns True if `DOCKER_MODE` environment variable is set to 'true'
- */
-export function isDockerMode(): boolean {
-  return process.env.DOCKER_MODE === 'true'
-}
-
-/**
  * Prompts the user for confirmation with a yes/no question.
  *
  * @param message - The confirmation message to display
  * @returns True if the user confirms, false otherwise
  */
 export async function confirmAction(message: string): Promise<boolean> {
-  if (!process.stdout.isTTY || isDockerMode()) {
+  if (!process.stdout.isTTY) {
     return false
   }
 

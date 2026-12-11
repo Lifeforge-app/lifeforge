@@ -186,8 +186,6 @@ Tangkapan skrin menunjukkan sekilas LifeForge. Terdapat lebih banyak yang boleh 
 
 ## ⌨️ Pemasangan
 
-**LifeForge kini menyokong Docker untuk penyebaran mudah! 🐳 Anda boleh memulakan dengan beberapa arahan. Bagi yang memilih pemasangan manual, pilihan itu masih tersedia.**
-
 Lihat dokumentasi untuk arahan pemasangan dan konfigurasi:
 
 - https://docs.lifeforge.dev

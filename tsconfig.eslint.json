@@ -12,5 +12,5 @@
     "eslint.config.ts",
     "eslint/**/*.ts"
   ],
-  "exclude": ["**/node_modules", "**/dist", "**/dist-docker"]
+  "exclude": ["**/node_modules", "**/dist"]
 }

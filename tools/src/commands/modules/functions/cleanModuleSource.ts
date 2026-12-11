@@ -3,17 +3,18 @@ import path from 'path'
 
 /**
  * Removes source code from a module, keeping only the built bundles.
- * Preserves: client/dist, client/dist-docker, server/dist, package.json, locales
+ * Preserves: client/dist, client/assets, server/dist, server/assets,
+ * package.json, locales
  */
 export default function cleanModuleSource(targetDir: string): void {
   const clientDir = path.join(targetDir, 'client')
 
   const serverDir = path.join(targetDir, 'server')
 
-  // Clean client directory - keep only dist and dist-docker
+  // Clean client directory - keep only dist and assets
   if (fs.existsSync(clientDir)) {
     for (const item of fs.readdirSync(clientDir)) {
-      if (item !== 'dist' && item !== 'dist-docker' && item !== 'assets') {
+      if (item !== 'dist' && item !== 'assets') {
         const itemPath = path.join(clientDir, item)
 
         fs.rmSync(itemPath, { recursive: true, force: true })
