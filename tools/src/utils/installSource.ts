@@ -69,7 +69,14 @@ export async function installFromGithub({
     fs.rmSync(targetDir, { recursive: true, force: true })
     fs.cpSync(tempDir, targetDir, { recursive: true })
 
-    installDeps()
+    try {
+      installDeps()
+    } catch (error) {
+      // Do not leave an unlinked, unbuildable module behind.
+      fs.rmSync(targetDir, { recursive: true, force: true })
+
+      throw error
+    }
 
     return { commitSha, name: pkg.name }
   } finally {
