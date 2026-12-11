@@ -50,7 +50,9 @@ export async function installLocaleHandler(langCode: string): Promise<void> {
     process.exit(1)
   }
 
-  verifyLocked('locales', shortName, version, commitSha)
+  if (!verifyLocked('locales', shortName, version, commitSha)) {
+    process.exit(1)
+  }
 
   try {
     await withSpinner(

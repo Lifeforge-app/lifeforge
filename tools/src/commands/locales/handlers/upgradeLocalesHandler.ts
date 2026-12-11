@@ -39,7 +39,9 @@ export async function upgradeLocaleHandler(langCode?: string): Promise<void> {
       continue
     }
 
-    verifyLocked('locales', shortName, upgrade.latest, commitSha)
+    if (!verifyLocked('locales', shortName, upgrade.latest, commitSha)) {
+      continue
+    }
 
     startSpinner(`Upgrading ${chalk.blue(shortName)}...`)
 
