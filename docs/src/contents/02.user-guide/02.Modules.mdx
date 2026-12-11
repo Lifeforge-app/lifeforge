@@ -1,0 +1,227 @@
+---
+description: "Browse the module registry, install modules from the command line, keep them updated, and remove them without losing data you meant to keep."
+---
+
+import { Alert } from '@lifeforge/ui'
+
+import GithubUser from '@/components/mdx/GithubUser.astro'
+
+###### Modules
+
+# Assembling the System You Need
+
+LifeForge core is mostly a shell: a login, a dashboard, a sidebar, and the machinery that loads modules into it. The rooms are modules, and you decide which ones exist. A fresh clone contains none of them.
+
+This page walks through installing, upgrading and removing modules from the command line, and explains what each command actually does to your instance.
+
+---
+
+<Alert type="tip">
+**No restart, no redeploy.** Installing, upgrading and uninstalling are all hot reloadable. The server watches `modules/` and swaps its route tree in place, so none of them needs a server restart or a redeployment. The browser is another matter: refresh the page to pick up a new or changed client bundle.
+</Alert>
+
+<section id="what-modules-are">
+## What a Module Is
+
+A module is a real package in the monorepo, published as `@lifeforge/<id>` and installed into `modules/<id>`:
+
+- a **client bundle** loaded into the running app through module federation
+- optional **server routes**, mounted under the API
+- an optional **database schema**, pushed to Postgres when the module is installed
+- optional **locale files**, so the module can speak your language
+
+Installing a module is not just copying files. The server picks it up on its own, and its tables are created in the same step.
+
+</section>
+
+<section id="before-you-install">
+## Before You Install
+
+You need a running instance, which means:
+
+- Node.js and pnpm installed
+- dependencies installed with `pnpm install`
+- `env/.env.local` generated with `pnpm forge secrets hydrate`
+- a reachable PostgreSQL database at `DATABASE_URL`
+
+```bash
+pnpm forge secrets hydrate
+```
+
+<Alert type="warning">
+`VITE_API_HOST` has to be set. It tells the client bundle where the API lives, and an install cannot finish without it, because a module without a client bundle can never load.
+
+Run `pnpm forge secrets hydrate` before installing anything if you have not already.
+</Alert>
+
+</section>
+
+<section id="finding-modules">
+## Finding Modules
+
+`list` shows what you already have. `view` reads the registry and describes one module.
+
+```bash
+pnpm forge modules list
+pnpm forge modules view lifeforge--calendar
+```
+
+Module ids follow the pattern `owner--name`, for example `lifeforge--wallet` or `melvinchia3636--invoice-maker`. The full catalogue lives in the registry index:
+
+```text
+https://github.com/lifeforge-app/registry/blob/main/modules.json
+```
+
+Each entry records the module's repository, its latest version, and the exact commit for every published version.
+
+</section>
+
+<section id="discovering-modules">
+## Where to Discover Modules
+
+There is no in-app store yet, so the catalogue lives on GitHub. Three places are worth knowing:
+
+- **The registry index.** The [module index](https://github.com/lifeforge-app/registry/blob/main/modules.json) is the list the CLI installs from. Every entry is installable with `pnpm forge modules install <id>`.
+- **The official organisation.** Modules maintained as part of the project live under <GithubUser username="lifeforge-app" /> in repositories named `lifeforge-module-*`. These cover the core areas: calendar, wallet, books, passwords, music and the rest.
+- **The maintainer's own modules.** <GithubUser username="melvinchia3636" /> holds modules written for personal needs, from an invoice maker to a guitar tuner. Feel free to install any that suit you and modify them for your own setup.
+
+A centralised marketplace, [Forgistry](/progress/roadmap), is in development. Until it ships, the registry and those two GitHub accounts are the whole catalogue.
+
+</section>
+
+<section id="installing">
+## Installing
+
+```bash
+pnpm forge modules install lifeforge--calendar
+```
+
+Pass several ids to install a batch:
+
+```bash
+pnpm forge modules install lifeforge--wallet lifeforge--todo-list lifeforge--moment-vault
+```
+
+Every module in the batch is handled independently. One failure does not stop the rest, but the command exits with a non-zero status so scripts and CI notice.
+
+</section>
+
+<section id="install-pipeline">
+## What Install Actually Does
+
+| Step | What happens |
+| --- | --- |
+| Resolve | Looks the id up in the registry and picks the latest version, pinned to a commit SHA |
+| Download | Fetches the GitHub archive at that commit and checks the package name and repository |
+| Link | Copies it into `modules/<id>` and runs `pnpm install` |
+| Build | Builds the client bundle into `client/dist` and the server bundle into `server/dist` |
+| Schema | Pushes only that module's tables and enums to Postgres |
+| Clean | Deletes the source, keeping the built bundles, `package.json` and locales |
+| Lock | Records `{ repo, version, commitSha }` in `modules-lock.json` |
+
+One consequence worth knowing: if the build fails, the module is removed again and nothing is locked. A failed install never leaves a half-working module behind.
+
+<Alert type="note">
+`modules/` and `modules-lock.json` are gitignored. Installed modules are local state, not repository state, and a fresh clone starts empty.
+</Alert>
+
+</section>
+
+<section id="dev-mode">
+## Installing for Development
+
+```bash
+pnpm forge modules install lifeforge--calendar --dev
+```
+
+`--dev` keeps the source code and initialises a git repository inside the module, which is what you want when you plan to edit it. The dev client loads module source directly, so changes hot-reload like the rest of the app.
+
+<Alert type="note">
+If a `--dev` install fails to build, the source is kept for debugging but the module is still not locked. Fix the build and publish the fix if you maintain the module; only delete `modules/<id>` before retrying if you cannot.
+</Alert>
+
+</section>
+
+<section id="upgrading">
+## Upgrading
+
+```bash
+pnpm forge modules upgrade
+pnpm forge modules upgrade lifeforge--calendar
+```
+
+With no id, every installed module is checked. Modules already on the latest version are skipped quietly.
+
+Each upgrade is transactional: the current module is backed up, the new version is downloaded, built and schema-synced, and only then is the backup discarded. If any step fails, the previous version is restored and its dependencies reinstalled, so a bad release cannot leave you without a working module.
+
+Source is only cleaned when the module had no source before the upgrade. If you installed it with `--dev`, the new source stays on disk. Your local edits are still replaced by the published archive, so commit or stash them before upgrading.
+
+</section>
+
+<section id="uninstalling">
+## Uninstalling
+
+```bash
+pnpm forge modules uninstall lifeforge--calendar
+```
+
+You are asked to confirm. In a script or any non-interactive shell, pass `--yes`:
+
+```bash
+pnpm forge modules uninstall lifeforge--calendar --yes
+```
+
+By default the module's files go away but its database tables stay. That is deliberate: reinstalling later finds your data where you left it, and a hurried uninstall cannot wipe months of records by accident.
+
+To drop the data as well, add `--purge`:
+
+```bash
+pnpm forge modules uninstall lifeforge--calendar --purge
+```
+
+`--purge` drops only the tables and enums declared by that module's own schema, and asks for a second confirmation before doing it. Other modules are never touched.
+
+</section>
+
+<section id="module-manager">
+## The Module Manager
+
+The in-app Module Manager (`Settings → Modules`) lists everything currently installed, grouped by category, with versions and authors. It is read-only: installing and removing happen on the command line.
+
+![The Module Manager grid, grouped by category](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/user-modules/module-manager.webp)
+
+The Categories page next to it controls how modules are grouped in the sidebar and lets you rename or translate category labels.
+
+<div style="max-width: 20rem; margin: 0 auto">
+
+![Sidebar showing module categories](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/user-modules/sidebar.webp)
+
+</div>
+
+</section>
+
+<section id="troubleshooting">
+## When It Goes Wrong
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| The module is missing from the sidebar | The client bundle was never built, usually because `VITE_API_HOST` was unset | Set it with `pnpm forge secrets hydrate`, then reinstall |
+| `VITE_API_HOST is not set` during install | `env/.env.local` has not been generated | Run `pnpm forge secrets hydrate` |
+| The module loads but its pages 500 | Its schema was not pushed | Run `pnpm forge db push` |
+| `integrity check failed` | The registry pins a different commit for a version you already installed | Inspect the change before removing the entry from `modules-lock.json` |
+| `Module already exists at modules/<id>` | A previous install left the directory behind | Delete it, or uninstall the module first |
+| `was not found in the registry` | The id is wrong, or the module has not been published | Check the id with `pnpm forge modules view` |
+| The module disappeared after a failed install | That is intentional: failed builds are removed | Fix the cause and install again |
+
+`pnpm forge modules build` rebuilds installed modules without fetching anything, which is the quickest fix after changing `VITE_API_HOST`.
+
+</section>
+
+<section id="integrity">
+## Trust and Integrity
+
+The registry pins every version to a commit SHA, and install verifies that the downloaded archive's package name and repository match the entry. The first install of a version is trust on first use: `modules-lock.json` records the commit, and later installs refuse to reuse that version with a different one.
+
+That protects you from a moved tag or a swapped archive, not from a malicious module in the first place. Modules still run with full access to the server. Sandboxed module capabilities are on the [roadmap](/progress/roadmap), not in the current installer.
+
+</section>
