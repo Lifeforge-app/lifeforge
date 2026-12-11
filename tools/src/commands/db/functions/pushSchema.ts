@@ -241,3 +241,81 @@ export async function pushSchemaFiles(files: string[]): Promise<PushResult> {
 
   return { applied, failures, notices }
 }
+
+/**
+ * Drops the tables and enums declared by a single schema file.
+ *
+ * Only objects exported by that file are touched, so purging one module cannot
+ * take other modules' data with it. Used by `modules uninstall --purge`, never
+ * on a normal uninstall or upgrade.
+ */
+export async function dropSchemaObjects(
+  file: string
+): Promise<{ tables: string[]; enums: string[] }> {
+  const databaseUrl = process.env.DATABASE_URL
+
+  if (!databaseUrl) {
+    throw new Error('DATABASE_URL is not set')
+  }
+
+  if (!fs.existsSync(file)) {
+    return { tables: [], enums: [] }
+  }
+
+  const { getTableConfig } = await import('drizzle-orm/pg-core')
+
+  const imports = (await import(pathToFileURL(file).href)) as Record<
+    string,
+    unknown
+  >
+
+  const tables: { schema: string; name: string }[] = []
+
+  for (const value of Object.values(imports)) {
+    if (value === null || typeof value !== 'object') continue
+
+    try {
+      const config = getTableConfig(value as never)
+
+      if (config?.name) {
+        tables.push({
+          schema: config.schema ?? 'public',
+          name: config.name
+        })
+      }
+    } catch {
+      // Not a drizzle table (e.g. the `relations` helper).
+    }
+  }
+
+  const enums = await getEnums(imports)
+
+  const sql = postgres(databaseUrl, { max: 1 })
+
+  try {
+    await sql`select 1`
+
+    for (const table of tables) {
+      await sql.unsafe(
+        `DROP TABLE IF EXISTS ${quoteIdentifier(table.schema)}.${quoteIdentifier(
+          table.name
+        )} CASCADE`
+      )
+    }
+
+    for (const definition of enums) {
+      await sql.unsafe(
+        `DROP TYPE IF EXISTS ${quoteIdentifier(definition.schema)}.${quoteIdentifier(
+          definition.name
+        )} CASCADE`
+      )
+    }
+  } finally {
+    await sql.end()
+  }
+
+  return {
+    tables: tables.map(table => `${table.schema}.${table.name}`),
+    enums: enums.map(definition => `${definition.schema}.${definition.name}`)
+  }
+}

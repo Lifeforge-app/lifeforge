@@ -42,6 +42,11 @@ export default function setup(program: Command): void {
       '<modules...>',
       'Module ids to uninstall, e.g., lifeforge--calendar'
     )
+    .option('-y, --yes', 'Skip the confirmation prompts')
+    .option(
+      '--purge',
+      'Also drop the module database tables and enums (destructive)'
+    )
     .action(uninstallModuleHandler)
 
   command

@@ -3,7 +3,7 @@ import path from 'node:path'
 
 import { ROOT_DIR } from '@/utils/constants'
 
-import { pushSchemaFiles } from './pushSchema'
+import { dropSchemaObjects, pushSchemaFiles } from './pushSchema'
 
 /**
  * Resolves a module's drizzle schema file, preferring the source and falling
@@ -90,4 +90,20 @@ export async function syncModuleSchema(moduleDir: string): Promise<void> {
   if (failures.length > 0) {
     throw new Error(failures.join('\n'))
   }
+}
+
+/**
+ * Drops every table and enum declared by a module's schema file.
+ * Returns null when the module ships no schema.
+ */
+export async function purgeModuleSchema(
+  moduleDir: string
+): Promise<{ tables: string[]; enums: string[] } | null> {
+  const schemaFile = resolveModuleSchemaFile(moduleDir)
+
+  if (!schemaFile) {
+    return null
+  }
+
+  return dropSchemaObjects(schemaFile)
 }
