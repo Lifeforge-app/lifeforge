@@ -60,7 +60,7 @@ It is built around three ideas:
 
 Under the hood, LifeForge is a TypeScript monorepo: a React client, an Express-based API, a PostgreSQL database managed with Drizzle ORM, and a shared internal UI library that every module is built on. Because the modules are real packages with their own client and server code, anyone can write a new one without touching the core — and Forgistry, the in-progress module marketplace, will let you browse and install third-party modules from within the app.
 
-> LifeForge is made for individuals who want one coherent system for their personal life and are comfortable running it themselves. If you can start a Docker container, you are qualified.
+> LifeForge is made for individuals who want one coherent system for their personal life and are comfortable running it themselves. If you can run a few commands in a terminal, you are qualified.
 
 </section>
 
@@ -208,7 +208,7 @@ So how do the two compare? Roughly like this:
 | Modules | 16 built-in areas: todo, notes, contacts, passwords, health, travels, shopping, files, and more | Modular packages you install individually, with a marketplace in development |
 | Extending it | Write Symfony extensions | Write TypeScript modules that share the core UI library and API contract |
 | Design | Functional, dense, built for getting things done | A custom design system with a more app-like feel |
-| Deployment | Docker, Raspberry Pi friendly, happy on a home network without internet | Docker or bare metal, PostgreSQL, secrets file |
+| Deployment | Docker, Raspberry Pi friendly, happy on a home network without internet | Bare metal or a VPS, PostgreSQL, secrets file |
 
 The honest summary is that these are two answers to the same question from two different stacks. If you are a PHP developer, or you like the idea of a project with years of history behind it and a permissive MIT license, Volmarg's system is a genuinely good choice — go look at it.
 
