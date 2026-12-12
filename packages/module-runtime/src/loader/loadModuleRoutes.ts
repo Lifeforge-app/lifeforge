@@ -14,6 +14,14 @@ import registerDevResolverHooks from './registerDevResolverHooks'
 /** Cache of remoteId -> imported server route tree, reused across reloads. */
 const routeTrees = new Map<string, ModuleEntry>()
 
+/** Cache of remoteId -> mtime of the server file that produced the route tree. */
+const routeVersions = new Map<string, number>()
+
+function forgetModule(remoteId: string): void {
+  routeTrees.delete(remoteId)
+  routeVersions.delete(remoteId)
+}
+
 let hooksRegistered = false
 
 /**
@@ -39,7 +47,7 @@ export async function loadModuleRoutes(options: {
   if (!fs.existsSync(modulesDir)) {
     for (const entry of ModuleRegistry.entries) {
       ModuleRegistry.unregister(entry.name)
-      routeTrees.delete(entry.remoteId)
+      forgetModule(entry.remoteId)
     }
 
     loaderLogger.warn('Modules directory not found, no module routes loaded')
@@ -53,7 +61,7 @@ export async function loadModuleRoutes(options: {
 
     if (!moduleDir || !fs.existsSync(moduleDir)) {
       ModuleRegistry.unregister(entry.name)
-      routeTrees.delete(entry.remoteId)
+      forgetModule(entry.remoteId)
 
       loaderLogger.info(
         `Unregistered removed module ${chalk.yellow(entry.displayName)}`
@@ -113,14 +121,18 @@ export async function loadModuleRoutes(options: {
     const { hasServerRoutes: _, ...entry } = metadata
     ModuleRegistry.register(entry, moduleDir)
 
-    // Already imported in a previous load: reuse the cached route tree.
-    if (routeTrees.has(metadata.remoteId)) {
+    const version = fs.statSync(modulePath).mtimeMs
+
+    // Reuse the cached route tree only when the server file has not changed
+    // since it was imported. A rebuilt module dist is picked up automatically.
+    if (
+      routeTrees.has(metadata.remoteId) &&
+      routeVersions.get(metadata.remoteId) === version
+    ) {
       continue
     }
 
     try {
-      const version = fs.statSync(modulePath).mtimeMs
-
       // Expose the module id to the code that runs during the import (schema
       // registration, route definitions) so it doesn't need stack parsing.
       setLoadingModuleId(entry.id)
@@ -134,15 +146,30 @@ export async function loadModuleRoutes(options: {
       }
 
       if (mod.default) {
+        const isUpdate = routeTrees.has(metadata.remoteId)
+
         routeTrees.set(metadata.remoteId, mod.default)
+        routeVersions.set(metadata.remoteId, version)
+
+        if (isUpdate) {
+          loaderLogger.info(
+            `Reloaded module ${chalk.yellow(metadata.displayName)}`
+          )
+        }
       } else {
-        ModuleRegistry.unregister(entry.name)
+        if (!routeTrees.has(metadata.remoteId)) {
+          ModuleRegistry.unregister(entry.name)
+        }
+
         loaderLogger.warn(
           `Skipping module ${chalk.yellow(metadata.displayName)}: The server file has no default export`
         )
       }
     } catch (importError) {
-      ModuleRegistry.unregister(metadata.name)
+      if (!routeTrees.has(metadata.remoteId)) {
+        ModuleRegistry.unregister(metadata.name)
+      }
+
       loaderLogger.warn(
         `Skipping module ${chalk.yellow(metadata.displayName)}: ${importError}`
       )
