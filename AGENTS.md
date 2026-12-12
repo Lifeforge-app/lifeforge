@@ -15,6 +15,12 @@
 ## Package Manager
 
 1. **pnpm is the only allowed package manager for this project.** All project commands (install, build, lint, typecheck, dev, etc.) must be executed via `pnpm`. Never use `npx`, `bun`, `yarn`, `npm`, or any other package manager.
+2. **Nothing outside pnpm may execute project tooling.** Never run binaries directly from `node_modules/.bin`, never use global CLIs for project tasks, and never use `npx`/`npm exec`/`yarn`/`bun`/`bunx` or any other runner. Every command must go through pnpm: `pnpm run <script>`, `pnpm exec <binary>`, or `pnpm dlx <package>`.
+
+## TypeScript & Build Artifacts
+
+1. **Never invoke `tsc` directly.** No `npx tsc`, no bare `tsc` from a package/module subdirectory, no `./node_modules/.bin/tsc`. A bare `tsc` can bypass the workspace's `noEmit`/build configuration and compile the entire reference graph, emitting `.js` / `.js.map` / `.d.ts` files next to every source file across the project. Type-check and build ONLY through the workspace scripts (`pnpm typecheck`, `pnpm build`, or a package's `typecheck` / `build` script).
+2. **Never allow build output outside `dist/`.** If any command emits `.js`, `.js.map`, or `.d.ts` files next to source files, delete them immediately and verify with `git status` before continuing.
 
 ## Import Conventions
 
