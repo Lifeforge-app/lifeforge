@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { Socket, io } from 'socket.io-client'
 
+import { getAccessToken, subscribeToAccessToken } from '../client/tokenStore'
+
 import { useAPIEndpoint } from './APIEndpointProvider'
 
 const SocketContext = createContext<Socket | null>(null)
@@ -24,18 +26,30 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const newSocket = io(apiHost, {
-      auth: {
-        token: localStorage.getItem('session')
-      }
+      // Connect manually so the socket waits for the access token to be
+      // restored/refreshed after app start.
+      autoConnect: false,
+      auth: callback => callback({ token: getAccessToken() })
     })
 
     setSocket(newSocket)
 
+    const unsubscribe = subscribeToAccessToken(token => {
+      if (token) {
+        if (!newSocket.connected) {
+          newSocket.connect()
+        }
+      } else {
+        newSocket.disconnect()
+      }
+    })
+
     return () => {
+      unsubscribe()
       newSocket.disconnect()
       setSocket(null)
     }
-  }, [])
+  }, [apiHost])
 
   return <SocketContext value={socket}>{children}</SocketContext>
 }
