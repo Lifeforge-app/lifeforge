@@ -631,15 +631,12 @@ importers:
       dayjs:
         specifier: ^1.11.18
         version: 1.11.23
-<<<<<<< HEAD
-=======
       i18next:
         specifier: ^27.2.11
         version: 27.2.11
       lodash-es:
         specifier: ^4.18.1
         version: 4.18.1
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
       mermaid:
         specifier: ^11.12.2
         version: 11.16.0
@@ -655,35 +652,10 @@ importers:
       remark-gfm:
         specifier: ^4.0.1
         version: 4.0.1(supports-color@10.2.2)
-<<<<<<< HEAD
-<<<<<<< HEAD
-    devDependencies:
-      '@types/mdx':
-        specifier: ^2.0.13
-        version: 2.0.14
-      '@types/react':
-        specifier: ^19.2.0
-        version: 19.2.17
-      '@types/react-dom':
-        specifier: ^19.1.6
-        version: 19.2.3(@types/react@19.2.17)
-      '@types/react-syntax-highlighter':
-        specifier: ^15.5.13
-        version: 15.5.13
-      '@typescript-eslint/eslint-plugin':
-        specifier: ^7.18.0
-        version: 7.18.0(@typescript-eslint/parser@7.18.0(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.0.2))(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.0.2)
-      '@typescript-eslint/parser':
-        specifier: ^7.18.0
-        version: 7.18.0(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.0.2)
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
-=======
     devDependencies:
       pagefind:
         specifier: ^1.6.0
         version: 1.6.0
->>>>>>> 9d138a697 (feat(docs): add full-text documentation search)
 
   locales/lang-en: {}
 
@@ -699,6 +671,1233 @@ importers:
 
   locales/lang-zh-tw: {}
 
+<<<<<<< HEAD
+=======
+  modules/lifeforge--achievements:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+
+  modules/lifeforge--air-quality:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      leaflet:
+        specifier: ^1.9.4
+        version: 1.9.4
+      puppeteer-core:
+        specifier: ^24.23.0
+        version: 24.43.1(bare-buffer@3.7.4)(supports-color@10.2.2)
+      recharts:
+        specifier: ^2.15.0
+        version: 2.15.4(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+    devDependencies:
+      '@types/leaflet':
+        specifier: ^1.9.20
+        version: 1.9.23
+
+  modules/lifeforge--api-endpoint-explorer:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+
+  modules/lifeforge--astronomy-widgets:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@vis.gl/react-google-maps':
+        specifier: ^1.8.3
+        version: 1.10.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      dompurify:
+        specifier: ^3.4.12
+        version: 3.4.12
+      react-medium-image-zoom:
+        specifier: ^5.4.0
+        version: 5.4.8(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      satellite.js:
+        specifier: ^7.0.1
+        version: 7.2.0
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.2.17
+      '@types/react-dom':
+        specifier: ^19.2.0
+        version: 19.2.3(@types/react@19.2.17)
+      vite:
+        specifier: ^7.1.9
+        version: 7.3.8(@types/node@25.9.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.1)(yaml@2.9.0)
+
+  modules/lifeforge--books-library:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      epub-wordcount:
+        specifier: ^2.1.3
+        version: 2.1.4(supports-color@10.2.2)
+      epub2:
+        specifier: ^3.0.2
+        version: 3.0.2(ts-toolbelt@9.6.0)
+      human-number:
+        specifier: ^2.0.6
+        version: 2.0.12
+      pdf-page-counter:
+        specifier: ^1.0.3
+        version: 1.0.3(supports-color@10.2.2)
+      pretty-bytes:
+        specifier: ^7.1.0
+        version: 7.1.1
+      socket.io:
+        specifier: ^4.8.1
+        version: 4.8.3(supports-color@10.2.2)
+    devDependencies:
+      '@types/human-number':
+        specifier: ^1.0.2
+        version: 1.0.2
+
+  modules/lifeforge--calendar:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      node-ical:
+        specifier: ^0.21.0
+        version: 0.21.0
+      react-big-calendar:
+        specifier: ^1.20.0
+        version: 1.20.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react-markdown:
+        specifier: ^10.1.0
+        version: 10.1.0(@types/react@19.2.17)(react@19.2.7)(supports-color@10.2.2)
+      rrule:
+        specifier: ^2.8.1
+        version: 2.8.1
+      zustand:
+        specifier: ^5.0.8
+        version: 5.0.14(@types/react@19.2.17)(immer@11.1.15)(react@19.2.7)(use-sync-external-store@1.6.0(react@19.2.7))
+    devDependencies:
+      '@types/react-big-calendar':
+        specifier: ^1.16.3
+        version: 1.16.3
+
+  modules/lifeforge--code-time:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      chart.js:
+        specifier: ^4.5.0
+        version: 4.6.3
+      puppeteer-core:
+        specifier: ^24.23.0
+        version: 24.43.1(bare-buffer@3.7.4)(supports-color@10.2.2)
+      recharts:
+        specifier: ^2.15.0
+        version: 2.15.4(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+
+  modules/lifeforge--currency-converter:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      chart.js:
+        specifier: ^4.5.0
+        version: 4.6.3
+      react-chartjs-2:
+        specifier: ^5.3.0
+        version: 5.3.1(chart.js@4.6.3)(react@19.2.7)
+
+  modules/lifeforge--idea-box:
+    dependencies:
+      '@headlessui/react':
+        specifier: ^2.2.9
+        version: 2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      open-graph-scraper:
+        specifier: ^6.10.0
+        version: 6.14.0
+      react-columns:
+        specifier: ^1.2.1
+        version: 1.2.1(react@19.2.7)
+      react-dnd:
+        specifier: ^16.0.1
+        version: 16.0.1(@types/node@25.9.5)(@types/react@19.2.17)(react@19.2.7)
+      react-dnd-html5-backend:
+        specifier: ^16.0.1
+        version: 16.0.1
+      react-markdown:
+        specifier: ^10.1.0
+        version: 10.1.0(@types/react@19.2.17)(react@19.2.7)(supports-color@10.2.2)
+      react-medium-image-zoom:
+        specifier: ^5.4.0
+        version: 5.4.8(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+
+  modules/lifeforge--moment-vault:
+    dependencies:
+      '@headlessui/react':
+        specifier: ^2.2.9
+        version: 2.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@wavesurfer/react':
+        specifier: ^1.0.11
+        version: 1.0.14(react@19.2.7)(wavesurfer.js@7.12.12)
+      fluent-ffmpeg:
+        specifier: ^2.1.3
+        version: 2.1.3
+      groq-sdk:
+        specifier: ^0.33.0
+        version: 0.33.0(encoding@0.1.14)
+      openai:
+        specifier: ^6.9.0
+        version: 6.48.0(@aws-sdk/credential-provider-node@3.972.84)(@smithy/signature-v4@5.7.4)(ws@8.21.1)(zod@4.3.5)
+      react-medium-image-zoom:
+        specifier: ^5.4.0
+        version: 5.4.8(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react-photo-album:
+        specifier: ^3.1.0
+        version: 3.6.0(@types/react@19.2.17)(react@19.2.7)
+      request:
+        specifier: ^2.88.2
+        version: 2.88.2
+      wavesurfer.js:
+        specifier: ^7.11.0
+        version: 7.12.12
+    devDependencies:
+      '@types/fluent-ffmpeg':
+        specifier: ^2.1.27
+        version: 2.1.28
+      '@types/request':
+        specifier: ^2.48.13
+        version: 2.48.13
+
+  modules/lifeforge--movies:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      jsdom:
+        specifier: ^29.1.1
+        version: 29.1.1(@noble/hashes@2.2.0)
+      language-name-map:
+        specifier: ^0.3.0
+        version: 0.3.0
+      qrcode.react:
+        specifier: ^4.2.0
+        version: 4.2.0(react@19.2.7)
+      react-virtualized:
+        specifier: ^9.22.6
+        version: 9.22.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+    devDependencies:
+      '@types/jsdom':
+        specifier: ^30.0.0
+        version: 30.0.0
+      '@types/language-name-map':
+        specifier: ^0.3.4
+        version: 0.3.4
+      '@types/react-virtualized':
+        specifier: ^9.22.3
+        version: 9.22.4
+
+  modules/lifeforge--music:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      human-number:
+        specifier: ^2.0.6
+        version: 2.0.12
+    devDependencies:
+      '@types/human-number':
+        specifier: ^1.0.2
+        version: 1.0.2
+
+  modules/lifeforge--owntracks:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      leaflet:
+        specifier: ^1.9.4
+        version: 1.9.4
+      puppeteer-core:
+        specifier: ^24.23.0
+        version: 24.43.1(bare-buffer@3.7.4)(supports-color@10.2.2)
+      recharts:
+        specifier: ^2.15.0
+        version: 2.15.4(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+    devDependencies:
+      '@types/leaflet':
+        specifier: ^1.9.20
+        version: 1.9.23
+
+  modules/lifeforge--passwords:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@noble/hashes':
+        specifier: ^2.2.0
+        version: 2.2.0
+      copy-to-clipboard:
+        specifier: ^3.3.3
+        version: 3.3.3
+    devDependencies:
+      pocketbase:
+        specifier: ^0.27.0
+        version: 0.27.3
+
+  modules/lifeforge--pomodoro-timer:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      culori:
+        specifier: ^4.0.2
+        version: 4.0.2
+      react-virtualized:
+        specifier: ^9.22.6
+        version: 9.22.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+    devDependencies:
+      '@types/react-virtualized':
+        specifier: ^9.22.3
+        version: 9.22.4
+
+  modules/lifeforge--sudoku:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      react-to-print:
+        specifier: ^3.1.1
+        version: 3.3.0(react@19.2.7)
+
+  modules/lifeforge--todo-list:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+
+  modules/lifeforge--utility-widgets:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.2.17
+      '@types/react-dom':
+        specifier: ^19.2.0
+        version: 19.2.3(@types/react@19.2.17)
+      vite:
+        specifier: ^7.1.9
+        version: 7.3.8(@types/node@25.9.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.1)(yaml@2.9.0)
+
+  modules/lifeforge--wallet:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@vis.gl/react-google-maps':
+        specifier: ^1.5.5
+        version: 1.10.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      chart.js:
+        specifier: ^4.5.0
+        version: 4.6.3
+      moment:
+        specifier: ^2.30.1
+        version: 2.31.0
+      moment-range:
+        specifier: ^4.0.2
+        version: 4.0.2(moment@2.31.0)
+      react-chartjs-2:
+        specifier: ^5.3.0
+        version: 5.3.1(chart.js@4.6.3)(react@19.2.7)
+      react-to-print:
+        specifier: ^3.1.1
+        version: 3.3.0(react@19.2.7)
+      react-virtualized:
+        specifier: ^9.22.6
+        version: 9.22.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      recharts:
+        specifier: ^3.9.2
+        version: 3.11.3(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react-is@18.3.1)(react@19.2.7)(redux@5.0.1)
+      zustand:
+        specifier: ^5.0.8
+        version: 5.0.14(@types/react@19.2.17)(immer@11.1.15)(react@19.2.7)(use-sync-external-store@1.6.0(react@19.2.7))
+    devDependencies:
+      '@types/google.maps':
+        specifier: ^3.65.2
+        version: 3.67.1
+      '@types/react-virtualized':
+        specifier: ^9.22.3
+        version: 9.22.4
+
+  modules/lifeforge--wishlist:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      sharp:
+        specifier: ^0.34.4
+        version: 0.34.5
+
+  modules/melvinchia3636--cfop-algorithms:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      three:
+        specifier: ^0.180.0
+        version: 0.180.0
+    devDependencies:
+      '@types/three':
+        specifier: ^0.180.0
+        version: 0.180.0
+
+  modules/melvinchia3636--changi-airport-flight-status:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+
+  modules/melvinchia3636--guitar-tuner:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      pitchy:
+        specifier: ^4.1.0
+        version: 4.1.0
+
+  modules/melvinchia3636--home-assistant:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      dayjs:
+        specifier: ^1.11.19
+        version: 1.11.23
+      recharts:
+        specifier: ^2.15.0
+        version: 2.15.4(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+
+  modules/melvinchia3636--invoice-maker:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@react-pdf/renderer':
+        specifier: ^4.9.0
+        version: 4.9.0(react@19.2.7)
+      html2pdf.js:
+        specifier: ^0.12.1
+        version: 0.12.1
+      react-to-print:
+        specifier: ^3.2.0
+        version: 3.3.0(react@19.2.7)
+      react-virtualized:
+        specifier: ^9.22.6
+        version: 9.22.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+    devDependencies:
+      '@types/react-virtualized':
+        specifier: ^9.22.3
+        version: 9.22.4
+
+  modules/melvinchia3636--mc-schematic-storage:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      block-model-renderer:
+        specifier: 2.20.0
+        version: 2.20.0(@types/node@25.9.5)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)(three@0.162.0)
+      three:
+        specifier: 0.162.0
+        version: 0.162.0
+
+  modules/melvinchia3636--modrinth:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      human-readable:
+        specifier: ^0.2.1
+        version: 0.2.1
+      jsdom:
+        specifier: ^27.2.0
+        version: 27.4.0(@noble/hashes@2.2.0)(supports-color@10.2.2)
+      react-markdown:
+        specifier: ^10.1.0
+        version: 10.1.0(@types/react@19.2.17)(react@19.2.7)(supports-color@10.2.2)
+      rehype-raw:
+        specifier: ^7.0.0
+        version: 7.0.0
+    devDependencies:
+      '@types/jsdom':
+        specifier: ^27.0.0
+        version: 27.0.0
+
+  modules/melvinchia3636--mrt-map-builder:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      d3:
+        specifier: ^7.9.0
+        version: 7.9.0
+      uuid:
+        specifier: ^14.0.1
+        version: 14.0.1
+    devDependencies:
+      '@types/d3':
+        specifier: ^7.4.3
+        version: 7.4.3
+
+  modules/melvinchia3636--railway-map:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      d3:
+        specifier: ^7.9.0
+        version: 7.9.0
+      i18n-iso-countries:
+        specifier: ^7.14.0
+        version: 7.14.0
+      leaflet:
+        specifier: ^1.9.4
+        version: 1.9.4
+      tinycolor2:
+        specifier: ^1.6.0
+        version: 1.6.0
+    devDependencies:
+      '@types/d3':
+        specifier: ^7.4.3
+        version: 7.4.3
+      '@types/leaflet':
+        specifier: ^1.9.20
+        version: 1.9.23
+
+  modules/melvinchia3636--rental-payment-tracker:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      react-to-print:
+        specifier: ^3.2.0
+        version: 3.3.0(react@19.2.7)
+      react-virtualized:
+        specifier: ^9.22.6
+        version: 9.22.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+    devDependencies:
+      '@types/react-virtualized':
+        specifier: ^9.22.3
+        version: 9.22.4
+
+  modules/melvinchia3636--scores-library:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      jsdom:
+        specifier: ^27.0.0
+        version: 27.4.0(@noble/hashes@2.2.0)(supports-color@10.2.2)
+      pdf-page-counter:
+        specifier: ^1.0.3
+        version: 1.0.3(supports-color@10.2.2)
+      pdf-thumbnail:
+        specifier: ^1.0.6
+        version: 1.0.6(supports-color@10.2.2)
+      pdfkit:
+        specifier: ^0.17.2
+        version: 0.17.2
+      react-dnd:
+        specifier: ^16.0.1
+        version: 16.0.1(@types/node@25.9.5)(@types/react@19.2.17)(react@19.2.7)
+      react-dnd-html5-backend:
+        specifier: ^16.0.1
+        version: 16.0.1
+      sharp:
+        specifier: ^0.34.5
+        version: 0.34.5
+      socket.io:
+        specifier: ^4.8.1
+        version: 4.8.3(supports-color@10.2.2)
+    devDependencies:
+      '@types/pdf-thumbnail':
+        specifier: ^1.0.4
+        version: 1.0.4
+      '@types/pdfkit':
+        specifier: ^0.17.3
+        version: 0.17.7
+
+  modules/melvinchia3636--sin-chew-daily:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      jsdom:
+        specifier: ^27.0.0
+        version: 27.4.0(@noble/hashes@2.2.0)(supports-color@10.2.2)
+      sanitize-html:
+        specifier: ^2.17.0
+        version: 2.18.2
+    devDependencies:
+      '@types/jsdom':
+        specifier: ^27.0.0
+        version: 27.0.0
+      '@types/sanitize-html':
+        specifier: ^2.16.0
+        version: 2.16.2
+
+  modules/melvinchia3636--truckers-log:
+    dependencies:
+      '@lifeforge/api':
+        specifier: workspace:*
+        version: link:../../packages/api
+      '@lifeforge/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+      '@lifeforge/drizzle':
+        specifier: workspace:*
+        version: link:../../packages/drizzle
+      '@lifeforge/federation':
+        specifier: workspace:*
+        version: link:../../packages/federation
+      '@lifeforge/file-storage':
+        specifier: workspace:*
+        version: link:../../packages/file-storage
+      '@lifeforge/localization':
+        specifier: workspace:*
+        version: link:../../packages/localization
+      '@lifeforge/module-runtime':
+        specifier: workspace:*
+        version: link:../../packages/module-runtime
+      '@lifeforge/server-utils':
+        specifier: workspace:*
+        version: link:../../packages/server-utils
+      '@lifeforge/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      color:
+        specifier: ^4.2.3
+        version: 4.2.3
+      maplibre-gl:
+        specifier: ^5.18.0
+        version: 5.24.1
+      pmtiles:
+        specifier: ^4.4.0
+        version: 4.5.0
+      proj4:
+        specifier: ^2.9.2
+        version: 2.23.0
+      react-map-gl:
+        specifier: ^8.0.4
+        version: 8.1.3(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react-photo-album:
+        specifier: ^3.6.0
+        version: 3.6.0(@types/react@19.2.17)(react@19.2.7)
+    devDependencies:
+      '@types/color':
+        specifier: ^3.0.6
+        version: 3.0.7
+      '@types/geojson':
+        specifier: ^7946.0.16
+        version: 7946.0.16
+
+>>>>>>> 752339f72 (chore: update lockfile)
   packages/api:
     dependencies:
       axios:
@@ -2373,16 +3572,17 @@ packages:
     os: [darwin]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-darwin-arm64@0.34.5':
     resolution: {integrity: sha512-imtQ3WMJXbMY4fxb/Ndp6HBTNVtWCUI0WdobyheGf5+ad6xX8VIDO8u2xE4qc/fr08CKG/7dDseFtn6M6g/r3w==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
     cpu: [arm64]
     os: [darwin]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-darwin-arm64@0.35.6':
     resolution: {integrity: sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A==}
     engines: {node: '>=20.9.0'}
@@ -2397,16 +3597,17 @@ packages:
     os: [darwin]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-darwin-x64@0.34.5':
     resolution: {integrity: sha512-YNEFAF/4KQ/PeW0N+r+aVVsoIY0/qxxikF2SWdp+NRkmMB7y9LBZAVqQ4yhGCm/H3H270OSykqmQMKLBhBJDEw==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
     cpu: [x64]
     os: [darwin]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-darwin-x64@0.35.6':
     resolution: {integrity: sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA==}
     engines: {node: '>=20.9.0'}
@@ -2425,15 +3626,16 @@ packages:
     os: [darwin]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-libvips-darwin-arm64@1.2.4':
     resolution: {integrity: sha512-zqjjo7RatFfFoP0MkQ51jfuFZBnVE2pRiaydKJ1G/rHZvnsrHAOcQALIi9sA5co5xenQdTugCvtb1cuf78Vf4g==}
     cpu: [arm64]
     os: [darwin]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-darwin-arm64@1.3.5':
     resolution: {integrity: sha512-MJiGpG6czDeMzK6UdnrrCLYJEouGtLtsqiZZK8MOk0i+GPuKQ+lcpt7Hdi28h5Q0PLGpgTSm1AdWtAxSn6CD+A==}
     cpu: [arm64]
@@ -2446,15 +3648,16 @@ packages:
     os: [darwin]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-libvips-darwin-x64@1.2.4':
     resolution: {integrity: sha512-1IOd5xfVhlGwX+zXv2N93k0yMONvUlANylbJw1eTah8K/Jtpi15KC+WSiaX/nBmbm2HxRM1gZ0nSdjSsrZbGKg==}
     cpu: [x64]
     os: [darwin]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-darwin-x64@1.3.5':
     resolution: {integrity: sha512-jFJxbGYWkY2heVwjNBMGq0C3p/iXO185mnTXXHmMsSU++/gUJRKRaeyEkNXAMq4/G5S+0wgI9cgJi6uPI+N1xw==}
     cpu: [x64]
@@ -2468,16 +3671,17 @@ packages:
     libc: [glibc]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-libvips-linux-arm64@1.2.4':
     resolution: {integrity: sha512-excjX8DfsIcJ10x1Kzr4RcWe1edC9PquDRRPx3YVCvQv+U5p7Yin2s32ftzikXojb1PIFc/9Mt28/y+iRklkrw==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linux-arm64@1.3.5':
     resolution: {integrity: sha512-uobFASVW42cKPBb+Vzk/ISzq9POzJ2BurZFvZqamTctzBxcAHc8mOBg3m+kxywHoDaOFziZeTg6uCcMv3s3vkA==}
     cpu: [arm64]
@@ -2492,46 +3696,41 @@ packages:
     libc: [glibc]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-libvips-linux-arm@1.2.4':
     resolution: {integrity: sha512-bFI7xcKFELdiNCVov8e44Ia4u2byA+l3XtsAj+Q8tfCwO6BQ8iDojYdvoPMqsKDkuoOo+X6HZA0s0q11ANMQ8A==}
     cpu: [arm]
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linux-arm@1.3.5':
     resolution: {integrity: sha512-rxz62CIW3nu8nVQtjNzLsxU3I590vF3KyD5WIlGAxkFRAF8SRgCxuwJDxMUDFoRXDohHFuBO9l3KNOBY4FfPzQ==}
     cpu: [arm]
     os: [linux]
     libc: [glibc]
 
-<<<<<<< HEAD
   '@img/sharp-libvips-linux-ppc64@1.2.4':
     resolution: {integrity: sha512-FMuvGijLDYG6lW+b/UvyilUWu5Ayu+3r2d1S8notiGCIyYU/76eig1UfMmkZ7vwgOrzKzlQbFSuQfgm7GYUPpA==}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linux-ppc64@1.3.5':
     resolution: {integrity: sha512-GGNQrxW1GlzSrAYU1s0e6Uf8w24xefGnqxdeC5nebMq/3vG5zhn1nejvUOEmCP97K2W8OnE3jkz+mJiYZonR9g==}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-<<<<<<< HEAD
   '@img/sharp-libvips-linux-riscv64@1.2.4':
     resolution: {integrity: sha512-oVDbcR4zUC0ce82teubSm+x6ETixtKZBh/qbREIOcI3cULzDyb18Sr/Wcyx7NRQeQzOiHTNbZFF1UwPS2scyGA==}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linux-riscv64@1.3.5':
     resolution: {integrity: sha512-GPkVkpYZ0SUIntq4rVW5rdw9MDYCMHnRk4rk7jUb9kyBHaK4hZIyzaco5c4scbcOrihrx00ju2moYIVwaQb76g==}
     cpu: [riscv64]
@@ -2546,16 +3745,17 @@ packages:
     libc: [glibc]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-libvips-linux-s390x@1.2.4':
     resolution: {integrity: sha512-qmp9VrzgPgMoGZyPvrQHqk02uyjA0/QrTO26Tqk6l4ZV0MPWIW6LTkqOIov+J1yEu7MbFQaDpwdwJKhbJvuRxQ==}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linux-s390x@1.3.5':
     resolution: {integrity: sha512-euEyiYAiYzQsQaMiD2ozdHIhv6z7zpQAQ/+DF4U+rK+WX5O/HOtoUG4gzE9RDG3SnH14fjmb0doIETOmSXIXnQ==}
     cpu: [s390x]
@@ -2570,16 +3770,17 @@ packages:
     libc: [glibc]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-libvips-linux-x64@1.2.4':
     resolution: {integrity: sha512-tJxiiLsmHc9Ax1bz3oaOYBURTXGIRDODBqhveVHonrHJ9/+k89qbLl0bcJns+e4t4rvaNBxaEZsFtSfAdquPrw==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linux-x64@1.3.5':
     resolution: {integrity: sha512-3VGDsRGFGVidz6AIeLWYxNlo6yZizVkEr0O3dgex6rsNHtCm6jgIj6bseSfOamn8Nq/Hcw6JZ9TxTT5ASjy+Sg==}
     cpu: [x64]
@@ -2594,16 +3795,17 @@ packages:
     libc: [musl]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-libvips-linuxmusl-arm64@1.2.4':
     resolution: {integrity: sha512-FVQHuwx1IIuNow9QAbYUzJ+En8KcVm9Lk5+uGUQJHaZmMECZmOlix9HnH7n1TRkXMS0pGxIJokIVB9SuqZGGXw==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linuxmusl-arm64@1.3.5':
     resolution: {integrity: sha512-9HL8D3phclHet2O7tYDc2iCvXWwK53K2Aq8vAhyRP0sGlaaPkNrjPSIHB0Zv70OV/k2XEOfM/R/TOQZf5YqTuA==}
     cpu: [arm64]
@@ -2618,16 +3820,17 @@ packages:
     libc: [musl]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-libvips-linuxmusl-x64@1.2.4':
     resolution: {integrity: sha512-+LpyBk7L44ZIXwz/VYfglaX/okxezESc6UxDSoyo2Ks6Jxc4Y7sGjpgU9s4PMgqgjj1gZCylTieNamqA1MF7Dg==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linuxmusl-x64@1.3.5':
     resolution: {integrity: sha512-jqKulDPZucLJvnGhItA8h48eIiV8NbN5pPhYfv2KOYAA7JhuKSLIyrkhXcSoOpeTGpp6M9ALEPWR3WSD1lWTFg==}
     cpu: [x64]
@@ -2643,8 +3846,11 @@ packages:
     libc: [glibc]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linux-arm64@0.34.5':
     resolution: {integrity: sha512-bKQzaJRY/bkPOXyKx5EVup7qkaojECG6NLYswgktOZjaXecSAeCWiZwwiFf3/Y+O1HrauiE3FVsGxFg8c24rZg==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
@@ -2652,8 +3858,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-arm64@0.35.6':
     resolution: {integrity: sha512-XcdFuf3VFqBnbe6GzK2HJVrm4qxZFjvVt7MUO3+kIY2vVVt92/6RgnFlyYPr2jIMMYh2L0u3y6Cu51W+vlDeXg==}
     engines: {node: '>=20.9.0'}
@@ -2670,8 +3874,11 @@ packages:
     libc: [glibc]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linux-arm@0.34.5':
     resolution: {integrity: sha512-9dLqsvwtg1uuXBGZKsxem9595+ujv0sJ6Vi8wcTANSFpwV/GONat5eCkzQo/1O6zRIkh0m/8+5BjrRr7jDUSZw==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
@@ -2679,8 +3886,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-arm@0.35.6':
     resolution: {integrity: sha512-Bt+upJ9wz8U77LRFAX+Js8m4YV77rSJzQaproiujWp+iuGixrb5K7fiB45r4z6Ggr2bNKtwOTAAYz/QwfLtGjw==}
     engines: {node: '>=20.9.0'}
@@ -2688,7 +3893,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-<<<<<<< HEAD
   '@img/sharp-linux-ppc64@0.34.5':
     resolution: {integrity: sha512-7zznwNaqW6YtsfrGGDA6BRkISKAAE1Jo0QdpNYXNMHu2+0dTrPflTLNkpc8l7MUP5M16ZJcUvysVWWrMefZquA==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
@@ -2696,8 +3900,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-ppc64@0.35.6':
     resolution: {integrity: sha512-kjOL3DyNNtMZp/yMMNjak5F0LrAB0tdkI23mq5vLBqKBbT/z4+Xm3BIt588j/1OIuj2/zT37B6HuuL65KLDUJQ==}
     engines: {node: '>=20.9.0'}
@@ -2705,7 +3907,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-<<<<<<< HEAD
   '@img/sharp-linux-riscv64@0.34.5':
     resolution: {integrity: sha512-51gJuLPTKa7piYPaVs8GmByo7/U7/7TZOq+cnXJIHZKavIRHAP77e3N2HEl3dgiqdD/w0yUfiJnII77PuDDFdw==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
@@ -2713,8 +3914,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-riscv64@0.35.6':
     resolution: {integrity: sha512-Py3xmzx9Kdfon125Y8mhUxty+8HT002EZvXpO/5ChlBUssL7/wTsdioqe90ssgcKUacBIY6XPWDCNy3ga3vO7g==}
     engines: {node: '>=20.9.0'}
@@ -2731,8 +3930,11 @@ packages:
     libc: [glibc]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linux-s390x@0.34.5':
     resolution: {integrity: sha512-nQtCk0PdKfho3eC5MrbQoigJ2gd1CgddUMkabUj+rBevs8tZ2cULOx46E7oyX+04WGfABgIwmMC0VqieTiR4jg==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
@@ -2740,8 +3942,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-s390x@0.35.6':
     resolution: {integrity: sha512-zaUowlVkx7BNhLh4FwTiR3rPK24BzgdS31V2FBdYZPVPqCjevlWj+UyoEvAjUEsaVAIBBWvJ3ykExLgMAIz/rQ==}
     engines: {node: '>=20.9.0'}
@@ -2758,8 +3958,11 @@ packages:
     libc: [glibc]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linux-x64@0.34.5':
     resolution: {integrity: sha512-MEzd8HPKxVxVenwAa+JRPwEC7QFjoPWuS5NZnBt6B3pu7EG2Ge0id1oLHZpPJdn3OQK+BQDiw9zStiHBTJQQQQ==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
@@ -2767,8 +3970,6 @@ packages:
     os: [linux]
     libc: [glibc]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-x64@0.35.6':
     resolution: {integrity: sha512-z3/TzV7HWy04uyYKJwZPoUIbiKeFhDZCfDbnSs8QidcXNT+EIWm5TqveYCRqcpN3prdZsG4rp58ImdPZXmeKQQ==}
     engines: {node: '>=20.9.0'}
@@ -2785,8 +3986,11 @@ packages:
     libc: [musl]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linuxmusl-arm64@0.34.5':
     resolution: {integrity: sha512-fprJR6GtRsMt6Kyfq44IsChVZeGN97gTD331weR1ex1c1rypDEABN6Tm2xa1wE6lYb5DdEnk03NZPqA7Id21yg==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
@@ -2794,8 +3998,6 @@ packages:
     os: [linux]
     libc: [musl]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linuxmusl-arm64@0.35.6':
     resolution: {integrity: sha512-1Zm1Fls7MArY5PYUDb9NXjm12oKCmhMoT0gd2u+gIzzXURtEe00Z7iBOYmgHmeSOk2vnQt1mQ73wvnRoWLT5Ag==}
     engines: {node: '>=20.9.0'}
@@ -2812,8 +4014,11 @@ packages:
     libc: [musl]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linuxmusl-x64@0.34.5':
     resolution: {integrity: sha512-Jg8wNT1MUzIvhBFxViqrEhWDGzqymo3sV7z7ZsaWbZNDLXRJZoRGrjulp60YYtV4wfY8VIKcWidjojlLcWrd8Q==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
@@ -2821,8 +4026,6 @@ packages:
     os: [linux]
     libc: [musl]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linuxmusl-x64@0.35.6':
     resolution: {integrity: sha512-PW4giS1EckJ9xRssMaqByoapbipIlHqeisneFxzyMfe6DzWm7l0n7P/6pYXisNKVG0YCLpGi2O7SHlap0qn7Fg==}
     engines: {node: '>=20.9.0'}
@@ -2837,15 +4040,16 @@ packages:
     cpu: [wasm32]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-wasm32@0.34.5':
     resolution: {integrity: sha512-OdWTEiVkY2PHwqkbBI8frFxQQFekHaSSkUIJkwzclWZe64O1X4UlUjqqqLaPbUpMOQk6FBu/HtlGXNblIs0huw==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
     cpu: [wasm32]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-wasm32@0.35.6':
     resolution: {integrity: sha512-rHnklXQRJbyqcbSXK6mKSep9M9XM70xtiYQfwmlgzlWDgXutzvDXRL8Si2lYleuypW1VENqZoupsiKJEaS0kjg==}
     engines: {node: '>=20.9.0'}
@@ -2855,15 +4059,12 @@ packages:
     engines: {node: '>=20.9.0'}
     cpu: [wasm32]
 
-<<<<<<< HEAD
   '@img/sharp-win32-arm64@0.34.5':
     resolution: {integrity: sha512-WQ3AgWCWYSb2yt+IG8mnC6Jdk9Whs7O0gxphblsLvdhSpSTtmu69ZG1Gkb6NuvxsNACwiPV6cNSZNzt0KPsw7g==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
     cpu: [arm64]
     os: [win32]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-win32-arm64@0.35.6':
     resolution: {integrity: sha512-KpzGhqW+gri4DQI2qWNSWFluXyX6Ads+9I+zAvfTzBJGPV77M8fx7pNSrt/U9LiYpgQwLFxINl0QpKckYD5h3A==}
     engines: {node: '>=20.9.0'}
@@ -2878,16 +4079,17 @@ packages:
     os: [win32]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-win32-ia32@0.34.5':
     resolution: {integrity: sha512-FV9m/7NmeCmSHDD5j4+4pNI8Cp3aW+JvLoXcTUo0IqyjSfAZJ8dIUmijx1qaJsIiU+Hosw6xM5KijAWRJCSgNg==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
     cpu: [ia32]
     os: [win32]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-win32-ia32@0.35.6':
     resolution: {integrity: sha512-c/6yly6sQDY0C4f95WJ798K6pkzVETMrxCoWeaZAS7G/GKdQAgJXZZ410KhTle0xsmVYn1APJgiuSERRIgX4FQ==}
     engines: {node: ^20.9.0}
@@ -2902,16 +4104,17 @@ packages:
     os: [win32]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-win32-x64@0.34.5':
     resolution: {integrity: sha512-+29YMsqY2/9eFEiW93eqWnuLcWcufowXewwSNIT6UwZdUUCrM3oFjMWH/Z6/TMmb4hlFenmfAVbpWeup2jryCw==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
     cpu: [x64]
     os: [win32]
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-win32-x64@0.35.6':
     resolution: {integrity: sha512-EUgDbmorr4LYwGXHxhioVad3HkCu3kFVuuDzIQqEKrk6XwOCxXEIgqQchMdZpzfb1rnWLa/jDlC2ZLU5hz6zNQ==}
     engines: {node: '>=20.9.0'}
@@ -3033,6 +4236,7 @@ packages:
     engines: {node: '>= 20.19.0'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
     engines: {node: '>= 8'}
@@ -3047,6 +4251,8 @@ packages:
 
 <<<<<<< HEAD
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@npmcli/agent@2.2.2':
     resolution: {integrity: sha512-OrcNPXdpSl9UX7qPVRWbmWMCSXrcDa2M9DvrbOTj7ao1S4PlqVFYv9/yLKMkrJKZ/V5A/kDBC690or307i26Og==}
     engines: {node: ^16.14.0 || >=18.0.0}
@@ -3055,9 +4261,12 @@ packages:
     resolution: {integrity: sha512-q9CRWjpHCMIh5sVyefoD1cA7PkvILqCZsnSOEUUivORLjxCO/Irmue2DprETiNgEqktDBZaM1Bi+jrarx1XdCg==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
+<<<<<<< HEAD
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@oslojs/asn1@1.0.0':
     resolution: {integrity: sha512-zw/wn0sj0j0QKbIXfIlnEcTviaCzYOY3V5rAyjR6YtOByFtJiT574+8p9Wlach0lZH9fddD4yb9laEAIl4vXQA==}
     deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
@@ -3390,19 +4599,21 @@ packages:
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@popperjs/core@2.11.8':
     resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
+
+  '@prettier/parse-srcset@3.1.0':
+    resolution: {integrity: sha512-FIRv2rZotO9NP/r66taYqD1zICpPiBbrECqjKV/xqNotqDxF7fLzzUeK+1RSRx9Tenk0DajR/GcRmTJ2qtHaKQ==}
 
   '@puppeteer/browsers@2.13.2':
     resolution: {integrity: sha512-5EUZSUIc37H6aIXyWO0Z4y8NlF8NnjgmqeQgOGiswAU7pY0HOo16ho4+alIWmSfdZnjqBRawMsP3I5YqLSn6kw==}
     engines: {node: '>=18'}
     hasBin: true
-=======
-  '@prettier/parse-srcset@3.1.0':
-    resolution: {integrity: sha512-FIRv2rZotO9NP/r66taYqD1zICpPiBbrECqjKV/xqNotqDxF7fLzzUeK+1RSRx9Tenk0DajR/GcRmTJ2qtHaKQ==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   '@radix-ui/number@1.1.2':
@@ -3746,8 +4957,11 @@ packages:
       react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@reduxjs/toolkit@2.16.0':
     resolution: {integrity: sha512-MZAZNNvsNJrMttw/+rfBhay3+/zxPZNmuK/lFmahE+SAJTemxW643i+USptYg69guUohrtUu/4/XXbocOxVFIA==}
     peerDependencies:
@@ -3766,7 +4980,7 @@ packages:
     resolution: {integrity: sha512-f7aCv7c+nU/3mF7NWLtVVr0Ra80RqsO89hO72r+Y/nvQr5+q0UFGkocElTH6MJApvReVh6JHUFYn2cw1WdHF3w==}
     peerDependencies:
       react: '>=16.8.0'
-=======
+
   '@rolldown/binding-android-arm-eabi@1.3.4':
     resolution: {integrity: sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -3778,7 +4992,6 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [android]
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   '@rolldown/binding-android-arm64@1.1.5':
@@ -4243,12 +5456,15 @@ packages:
     resolution: {integrity: sha512-thZ1TuJwFwBblOhgsjDKvvGirBxNp+wSvY/DR6tJBJOTDhdAAcHJ8Vbr2eFnqaxeca4+t0i9KBf+uHYGWwZORg==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   '@sindresorhus/is@0.14.0':
     resolution: {integrity: sha512-9NET910DNaIPngYnLLPeg+Ogzqsi9uM4mSboU5y6p8S5DzMTVEsJZrawi+BoDNUVBa2DhJqQYUFvMDfgU062LQ==}
     engines: {node: '>=6'}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@shikijs/core@4.6.1':
     resolution: {integrity: sha512-uYEPnOiM5pR40dS6J1GpG3iL36M3VW884FTArGwI9rDqo9rYcEVyHhNHxiXVh/z0K3kcUC/m3cBVlQtzGCO/Ig==}
     engines: {node: '>=20'}
@@ -4279,7 +5495,10 @@ packages:
 
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  '@sindresorhus/is@0.14.0':
+    resolution: {integrity: sha512-9NET910DNaIPngYnLLPeg+Ogzqsi9uM4mSboU5y6p8S5DzMTVEsJZrawi+BoDNUVBa2DhJqQYUFvMDfgU062LQ==}
+    engines: {node: '>=6'}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   '@smithy/core@3.35.1':
@@ -4645,6 +5864,7 @@ packages:
     resolution: {integrity: sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   '@types/google.maps@3.67.1':
@@ -4656,6 +5876,11 @@ packages:
 
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+  '@types/google.maps@3.67.1':
+    resolution: {integrity: sha512-QdE8NLNQqtcviVa9THwgLVMU1prlZtYWYcOFQzhsjRBTQgTbcvLT2mgPsa7SeLsQJToMb83pvAiEEH01AZlHWw==}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
 
@@ -4754,17 +5979,19 @@ packages:
     resolution: {integrity: sha512-A4STmOXPhMUtHH+S6ymgE2GiBSMqf4oTvcQZMcHzokuTLVYzXTB8ttjcgxOVaAp2lGwEdzZ0J+cRbbeevQj1UQ==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@types/responselike@1.0.3':
     resolution: {integrity: sha512-H/+L+UkTV33uf49PH5pCAUBVPNj2nDBXTN+qS1dOwyyg24l3CcicicCA7ca+HMvJBZcFgl5r8e+RR6elsb4Lyw==}
 
   '@types/sanitize-html@2.16.2':
     resolution: {integrity: sha512-kuAbgDCFv418flrp3z4o/4ufLA/5ovmXRH0L419iZCPGO7w00znjeDI5Wy/KZWNIBpDQc7hucCK+J5almB6FyA==}
-=======
+
   '@types/sax@1.2.7':
     resolution: {integrity: sha512-rO73L89PJxeYM3s3pPPjiPgVVcymqU490g0YO5n5By0k2Erzj6tay/4lr1CHAAU4JyOWd1rpQ8bCf6cZfHU96A==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   '@types/semver@7.7.1':
@@ -4801,6 +6028,7 @@ packages:
     resolution: {integrity: sha512-ThVF6DCVhA8kUGy+aazFQ4kXQ7E1Ty7A3ypFOe0IcJV8O/M511G99AW24irKrW56Wt44yG9+ij8FaqoBGkuBXg==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   '@types/yauzl@2.10.3':
@@ -4820,6 +6048,11 @@ packages:
 
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+  '@types/yauzl@2.10.3':
+    resolution: {integrity: sha512-oJoftv0LSuaDZE3Le4DbKX+KS9G36NzOeSap90UIK0yMA/NhKJhqlSGtNDORNRaIbQfzjXDrQa0ytJ6mNRGz/Q==}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   '@typescript-eslint/eslint-plugin@8.64.0':
     resolution: {integrity: sha512-CGvQPBxN3wZLu6Rz2kFUpZeoCm78xUic92ck39KPePkO1NPOwjCqdQnm5Q87tpWw9vcBvW8XLrDXjH9PWYtJ3Q==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -5217,8 +6450,11 @@ packages:
       vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@vis.gl/react-google-maps@1.10.2':
     resolution: {integrity: sha512-2cVOoaum3UDBDWhQwDGg8YxhFBIZ/B9YmRJxuHPZcCPMEf9VfqEw3ZRgD5GUXC9OA/0cbYx250obvZGPmBOIkw==}
     peerDependencies:
@@ -5245,9 +6481,12 @@ packages:
       maplibre-gl:
         optional: true
 
+<<<<<<< HEAD
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@vitejs/plugin-react@6.0.3':
     resolution: {integrity: sha512-vmFvco5/QuC2f9Oj+wTk0+9XeDFkHxSamwZKYc7MxYwKICfvUvlMhqKI0VuICPltGqh1neqBKDvO4kes1ya8vg==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -5366,17 +6605,23 @@ packages:
     hasBin: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   adm-zip@0.4.16:
     resolution: {integrity: sha512-TFi4HBKSGfIKsK5YCkKaaFG2m4PEDyViZmEwof3MTIgzimHLto6muaHVpbrljdIvIrFZzEq/p4nafOeLcYegrg==}
     engines: {node: '>=0.3.0'}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   acorn@8.19.0:
     resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
     engines: {node: '>=0.4.0'}
     hasBin: true
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  adm-zip@0.4.16:
+    resolution: {integrity: sha512-TFi4HBKSGfIKsK5YCkKaaFG2m4PEDyViZmEwof3MTIgzimHLto6muaHVpbrljdIvIrFZzEq/p4nafOeLcYegrg==}
+    engines: {node: '>=0.3.0'}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   adm-zip@0.5.10:
@@ -5395,19 +6640,21 @@ packages:
     resolution: {integrity: sha512-fgFx7Hfoq60ytK2c7DhnF8jIvzYgOMxfugjLOSMHjLIPgenqa7S7oaagATUq99mV6IYvN2tRmC0wnTYX6iPbMw==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  am-i-vibing@0.5.0:
+    resolution: {integrity: sha512-KLcsDhqf1XRrJmJr+9I/C0EX2K+sGrAGZFgkmd84c8TJO9zJBu+/kFInjazu1KfJWFhWDKdRWkpBzEs7s35DVA==}
+    hasBin: true
+
+>>>>>>> 752339f72 (chore: update lockfile)
   ansi-align@3.0.1:
     resolution: {integrity: sha512-IOfwwBF5iczOjp/WeY4YxyjqAFMQoZufdQWDd19SEExbVLNXqvpzSJ/M7Za4/sCPmQ0+GRquoA7bGcINcxew6w==}
 
   ansi-regex@2.1.1:
     resolution: {integrity: sha512-TIGnTpdo+E3+pCyAluZvtED5p5wCqLdezCyhPZzKPcxvFplEt4i+W7OONCKgeZFT3+y5NZZfOOS/Bdcanm1MYA==}
     engines: {node: '>=0.10.0'}
-=======
-  am-i-vibing@0.5.0:
-    resolution: {integrity: sha512-KLcsDhqf1XRrJmJr+9I/C0EX2K+sGrAGZFgkmd84c8TJO9zJBu+/kFInjazu1KfJWFhWDKdRWkpBzEs7s35DVA==}
-    hasBin: true
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   ansi-regex@5.0.1:
@@ -5720,11 +6967,20 @@ packages:
   character-entities-html4@2.1.0:
     resolution: {integrity: sha512-1v7fgQRj6hnSwFpq1Eu0ynr/CDEw0rXo2B61qXrLNdHZmPKgb7fqS1a2JwF0rISo9q77jDI8VMEHoApn8qDoZA==}
 
+  character-entities-legacy@1.1.4:
+    resolution: {integrity: sha512-3Xnr+7ZFS1uxeiUDvV02wQ+QDbc55o97tIV5zHScSPJpcLm/r0DFPcoY3tYRp+VZukxuMeKgXYmsXQHO05zQeA==}
+
   character-entities-legacy@3.0.0:
     resolution: {integrity: sha512-RpPp0asT/6ufRm//AJVwpViZbGM/MkjQFxJccQRHmISF/22NBtsHqAWmL+/pmkPWoIUJdWyeVleTl1wydHATVQ==}
 
+  character-entities@1.2.4:
+    resolution: {integrity: sha512-iBMyeEHxfVnIakwOuDXpVkc54HijNgCyQB2w0VfGQThle6NXn50zU6V/u+LDhxHcDUPojn6Kpga3PTAD8W1bQw==}
+
   character-entities@2.0.2:
     resolution: {integrity: sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==}
+
+  character-reference-invalid@1.1.4:
+    resolution: {integrity: sha512-mKKUkUbhPpQlCOfIuZkvSEgktjPFIsZKRRbC6KWVEMvlzblj3i3asQv5ODsrwt0N3pHAEvjP8KTQPHkp0+6jOg==}
 
   character-reference-invalid@2.0.1:
     resolution: {integrity: sha512-iBZ4F4wRbyORVsu0jPV7gXkOsGYjGHPmAyv+HiHG8gi5PtC9KI2j1+v8/tlibRvjoWX027ypmG/n0HtO5t7unw==}
@@ -5738,19 +6994,21 @@ packages:
     engines: {node: '>= 14.16.0'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  chokidar@5.0.0:
+    resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
+    engines: {node: '>= 20.19.0'}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   chownr@1.1.4:
     resolution: {integrity: sha512-jJ0bqzaylmJtVnNgzTeSOs8DPavpbYgEr/b0YL8/2GO3xJEhInFmhKMUnEJQjZumK7KXGFhUy89PrsJWlakBVg==}
 
   chownr@2.0.0:
     resolution: {integrity: sha512-bIomtDF5KGpdogkLd9VspvFzk9KfpyyGlS8YFVZl7TGPBHL5snIOnxeshwVgPteQ9b4Eydl+pVbIyE1DcvCWgQ==}
     engines: {node: '>=10'}
-=======
-  chokidar@5.0.0:
-    resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
-    engines: {node: '>= 20.19.0'}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   chownr@3.0.0:
@@ -5774,8 +7032,11 @@ packages:
         optional: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   chromium-bidi@14.0.0:
     resolution: {integrity: sha512-9gYlLtS6tStdRWzrtXaTMnqcM4dudNegMXJxkR0I/CXObHalYeYcAMPrL19eroNZHtJ8DQmu1E+ZNOYu/IXMXw==}
     peerDependencies:
@@ -5783,6 +7044,10 @@ packages:
 
   ci-info@2.0.0:
     resolution: {integrity: sha512-5tK7EtrZ0N+OLFMthtqOj4fI2Jeb88C4CAZPu25LDVUgXJ0A3Js4PMGqrn0JU1W0Mh1/Z8wZzYPxqUrXeBboCQ==}
+
+  ci-info@4.5.0:
+    resolution: {integrity: sha512-d1uM8k5UZEyPza1n/MG3ko8nKupKN0KJpFsipgPcgaCCvV+IqIfJ+NzTjetlLM+UcXZx3+cLrNr76+eAO7G1Mw==}
+    engines: {node: '>=8'}
 
   cldrjs@0.5.5:
     resolution: {integrity: sha512-KDwzwbmLIPfCgd8JERVDpQKrUUM1U4KpFJJg2IROv89rF172lLufoJnqJ/Wea6fXL5bO6WjuLMzY8V52UWPvkA==}
@@ -5794,11 +7059,6 @@ packages:
   cli-boxes@2.2.1:
     resolution: {integrity: sha512-y4coMcylgSCdVinjiDBuR8PCC2bLjyGTwEmPb9NHR/QaNU6EUOXcTY/s6VjGMD6ENSEaeQYHCY0GNGS5jfMwPw==}
     engines: {node: '>=6'}
-=======
-  ci-info@4.5.0:
-    resolution: {integrity: sha512-d1uM8k5UZEyPza1n/MG3ko8nKupKN0KJpFsipgPcgaCCvV+IqIfJ+NzTjetlLM+UcXZx3+cLrNr76+eAO7G1Mw==}
-    engines: {node: '>=8'}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   cliui@8.0.1:
@@ -5979,8 +7239,14 @@ packages:
     engines: {node: '>= 8'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  crossws@0.3.5:
+    resolution: {integrity: sha512-ojKiDvcmByhwa8YYqbQI/hg7MEU0NC03+pSdEq4ZUnZR9xXpwk7E43SMNGkn+JxJGPFtNvQ48+vV2p+P1ml5PA==}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   crypto-js@4.2.0:
     resolution: {integrity: sha512-KALDyEYgpY+Rlob/iriUtjV6d5Eq+Y191A5g4UqLAi8CyGP9N1+FdVbkc1SxKc2r4YAYqG8JzO2KGL+AizD70Q==}
     deprecated: Active development of CryptoJS has been discontinued. This library is no longer maintained.
@@ -5988,10 +7254,6 @@ packages:
   crypto-random-string@2.0.0:
     resolution: {integrity: sha512-v1plID3y9r/lPhviJ1wrXpLeyUIGAZ2SHNYTEapm7/8A9nLPoyvVp3RK/EPFqn5kEznyWgYZNsRtYYIWbuG8KA==}
     engines: {node: '>=8'}
-=======
-  crossws@0.3.5:
-    resolution: {integrity: sha512-ojKiDvcmByhwa8YYqbQI/hg7MEU0NC03+pSdEq4ZUnZR9xXpwk7E43SMNGkn+JxJGPFtNvQ48+vV2p+P1ml5PA==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
   css-line-break@2.1.0:
     resolution: {integrity: sha512-FHcKFCZcAha3LwfVBhCQbW2nCNbkZXn7KVUJcsT5/P8YmfsVja0FMPJr0B903j/E69HUphKiV9iQArX8SDYA4w==}
@@ -6284,15 +7546,17 @@ packages:
     engines: {node: '>= 0.4'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
-  degenerator@5.0.1:
-    resolution: {integrity: sha512-TllpMR/t0M5sqCXfj85i4XaAzxmS5tVA16dqvdkMwGmzI+dXLXnw3J+3Vdv7VKw+ThlTMboK6i9rnZ6Nntj5CQ==}
-    engines: {node: '>= 14'}
 =======
   defu@6.1.7:
     resolution: {integrity: sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+>>>>>>> 752339f72 (chore: update lockfile)
+  degenerator@5.0.1:
+    resolution: {integrity: sha512-TllpMR/t0M5sqCXfj85i4XaAzxmS5tVA16dqvdkMwGmzI+dXLXnw3J+3Vdv7VKw+ThlTMboK6i9rnZ6Nntj5CQ==}
+    engines: {node: '>= 14'}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   delaunator@5.1.0:
@@ -6339,19 +7603,20 @@ packages:
   dfa@1.2.0:
     resolution: {integrity: sha512-ED3jP8saaweFTjeGX8HQPjeC1YYyZs98jGNZx6IiBvxW7JG5v492kamAQB3m2wop07CvU/RQmzcKr6bgcC5D/Q==}
 
-<<<<<<< HEAD
   diacritics@1.3.0:
     resolution: {integrity: sha512-wlwEkqcsaxvPJML+rDh/2iS824jbREk6DUMUKkEaSlxdYHeS43cClJtsWglvw2RfeXGm6ohKDqsXteJ5sP5enA==}
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   dir-glob@3.0.1:
     resolution: {integrity: sha512-WkrWp9GR4KXfKGYzOLmTuGVi1UWFfws377n9cc55/tb6DuqyF6pcQ5AbiHEshaDpY9v6oaSr2XCDidGmMwdzIA==}
     engines: {node: '>=8'}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   diff@9.0.0:
     resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
     engines: {node: '>=0.3.1'}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
   dnd-core@16.0.1:
     resolution: {integrity: sha512-HK294sl7tbw6F6IeuK16YSBUoorvHpY8RHO+9yFfaJyCDVb6n7PRcezrOEOa2SBCqiYpemh5Jx20ZcjKdFAVng==}
@@ -6605,7 +7870,6 @@ packages:
     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
     engines: {node: '>=20.19.0'}
 
-<<<<<<< HEAD
   env-paths@2.2.1:
     resolution: {integrity: sha512-+h1lkLKhZMTYjog1VEpJNG7NZJWcuc2DDk/qsqSTRRCOXiLjeQ1d1/udrUGhqMxUgAlwKNZ0cf2uqan5GLuS2A==}
     engines: {node: '>=6'}
@@ -6623,9 +7887,12 @@ packages:
   err-code@2.0.3:
     resolution: {integrity: sha512-2bmlRpNKBxT/CRmPOlyISQpNj+qSeYvcym/uT0Jx2bMOlKLtSy1ZmLuVxSEKKyor/N5yhvp/ZiG1oE3DEYMSFA==}
 
+<<<<<<< HEAD
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   es-abstract-get@1.0.0:
     resolution: {integrity: sha512-6PMWXpdhshVvFp+FoWYs1EvG1Nj0tvk0dZM+XcK0xMEM1czRVcP6ohqPWHy6qPagSpC8j4+p89WXlT+xXJs/fg==}
     engines: {node: '>= 0.4'}
@@ -6930,8 +8197,11 @@ packages:
     resolution: {integrity: sha512-G3BSX9cfKttjr+2o1O22tYMLq0DPluZnYtq1rXumE1SpL/F/SLIfHx08WYQoWSIpeMYf8sRbJ8++71+v6Pnxfg==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   fast-equals@5.4.8:
     resolution: {integrity: sha512-aQ2OHUgvlAydFy2mKLcUMWZNcFo4zUTBv2s+76hzCGfcYH0s+ZKEDUWTe21eEYBLlxbJBm8QOP77LV0YqZdNsg==}
     engines: {node: '>=6.0.0'}
@@ -6943,6 +8213,7 @@ packages:
   fast-fifo@1.3.2:
     resolution: {integrity: sha512-/d9sfos4yxzpwkDkuN7k2SqFKtYNmCTzgfEpz82x34IM9/zc8KGxQoXg1liNC/izpRM/MBdt44Nmx41ZWqk+FQ==}
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   fast-glob@3.3.3:
     resolution: {integrity: sha512-7MptL8U0cqcFdzIzwOTHoilX9x5BrNqye7Z/LuC7kCMRio1EMSyqRK3BEAUD7sXRq4iT4AzTVuZdhgQ2TCvYLg==}
@@ -6950,6 +8221,8 @@ packages:
 
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   fast-json-stable-stringify@2.1.0:
     resolution: {integrity: sha512-lhd/wF+Lk98HZoTCtlVraHtfh5XYijIjalXck7saUtuanSDyLMxnHhSXEDJqHxD7msR8D0uCmqlkwjCV8xvwHw==}
 
@@ -6969,6 +8242,7 @@ packages:
     resolution: {integrity: sha512-7F2Fl+TjRSenLqlU3UjSH0iyqopqoZIu7eZVpEirP2g1GtWa2G/ecEmBdgz31+Mxr+ELclgg6sokpSFIQiZ02Q==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   fastq@1.20.1:
     resolution: {integrity: sha512-GGToxJ/w1x32s/D2EKND7kTil4n8OVk/9mycTc4VDza13lOvpUZTGX3mFSCtV9ksdGBVzvsyAVLM6mHFThxXxw==}
 
@@ -6983,6 +8257,11 @@ packages:
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+  fd-slicer@1.1.0:
+    resolution: {integrity: sha512-cE1qsB/VwyQozZ+q1dGxR8LBYNZeofhEdUNGSMbQD3Gw2lAzX9Zb3uIU6Ebc/Fmyjo9AWWfnn0AUCHqtevs/8g==}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
     engines: {node: '>=12.0.0'}
@@ -7011,6 +8290,7 @@ packages:
     engines: {node: '>=22'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   file-uri-to-path@1.0.0:
@@ -7023,6 +8303,11 @@ packages:
 
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+  file-uri-to-path@1.0.0:
+    resolution: {integrity: sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   finalhandler@1.3.2:
     resolution: {integrity: sha512-aA4RyPcd3badbdABGDuTXCMTtOneUCAYH/gxoYRTZlIJdF0YPWuGqiAsIrhNnnqdXGswYk6dGujem4w80UJFhg==}
     engines: {node: '>= 0.8'}
@@ -7042,6 +8327,7 @@ packages:
     resolution: {integrity: sha512-PjDse7RzhcPkIJwy5t7KPWQSZ9cAbzQXcafsetQoD7sOJRQlGikNbx7yZp2OotDnJyrDcbyRq3Ttb18iYOqkxA==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   fluent-ffmpeg@2.1.3:
@@ -7049,13 +8335,19 @@ packages:
     engines: {node: '>=18'}
     deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   flattie@1.1.1:
     resolution: {integrity: sha512-9UbaD6XdAL97+k/n+N7JwX46K/M6Zc6KcFYskrYL8wbBV/Uyk0CTAMY0VT+qiK5PM7AIc9aTWYtq65U7T+aCNQ==}
     engines: {node: '>=8'}
 
+  fluent-ffmpeg@2.1.3:
+    resolution: {integrity: sha512-Be3narBNt2s6bsaqP6Jzq91heDgOEaDCJAXcE3qcma/EJBSy5FB4cvO31XBInuAuKBx8Kptf8dkhjK0IOru39Q==}
+    engines: {node: '>=18'}
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+
   fnv1a-64@0.1.2:
     resolution: {integrity: sha512-mJbcILTPybAR1jdOwt/lVv8N2cffeJFFP+gVbSAwLEx1ujXH27RpPd8Rokec/KX9c76UYIB6Co+H4lQzxPnJfA==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   follow-redirects@1.16.0:
@@ -7161,8 +8453,15 @@ packages:
     resolution: {integrity: sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  get-tsconfig@5.0.0-beta.6:
+    resolution: {integrity: sha512-X6fBC0pmImC70gvX2zm56go9hx0MyoGVdG0tUCkg/D+Xnh5TJsOZ7iDbOdI3PvmtrDxnu1YdDufpK2QJX1Meqw==}
+    engines: {node: '>=20.20.0'}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   get-uri@6.0.5:
     resolution: {integrity: sha512-b1O07XYq8eRuVzBNgJLstU6FYc1tS6wnMtF1I1D9lE8LxZSOGZ7LhxN54yPP6mGw5f2CkXY2BQUL9Fx41qvcIg==}
     engines: {node: '>= 14'}
@@ -7177,6 +8476,9 @@ packages:
   github-from-package@0.0.0:
     resolution: {integrity: sha512-SyHy3T1v2NUXn29OsWdxmK6RwHD+vkj3v8en8AOBZ1wBQ/hCAQ5bAQTD02kW4W9tUp/3Qh6J8r9EvntiyCmOOw==}
 
+  github-slugger@2.0.0:
+    resolution: {integrity: sha512-IaOQ9puYtjrkq7Y0Ygl9KDZnrf/aiUJYUpVf89y8kyaxbRG7Y1SrX/jaumrv81vc61+kiMempujsM3Yw7w5qcw==}
+
   gl-matrix@3.4.4:
     resolution: {integrity: sha512-latSnyDNt/8zYUB6VIJ6PCh2jBjJX6gnDsoCZ7LyW7GkqrD51EWwa9qCoGixj8YqBtETQK/xY7OmpTF8xz1DdQ==}
 
@@ -7184,6 +8486,7 @@ packages:
     resolution: {integrity: sha512-BcvkgW+jWiX2SjTddgq4lOfkFmeiKE/n1N3zFnq/JlSwemIvQvH1rLURz5oMdfp4ZT5bzseuIOE608zQI0DRYA==}
     engines: {node: '>=18.0.0'}
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   glob-parent@5.1.2:
     resolution: {integrity: sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==}
@@ -7197,6 +8500,8 @@ packages:
     resolution: {integrity: sha512-IaOQ9puYtjrkq7Y0Ygl9KDZnrf/aiUJYUpVf89y8kyaxbRG7Y1SrX/jaumrv81vc61+kiMempujsM3Yw7w5qcw==}
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   glob-parent@6.0.2:
     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
     engines: {node: '>=10.13.0'}
@@ -7284,6 +8589,7 @@ packages:
     engines: {node: '>= 0.4'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   hast-util-from-parse5@8.0.4:
@@ -7293,6 +8599,8 @@ packages:
   hast-util-parse-selector@2.2.5:
     resolution: {integrity: sha512-7j6mrk/qqkSehsM92wQjdIgWM2/BW61u/53G6xmC8i1OmEdKLHbk419QKQUjz6LglWsfqoiHmyMRkP1BGjecNQ==}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   hast-util-from-html@2.1.0:
     resolution: {integrity: sha512-873p9AuH93gBnATbH8rU3YvjTKxyrIeWd/M9tiLMzn3G82Os0xhQurctfnbYUSrDXoyjbJGpJ2qmTpefMw7ZaQ==}
 
@@ -7304,7 +8612,10 @@ packages:
 
   hast-util-raw@9.2.2:
     resolution: {integrity: sha512-JAT3l8Hv/HxrKo/6IyR5kz/5HYgrBHgT7NNTqFEQS+zngD8qVprN746bvWw2CdfIArPQBqJzCxMuJ5W7uCNd/g==}
+<<<<<<< HEAD
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
 
   hast-util-to-estree@3.1.3:
     resolution: {integrity: sha512-48+B/rJWAp0jamNbAAf9M7Uf//UVqAoMmgXhBdxTDJLGKY+LRnZ99qcG+Qjl5HfMpYNzS5v4EAwVEF34LeAj7w==}
@@ -7320,19 +8631,26 @@ packages:
   hast-util-to-parse5@8.0.2:
     resolution: {integrity: sha512-1FLe/5E9NkT4V3e3WtdHXaW4QF2M/YlOYw+3+QczSXVfozNo61JOjKW3BcbdF8eQhg+JkolcfyZU5yZ5X1kRDQ==}
 
-<<<<<<< HEAD
-=======
   hast-util-to-text@4.0.5:
     resolution: {integrity: sha512-zQdBtSMatDIbQeO3FuKwl6O+FAol/HtTa8lT4HYd1+w+t+yYqcySxpj9k7+VBNnXBuHiD/ctVUJgyEgIZB2a9Q==}
 
+<<<<<<< HEAD
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   hast-util-whitespace@3.0.0:
     resolution: {integrity: sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw==}
 
   hastscript@9.0.3:
     resolution: {integrity: sha512-1ALZXSmCGmW3h8AMz4R4+QKSKFi7sNgXLVwmwB8FYVtl1CwQ3WDkSAEY/d5tp1g/vbQgq2s1WlHgfO3jbw1TsA==}
 
+<<<<<<< HEAD
+=======
+  headless-three@1.10.0:
+    resolution: {integrity: sha512-NzTnxMvrEt72OtIy/0w5kcAbGhq4VN/Fa7dYKBIki4oYnBEPOfcbJVpYhON7AOFS7TxRwofeBODwGjKEVY61bg==}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   helmet@8.3.0:
     resolution: {integrity: sha512-Qgpiaws3Sm30Av8Eah6sjMCZZwjlBu+E68rhpCWBshY1lb09HtLwj5GviX0OyQIn+ulUS0iX0AxN5n3tLZzz1w==}
     engines: {node: '>=18.0.0'}
@@ -7347,6 +8665,7 @@ packages:
     resolution: {integrity: sha512-6pEjquH3rqaI6cYAXYPcz9MS4rY6R4ngRgrgfDshRptUZIc3lw0MCIJIGDj9++mfySOuPTHB4nrSW99BCvOPIA==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   highlight.js@10.7.3:
     resolution: {integrity: sha512-tzcUFauisWKNHaRkN4Wjl/ZA07gENAjFl3J/c480dprkGTg5EQstgaNFqBfUqCq54kZRIEcreTsAgF/m2quD7A==}
 
@@ -7358,11 +8677,11 @@ packages:
     resolution: {integrity: sha512-KknJ50kTInJ7qIScF3jeaFRpMpE8/lfiTdzf/twXyPBLAGrLRTmkz3AdTnKeh40X8k9L2fdYwEp/42WGXIRGcg==}
 
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   hoist-non-react-statics@3.3.2:
     resolution: {integrity: sha512-/gGivxi8JPKWNm/W0jSmzcMPpfpPLc3dY/6GxhX2hQ9iGj3aDfklV4ET7NjKpSinLpJ5vafa9iiGIEZg10SfBw==}
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   hsl-to-hex@1.0.0:
     resolution: {integrity: sha512-K6GVpucS5wFf44X0h2bLVRDsycgJmf9FF2elg+CrqD8GcFU8c6vYhgXn8NjUkFCwj+xDFb70qgLbTUm6sxwPmA==}
 
@@ -7379,13 +8698,11 @@ packages:
   html-parse-stringify@3.0.1:
     resolution: {integrity: sha512-KknJ50kTInJ7qIScF3jeaFRpMpE8/lfiTdzf/twXyPBLAGrLRTmkz3AdTnKeh40X8k9L2fdYwEp/42WGXIRGcg==}
 
-<<<<<<< HEAD
-  html-url-attributes@3.0.1:
-    resolution: {integrity: sha512-ol6UPyBWqsrO6EJySPz2O7ZSr856WDrEzM5zMqp+FJJLGMW35cLYmmZnl0vztAZxRUoNZJFTCohfjuIJ8I4QBQ==}
-=======
   html-parse-stringify@4.0.1:
     resolution: {integrity: sha512-0zHsZJrK7S3K2aucXWL6ycoYJ/iNtIcFHC/nYQgFklPtrv5LpJctIiSCroWZWeuoXvuyFdzp6KzjJQ+OT5MfFw==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  html-url-attributes@3.0.1:
+    resolution: {integrity: sha512-ol6UPyBWqsrO6EJySPz2O7ZSr856WDrEzM5zMqp+FJJLGMW35cLYmmZnl0vztAZxRUoNZJFTCohfjuIJ8I4QBQ==}
 
   html-void-elements@3.0.0:
     resolution: {integrity: sha512-bEqo66MRXsUGxWHV5IP0PUiAWwoEjba4VCzg0LjFJBpchPaTfyfCKTG6bc5F8ucKec3q5y6qOdGyYTSBEvhCrg==}
@@ -7397,7 +8714,6 @@ packages:
   html2pdf.js@0.12.1:
     resolution: {integrity: sha512-3rBWQ96H5oOU9jtoz3MnE/epGi27ig9h8aonBk4JTpvUERM3lMRxhIRckhJZEi4wE0YfRINoYOIDY0hLY0CHgQ==}
 
-<<<<<<< HEAD
   htmlparser2@10.1.0:
     resolution: {integrity: sha512-VTZkM9GWRAtEpveh7MSF6SjjrpNVNNVJfFup7xTY3UpFtm67foy9HDVXneLtFVt4pMz5kZtgNcvCniNFb1hlEQ==}
 
@@ -7405,8 +8721,6 @@ packages:
     resolution: {integrity: sha512-Tz7u1i95/g2x2jz81+x0FBVhBhY5aRTvD3tXXdFaljuNdzDLJ8UGNRrTcj2cgQvAg3iW/h77Fz15nLW0L0CrZw==}
     engines: {node: '>=20.19.0'}
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   http-cache-semantics@4.3.0:
     resolution: {integrity: sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA==}
 
@@ -7506,8 +8820,14 @@ packages:
   iron-webcrypto@1.2.1:
     resolution: {integrity: sha512-feOM6FaSr6rEABp/eDfVseKyTMDt+KGpeB35SkVn9Tyn0CqvVsY3EwI0v5i8nMHyJnzCIQf7nsy3p41TPkJZhg==}
 
+  is-alphabetical@1.0.4:
+    resolution: {integrity: sha512-DwzsA04LQ10FHTZuL0/grVDk4rFoVH1pjAToYwBrHSxcrBIGQuXrQMtD5U1b0U2XVgKZCTLLP8u2Qxqhy3l2Vg==}
+
   is-alphabetical@2.0.1:
     resolution: {integrity: sha512-FWyyY60MeTNyeSRpkM2Iry0G9hpr7/9kD40mD/cGQEuilcZYS4okz8SN2Q6rLCJ8gbCt6fN+rC+6tMGS99LaxQ==}
+
+  is-alphanumerical@1.0.4:
+    resolution: {integrity: sha512-UzoZUr+XfVz3t3v4KyGEniVL9BDRoQtY7tOyrRybkVNjDFWyo1yhXNGrrBTQxp3ib9BLAWs7k2YKBQsFRkZG9A==}
 
   is-alphanumerical@2.0.1:
     resolution: {integrity: sha512-hmbYhX/9MUMF5uh7tOXyK/n0ZvWpad5caBA17GsC6vyuCqaWliRG5K1qS9inmUhEMaOBIW7/whAnSwveW/LtZw==}
@@ -7546,6 +8866,9 @@ packages:
   is-date-object@1.1.0:
     resolution: {integrity: sha512-PwwhEakHVKTdRNVOw+/Gyh0+MzlCl4R6qKvkhuvLtPMggI1WAHt9sOwZxQLSGpUaDnrdyDsomoRgNnCfKNSXXg==}
     engines: {node: '>= 0.4'}
+
+  is-decimal@1.0.4:
+    resolution: {integrity: sha512-RGdriMmQQvZ2aqaQq3awNA6dCGtKpiDFcOzrTWrDAT2MiWrKQVPmxLGHl7Y2nNu6led0kEyoX0enY0qXYsv9zw==}
 
   is-decimal@2.0.1:
     resolution: {integrity: sha512-AAB9hiomQs5DXWcRB1rqsxGUstbRroFOPPVAomNk/3XHR5JyEZChOyTWe2oayKnsSsr/kcGqF+z6yuH6HHpN0A==}
@@ -7587,6 +8910,9 @@ packages:
     resolution: {integrity: sha512-xelSayHH36ZgE7ZWhli7pW34hNbNl8Ojv5KVmkJD4hBdD3th8Tfk9vYasLM+mXWOZhFkgZfxhLSnrwRr4elSSg==}
     engines: {node: '>=0.10.0'}
 
+  is-hexadecimal@1.0.4:
+    resolution: {integrity: sha512-gyPJuv83bHMpocVYoqof5VDiZveEoGoFL8m3BXNb2VW8Xs+rz9kqO8LOQ5DH6EsuvilT1ApazU0pyl+ytbPtlw==}
+
   is-hexadecimal@2.0.1:
     resolution: {integrity: sha512-DgZQp241c8oO6cA1SbTEWiXeoxV42vlcJxgH+B3hi1AiqqKruZR3ZGF8In3fj4+/y/7rHvlOZLZtgJ/4ttYGZg==}
 
@@ -7608,12 +8934,15 @@ packages:
     engines: {node: '>= 0.4'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   is-number@7.0.0:
     resolution: {integrity: sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==}
     engines: {node: '>=0.12.0'}
 
 <<<<<<< HEAD
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   is-obj@2.0.0:
     resolution: {integrity: sha512-drqDG3cbczxxEJRoOXcOjtdp1J/lyp1mNn0xaznRs8+muBhgQcrnbspox5X5fOw0HnMnbfDzvnEMEtqDEJEo8w==}
     engines: {node: '>=8'}
@@ -7622,9 +8951,12 @@ packages:
     resolution: {integrity: sha512-Fd4gABb+ycGAmKou8eMftCupSir5lRxqf4aD/vd0cD2qc4HL07OjCeuHMr8Ro4CoMaeCKDB0/ECBOVWjTwUvPQ==}
     engines: {node: '>=8'}
 
+<<<<<<< HEAD
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   is-plain-obj@4.1.0:
     resolution: {integrity: sha512-+Pgi+vMuUNkJyExiMBt5IlFoMyKnr5zhJ4Uspz58WOhBF5QoIZkFyNHIbBAtHwzVAgk5RtndVNsDRN61/mmDqg==}
     engines: {node: '>=12'}
@@ -8011,8 +9343,11 @@ packages:
     resolution: {integrity: sha512-CdzqowRJCeLU72bHvWqwRBBlLcMEtIvGrlvef74kMnV2AolS9Y8xUv1I0U/MNAWMhBlKIoyuEgoJ0t/bbwHbLQ==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   lowercase-keys@1.0.1:
     resolution: {integrity: sha512-G2Lj61tXDnVFFOi8VZds+SoQjtQC3dgokKdDG2mTm1tx4m50NUHBOZSBwQQHyy0V12A0JTG4icfZQH+xPyh8VA==}
     engines: {node: '>=0.10.0'}
@@ -8021,12 +9356,15 @@ packages:
     resolution: {integrity: sha512-tqNXrS78oMOE73NMxK4EMLQsQowWf8jKooH9g7xPavRT706R6bkQJ6DY2Te7QukaZsulxa30wQ7bk0pm4XiHmA==}
     engines: {node: '>=8'}
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   lowlight@1.20.0:
     resolution: {integrity: sha512-8Ktj+prEb1RoCPkEOrPMYUN/nCggB7qAWe3a7OpMjWQkh3l2RD5wKRQ+o8Q8YuI9RG/xs95waaI/E6ym/7NsTw==}
 
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
@@ -8052,8 +9390,17 @@ packages:
     resolution: {integrity: sha512-z12OxmaPGE0F4xlpGdjuAUckipLpQlTAuAmyGhNoD7ODpYUzvDfvtxUbjM/jwznyP178oju/KDdyi220wNJ0RQ==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  magic-string@1.4.5:
+    resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
+
+  magicast@0.5.5:
+    resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   make-dir@3.1.0:
     resolution: {integrity: sha512-g3FeP20LNwhALb/6Cz6Dd4F2ngze0jz7tbzrD2wAV+o9FeNHe4rL+yK2md0J/fiSf1sa1ADhXqi5+oVwOM/eGw==}
     engines: {node: '>=8'}
@@ -8065,13 +9412,6 @@ packages:
   maplibre-gl@5.24.1:
     resolution: {integrity: sha512-HyiYBwtsbk3L1n1EPLJHWqdoyMiF80n7tEYXFZyu2m1TjvaNx6KMLiFeDdmszt1/mq2zvsR1TJuX/NMu5BonXQ==}
     engines: {node: '>=16.14.0', npm: '>=8.1.0'}
-=======
-  magic-string@1.4.5:
-    resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
-
-  magicast@0.5.5:
-    resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   markdown-extensions@2.0.0:
@@ -8358,17 +9698,19 @@ packages:
     hasBin: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   napi-build-utils@2.0.0:
     resolution: {integrity: sha512-GEbrYkbfF7MoNaoh2iGG84Mnf/WZfB0GdGEsM8wz7Expx/LlWf5U8t9nvJKXSp3qr5IsEbK04cBGhol/KwOsWA==}
-=======
+
   napi-windows-process-start-time@0.1.0:
     resolution: {integrity: sha512-zHxhzKsIFu3elch3eFw69WEUGc79DFhbc3nD/WEOzWL/pFFLZRW13EHnuO0c+0YjncE5uCaS9ICHxOBXkb6vPw==}
     engines: {node: '>=20'}
     cpu: [x64, arm64]
     os: [win32]
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   natural-compare@1.4.0:
@@ -8386,8 +9728,15 @@ packages:
     resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  neotraverse@1.0.2:
+    resolution: {integrity: sha512-DLMUFnyCrRAncRJhDC2yNbSTcpEukp+nczID/na3XdIHQFokPveK69xel642cQHgUGszctsOSeCePqPpY25W6Q==}
+    engines: {node: '>= 10'}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   netmask@2.1.2:
     resolution: {integrity: sha512-In/qjEgPWP3EEKRBrATKSHRCcempKN/gUl97rrB1mTreVQfvPGthTJVwNXwbQHtIzzLf1bYyh8M50xpeYk0r6Q==}
     engines: {node: '>= 0.4.0'}
@@ -8395,17 +9744,12 @@ packages:
   next-tick@1.1.0:
     resolution: {integrity: sha512-CXdUiJembsNjuToQvxayPZF9Vqht7hewsvy2sOWafLvi2awflj9mOC6bHIg50orX8IJvWKY9wYQ/zB2kogPslQ==}
 
+  nlcst-to-string@4.0.0:
+    resolution: {integrity: sha512-YKLBCcUYKAg0FNlOBT6aI91qFmSiFKiluk655WzPF+DDMA02qIyy8uiRqI8QXtcFpEvll12LpL5MXqEmAZ+dcA==}
+
   node-abi@3.104.0:
     resolution: {integrity: sha512-J2lVAHTQ8v1J7hl2k1eX70d/Fm+HE1EyUes2dOew59JgBlAW6NB7DABI8kdrgRPehhepJd18p1ivekA8BF7AOg==}
     engines: {node: '>=10'}
-=======
-  neotraverse@1.0.2:
-    resolution: {integrity: sha512-DLMUFnyCrRAncRJhDC2yNbSTcpEukp+nczID/na3XdIHQFokPveK69xel642cQHgUGszctsOSeCePqPpY25W6Q==}
-    engines: {node: '>= 10'}
-
-  nlcst-to-string@4.0.0:
-    resolution: {integrity: sha512-YKLBCcUYKAg0FNlOBT6aI91qFmSiFKiluk655WzPF+DDMA02qIyy8uiRqI8QXtcFpEvll12LpL5MXqEmAZ+dcA==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   node-addon-api@8.9.0:
@@ -8442,8 +9786,11 @@ packages:
     hasBin: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   node-gyp@10.3.1:
     resolution: {integrity: sha512-Pp3nFHBThHzVtNY7U6JfPjvT/DTE8+o/4xKsLQtBoU+j2HLsGlhcfzflAoUreaJbNmYnX+LlLi0qjV8kpyO6xQ==}
     engines: {node: ^16.14.0 || >=18.0.0}
@@ -8453,14 +9800,13 @@ packages:
     resolution: {integrity: sha512-69YB4OnngmGJjGKR5PudfiWEDsjFWi6w2dgHsiyDUaFRiR/3uX4VZG0SjkkiaKrvMFcuqwsoUImfRcoLTVr6uQ==}
     engines: {node: '>=18'}
 
+  node-mock-http@1.0.5:
+    resolution: {integrity: sha512-KQyt/wLjG3TAc7DOUhpqWzgd4ERxR80JOlTK5VE5R1S12IaPVN5qkj4klBce9HPG1Njuup4Sb5bljaT34lIyjw==}
+
   node-pre-gyp@0.10.3:
     resolution: {integrity: sha512-d1xFs+C/IPS8Id0qPTZ4bUT8wWryfR/OzzAFxweG+uLN85oPzyo2Iw6bVlLQ/JOdgNonXLCoRyqDzDWq4iw72A==}
     deprecated: 'Please upgrade to @mapbox/node-pre-gyp: the non-scoped node-pre-gyp package is deprecated and only the @mapbox scoped package will recieve updates in the future'
     hasBin: true
-=======
-  node-mock-http@1.0.5:
-    resolution: {integrity: sha512-KQyt/wLjG3TAc7DOUhpqWzgd4ERxR80JOlTK5VE5R1S12IaPVN5qkj4klBce9HPG1Njuup4Sb5bljaT34lIyjw==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   node-releases@2.0.51:
@@ -8468,8 +9814,11 @@ packages:
     engines: {node: '>=18'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   nopt@4.0.3:
     resolution: {integrity: sha512-CvaGwVMztSMJLOeXPrez7fyfObdZqNUK1cPAEzLHrTybIua9pMdmmPR5YwtfNftIOMv3DPUhFaxsZMNTQO20Kg==}
     hasBin: true
@@ -8478,11 +9827,10 @@ packages:
     resolution: {integrity: sha512-taM24ViiimT/XntxbPyJQzCG+p4EKOpgD3mxFwW38mGjVUrfERQOeY4EDHjdnptttfHuHQXFx+lTP08Q+mLa/w==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
     hasBin: true
-=======
+
   normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
     engines: {node: '>=0.10.0'}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
   normalize-svg-path@1.1.0:
     resolution: {integrity: sha512-r9KHKG2UUeB5LoTouwDzBy2VxXlHsiM6fyLQvnJa0S5hrhzqElH/CH7TUGhT1fVvIYBIKf3OpY4YJ4CK+iaqHg==}
@@ -8588,18 +9936,24 @@ packages:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   open-graph-scraper@6.14.0:
     resolution: {integrity: sha512-T9IIzx9zDAxEiRNh74Bu5+4WUYhDUs0jj438TkBYonMIRIABPf8ukoHsRlWdScdt73srGXHeeB3Alzk11AqELA==}
     engines: {node: '>=22.19.0'}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   oniguruma-parser@0.12.2:
     resolution: {integrity: sha512-6HVa5oIrgMC6aA6WF6XyyqbhRPJrKR02L20+2+zpDtO5QAzGHAUGw5TKQvwi5vctNnRHkJYmjAhRVQF2EKdTQw==}
 
   oniguruma-to-es@4.3.6:
     resolution: {integrity: sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  open-graph-scraper@6.14.0:
+    resolution: {integrity: sha512-T9IIzx9zDAxEiRNh74Bu5+4WUYhDUs0jj438TkBYonMIRIABPf8ukoHsRlWdScdt73srGXHeeB3Alzk11AqELA==}
+    engines: {node: '>=22.19.0'}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   open@10.2.0:
@@ -8686,14 +10040,21 @@ packages:
     engines: {node: '>=10'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   package-json-from-dist@1.0.1:
     resolution: {integrity: sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw==}
 
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   p-map@4.0.0:
     resolution: {integrity: sha512-/bjOqmgETBYB5BoEeGVea8dmvHb2m9GLy1E9W43yeyfP6QQCZGFNa+XRceJEuDB6zqr+gKpIAmlLebMpykw/MQ==}
     engines: {node: '>=10'}
+
+  p-queue@10.0.0:
+    resolution: {integrity: sha512-P2wrCri3bhGLPo3kX7qYVXbo/5GvaVATU0DpO24CbeT53Y4z35t8JUWku04ERpXHUYB5rPMi3TkWE3fmJgx5rA==}
+    engines: {node: '>=22'}
 
   p-timeout@2.0.1:
     resolution: {integrity: sha512-88em58dDVB/KzPEx1X0N3LwFfYZPyDc4B6eF38M1rk9VTZMbxXXgjugz8mmwpS9Ox4BDZ+t6t3QP5+/gazweIA==}
@@ -8706,23 +10067,16 @@ packages:
   pac-resolver@7.0.1:
     resolution: {integrity: sha512-5NPgf87AT2STgwa2ntRMr45jTKrYBGkVU36yT0ig/n/GMAa3oPqhZfIQ2kMEimReg0+t9kZViDVZ83qfVUlckg==}
     engines: {node: '>= 14'}
-=======
-  p-queue@10.0.0:
-    resolution: {integrity: sha512-P2wrCri3bhGLPo3kX7qYVXbo/5GvaVATU0DpO24CbeT53Y4z35t8JUWku04ERpXHUYB5rPMi3TkWE3fmJgx5rA==}
-    engines: {node: '>=22'}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
   package-json-from-dist@1.0.1:
     resolution: {integrity: sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw==}
 
-<<<<<<< HEAD
   package-json@6.5.0:
     resolution: {integrity: sha512-k3bdm2n25tkyxcjSKzB5x8kfVxlMdgsbPr0GkZcwHsLpba6cBjqCt1KlcChKEvxHIcTB1FVMuwoijZ26xex5MQ==}
     engines: {node: '>=8'}
-=======
+
   package-manager-detector@1.10.0:
     resolution: {integrity: sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   package-manager-detector@1.7.0:
@@ -8749,8 +10103,11 @@ packages:
     engines: {node: '>=6'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   parenthesis@3.1.8:
     resolution: {integrity: sha512-KF/U8tk54BgQewkJPvB4s/US3VQY68BRDpH638+7O/n58TpnwiwnOtGIOsT2/i+M78s61BBpeC83STB88d8sqw==}
 
@@ -8758,8 +10115,6 @@ packages:
   parse-entities@2.0.0:
     resolution: {integrity: sha512-kkywGpCcRYhqQIchaWqZ875wzpS/bMKhz5HnN3p7wveJTkTtyAB/AlnS0f8DFSqYW1T82t6yEAkEcB+A1I3MbQ==}
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   parse-entities@4.0.2:
     resolution: {integrity: sha512-GG2AQYWoLgL877gQIKeRPGO1xF9+eG1ujIb5soS5gPvLQ1y2o8FL90w2QWNdf9I361Mpp7726c+lj3U0qK1uGw==}
 
@@ -8767,14 +10122,19 @@ packages:
     resolution: {integrity: sha512-4s6vd6dx1AotCx/RCI2m7t7GCh5bDRUtGNvRfHSP2wbBQdMi67pPe7mtzmgwcaQ8VKK/6IB7Glfyu3qdZJPybQ==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   parse-srcset@1.0.2:
     resolution: {integrity: sha512-/2qh0lav6CmI15FzA3i/2Bzk2zCgQhGMkvhOhKNcBVQ1ldgpbfiNTVslmooUmWJcADi1f1kIeynbDRVzNlfR6Q==}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   parse-latin@7.0.0:
     resolution: {integrity: sha512-mhHgobPPua5kZ98EF4HWiH167JWBfl4pvAIXXdbaVohtK7a6YBOy56kvhCqduqyo/f3yrHFWmqmiMg/BkBkYYQ==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  parse-srcset@1.0.2:
+    resolution: {integrity: sha512-/2qh0lav6CmI15FzA3i/2Bzk2zCgQhGMkvhOhKNcBVQ1ldgpbfiNTVslmooUmWJcADi1f1kIeynbDRVzNlfR6Q==}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   parse-statements@1.0.11:
@@ -8940,18 +10300,20 @@ packages:
     engines: {node: '>= 0.8.0'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   prepend-http@2.0.0:
     resolution: {integrity: sha512-ravE6m9Atw9Z/jjttRUZ+clIXogdghyZAuWJ3qEzjT+jI/dL1ifAqhZeC5VHzQp1MSt1+jxKkFNemj/iO7tVUA==}
     engines: {node: '>=4'}
-=======
+
   prettier-plugin-astro@1.1.2:
     resolution: {integrity: sha512-vKyJW7Bb/QcIPUebEehbG+Tn+3yTIhoJ8ecm6NyJgcOj5T2xP+eF1IxY4zv809YyA69nV4ZFj+H9mdpC5cTaQA==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       prettier: ^3.5.3
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   prettier@3.9.10:
@@ -8972,19 +10334,21 @@ packages:
     engines: {node: '>=6'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   proc-log@4.2.0:
     resolution: {integrity: sha512-g8+OnU/L2v+wyiVK+D5fA34J7EH8jZ8DDlvwhRCMxmMj7UCBvxiO1mGeN+36JXIKF4zevU4kRBd8lVgG9vLelA==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
-  process-nextick-args@2.0.1:
-    resolution: {integrity: sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==}
-=======
   process-ancestry@0.1.0:
     resolution: {integrity: sha512-tGqJW/UnclpYASFcM6Xh8D8l/BMtaQ9+CSG0vlJSJTcdMM4lDRv4c6H0Pdcsfted+bVczdYSfk2fdukg2gQkZg==}
     engines: {node: '>=18.0.0'}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  process-nextick-args@2.0.1:
+    resolution: {integrity: sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   process-warning@5.0.0:
@@ -9035,14 +10399,16 @@ packages:
     resolution: {integrity: sha512-tYC1Q1hgyRuHgloV/YXs2w15unPVh8qfu/qCTfhTYamaw7fyhumKa2yGpdSo87vY32rIclj+4fWYQXUMs9EHvg==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   quickselect@3.0.0:
     resolution: {integrity: sha512-XdjUArbK4Bm5fLLvlm5KpTFOiOThgfWWI4axAZDWg4E/0mKdZyI9tNEfds27qCi1ze/vwTR16kvmmGhRra3c2g==}
-=======
+
   radix3@1.1.2:
     resolution: {integrity: sha512-b484I/7b8rDEdSDKckSSBA8knMpcdsXudlE/LNL639wFoHKwLbEkQFZHWEYwDC0wa0FKUcCY+GAF73Z7wxNVFA==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
   raf@3.4.1:
     resolution: {integrity: sha512-Sq4CW4QhwOHE8ucn6J34MqtZCeWFP2aQSmrlroYgqAV1PjStIhJXxYuTgUIfkEk7zTLjmIjLmU5q+fbD1NnOJA==}
@@ -9185,8 +10551,11 @@ packages:
         optional: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   react-redux@9.3.1:
     resolution: {integrity: sha512-vxMLT0lalUjbZPkoTepWyKAZbjIIFssNx/CEL9lTfwQBU6XpkGSmCNdcCIrkOBUgB68uftZMnbXVb6DwGnhRKQ==}
     peerDependencies:
@@ -9199,9 +10568,12 @@ packages:
       redux:
         optional: true
 
+<<<<<<< HEAD
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   react-remove-scroll-bar@2.3.8:
     resolution: {integrity: sha512-9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q==}
     engines: {node: '>=10'}
@@ -9351,8 +10723,11 @@ packages:
     engines: {node: '>= 0.4'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   registry-auth-token@4.2.2:
     resolution: {integrity: sha512-PC5ZysNb42zpFME6D/XlIgtNGdTl8bBOCw90xQLVMpzuuubJKYDWFAEuUNc+Cn8Z8724tg2SDhDRrkVEsqfDMg==}
     engines: {node: '>=6.0.0'}
@@ -9361,8 +10736,6 @@ packages:
     resolution: {integrity: sha512-8acYXXTI0AkQv6RAOjE3vOaIXZkT9wo4LOFbBKYQEEnnMNBpKqdUrI6S4NT0KPIo/WVvJ5tE/X5LF/TQUf0ekw==}
     engines: {node: '>=8'}
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   rehype-raw@7.0.0:
     resolution: {integrity: sha512-/aE8hCfKlQeA8LmyeyQvQF3eBiLRGNlfBJEvWH7ivp9sBqs7TNqBL5X3v157rM4IFETqDnIOO+z5M/biZbo9Ww==}
 
@@ -9432,6 +10805,7 @@ packages:
     resolution: {integrity: sha512-gSfoiOEA0VPE6Tukkrr7I0RBdE0s7H1eFCDBk05l1KIQT1UIKNc5JZy6jdyW6eYH3aR3g5b3PuL77rq0hvwtAw==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   retry@0.12.0:
     resolution: {integrity: sha512-9LkiTwjUh6rT555DtE9rTX+BKByPfrMzEAtnlEtdEwr3Nkffwiihqe2bWADg+OQRjt9gl6ICdmB/ZFDCGAtSow==}
     engines: {node: '>= 4'}
@@ -9441,6 +10815,8 @@ packages:
     resolution: {integrity: sha512-g6QUff04oZpHs0eG5p83rFLhHeV00ug/Yf9nZM6fLeUrPguBTkTQOdpAWWspMh55TZfVQDPaN3NQJfbVRAxdIw==}
     engines: {iojs: '>=1.0.0', node: '>=0.10.0'}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   retext-latin@4.0.0:
     resolution: {integrity: sha512-hv9woG7Fy0M9IlRQloq/N6atV82NxLGveq+3H2WOi79dtIYWN8OaxogDm77f8YnVXJL2VD3bbqowu5E3EMhBYA==}
 
@@ -9452,7 +10828,10 @@ packages:
 
   retext@9.0.0:
     resolution: {integrity: sha512-sbMDcpHCNjvlheSgMfEcVrZko3cDzdbe1x/e7G66dFp0Ff7Mldvi2uv6JkJQzdRcvLYE8CA8Oe8siQx8ZOgTcA==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  retry@0.12.0:
+    resolution: {integrity: sha512-9LkiTwjUh6rT555DtE9rTX+BKByPfrMzEAtnlEtdEwr3Nkffwiihqe2bWADg+OQRjt9gl6ICdmB/ZFDCGAtSow==}
+    engines: {node: '>= 4'}
 
   rimraf@5.0.10:
     resolution: {integrity: sha512-l0OE8wL34P4nJH/H2ffoaniAokM2qSmrtXHmlpvYr5AVVX8msAyW0l8NVJFDxlSK4u3Uh/f41cQheDVdnYijwQ==}
@@ -9530,22 +10909,24 @@ packages:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   sanitize-html@2.18.2:
     resolution: {integrity: sha512-LTQVNHBeKB5qIae9x2J2Fw68ORnES++8vzYaG7DFT8P4GVCJFeHffHnRUzf5Mrxfx+4GweIvMRqkBPHHodaVNg==}
     engines: {node: '>=22.12.0'}
 
-  satellite.js@7.2.0:
-    resolution: {integrity: sha512-O0GqxEU3SZ6ez1JPYyptPboZMZ6xK1xGEOm+OjUHgi1CuqDEVr+SRQXlbT2eApeoQ7HLh7yFiXR4S8M/+tpVaQ==}
-=======
   sass-formatter@0.8.0:
     resolution: {integrity: sha512-Nf4eMGE2O5vnJG7KPCRyksWS9gVKSYoUWtPeMXRRxwZSPVQhSGtL602xVYS65LvMkHmkvKa7xpauF0+/5pPwrg==}
     hasBin: true
 
+  satellite.js@7.2.0:
+    resolution: {integrity: sha512-O0GqxEU3SZ6ez1JPYyptPboZMZ6xK1xGEOm+OjUHgi1CuqDEVr+SRQXlbT2eApeoQ7HLh7yFiXR4S8M/+tpVaQ==}
+
   satteri@0.11.7:
     resolution: {integrity: sha512-xDOSxkc1ew3z3IovIjmsqJaVHRXTGYJkPvx0LL/U6o90km8kSU+pmrZVvnWd5creJeE0UnvMEienlkPuYQdJaA==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   sax@1.6.0:
@@ -9616,14 +10997,15 @@ packages:
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   sharp@0.34.5:
     resolution: {integrity: sha512-Ou9I5Ft9WNcCbXrU9cMgPBcCK8LiwLqcbywW3t4oDV37n1pzpuNLsYiAV8eODnjbtQlSDwZ2cUEeQz4E54Hltg==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   sharp@0.35.6:
     resolution: {integrity: sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA==}
     engines: {node: '>=20.9.0'}
@@ -9688,6 +11070,7 @@ packages:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   skia-canvas@3.0.8:
@@ -9698,6 +11081,8 @@ packages:
     resolution: {integrity: sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==}
     engines: {node: '>=8'}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   sisteransi@2.0.1:
     resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
     engines: {node: '>=20'}
@@ -9707,11 +11092,20 @@ packages:
     engines: {node: '>=22.22.1', npm: '>=10.8.2'}
     hasBin: true
 
+  skia-canvas@3.0.8:
+    resolution: {integrity: sha512-FSYKxp8Ng2vOeeOBiyPhnn6ui6FirPJXMyjk4PKl8N/OWzVrkMawUgY9zubIWHMdYtyWFn0gfX3QlRwg6HBmdg==}
+
+<<<<<<< HEAD
+=======
+  smart-buffer@4.2.0:
+    resolution: {integrity: sha512-94hK0Hh8rPqQl2xXc3HsaBoOXKV20MToPkcXvwbISWLEs+64sBq5kFgn2kJDHb1Pry9yrP0dxrCI9RRci7RXKg==}
+    engines: {node: '>= 6.0.0', npm: '>= 3.0.0'}
+
   smol-toml@1.9.1:
     resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
     engines: {node: '>= 18'}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
+>>>>>>> 752339f72 (chore: update lockfile)
   socket.io-adapter@2.5.8:
     resolution: {integrity: sha512-6Oy52pbg+kvdCVvjcN+FnY7BvxZ7cIHNScbvztT/It5d0vbwoJoVZmF2gjJmnV0/4WlXRfG15zc45ySk9Ah8bw==}
 
@@ -9982,14 +11376,19 @@ packages:
     engines: {node: '>=12.0.0'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   tinyqueue@3.0.0:
     resolution: {integrity: sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   tinyps@0.5.2:
     resolution: {integrity: sha512-sYhvdbpuo2rGE7u/jPUMiZz4H2LCaOodUtRD9ot4DLNFQbr884g9zozoJnxLI+1r4hXqWkmdHUl8Yig2Rllxxw==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  tinyqueue@3.0.0:
+    resolution: {integrity: sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   tinyrainbow@2.0.0:
@@ -10013,11 +11412,11 @@ packages:
     resolution: {integrity: sha512-3kZ8wQQ/k5DrChD4X4FVvr2D7E5uoRgAqkPyLpSCGUvqOvqu+JEdr3mwMUaVWb+vMHZaKhF5fp2PBigKsui7hA==}
     hasBin: true
 
-<<<<<<< HEAD
   to-readable-stream@1.0.0:
     resolution: {integrity: sha512-Iq25XBt6zD5npPhlLVXGFN3/gyR2/qODcKNNyTMd4vbm39HUaOiAM4PMq0eMVC/Tkxz+Zjdsc55g9yyz+Yq00Q==}
     engines: {node: '>=6'}
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   to-regex-range@5.0.1:
     resolution: {integrity: sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==}
@@ -10025,6 +11424,8 @@ packages:
 
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   toggle-selection@1.0.6:
     resolution: {integrity: sha512-BiZS+C1OS8g/q2RRbJmy59xpyghNBqrr6k5L/uKBGRsTfxmu3ffiRnd8mlGPUVayg8pvfi5urfnu8TU7DVOkLQ==}
 
@@ -10180,16 +11581,18 @@ packages:
     engines: {node: '>= 0.4'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   uncontrollable@7.2.1:
     resolution: {integrity: sha512-svtcfoTADIB0nT9nltgjujTi7BzVmwjZClOmskKu/E8FW9BXzg9os8OLr4f8Dlnk0rYWJIWr4wv9eKUXiQvQwQ==}
     peerDependencies:
       react: '>=15.0.0'
-=======
+
   uncrypto@0.1.3:
     resolution: {integrity: sha512-Ql87qFHB3s/De2ClA9e0gsnS6zXG27SkTiSJwjCc9MebbfapQfuPzumMIUMi38ezPZVNFcHI9sUIepeQfw8J8Q==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   undici-types@5.26.5:
@@ -10213,8 +11616,14 @@ packages:
     resolution: {integrity: sha512-xKvGhPWw3k84Qjh8bI3ZeJjqnyadK+GEFtazSfZv/rKeTkTjOJho6mFqh2SM96iIcZokxiOpg78GazTSg8+KHA==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  unifont@1.0.3:
+    resolution: {integrity: sha512-XGnEwj5sWdCbiBX01mWLSBncS0yMRjnLygau3IfdOlfjMacNIQvTGW4VH7pWBq+gGWArfSef/CensMLjMmIr/A==}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   union-value@1.0.1:
     resolution: {integrity: sha512-tJfXmxMeWYnczCVs7XAEvIV7ieppALdyepWMkHkwciRpZraG/xwT+s2JN8+pr1+8jCRf80FFzvr+MpQeeoF4Xg==}
     engines: {node: '>=0.10.0'}
@@ -10230,10 +11639,6 @@ packages:
   unique-string@2.0.0:
     resolution: {integrity: sha512-uNaeirEPvpZWSgzwsPGtU2zVSTrn/8L5q/IexZmH0eH6SA73CmAA5U4GwORTxQAZs95TAXLNqeLoPPNO5gZfWg==}
     engines: {node: '>=8'}
-=======
-  unifont@1.0.3:
-    resolution: {integrity: sha512-XGnEwj5sWdCbiBX01mWLSBncS0yMRjnLygau3IfdOlfjMacNIQvTGW4VH7pWBq+gGWArfSef/CensMLjMmIr/A==}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   unist-util-is@6.0.1:
@@ -10430,15 +11835,20 @@ packages:
     engines: {node: '>= 0.8'}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   verror@1.10.0:
     resolution: {integrity: sha512-ZZKSmDAEFOijERBLkmYfJ+vmk3w+7hOLYDNkRCuRuMJGEmqYNCNLyBBFwWKVMhfwaEF3WOd0Zlw86U/WC/+nYw==}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   verkit@0.5.0:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
     engines: {node: '>=18.12.0'}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  verror@1.10.0:
+    resolution: {integrity: sha512-ZZKSmDAEFOijERBLkmYfJ+vmk3w+7hOLYDNkRCuRuMJGEmqYNCNLyBBFwWKVMhfwaEF3WOd0Zlw86U/WC/+nYw==}
 
   vfile-location@5.0.4:
     resolution: {integrity: sha512-vEvxatYZCIpNvzGk2UD+u4I/sZkSKoOsdRCbkOIsN73QpJbriJ1qvvBAL1PeI0y55Leoqf7pORbaSPpG/smmOg==}
@@ -10473,6 +11883,46 @@ packages:
     resolution: {integrity: sha512-2cihq7zliibCCZ8P9cKJrQBkfgdvcFkOOc3Y02o3GWUDLgqjWsZudaoiuOwO/gzTzy17cS5F7ZPo4bsnS4DGkg==}
     peerDependencies:
       vite: '*'
+
+  vite@7.3.8:
+    resolution: {integrity: sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+    peerDependencies:
+      '@types/node': ^20.19.0 || >=22.12.0
+      jiti: '>=1.21.0'
+      less: ^4.0.0
+      lightningcss: ^1.21.0
+      sass: ^1.70.0
+      sass-embedded: ^1.70.0
+      stylus: '>=0.54.8'
+      sugarss: ^5.0.0
+      terser: ^5.16.0
+      tsx: ^4.8.1
+      yaml: ^2.4.2
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+      jiti:
+        optional: true
+      less:
+        optional: true
+      lightningcss:
+        optional: true
+      sass:
+        optional: true
+      sass-embedded:
+        optional: true
+      stylus:
+        optional: true
+      sugarss:
+        optional: true
+      terser:
+        optional: true
+      tsx:
+        optional: true
+      yaml:
+        optional: true
 
   vite@8.1.5:
     resolution: {integrity: sha512-7ULLwsCdYx/nRyrpiEwvqb5TFHrMVZyBt+rg/OAXT7rgj/z+DtTDyKFeLAdDkubDVDKD8jOsndmy7m55XcfUsw==}
@@ -10620,13 +12070,14 @@ packages:
     resolution: {integrity: sha512-zksaLKM2fVlnB5jQQDqKXXwYHLQUVH9es+5TOOHwGOVJOCeRBCiPjwSg+3tN2AdTCzjgli4jijCH290kXb/zWQ==}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   wavesurfer.js@7.12.12:
     resolution: {integrity: sha512-fyKNuREQTliCl4b9w7pUzpFXQIkX5tcdYu1o6vBdH+NlUXvTxshvfbG2hj8OxDevzQNZlDTHzZGyAT3FhuutWw==}
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   web-namespaces@2.0.1:
     resolution: {integrity: sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ==}
 
@@ -10727,6 +12178,10 @@ packages:
   xmlhttprequest-ssl@2.1.2:
     resolution: {integrity: sha512-TEU+nJVUUnA4CYJFLvK5X9AOeH4KvDvhIfm0vV1GaQRtchnG0hgK5p8hw/xjv8cunWYCsiPCSDzObPyhEwq3KQ==}
     engines: {node: '>=0.4.0'}
+
+  xtend@4.0.2:
+    resolution: {integrity: sha512-LKYU1iAXJXUgAXn9URjiu+MWhyUXHsvfp7mcuYm9dSUKK0/CjtrUwFAxD82/mCWbtLsGjFIad0wIsod4zrTAEQ==}
+    engines: {node: '>=0.4'}
 
   xxhash-wasm@1.1.0:
     resolution: {integrity: sha512-147y/6YNh+tlp6nd/2pWq38i9h6mz/EuQ6njIrmW8D1BS5nCqs0P6DG+m6zTGnNz5I+uhZ0SHxBs9BsPrwcKDA==}
@@ -10853,7 +12308,7 @@ snapshots:
       '@csstools/css-color-parser': 4.1.9(@csstools/css-parser-algorithms@4.0.0(@csstools/css-tokenizer@4.0.0))(@csstools/css-tokenizer@4.0.0)
       '@csstools/css-parser-algorithms': 4.0.0(@csstools/css-tokenizer@4.0.0)
       '@csstools/css-tokenizer': 4.0.0
-      lru-cache: 11.5.2
+      lru-cache: 11.5.4
 
   '@asamuzakjp/css-color@5.1.11':
     dependencies:
@@ -10869,7 +12324,7 @@ snapshots:
       bidi-js: 1.0.3
       css-tree: 3.2.1
       is-potential-custom-element-name: 1.0.1
-      lru-cache: 11.5.2
+      lru-cache: 11.5.4
 
   '@asamuzakjp/dom-selector@7.1.1':
     dependencies:
@@ -11475,10 +12930,13 @@ snapshots:
       sisteransi: 1.0.5
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   '@csstools/color-helpers@6.1.0': {}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@clack/prompts@1.9.0':
     dependencies:
       '@clack/core': 1.6.0
@@ -11486,9 +12944,7 @@ snapshots:
       fast-wrap-ansi: 0.2.2
       sisteransi: 2.0.1
 
-  '@csstools/color-helpers@6.1.0':
-    optional: true
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+  '@csstools/color-helpers@6.1.0': {}
 
   '@csstools/css-calc@3.2.1(@csstools/css-parser-algorithms@4.0.0(@csstools/css-tokenizer@4.0.0))(@csstools/css-tokenizer@4.0.0)':
     dependencies:
@@ -12035,13 +13491,12 @@ snapshots:
       import-meta-resolve: 4.2.0
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
-  '@img/colour@1.1.0': {}
 =======
-  '@img/colour@1.1.0':
-    optional: true
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+>>>>>>> 752339f72 (chore: update lockfile)
+  '@img/colour@1.1.0': {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-darwin-arm64@0.33.5':
@@ -12050,15 +13505,16 @@ snapshots:
     optional: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-darwin-arm64@0.34.5':
     optionalDependencies:
       '@img/sharp-libvips-darwin-arm64': 1.2.4
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-darwin-arm64@0.35.6':
     optionalDependencies:
       '@img/sharp-libvips-darwin-arm64': 1.3.5
@@ -12070,6 +13526,7 @@ snapshots:
       '@img/sharp-libvips-darwin-x64': 1.0.4
     optional: true
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   '@img/sharp-libvips-darwin-arm64@1.0.4':
     optional: true
@@ -12097,13 +13554,13 @@ snapshots:
 
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-darwin-x64@0.34.5':
     optionalDependencies:
       '@img/sharp-libvips-darwin-x64': 1.2.4
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-darwin-x64@0.35.6':
     optionalDependencies:
       '@img/sharp-libvips-darwin-x64': 1.3.5
@@ -12117,43 +13574,33 @@ snapshots:
   '@img/sharp-libvips-darwin-arm64@1.0.4':
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-libvips-darwin-arm64@1.2.4':
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-darwin-arm64@1.3.5':
     optional: true
 
   '@img/sharp-libvips-darwin-x64@1.0.4':
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-libvips-darwin-x64@1.2.4':
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-darwin-x64@1.3.5':
     optional: true
 
   '@img/sharp-libvips-linux-arm64@1.0.4':
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-libvips-linux-arm64@1.2.4':
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linux-arm64@1.3.5':
     optional: true
 
   '@img/sharp-libvips-linux-arm@1.0.5':
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-libvips-linux-arm@1.2.4':
     optional: true
 
@@ -12169,62 +13616,42 @@ snapshots:
   '@img/sharp-libvips-linux-riscv64@1.2.4':
     optional: true
 
-=======
-  '@img/sharp-libvips-linux-arm@1.3.5':
-    optional: true
-
-  '@img/sharp-libvips-linux-ppc64@1.3.5':
-    optional: true
-
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linux-riscv64@1.3.5':
     optional: true
 
   '@img/sharp-libvips-linux-s390x@1.0.4':
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-libvips-linux-s390x@1.2.4':
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linux-s390x@1.3.5':
     optional: true
 
   '@img/sharp-libvips-linux-x64@1.0.4':
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-libvips-linux-x64@1.2.4':
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linux-x64@1.3.5':
     optional: true
 
   '@img/sharp-libvips-linuxmusl-arm64@1.0.4':
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-libvips-linuxmusl-arm64@1.2.4':
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linuxmusl-arm64@1.3.5':
     optional: true
 
   '@img/sharp-libvips-linuxmusl-x64@1.0.4':
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-libvips-linuxmusl-x64@1.2.4':
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-libvips-linuxmusl-x64@1.3.5':
     optional: true
 
@@ -12235,15 +13662,16 @@ snapshots:
     optional: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linux-arm64@0.34.5':
     optionalDependencies:
       '@img/sharp-libvips-linux-arm64': 1.2.4
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-arm64@0.35.6':
     optionalDependencies:
       '@img/sharp-libvips-linux-arm64': 1.3.5
@@ -12256,41 +13684,36 @@ snapshots:
     optional: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linux-arm@0.34.5':
     optionalDependencies:
       '@img/sharp-libvips-linux-arm': 1.2.4
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-arm@0.35.6':
     optionalDependencies:
       '@img/sharp-libvips-linux-arm': 1.3.5
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-linux-ppc64@0.34.5':
     optionalDependencies:
       '@img/sharp-libvips-linux-ppc64': 1.2.4
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-ppc64@0.35.6':
     optionalDependencies:
       '@img/sharp-libvips-linux-ppc64': 1.3.5
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-linux-riscv64@0.34.5':
     optionalDependencies:
       '@img/sharp-libvips-linux-riscv64': 1.2.4
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-riscv64@0.35.6':
     optionalDependencies:
       '@img/sharp-libvips-linux-riscv64': 1.3.5
@@ -12303,15 +13726,16 @@ snapshots:
     optional: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linux-s390x@0.34.5':
     optionalDependencies:
       '@img/sharp-libvips-linux-s390x': 1.2.4
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-s390x@0.35.6':
     optionalDependencies:
       '@img/sharp-libvips-linux-s390x': 1.3.5
@@ -12324,15 +13748,16 @@ snapshots:
     optional: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linux-x64@0.34.5':
     optionalDependencies:
       '@img/sharp-libvips-linux-x64': 1.2.4
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linux-x64@0.35.6':
     optionalDependencies:
       '@img/sharp-libvips-linux-x64': 1.3.5
@@ -12345,15 +13770,16 @@ snapshots:
     optional: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linuxmusl-arm64@0.34.5':
     optionalDependencies:
       '@img/sharp-libvips-linuxmusl-arm64': 1.2.4
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linuxmusl-arm64@0.35.6':
     optionalDependencies:
       '@img/sharp-libvips-linuxmusl-arm64': 1.3.5
@@ -12366,15 +13792,16 @@ snapshots:
     optional: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-linuxmusl-x64@0.34.5':
     optionalDependencies:
       '@img/sharp-libvips-linuxmusl-x64': 1.2.4
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-linuxmusl-x64@0.35.6':
     optionalDependencies:
       '@img/sharp-libvips-linuxmusl-x64': 1.3.5
@@ -12387,6 +13814,7 @@ snapshots:
     optional: true
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   '@img/sharp-win32-ia32@0.33.5':
     optional: true
 
@@ -12395,13 +13823,13 @@ snapshots:
 
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@img/sharp-wasm32@0.34.5':
     dependencies:
-      '@emnapi/runtime': 1.11.2
+      '@emnapi/runtime': 1.11.3
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-wasm32@0.35.6':
     dependencies:
       '@emnapi/runtime': 1.11.3
@@ -12412,36 +13840,27 @@ snapshots:
       '@img/sharp-wasm32': 0.35.6
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-win32-arm64@0.34.5':
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-win32-arm64@0.35.6':
     optional: true
 
   '@img/sharp-win32-ia32@0.33.5':
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-win32-ia32@0.34.5':
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-win32-ia32@0.35.6':
     optional: true
 
   '@img/sharp-win32-x64@0.33.5':
     optional: true
 
-<<<<<<< HEAD
   '@img/sharp-win32-x64@0.34.5':
     optional: true
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
@@ -12630,6 +14049,7 @@ snapshots:
   '@noble/hashes@2.2.0': {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
       '@nodelib/fs.stat': 2.0.5
@@ -12644,6 +14064,8 @@ snapshots:
 
 <<<<<<< HEAD
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@npmcli/agent@2.2.2(supports-color@10.2.2)':
     dependencies:
       agent-base: 7.1.4
@@ -12656,11 +14078,14 @@ snapshots:
 
   '@npmcli/fs@3.1.1':
     dependencies:
-      semver: 7.8.5
+      semver: 7.8.6
 
+<<<<<<< HEAD
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@oslojs/asn1@1.0.0':
     dependencies:
       '@oslojs/binary': 1.0.0
@@ -12871,9 +14296,14 @@ snapshots:
   '@polka/url@1.0.0-next.29': {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@popperjs/core@2.11.8': {}
+
+  '@prettier/parse-srcset@3.1.0': {}
 
   '@puppeteer/browsers@2.13.2(bare-buffer@3.7.4)(supports-color@10.2.2)':
     dependencies:
@@ -12881,7 +14311,7 @@ snapshots:
       extract-zip: 2.0.1(supports-color@10.2.2)
       progress: 2.0.3
       proxy-agent: 6.5.0(supports-color@10.2.2)
-      semver: 7.8.5
+      semver: 7.8.6
       tar-fs: 3.1.4(bare-buffer@3.7.4)
       yargs: 17.7.2
     transitivePeerDependencies:
@@ -12889,9 +14319,6 @@ snapshots:
       - bare-buffer
       - react-native-b4a
       - supports-color
-=======
-  '@prettier/parse-srcset@3.1.0': {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   '@radix-ui/number@1.1.2': {}
@@ -13221,8 +14648,11 @@ snapshots:
       react: 19.2.7
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@reduxjs/toolkit@2.16.0(@types/react@19.2.17)(react-redux@9.3.1(@types/react@19.2.17)(react@19.2.7)(redux@5.0.1))(react@19.2.7)':
     dependencies:
       '@standard-schema/spec': 1.1.0
@@ -13240,13 +14670,12 @@ snapshots:
     dependencies:
       dequal: 2.0.3
       react: 19.2.7
-=======
+
   '@rolldown/binding-android-arm-eabi@1.3.4':
     optional: true
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
     optional: true
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   '@rolldown/binding-android-arm64@1.1.5':
@@ -13401,8 +14830,6 @@ snapshots:
       '@babel/runtime': 7.29.7
       vite: 8.1.5(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.23.1)(yaml@2.9.0)
 
-<<<<<<< HEAD
-=======
   '@rolldown/plugin-babel@0.2.3(@babel/core@7.29.7(supports-color@10.2.2))(@babel/runtime@7.29.7)(rolldown@1.4.0)(vite@8.4.2(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.23.1)(yaml@2.9.0))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
@@ -13413,7 +14840,6 @@ snapshots:
       vite: 8.4.2(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.23.1)(yaml@2.9.0)
     optional: true
 
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@rolldown/pluginutils@1.0.1': {}
 
   '@rolldown/pluginutils@1.1.2': {}
@@ -13506,10 +14932,13 @@ snapshots:
   '@scure/base@2.4.0': {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   '@sindresorhus/is@0.14.0': {}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@shikijs/core@4.6.1':
     dependencies:
       '@shikijs/primitive': 4.6.1
@@ -13549,7 +14978,8 @@ snapshots:
       '@types/hast': 3.0.5
 
   '@shikijs/vscode-textmate@10.1.0': {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  '@sindresorhus/is@0.14.0': {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   '@smithy/core@3.35.1':
@@ -13966,6 +15396,7 @@ snapshots:
   '@types/geojson@7946.0.16': {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   '@types/google.maps@3.67.1': {}
@@ -13977,6 +15408,10 @@ snapshots:
 
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+  '@types/google.maps@3.67.1': {}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   '@types/hast@3.0.5':
     dependencies:
       '@types/unist': 3.0.3
@@ -13992,6 +15427,16 @@ snapshots:
       parse5: 8.0.1
       undici-types: 7.24.6
 
+<<<<<<< HEAD
+=======
+  '@types/jsdom@30.0.0':
+    dependencies:
+      '@types/node': 25.9.5
+      '@types/tough-cookie': 4.0.5
+      parse5: 8.1.1
+      undici-types: 8.14.1
+
+>>>>>>> 752339f72 (chore: update lockfile)
   '@types/json-schema@7.0.15': {}
 
   '@types/json5@0.0.29': {}
@@ -14079,8 +15524,11 @@ snapshots:
   '@types/resolve@1.20.6': {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@types/responselike@1.0.3':
     dependencies:
       '@types/node': 25.9.5
@@ -14088,11 +15536,10 @@ snapshots:
   '@types/sanitize-html@2.16.2':
     dependencies:
       htmlparser2: 12.0.0
-=======
+
   '@types/sax@1.2.7':
     dependencies:
       '@types/node': 22.20.4
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   '@types/semver@7.7.1': {}
@@ -14133,13 +15580,17 @@ snapshots:
       '@types/node': 25.9.5
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@types/yauzl@2.10.3':
     dependencies:
       '@types/node': 25.9.5
     optional: true
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   '@typescript-eslint/eslint-plugin@7.18.0(@typescript-eslint/parser@7.18.0(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.0.2))(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.0.2)':
     dependencies:
@@ -14161,6 +15612,8 @@ snapshots:
 
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@typescript-eslint/eslint-plugin@8.64.0(@typescript-eslint/parser@8.64.0(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2))(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@eslint-community/regexpp': 4.12.2
@@ -14177,22 +15630,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-<<<<<<< HEAD
-  '@typescript-eslint/parser@7.18.0(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.0.2)':
-    dependencies:
-      '@typescript-eslint/scope-manager': 7.18.0
-      '@typescript-eslint/types': 7.18.0
-      '@typescript-eslint/typescript-estree': 7.18.0(supports-color@10.2.2)(typescript@7.0.2)
-      '@typescript-eslint/visitor-keys': 7.18.0
-      debug: 4.4.3(supports-color@10.2.2)
-      eslint: 10.7.0(jiti@2.7.0)(supports-color@10.2.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - supports-color
-
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@typescript-eslint/parser@8.64.0(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.64.0
@@ -14241,21 +15678,6 @@ snapshots:
     dependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
-<<<<<<< HEAD
-  '@typescript-eslint/type-utils@7.18.0(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.0.2)':
-    dependencies:
-      '@typescript-eslint/typescript-estree': 7.18.0(supports-color@10.2.2)(typescript@7.0.2)
-      '@typescript-eslint/utils': 7.18.0(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.0.2)
-      debug: 4.4.3(supports-color@10.2.2)
-      eslint: 10.7.0(jiti@2.7.0)(supports-color@10.2.2)
-      ts-api-utils: 1.4.3
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - supports-color
-
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@typescript-eslint/type-utils@8.64.0(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@typescript-eslint/types': 8.64.0
@@ -14272,24 +15694,6 @@ snapshots:
 
   '@typescript-eslint/types@8.64.0': {}
 
-<<<<<<< HEAD
-  '@typescript-eslint/typescript-estree@7.18.0(supports-color@10.2.2)(typescript@7.0.2)':
-    dependencies:
-      '@typescript-eslint/types': 7.18.0
-      '@typescript-eslint/visitor-keys': 7.18.0
-      debug: 4.4.3(supports-color@10.2.2)
-      globby: 11.1.0
-      is-glob: 4.0.3
-      minimatch: 9.0.9
-      semver: 7.8.5
-      ts-api-utils: 1.4.3
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - supports-color
-
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@typescript-eslint/typescript-estree@8.61.0(supports-color@10.2.2)':
     dependencies:
       '@typescript-eslint/project-service': 8.61.0(supports-color@10.2.2)
@@ -14320,20 +15724,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-<<<<<<< HEAD
-  '@typescript-eslint/utils@7.18.0(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.0.2)':
-    dependencies:
-      '@eslint-community/eslint-utils': 4.9.1(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))
-      '@typescript-eslint/scope-manager': 7.18.0
-      '@typescript-eslint/types': 7.18.0
-      '@typescript-eslint/typescript-estree': 7.18.0(supports-color@10.2.2)(typescript@7.0.2)
-      eslint: 10.7.0(jiti@2.7.0)(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-      - typescript
-
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   '@typescript-eslint/utils@8.61.0(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@eslint-community/eslint-utils': 4.9.1(eslint@10.7.0(jiti@2.7.0)(supports-color@10.2.2))
@@ -14734,8 +16124,11 @@ snapshots:
       - yaml
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@vis.gl/react-google-maps@1.10.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
       '@googlemaps/js-api-loader': 2.1.3
@@ -14757,11 +16150,13 @@ snapshots:
     optionalDependencies:
       maplibre-gl: 5.24.1
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   '@vitejs/plugin-react@6.0.3(@rolldown/plugin-babel@0.2.3(@babel/core@7.29.7(supports-color@10.2.2))(@babel/runtime@7.29.7)(rolldown@1.1.5)(vite@8.1.5(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.23.1)(yaml@2.9.0)))(babel-plugin-react-compiler@1.0.0)(vite@8.1.5(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.23.1)(yaml@2.9.0))':
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   '@vitejs/plugin-react@6.0.3(@rolldown/plugin-babel@0.2.3(@babel/core@7.29.7(supports-color@10.2.2))(@babel/runtime@7.29.7)(rolldown@1.4.0)(vite@8.1.5(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.23.1)(yaml@2.9.0)))(babel-plugin-react-compiler@1.0.0)(vite@8.1.5(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.23.1)(yaml@2.9.0))':
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
     dependencies:
       '@rolldown/pluginutils': 1.0.1
       vite: 8.1.5(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.23.1)(yaml@2.9.0)
@@ -14891,12 +16286,16 @@ snapshots:
   acorn@8.17.0: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   adm-zip@0.4.16: {}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   acorn@8.19.0: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  adm-zip@0.4.16: {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   adm-zip@0.5.10: {}
@@ -14919,19 +16318,21 @@ snapshots:
       uri-js: 4.4.1
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  am-i-vibing@0.5.0:
+    dependencies:
+      process-ancestry: 0.1.0
+
+>>>>>>> 752339f72 (chore: update lockfile)
   ansi-align@3.0.1:
     dependencies:
       string-width: 4.2.3
 
   ansi-regex@2.1.1:
     optional: true
-=======
-  am-i-vibing@0.5.0:
-    dependencies:
-      process-ancestry: 0.1.0
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   ansi-regex@5.0.1: {}
@@ -15341,9 +16742,15 @@ snapshots:
 
   character-entities-html4@2.1.0: {}
 
+  character-entities-legacy@1.1.4: {}
+
   character-entities-legacy@3.0.0: {}
 
+  character-entities@1.2.4: {}
+
   character-entities@2.0.2: {}
+
+  character-reference-invalid@1.1.4: {}
 
   character-reference-invalid@2.0.1: {}
 
@@ -15354,16 +16761,22 @@ snapshots:
       readdirp: 4.1.2
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   chownr@1.1.4: {}
 
   chownr@2.0.0: {}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   chokidar@5.0.0:
     dependencies:
       readdirp: 5.1.1
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  chownr@1.1.4: {}
+
+  chownr@2.0.0: {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   chownr@3.0.0: {}
@@ -15373,8 +16786,11 @@ snapshots:
       semver: 7.8.5
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   chromium-bidi@14.0.0(devtools-protocol@0.0.1608973):
     dependencies:
       devtools-protocol: 0.0.1608973
@@ -15383,14 +16799,13 @@ snapshots:
 
   ci-info@2.0.0: {}
 
+  ci-info@4.5.0: {}
+
   cldrjs@0.5.5: {}
 
   clean-stack@2.2.0: {}
 
   cli-boxes@2.2.1: {}
-=======
-  ci-info@4.5.0: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   cliui@8.0.1:
@@ -15554,16 +16969,22 @@ snapshots:
       which: 2.0.2
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   crypto-js@4.2.0: {}
 
   crypto-random-string@2.0.0: {}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   crossws@0.3.5:
     dependencies:
       uncrypto: 0.1.3
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  crypto-js@4.2.0: {}
+
+  crypto-random-string@2.0.0: {}
 
   css-line-break@2.1.0:
     dependencies:
@@ -15606,6 +17027,16 @@ snapshots:
     dependencies:
       css-tree: 2.2.1
 
+<<<<<<< HEAD
+=======
+  cssstyle@5.3.7:
+    dependencies:
+      '@asamuzakjp/css-color': 4.1.2
+      '@csstools/css-syntax-patches-for-csstree': 1.1.6(css-tree@3.2.1)
+      css-tree: 3.2.1
+      lru-cache: 11.5.4
+
+>>>>>>> 752339f72 (chore: update lockfile)
   csstype@3.2.3: {}
 
   culori@4.0.2: {}
@@ -15874,16 +17305,18 @@ snapshots:
       object-keys: 1.1.1
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  defu@6.1.7: {}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   degenerator@5.0.1:
     dependencies:
       ast-types: 0.13.4
       escodegen: 2.1.0
       esprima: 4.0.1
-=======
-  defu@6.1.7: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   delaunator@5.1.0:
@@ -15916,16 +17349,17 @@ snapshots:
 
   dfa@1.2.0: {}
 
-<<<<<<< HEAD
   diacritics@1.3.0: {}
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   dir-glob@3.0.1:
     dependencies:
       path-type: 4.0.0
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   diff@9.0.0: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
   dnd-core@16.0.1:
     dependencies:
@@ -16054,7 +17488,6 @@ snapshots:
 =======
   entities@9.0.0: {}
 
-<<<<<<< HEAD
   env-paths@2.2.1: {}
 
   epub-wordcount@2.1.4(supports-color@10.2.2):
@@ -16092,9 +17525,12 @@ snapshots:
 
   err-code@2.0.3: {}
 
+<<<<<<< HEAD
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   es-abstract-get@1.0.0:
     dependencies:
       es-errors: 1.3.0
@@ -16685,14 +18121,18 @@ snapshots:
   fast-equals@4.0.3: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   fast-equals@5.4.8: {}
 
   fast-equals@6.4.4: {}
 
   fast-fifo@1.3.2: {}
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   fast-glob@3.3.3:
     dependencies:
@@ -16704,6 +18144,8 @@ snapshots:
 
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   fast-json-stable-stringify@2.1.0: {}
 
   fast-levenshtein@2.0.6: {}
@@ -16721,6 +18163,7 @@ snapshots:
       fast-string-width: 3.0.2
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   fastq@1.20.1:
     dependencies:
       reusify: 1.1.0
@@ -16731,16 +18174,25 @@ snapshots:
 
 <<<<<<< HEAD
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   fd-slicer@1.1.0:
     dependencies:
       pend: 1.2.0
 
+<<<<<<< HEAD
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   fdir@6.5.0(picomatch@4.0.5):
     optionalDependencies:
       picomatch: 4.0.5
+
+  fdir@6.5.0(picomatch@4.0.7):
+    optionalDependencies:
+      picomatch: 4.0.7
 
   fflate@0.8.3: {}
 
@@ -16764,6 +18216,7 @@ snapshots:
       - supports-color
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   file-uri-to-path@1.0.0: {}
@@ -16775,6 +18228,10 @@ snapshots:
 
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+  file-uri-to-path@1.0.0: {}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   finalhandler@1.3.2(supports-color@10.2.2):
     dependencies:
       debug: 2.6.9(supports-color@10.2.2)
@@ -16806,17 +18263,19 @@ snapshots:
   flatted@3.4.2: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  flattie@1.1.1: {}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   fluent-ffmpeg@2.1.3:
     dependencies:
       async: 0.2.10
       which: 1.3.1
-=======
-  flattie@1.1.1: {}
 
   fnv1a-64@0.1.2: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   follow-redirects@1.16.0(debug@4.4.3(supports-color@10.2.2)):
@@ -16934,8 +18393,15 @@ snapshots:
       resolve-pkg-maps: 1.0.0
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  get-tsconfig@5.0.0-beta.6:
+    dependencies:
+      resolve-pkg-maps: 1.0.0
+
+>>>>>>> 752339f72 (chore: update lockfile)
   get-uri@6.0.5(supports-color@10.2.2):
     dependencies:
       basic-ftp: 5.3.1
@@ -16952,6 +18418,8 @@ snapshots:
 
   github-from-package@0.0.0: {}
 
+  github-slugger@2.0.0: {}
+
   gl-matrix@3.4.4: {}
 
   gl@8.1.6(supports-color@10.2.2):
@@ -16966,6 +18434,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   glob-parent@5.1.2:
 =======
@@ -16976,6 +18445,8 @@ snapshots:
 
   github-slugger@2.0.0: {}
 
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   glob-parent@6.0.2:
     dependencies:
       is-glob: 4.0.3
@@ -17086,9 +18557,12 @@ snapshots:
       function-bind: 1.1.2
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   hast-util-from-html@2.1.0:
     dependencies:
       '@types/hast': 3.0.5
@@ -17098,7 +18572,6 @@ snapshots:
       vfile: 6.0.3
       vfile-message: 4.0.3
 
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   hast-util-from-parse5@8.0.4:
     dependencies:
       '@types/hast': 3.0.5
@@ -17111,9 +18584,12 @@ snapshots:
       web-namespaces: 2.0.1
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   hast-util-parse-selector@2.2.5: {}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   hast-util-parse-selector@4.0.0:
     dependencies:
       '@types/hast': 3.0.5
@@ -17133,7 +18609,10 @@ snapshots:
       vfile: 6.0.3
       web-namespaces: 2.0.1
       zwitch: 2.0.4
+<<<<<<< HEAD
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
 
   hast-util-to-estree@3.1.3(supports-color@10.2.2):
     dependencies:
@@ -17202,14 +18681,15 @@ snapshots:
       web-namespaces: 2.0.1
       zwitch: 2.0.4
 
-<<<<<<< HEAD
-=======
   hast-util-to-text@4.0.5:
     dependencies:
       '@types/hast': 3.0.5
 
+<<<<<<< HEAD
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   hast-util-whitespace@3.0.0:
     dependencies:
       '@types/hast': 3.0.5
@@ -17222,6 +18702,18 @@ snapshots:
       property-information: 7.2.0
       space-separated-tokens: 2.0.2
 
+<<<<<<< HEAD
+=======
+  headless-three@1.10.0(@types/node@25.9.5)(supports-color@10.2.2):
+    dependencies:
+      gl: 8.1.6(supports-color@10.2.2)
+      sharp: 0.35.6(@types/node@25.9.5)
+      three: 0.162.0
+    transitivePeerDependencies:
+      - '@types/node'
+      - supports-color
+
+>>>>>>> 752339f72 (chore: update lockfile)
   helmet@8.3.0: {}
 
   help-me@5.0.0: {}
@@ -17233,18 +18725,19 @@ snapshots:
       hermes-estree: 0.25.1
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   highlight.js@10.7.3: {}
 
   highlightjs-vue@1.0.0: {}
 
 <<<<<<< HEAD
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   hoist-non-react-statics@3.3.2:
     dependencies:
       react-is: 16.13.1
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   hsl-to-hex@1.0.0:
     dependencies:
       hsl-to-rgb-for-reals: 1.1.1
@@ -17265,12 +18758,16 @@ snapshots:
       void-elements: 3.1.0
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   html-url-attributes@3.0.1: {}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   html-parse-stringify@4.0.1: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  html-url-attributes@3.0.1: {}
 
   html-void-elements@3.0.0: {}
 
@@ -17284,7 +18781,6 @@ snapshots:
       html2canvas: 1.4.1
       jspdf: 3.0.4
 
-<<<<<<< HEAD
   htmlparser2@10.1.0:
     dependencies:
       domelementtype: 2.3.0
@@ -17299,8 +18795,6 @@ snapshots:
       domutils: 4.1.2
       entities: 8.0.0
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   http-cache-semantics@4.3.0: {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
@@ -17384,7 +18878,14 @@ snapshots:
 
   iron-webcrypto@1.2.1: {}
 
+  is-alphabetical@1.0.4: {}
+
   is-alphabetical@2.0.1: {}
+
+  is-alphanumerical@1.0.4:
+    dependencies:
+      is-alphabetical: 1.0.4
+      is-decimal: 1.0.4
 
   is-alphanumerical@2.0.1:
     dependencies:
@@ -17433,6 +18934,8 @@ snapshots:
       call-bound: 1.0.4
       has-tostringtag: 1.0.2
 
+  is-decimal@1.0.4: {}
+
   is-decimal@2.0.1: {}
 
   is-docker@3.0.0: {}
@@ -17465,6 +18968,8 @@ snapshots:
     dependencies:
       is-extglob: 2.1.1
 
+  is-hexadecimal@1.0.4: {}
+
   is-hexadecimal@2.0.1: {}
 
   is-inside-container@1.0.0:
@@ -17481,17 +18986,23 @@ snapshots:
       has-tostringtag: 1.0.2
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   is-number@7.0.0: {}
 
 <<<<<<< HEAD
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   is-obj@2.0.0: {}
 
   is-path-inside@3.0.3: {}
 
+<<<<<<< HEAD
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   is-plain-obj@4.1.0: {}
 
   is-regex@1.2.1:
@@ -17600,7 +19111,7 @@ snapshots:
       http-proxy-agent: 7.0.2(supports-color@10.2.2)
       https-proxy-agent: 7.0.6(supports-color@10.2.2)
       is-potential-custom-element-name: 1.0.1
-      parse5: 8.0.1
+      parse5: 8.1.1
       saxes: 6.0.0
       symbol-tree: 3.2.4
       tough-cookie: 6.0.2
@@ -17879,12 +19390,16 @@ snapshots:
   loupe@3.2.1: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   lowercase-keys@1.0.1: {}
 
   lowercase-keys@2.0.0: {}
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   lowlight@1.20.0:
     dependencies:
@@ -17893,6 +19408,8 @@ snapshots:
 
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   lru-cache@10.4.3: {}
 
   lru-cache@11.5.2: {}
@@ -17914,8 +19431,21 @@ snapshots:
       '@jridgewell/sourcemap-codec': 1.6.0
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  magic-string@1.4.5:
+    dependencies:
+      '@jridgewell/sourcemap-codec': 1.6.0
+
+  magicast@0.5.5:
+    dependencies:
+      '@babel/parser': 7.29.7
+      '@babel/types': 7.29.7
+      source-map-js: 1.2.2
+
+>>>>>>> 752339f72 (chore: update lockfile)
   make-dir@3.1.0:
     dependencies:
       semver: 6.3.1
@@ -17958,17 +19488,6 @@ snapshots:
       potpack: 2.1.0
       quickselect: 3.0.0
       tinyqueue: 3.0.0
-=======
-  magic-string@1.4.5:
-    dependencies:
-      '@jridgewell/sourcemap-codec': 1.6.0
-
-  magicast@0.5.5:
-    dependencies:
-      '@babel/parser': 7.29.7
-      '@babel/types': 7.29.7
-      source-map-js: 1.2.2
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   markdown-extensions@2.0.0: {}
@@ -18529,40 +20048,56 @@ snapshots:
   nanoid@3.3.20: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
-  napi-build-utils@2.0.0: {}
 =======
+>>>>>>> 752339f72 (chore: update lockfile)
+  napi-build-utils@2.0.0: {}
+
   napi-windows-process-start-time@0.1.0:
     optional: true
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   natural-compare@1.4.0: {}
 
   natural-orderby@5.0.0: {}
 
+<<<<<<< HEAD
+=======
+  needle@2.9.1(supports-color@10.2.2):
+    dependencies:
+      debug: 3.2.7(supports-color@10.2.2)
+      iconv-lite: 0.4.24
+      sax: 1.6.1
+    transitivePeerDependencies:
+      - supports-color
+    optional: true
+
+>>>>>>> 752339f72 (chore: update lockfile)
   negotiator@0.6.3: {}
 
   neo-async@2.6.2: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  neotraverse@1.0.2: {}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   netmask@2.1.2: {}
 
   next-tick@1.1.0: {}
 
-  node-abi@3.104.0:
-    dependencies:
-      semver: 7.8.5
-=======
-  neotraverse@1.0.2: {}
-
   nlcst-to-string@4.0.0:
     dependencies:
       '@types/nlcst': 2.0.3
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  node-abi@3.104.0:
+    dependencies:
+      semver: 7.8.6
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   node-addon-api@8.9.0: {}
@@ -18593,10 +20128,13 @@ snapshots:
   node-gyp-build@4.8.4: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   node-releases@2.0.51: {}
 
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   node-gyp@10.3.1(supports-color@10.2.2):
     dependencies:
       env-paths: 2.2.1
@@ -18606,7 +20144,7 @@ snapshots:
       make-fetch-happen: 13.0.1(supports-color@10.2.2)
       nopt: 7.2.1
       proc-log: 4.2.0
-      semver: 7.8.5
+      semver: 7.8.6
       tar: 6.2.1
       which: 4.0.0
     transitivePeerDependencies:
@@ -18616,6 +20154,8 @@ snapshots:
     dependencies:
       moment-timezone: 0.6.6
       rrule: 2.8.1
+
+  node-mock-http@1.0.5: {}
 
   node-pre-gyp@0.10.3(supports-color@10.2.2):
     dependencies:
@@ -18644,13 +20184,8 @@ snapshots:
   nopt@7.2.1:
     dependencies:
       abbrev: 2.0.0
-=======
-  node-mock-http@1.0.5: {}
-
-  node-releases@2.0.51: {}
 
   normalize-path@3.0.0: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
   normalize-svg-path@1.1.0:
     dependencies:
@@ -18758,6 +20293,7 @@ snapshots:
       wrappy: 1.0.2
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   open-graph-scraper@6.14.0:
@@ -18767,6 +20303,8 @@ snapshots:
       iconv-lite: 0.7.3
       undici: 8.14.1
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   oniguruma-parser@0.12.2: {}
 
   oniguruma-to-es@4.3.6:
@@ -18774,7 +20312,13 @@ snapshots:
       oniguruma-parser: 0.12.2
       regex: 6.1.0
       regex-recursion: 6.0.2
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  open-graph-scraper@6.14.0:
+    dependencies:
+      chardet: 2.2.0
+      cheerio: 1.2.0
+      iconv-lite: 0.7.3
+      undici: 8.14.1
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   open@10.2.0:
@@ -18901,13 +20445,18 @@ snapshots:
       p-limit: 3.1.0
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   package-json-from-dist@1.0.1: {}
 
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   p-map@4.0.0:
     dependencies:
       aggregate-error: 3.1.0
+
+  p-queue@10.0.0: {}
 
   p-timeout@2.0.1:
     dependencies:
@@ -18939,13 +20488,8 @@ snapshots:
       registry-auth-token: 4.2.2
       registry-url: 5.1.0
       semver: 6.3.1
-=======
-  p-queue@10.0.0: {}
-
-  package-json-from-dist@1.0.1: {}
 
   package-manager-detector@1.10.0: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   package-manager-detector@1.7.0: {}
@@ -18974,8 +20518,11 @@ snapshots:
       callsites: 3.1.0
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   parenthesis@3.1.8: {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
@@ -18988,8 +20535,6 @@ snapshots:
       is-decimal: 1.0.4
       is-hexadecimal: 1.0.4
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   parse-entities@4.0.2:
     dependencies:
       '@types/unist': 2.0.11
@@ -19005,10 +20550,13 @@ snapshots:
       parse-statements: 1.0.11
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   parse-srcset@1.0.2: {}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   parse-latin@7.0.0:
     dependencies:
       '@types/nlcst': 2.0.3
@@ -19017,7 +20565,8 @@ snapshots:
       unist-util-modify-children: 4.0.0
       unist-util-visit-children: 3.0.0
       vfile: 6.0.3
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  parse-srcset@1.0.2: {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   parse-statements@1.0.11: {}
@@ -19189,17 +20738,19 @@ snapshots:
   prelude-ls@1.2.1: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
-  prepend-http@2.0.0: {}
 =======
+>>>>>>> 752339f72 (chore: update lockfile)
+  prepend-http@2.0.0: {}
+
   prettier-plugin-astro@1.1.2(prettier@3.9.10):
     dependencies:
       '@astrojs/compiler-rs': 0.5.3
       '@prettier/parse-srcset': 3.1.0
       prettier: 3.9.10
       sass-formatter: 0.8.0
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   prettier@3.9.10: {}
@@ -19215,15 +20766,17 @@ snapshots:
   prismjs@1.30.0: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   proc-log@4.2.0: {}
+
+  process-ancestry@0.1.0: {}
 
   process-nextick-args@2.0.1:
     optional: true
-=======
-  process-ancestry@0.1.0: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   process-warning@5.0.0: {}
@@ -19273,11 +20826,9 @@ snapshots:
 
   quick-format-unescaped@4.0.4: {}
 
-<<<<<<< HEAD
   quickselect@3.0.0: {}
-=======
+
   radix3@1.1.2: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
   raf@3.4.1:
     dependencies:
@@ -19404,6 +20955,40 @@ snapshots:
 
   react-is@17.0.2: {}
 
+<<<<<<< HEAD
+=======
+  react-is@18.3.1: {}
+
+  react-lifecycles-compat@3.0.4: {}
+
+  react-map-gl@8.1.3(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
+    dependencies:
+      '@vis.gl/react-mapbox': 8.1.3(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@vis.gl/react-maplibre': 8.1.3(maplibre-gl@5.24.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
+    optionalDependencies:
+      maplibre-gl: 5.24.1
+
+  react-markdown@10.1.0(@types/react@19.2.17)(react@19.2.7)(supports-color@10.2.2):
+    dependencies:
+      '@types/hast': 3.0.5
+      '@types/mdast': 4.0.4
+      '@types/react': 19.2.17
+      devlop: 1.1.0
+      hast-util-to-jsx-runtime: 2.3.6(supports-color@10.2.2)
+      html-url-attributes: 3.0.1
+      mdast-util-to-hast: 13.2.1
+      react: 19.2.7
+      remark-parse: 11.0.0(supports-color@10.2.2)
+      remark-rehype: 11.1.2
+      unified: 11.0.5
+      unist-util-visit: 5.2.0
+      vfile: 6.0.3
+    transitivePeerDependencies:
+      - supports-color
+
+>>>>>>> 752339f72 (chore: update lockfile)
   react-medium-image-zoom@5.4.8(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
     dependencies:
       react: 19.2.7
@@ -19426,8 +21011,11 @@ snapshots:
       '@types/react': 19.2.17
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   react-redux@9.3.1(@types/react@19.2.17)(react@19.2.7)(redux@5.0.1):
     dependencies:
       '@types/use-sync-external-store': 0.0.6
@@ -19437,9 +21025,12 @@ snapshots:
       '@types/react': 19.2.17
       redux: 5.0.1
 
+<<<<<<< HEAD
 =======
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   react-remove-scroll-bar@2.3.8(@types/react@19.2.17)(react@19.2.7):
     dependencies:
       react: 19.2.7
@@ -19622,8 +21213,11 @@ snapshots:
       set-function-name: 2.0.2
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   registry-auth-token@4.2.2:
     dependencies:
       rc: 1.2.8
@@ -19632,8 +21226,6 @@ snapshots:
     dependencies:
       rc: 1.2.8
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   rehype-raw@7.0.0:
     dependencies:
       '@types/hast': 3.0.5
@@ -19740,11 +21332,14 @@ snapshots:
   restructure@3.0.2: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   retry@0.12.0: {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   reusify@1.1.0: {}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   retext-latin@4.0.0:
     dependencies:
       '@types/nlcst': 2.0.3
@@ -19769,7 +21364,8 @@ snapshots:
       retext-latin: 4.0.0
       retext-stringify: 4.0.0
       unified: 11.0.5
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  retry@0.12.0: {}
 
   rimraf@5.0.10:
     dependencies:
@@ -19924,10 +21520,13 @@ snapshots:
   safer-buffer@2.1.2: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   sax@1.6.0: {}
 
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   sanitize-html@2.18.2:
     dependencies:
       escape-string-regexp: 4.0.0
@@ -19935,13 +21534,13 @@ snapshots:
       is-plain-object: 5.1.0
       launder: 1.7.2
       parse-srcset: 1.0.2
-      postcss: 8.5.31
+      postcss: 8.5.34
 
-  satellite.js@7.2.0: {}
-=======
   sass-formatter@0.8.0:
     dependencies:
       suf-log: 2.5.3
+
+  satellite.js@7.2.0: {}
 
   satteri@0.11.7:
     dependencies:
@@ -19961,7 +21560,6 @@ snapshots:
       '@bruits/satteri-wasm32-wasi': 0.11.7
       '@bruits/satteri-win32-arm64-msvc': 0.11.7
       '@bruits/satteri-win32-x64-msvc': 0.11.7
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
   sax@1.6.0: {}
 
@@ -19991,13 +21589,12 @@ snapshots:
   semver@7.8.5: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
-  semver@7.8.6: {}
 =======
-  semver@7.8.6:
-    optional: true
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+>>>>>>> 752339f72 (chore: update lockfile)
+  semver@7.8.6: {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   send@0.19.2(supports-color@10.2.2):
@@ -20078,13 +21675,16 @@ snapshots:
       '@img/sharp-win32-x64': 0.33.5
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   sharp@0.34.5:
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
-      semver: 7.8.5
+      semver: 7.8.6
     optionalDependencies:
       '@img/sharp-darwin-arm64': 0.34.5
       '@img/sharp-darwin-x64': 0.34.5
@@ -20111,8 +21711,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.34.5
       '@img/sharp-win32-x64': 0.34.5
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   sharp@0.35.6(@types/node@25.9.5):
     dependencies:
       '@img/colour': 1.1.0
@@ -20145,10 +21743,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
       '@types/node': 25.9.5
-<<<<<<< HEAD
-=======
-    optional: true
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   shebang-command@2.0.0:
@@ -20217,8 +21811,19 @@ snapshots:
   sisteransi@1.0.5: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  sisteransi@2.0.1: {}
+
+  sitemap@10.0.0:
+    dependencies:
+      '@types/node': 22.20.4
+      '@types/sax': 1.2.7
+      sax: 1.6.0
+
+>>>>>>> 752339f72 (chore: update lockfile)
   skia-canvas@3.0.8(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       detect-libc: 2.1.2
@@ -20229,6 +21834,7 @@ snapshots:
       - debug
       - supports-color
 
+<<<<<<< HEAD
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   slash@3.0.0: {}
 =======
@@ -20242,6 +21848,11 @@ snapshots:
 
   smol-toml@1.9.1: {}
 >>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+=======
+  smart-buffer@4.2.0: {}
+
+  smol-toml@1.9.1: {}
+>>>>>>> 752339f72 (chore: update lockfile)
 
   socket.io-adapter@2.5.8(supports-color@10.2.2):
     dependencies:
@@ -20500,10 +22111,13 @@ snapshots:
       sax: 1.6.0
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   symbol-tree@3.2.4: {}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   svgo@4.1.0:
     dependencies:
       commander: 11.1.0
@@ -20514,9 +22128,7 @@ snapshots:
       picocolors: 1.1.1
       sax: 1.6.1
 
-  symbol-tree@3.2.4:
-    optional: true
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+  symbol-tree@3.2.4: {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   tabbable@6.5.0: {}
@@ -20596,12 +22208,16 @@ snapshots:
       picomatch: 4.0.5
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
   tinyqueue@3.0.0: {}
 =======
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   tinyps@0.5.2: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
+
+  tinyqueue@3.0.0: {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   tinyrainbow@2.0.0: {}
@@ -20815,8 +22431,11 @@ snapshots:
       which-boxed-primitive: 1.1.1
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   uncontrollable@7.2.1(react@19.2.7):
     dependencies:
       '@babel/runtime': 7.29.7
@@ -20824,9 +22443,8 @@ snapshots:
       invariant: 2.2.4
       react: 19.2.7
       react-lifecycles-compat: 3.0.4
-=======
+
   uncrypto@0.1.3: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   undici-types@5.26.5: {}
@@ -20850,8 +22468,18 @@ snapshots:
       vfile: 6.0.3
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  unifont@1.0.3:
+    dependencies:
+      css-tree: 3.2.1
+      fnv1a-64: 0.1.2
+      std-env: 4.2.0
+      undici: 8.10.0
+
+>>>>>>> 752339f72 (chore: update lockfile)
   union-value@1.0.1:
     dependencies:
       arr-union: 3.1.0
@@ -20870,14 +22498,6 @@ snapshots:
   unique-string@2.0.0:
     dependencies:
       crypto-random-string: 2.0.0
-=======
-  unifont@1.0.3:
-    dependencies:
-      css-tree: 3.2.1
-      fnv1a-64: 0.1.2
-      std-env: 4.2.0
-      undici: 8.10.0
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
   unist-util-is@6.0.1:
@@ -21017,16 +22637,18 @@ snapshots:
   vary@1.1.2: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+  verkit@0.5.0: {}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   verror@1.10.0:
     dependencies:
       assert-plus: 1.0.0
       core-util-is: 1.0.2
       extsprintf: 1.3.0
-=======
-  verkit@0.5.0: {}
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
 
   vfile-location@5.0.4:
     dependencies:
@@ -21089,6 +22711,7 @@ snapshots:
       - supports-color
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   vite@8.1.5(@types/node@25.9.5)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.1)(yaml@2.9.0):
     dependencies:
       lightningcss: 1.32.0
@@ -21106,6 +22729,24 @@ snapshots:
 
 =======
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
+=======
+  vite@7.3.8(@types/node@25.9.5)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.1)(yaml@2.9.0):
+    dependencies:
+      esbuild: 0.28.1
+      fdir: 6.5.0(picomatch@4.0.7)
+      picomatch: 4.0.7
+      postcss: 8.5.34
+      rollup: 4.62.2
+      tinyglobby: 0.2.17
+    optionalDependencies:
+      '@types/node': 25.9.5
+      fsevents: 2.3.3
+      jiti: 2.7.0
+      lightningcss: 1.33.0
+      tsx: 4.23.1
+      yaml: 2.9.0
+
+>>>>>>> 752339f72 (chore: update lockfile)
   vite@8.1.5(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.23.1)(yaml@2.9.0):
     dependencies:
       lightningcss: 1.32.0
@@ -21196,12 +22837,13 @@ snapshots:
   wasm-feature-detect@1.8.0: {}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> 752339f72 (chore: update lockfile)
   wavesurfer.js@7.12.12: {}
 
-=======
->>>>>>> 71b2bb46c (docs: rebuild the docs site as a static Astro site)
   web-namespaces@2.0.1: {}
 
 >>>>>>> 7ea76696f (docs: rebuild the docs site as a static Astro site)
@@ -21302,7 +22944,30 @@ snapshots:
     dependencies:
       is-wsl: 3.1.1
 
+<<<<<<< HEAD
+=======
+  xdg-basedir@4.0.0: {}
+
+  xml-name-validator@5.0.0: {}
+
+  xml2js@0.4.23:
+    dependencies:
+      sax: 1.6.1
+      xmlbuilder: 11.0.1
+
+  xml2js@0.6.2:
+    dependencies:
+      sax: 1.6.1
+      xmlbuilder: 11.0.1
+
+  xmlbuilder@11.0.1: {}
+
+  xmlchars@2.2.0: {}
+
+>>>>>>> 752339f72 (chore: update lockfile)
   xmlhttprequest-ssl@2.1.2: {}
+
+  xtend@4.0.2: {}
 
   xxhash-wasm@1.1.0: {}
 
