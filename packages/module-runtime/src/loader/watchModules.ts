@@ -49,6 +49,7 @@ export function watchModules(
   watcher.on('unlinkDir', scheduleReload)
   watcher.on('add', scheduleReload)
   watcher.on('unlink', scheduleReload)
+  watcher.on('change', scheduleReload)
 
   // Prevent watcher errors (e.g. transient EMFILE) from crashing the server.
   watcher.on('error', error => {
