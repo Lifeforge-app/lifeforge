@@ -94,6 +94,7 @@ export async function loadRemoteModuleConfig(
     icon: mod.icon,
     category: mod.category,
     routes: unwrapped.routes,
+    share: unwrapped.share,
     provider: unwrapped.provider,
     subsection: unwrapped.subsection,
     hidden: unwrapped.hidden,

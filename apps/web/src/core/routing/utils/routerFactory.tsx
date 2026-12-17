@@ -5,6 +5,7 @@ import { LoadingScreen, NotFoundScreen } from '@lifeforge/ui'
 
 import Auth from '@/system/auth'
 
+import { PublicSharePage } from '../components/PublicSharePage'
 import RootLayout from '../components/RootLayout'
 import RouteErrorScreen from '../components/RouteErrorScreen'
 import { createModuleRoute } from './routeBuilder'
@@ -67,6 +68,10 @@ export async function createRouterConfig({
 
   return [
     {
+      path: '/share/:moduleName/*',
+      element: <PublicSharePage />
+    },
+    {
       path: '/',
       ErrorBoundary: RouteErrorScreen,
       element: <RootLayout />,
@@ -94,6 +99,10 @@ export async function createRouterConfig({
  */
 export function createAuthRouterConfig(): RouteObject[] {
   return [
+    {
+      path: '/share/:moduleName/*',
+      element: <PublicSharePage />
+    },
     {
       path: '/',
       element: <Auth />

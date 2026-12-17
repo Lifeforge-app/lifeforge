@@ -19,6 +19,7 @@ export const moduleConfigSchema = z.object({
     z.string(),
     z.custom<React.LazyExoticComponent<React.ComponentType>>()
   ),
+  share: z.custom<React.LazyExoticComponent<React.ComponentType>>().optional(),
   subsection: z
     .array(
       z.object({
