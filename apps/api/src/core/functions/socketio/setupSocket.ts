@@ -2,9 +2,13 @@ import { globalTaskPool } from '@functions/socketio/taskPool'
 import jwt from 'jsonwebtoken'
 import { Server } from 'socket.io'
 
+import { initializeSharedSocket } from '@lifeforge/server-utils'
+
 const JWT_SECRET = process.env.JWT_SIGNING_KEY!
 
 export function setupSocket(io: Server) {
+  initializeSharedSocket(io)
+
   // QR Login namespace - no authentication required
   // This allows unauthenticated desktop clients to listen for login approval
   const qrLoginNamespace = io.of('/qr-login')

@@ -17,6 +17,7 @@ import {
   type ResponseObject,
   createOutputHelpers
 } from '../response'
+import { createSharedSocketContext } from '../sharedSocket'
 import type {
   ForgeContext,
   ForgeContract,
@@ -91,6 +92,7 @@ function makeBuilder<
           : callerModule
             ? { source: 'core' as const, id: callerModule }
             : undefined
+        const sharedSocket = createSharedSocketContext(actualCallerModule?.id)
 
         return {
           __isForgeContract: true as const,
@@ -113,7 +115,10 @@ function makeBuilder<
                 existing: ctx.existing,
                 req: ctx.req,
                 res: ctx.res,
-                io: ctx.io,
+                socket: {
+                  internal: ctx.io,
+                  shared: sharedSocket
+                },
                 db: ctx.db,
                 core: ctx.core
               })) as { $status: number; payload?: unknown }

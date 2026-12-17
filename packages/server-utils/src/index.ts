@@ -56,3 +56,13 @@ export {
 } from './utils/writeContractFile'
 
 export { default as traceRouteStack } from './routes/traceRouteStack'
+
+export {
+  SHARED_SOCKET_NAMESPACE,
+  emitSharedSocketEvent,
+  initializeSharedSocket,
+  registerSharedSocketChannel,
+  createSharedSocketContext,
+  type SharedSocketAuthenticator,
+  type SharedSocketContext
+} from './sharedSocket'

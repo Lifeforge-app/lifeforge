@@ -7,6 +7,7 @@ import type { z } from 'zod'
 import type { ExistingRecords, ExistingStore } from '../../database/existing'
 import type { SelectableTables } from '../../database/existsIn'
 import { OutputDefinition, OutputHelpers } from '../../response'
+import type { SharedSocketContext } from '../../sharedSocket'
 import { ConvertMedia, MediaConfig } from '../standalone/media.types'
 import { CoreContext } from './core_context.types'
 
@@ -66,7 +67,10 @@ export type ForgeContext<
   >
   req: Request
   res: Response
-  io: Server
+  socket: {
+    internal: Server
+    shared: SharedSocketContext
+  }
   db: PostgresJsDatabase<TSchema>
   core: CoreContext
 }
