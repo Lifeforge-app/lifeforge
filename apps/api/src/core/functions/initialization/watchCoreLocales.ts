@@ -3,23 +3,17 @@ import { watch } from 'chokidar'
 
 import { LANGUAGE_PACK_PATH, LocaleService } from './localeService'
 
-const IS_PRODUCTION = process.env.NODE_ENV === 'production'
-
 const DEBOUNCE_MS = 500
 
 const localeWatcherLogger = createServiceLogger('Core Locales Watcher')
 
 /**
- * Watches core language packs and reloads them on change in production, where
- * no external process manager restarts the server after a locale pack is
- * installed, upgraded, or removed. `onReload` is invoked after the locales have
- * been reloaded so the caller can refresh state that depends on them.
+ * Watches core language packs and reloads them on change, so the locale
+ * registry stays in sync when a locale pack is installed, upgraded, or removed.
+ * `onReload` is invoked after the locales have been reloaded so the caller can
+ * refresh state that depends on them.
  */
 export function watchCoreLocales(onReload: () => void | Promise<void>): void {
-  if (!IS_PRODUCTION) {
-    return
-  }
-
   let timer: NodeJS.Timeout | null = null
 
   const scheduleReload = (): void => {
