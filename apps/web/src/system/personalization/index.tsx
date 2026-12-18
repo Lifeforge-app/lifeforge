@@ -1,5 +1,6 @@
 import { ModuleHeader, Stack } from '@lifeforge/ui'
 
+import ApplyThemeToLoginSelector from './components/ApplyThemeToLoginSelector'
 import BgImageSelector from './components/BgImageSelector'
 import BgTempSelector from './components/BgTempSelector'
 import BorderRadiusSelector from './components/BorderRadiusSelector'
@@ -17,6 +18,7 @@ function Personalization() {
       <Stack mb="xl">
         <LanguageSelector />
         <ThemeSelector />
+        <ApplyThemeToLoginSelector />
         <ThemeColorSelector />
         <BgTempSelector />
         <BgImageSelector />

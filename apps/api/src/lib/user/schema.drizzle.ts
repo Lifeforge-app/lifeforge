@@ -36,6 +36,7 @@ export const users = pgTable('users', {
     .default(1.0)
     .notNull(),
   bordered: boolean('bordered').default(false).notNull(),
+  applyThemeToLogin: boolean('apply_theme_to_login').default(false).notNull(),
   language: varchar('language', { length: 50 }).default('en').notNull(),
   auth_password_hash: varchar('auth_password_hash', { length: 255 }),
   qrLoginEnabled: boolean('qr_login_enabled').default(true).notNull(),

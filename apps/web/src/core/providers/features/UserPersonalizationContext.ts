@@ -13,6 +13,8 @@ export const UserPersonalizationContext = createContext<{
   changeDashboardLayout: (layout: IDashboardLayout) => Promise<void>
   changeBorderRadiusMultiplier: (multiplier: number) => Promise<void>
   changeBordered: (bordered: boolean) => Promise<void>
+  applyThemeToLogin: boolean
+  changeApplyThemeToLogin: (applyThemeToLogin: boolean) => Promise<void>
 } | null>(null)
 
 export function useUserPersonalization() {

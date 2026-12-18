@@ -61,6 +61,7 @@ export const me = forge
       fontScale: user.fontScale || 1,
       borderRadiusMultiplier: user.borderRadiusMultiplier ?? 1,
       bordered: user.bordered || false,
+      applyThemeToLogin: user.applyThemeToLogin,
       language: user.language || 'en',
       dashboardLayout: user.dashboardLayout ?? null,
       hasAPIKeysMasterPassword: Boolean(user.APIKeysMasterPasswordHash),

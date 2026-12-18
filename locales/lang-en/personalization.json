@@ -11,6 +11,10 @@
     },
     "customBgColor": "Custom Background Color"
   },
+  "applyThemeToLoginSelector": {
+    "title": "Apply Theme to Login Page",
+    "desc": "Use your selected appearance and language on the sign-in page."
+  },
   "themeColorSelector": {
     "title": "Theme Color",
     "desc": "Choose the color that best fits your interface.",

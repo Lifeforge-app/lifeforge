@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 import { useAuth } from '@lifeforge/api'
 import type { UserData } from '@lifeforge/api'
@@ -38,6 +38,7 @@ function UserPersonalizationProvider({
   children: React.ReactNode
 }) {
   const { userData, setUserData } = useAuth()
+  const [applyThemeToLogin, setApplyThemeToLogin] = useState(false)
 
   const {
     setFontFamily,
@@ -103,6 +104,11 @@ function UserPersonalizationProvider({
     await syncUserData({ bordered }, setUserData)
   }
 
+  async function changeApplyThemeToLogin(applyThemeToLogin: boolean) {
+    setApplyThemeToLogin(applyThemeToLogin)
+    await syncUserData({ applyThemeToLogin }, setUserData)
+  }
+
   useEffect(() => {
     if (!userData) return
 
@@ -155,6 +161,8 @@ function UserPersonalizationProvider({
     setBorderRadiusMultiplier(userData.borderRadiusMultiplier)
 
     setBordered(userData.bordered)
+
+    setApplyThemeToLogin(userData.applyThemeToLogin)
   }, [userData])
 
   return (
@@ -169,7 +177,9 @@ function UserPersonalizationProvider({
         changeLanguage,
         changeDashboardLayout,
         changeBorderRadiusMultiplier,
-        changeBordered
+        changeBordered,
+        applyThemeToLogin,
+        changeApplyThemeToLogin
       }}
     >
       {children}

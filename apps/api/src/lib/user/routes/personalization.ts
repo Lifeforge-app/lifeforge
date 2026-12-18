@@ -87,6 +87,46 @@ export const deleteBgImage = forge
     return response.noContent()
   })
 
+export const loginTheme = forge
+  .query({
+    description: 'Get theme settings for the login page',
+    noAuth: true,
+    input: {},
+    output: {
+      OK: z.object({
+        theme: z.enum(['system', 'light', 'dark']),
+        color: z.string(),
+        bgTemp: z.string(),
+        fontFamily: z.string(),
+        fontScale: z.number(),
+        borderRadiusMultiplier: z.number(),
+        bordered: z.boolean(),
+        language: z.string()
+      })
+    }
+  })
+  .callback(async ({ db, response }) => {
+    const user = await db.query.users.findFirst()
+
+    if (!user || !user.applyThemeToLogin) {
+      return response.unauthorized()
+    }
+
+    return response.ok({
+      theme: user.theme,
+      color: user.color ?? '',
+      bgTemp: user.bgTemp ?? '',
+      fontFamily:
+        user.fontFamily && !user.fontFamily.startsWith('custom:')
+          ? user.fontFamily
+          : 'Onest',
+      fontScale: user.fontScale,
+      borderRadiusMultiplier: user.borderRadiusMultiplier,
+      bordered: user.bordered,
+      language: user.language
+    })
+  })
+
 export const updatePersonalization = forge
   .mutation({
     description: 'Update user personalization preferences',
@@ -101,6 +141,7 @@ export const updatePersonalization = forge
           fontScale: z.number().optional(),
           borderRadiusMultiplier: z.number().optional(),
           bordered: z.boolean().optional(),
+          applyThemeToLogin: z.boolean().optional(),
           dashboardLayout: z.record(z.string(), z.any()).optional(),
           backdropFilters: z.record(z.string(), z.any()).optional()
         })
@@ -128,6 +169,7 @@ export const updatePersonalization = forge
       'fontScale',
       'borderRadiusMultiplier',
       'bordered',
+      'applyThemeToLogin',
       'dashboardLayout',
       'backdropFilters'
     ]) {

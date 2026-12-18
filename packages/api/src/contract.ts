@@ -138,6 +138,7 @@ export interface Contract {
     };
     personalization: {
       deleteBgImage: EndpointUserPersonalizationDeleteBgImage;
+      loginTheme: EndpointUserPersonalizationLoginTheme;
       updateBgImage: EndpointUserPersonalizationUpdateBgImage;
       updatePersonalization: EndpointUserPersonalizationUpdatePersonalization;
     };
@@ -338,6 +339,7 @@ export interface EndpointUserMe_OutputOK {
     fontScale: number;
     borderRadiusMultiplier: number;
     bordered: boolean;
+    applyThemeToLogin: boolean;
     language: string;
     avatar: {
       key: string;
@@ -436,6 +438,24 @@ export interface EndpointUserPersonalizationDeleteBgImage {
   };
   media: null;
 }
+export interface EndpointUserPersonalizationLoginTheme {
+  method: "get";
+  input: {};
+  output: {
+    OK: EndpointUserPersonalizationLoginTheme_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointUserPersonalizationLoginTheme_OutputOK {
+  theme: "system" | "light" | "dark";
+  color: string;
+  bgTemp: string;
+  fontFamily: string;
+  fontScale: number;
+  borderRadiusMultiplier: number;
+  bordered: boolean;
+  language: string;
+}
 export interface EndpointUserPersonalizationUpdateBgImage {
   method: "post";
   input: {};
@@ -476,6 +496,7 @@ export interface EndpointUserPersonalizationUpdatePersonalization_InputBody {
     fontScale?: number;
     borderRadiusMultiplier?: number;
     bordered?: boolean;
+    applyThemeToLogin?: boolean;
     dashboardLayout?: {
       [k: string]: unknown;
     };
