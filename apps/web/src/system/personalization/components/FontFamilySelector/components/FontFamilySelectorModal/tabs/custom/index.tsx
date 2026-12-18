@@ -49,17 +49,18 @@ function CustomFontSelector() {
       >
         fontFamily.buttons.uploadButton
       </Button>
-      <WithQuery query={customFontsQuery}>
-        {fonts =>
-          fonts.length > 0 ? (
-            <Flex
-              ref={containerRef}
-              direction="column"
-              flex="1"
-              height="100%"
-              minHeight="0"
-            >
-              {width > 0 && height > 0 && (
+      <Flex
+        ref={containerRef}
+        direction="column"
+        flex="1"
+        height="100%"
+        minHeight="0"
+      >
+        <WithQuery query={customFontsQuery}>
+          {fonts =>
+            fonts.length > 0 ? (
+              width > 0 &&
+              height > 0 && (
                 <Scrollbar style={{ height, width }}>
                   <Stack>
                     {fonts.map(font => (
@@ -67,22 +68,22 @@ function CustomFontSelector() {
                     ))}
                   </Stack>
                 </Scrollbar>
-              )}
-            </Flex>
-          ) : (
-            <Flex centered flex="1">
-              <EmptyStateScreen
-                icon="tabler:file-typography"
-                message={{
-                  id: 'customFont',
-                  namespace: 'common.personalization',
-                  tKey: 'fontFamily'
-                }}
-              />
-            </Flex>
-          )
-        }
-      </WithQuery>
+              )
+            ) : (
+              <Flex centered flex="1">
+                <EmptyStateScreen
+                  icon="tabler:file-typography"
+                  message={{
+                    id: 'customFont',
+                    namespace: 'common.personalization',
+                    tKey: 'fontFamily'
+                  }}
+                />
+              </Flex>
+            )
+          }
+        </WithQuery>
+      </Flex>
     </Stack>
   )
 }
