@@ -116,10 +116,7 @@ export const loginTheme = forge
       theme: user.theme,
       color: user.color ?? '',
       bgTemp: user.bgTemp ?? '',
-      fontFamily:
-        user.fontFamily && !user.fontFamily.startsWith('custom:')
-          ? user.fontFamily
-          : 'Onest',
+      fontFamily: user.fontFamily || 'Onest',
       fontScale: user.fontScale,
       borderRadiusMultiplier: user.borderRadiusMultiplier,
       bordered: user.bordered,

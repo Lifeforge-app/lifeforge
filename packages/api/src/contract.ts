@@ -146,10 +146,12 @@ export interface Contract {
   fonts: {
     google: {
       get: EndpointFontsGoogleGet;
+      getForLogin: EndpointFontsGoogleGetForLogin;
       list: EndpointFontsGoogleList;
     };
     custom: {
       get: EndpointFontsCustomGet;
+      getForLogin: EndpointFontsCustomGetForLogin;
       list: EndpointFontsCustomList;
       remove: EndpointFontsCustomRemove;
       upload: EndpointFontsCustomUpload;
@@ -552,6 +554,48 @@ export interface EndpointFontsGoogleGet_OutputOK {
     colorCapabilities?: ("COLRv0" | "COLRv1" | "SVG")[];
   }[];
 }
+export interface EndpointFontsGoogleGetForLogin {
+  method: "get";
+  input: {};
+  output: {
+    OK: EndpointFontsGoogleGetForLogin_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointFontsGoogleGetForLogin_OutputOK {
+  enabled: boolean;
+  items?: {
+    family: string;
+    variants: string[];
+    subsets: string[];
+    version: string;
+    lastModified: string;
+    files: {
+      "100"?: string;
+      "200"?: string;
+      "300"?: string;
+      "500"?: string;
+      "600"?: string;
+      "700"?: string;
+      "800"?: string;
+      "900"?: string;
+      regular?: string;
+      italic?: string;
+      "100italic"?: string;
+      "200italic"?: string;
+      "300italic"?: string;
+      "500italic"?: string;
+      "600italic"?: string;
+      "700italic"?: string;
+      "800italic"?: string;
+      "900italic"?: string;
+    };
+    category: "display" | "handwriting" | "monospace" | "sans-serif" | "serif";
+    kind: "webfonts#webfont";
+    menu: string;
+    colorCapabilities?: ("COLRv0" | "COLRv1" | "SVG")[];
+  }[];
+}
 export interface EndpointFontsGoogleList {
   method: "get";
   input: {};
@@ -627,6 +671,30 @@ export interface EndpointFontsCustomGet_OutputOK {
     }[];
   } | null;
   previewFile: {
+    key: string;
+    originalName: string;
+    mimeType: string;
+    size: number;
+    thumbs: {
+      size: string;
+      key: string;
+      width: number;
+      height: number;
+    }[];
+  } | null;
+}
+export interface EndpointFontsCustomGetForLogin {
+  method: "get";
+  input: {};
+  output: {
+    OK: EndpointFontsCustomGetForLogin_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointFontsCustomGetForLogin_OutputOK {
+  family: string;
+  weight: number;
+  file: {
     key: string;
     originalName: string;
     mimeType: string;

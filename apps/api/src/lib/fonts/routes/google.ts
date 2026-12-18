@@ -52,6 +52,48 @@ const fontCache = createCache<GoogleFontResult>('google-fonts', {
   stdTTL: 86400
 })
 
+const googleFontOutput = z.object({
+  enabled: z.boolean(),
+  items: z.array(googleFontSchema).optional()
+})
+
+async function getGoogleFontByFamily(
+  family: string,
+  getAPIKey: () => Promise<string>
+): Promise<GoogleFontResult> {
+  const cacheKey = `getGoogleFont:${family}`
+
+  const cached = fontCache.get(cacheKey)
+
+  if (cached) {
+    return cached
+  }
+
+  const key = await getAPIKey().catch(() => null)
+
+  if (!key) {
+    return {
+      enabled: false,
+      items: []
+    }
+  }
+
+  const target = `https://www.googleapis.com/webfonts/v1/webfonts?family=${encodeURIComponent(family)}&key=${key}`
+
+  const r = await fetch(target)
+
+  const data = await r.json()
+
+  const result: GoogleFontResult = {
+    enabled: true,
+    items: data.items
+  }
+
+  fontCache.set(cacheKey, result)
+
+  return result
+}
+
 export const list = forge
   .query({
     description: 'Retrieve available Google Fonts',
@@ -111,10 +153,7 @@ export const get = forge
       })
     },
     output: {
-      OK: z.object({
-        enabled: z.boolean(),
-        items: z.array(googleFontSchema).optional()
-      })
+      OK: googleFontOutput
     }
   })
   .callback(
@@ -125,35 +164,42 @@ export const get = forge
       },
       response
     }) => {
-      const cacheKey = `getGoogleFont:${family}`
+      return response.ok(
+        await getGoogleFontByFamily(family, () => getAPIKey('gcloud'))
+      )
+    }
+  )
 
-      const cached = fontCache.get(cacheKey)
+export const getForLogin = forge
+  .query({
+    description: 'Get details of the Google Font selected for the login page',
+    noAuth: true,
+    input: {},
+    output: {
+      OK: googleFontOutput
+    }
+  })
+  .callback(
+    async ({
+      db,
+      core: {
+        api: { getAPIKey }
+      },
+      response
+    }) => {
+      const user = await db.query.users.findFirst()
 
-      if (cached) {
-        return response.ok(cached)
+      if (
+        !user ||
+        !user.applyThemeToLogin ||
+        !user.fontFamily ||
+        user.fontFamily.startsWith('custom:')
+      ) {
+        return response.unauthorized()
       }
 
-      const key = await getAPIKey('gcloud').catch(() => null)
-
-      if (!key) {
-        return response.ok({
-          enabled: false
-        })
-      }
-
-      const target = `https://www.googleapis.com/webfonts/v1/webfonts?family=${encodeURIComponent(family)}&key=${key}`
-
-      const r = await fetch(target)
-
-      const data = await r.json()
-
-      const result: GoogleFontResult = {
-        enabled: true,
-        items: data.items
-      }
-
-      fontCache.set(cacheKey, result)
-
-      return response.ok(result)
+      return response.ok(
+        await getGoogleFontByFamily(user.fontFamily, () => getAPIKey('gcloud'))
+      )
     }
   )

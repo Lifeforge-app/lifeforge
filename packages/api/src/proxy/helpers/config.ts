@@ -1,4 +1,7 @@
-import type { GetGoogleFontResponse } from '../../types/fonts'
+import type {
+  GetGoogleFontResponse,
+  LoginCustomFontResponse
+} from '../../types/fonts'
 import type { UntypedEndpointType } from '../../types/proxy'
 import type { ForgeEndpoint } from '../forgeEndpoint'
 
@@ -22,6 +25,12 @@ export const CORE_HELPERS = {
   },
   getGoogleFont: {
     path: 'fonts/google/get'
+  },
+  getLoginGoogleFont: {
+    path: 'fonts/google/getForLogin'
+  },
+  getLoginCustomFont: {
+    path: 'fonts/custom/getForLogin'
   }
 } as const
 
@@ -56,5 +65,13 @@ export interface CoreHelperTypes {
   getGoogleFont: {
     input: { family: string }
     output: GetGoogleFontResponse
+  }
+  getLoginGoogleFont: {
+    input: Record<string, never>
+    output: GetGoogleFontResponse
+  }
+  getLoginCustomFont: {
+    input: Record<string, never>
+    output: LoginCustomFontResponse
   }
 }

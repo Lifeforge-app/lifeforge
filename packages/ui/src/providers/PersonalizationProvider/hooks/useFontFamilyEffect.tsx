@@ -1,15 +1,11 @@
 import { useEffect, useRef } from 'react'
 
-import type { FileReference } from '@lifeforge/api'
-
 import { forgeAPI as fAPI } from '@/utils/forgeAPI'
 
 interface CustomFontData {
-  id: string
-  displayName: string
   family: string
   weight: number
-  file: FileReference | null
+  file: { key: string } | null
 }
 
 function useFontFamily(
@@ -57,11 +53,21 @@ function useFontFamily(
 
           const customFontId = fontFamily.replace('custom:', '')
 
-          const fontData: CustomFontData = await forgeAPI.fonts.custom.get
-            .input({
-              id: customFontId
-            })
-            .query()
+          let fontData: CustomFontData
+
+          try {
+            fontData = await forgeAPI.fonts.custom.get
+              .input({
+                id: customFontId
+              })
+              .query()
+          } catch {
+            if (currentController.signal.aborted) {
+              return
+            }
+
+            fontData = await forgeAPI.getLoginCustomFont({}).query()
+          }
 
           // Check if this request was aborted
           if (currentController.signal.aborted) {
@@ -111,9 +117,17 @@ function useFontFamily(
         }
 
         // Handle Google Fonts (original logic)
-        const data = await forgeAPI
-          .getGoogleFont({ family: fontFamily })
-          .query()
+        let data
+
+        try {
+          data = await forgeAPI.getGoogleFont({ family: fontFamily }).query()
+        } catch {
+          if (currentController.signal.aborted) {
+            return
+          }
+
+          data = await forgeAPI.getLoginGoogleFont({}).query()
+        }
 
         // Check if this request was aborted
         if (currentController.signal.aborted) {

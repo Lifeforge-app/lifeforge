@@ -41,3 +41,9 @@ export interface GetGoogleFontResponse {
   enabled: boolean
   items?: GoogleFontFamily[]
 }
+
+export interface LoginCustomFontResponse {
+  family: string
+  weight: number
+  file: { key: string } | null
+}

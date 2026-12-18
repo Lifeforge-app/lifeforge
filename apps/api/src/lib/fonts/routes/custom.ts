@@ -24,6 +24,12 @@ const fontUploadSchema = createSelectSchema(fontsFontFamilyUpload)
     previewFile: fileReferenceSchema.nullable()
   })
 
+const loginFontSchema = z.object({
+  family: z.string(),
+  weight: z.number(),
+  file: fileReferenceSchema.nullable()
+})
+
 export const list = forge
   .query({
     description: 'List custom uploaded fonts with pagination and search',
@@ -136,6 +142,41 @@ export const get = forge
       weight: record.weight,
       created: record.created,
       updated: record.updated
+    })
+  })
+
+export const getForLogin = forge
+  .query({
+    description: 'Get the custom font selected for the login page',
+    noAuth: true,
+    input: {},
+    output: {
+      OK: loginFontSchema
+    }
+  })
+  .callback(async ({ db, core, response }) => {
+    const user = await db.query.users.findFirst()
+
+    if (
+      !user ||
+      !user.applyThemeToLogin ||
+      !user.fontFamily?.startsWith('custom:')
+    ) {
+      return response.unauthorized()
+    }
+
+    const record = await db.query.fontsFontFamilyUpload.findFirst({
+      where: { id: user.fontFamily.replace('custom:', '') }
+    })
+
+    if (!record) {
+      return response.unauthorized()
+    }
+
+    return response.ok({
+      family: record.family,
+      weight: record.weight,
+      file: record.file ? await core.storage.getReference(record.file) : null
     })
   })
 
