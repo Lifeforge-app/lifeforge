@@ -9,6 +9,7 @@ import type { FileReference, ThumbnailInfo } from './contract/fileReference'
 import type {
   FileStream,
   StorageGetOptions,
+  StorageProgressCallback,
   StorageProvider
 } from './providers/types'
 import type { BufferUpload, FileMetadataStore, StagedFile } from './types'
@@ -39,8 +40,9 @@ export class FileStorage {
     file: StagedFile | BufferUpload | 'keep' | 'removed' | null | undefined
     currentKey?: string | null
     thumbs?: string[]
+    onProgress?: StorageProgressCallback
   }): Promise<FileReference | null> {
-    const { file, currentKey, thumbs } = options
+    const { file, currentKey, thumbs, onProgress } = options
 
     if (file === 'removed') {
       if (currentKey) {
@@ -58,7 +60,7 @@ export class FileStorage {
       await this.delete(currentKey)
     }
 
-    const ref = await this.putFile(file, thumbs)
+    const ref = await this.putFile(file, thumbs, onProgress)
 
     if (!ref) {
       return null
@@ -119,7 +121,8 @@ export class FileStorage {
 
   private async putFile(
     file: StagedFile | BufferUpload,
-    thumbs?: string[]
+    thumbs?: string[],
+    onProgress?: StorageProgressCallback
   ): Promise<FileReference | null> {
     const staging = isStagedFile(file)
     const { originalName, mimeType } = file
@@ -131,7 +134,7 @@ export class FileStorage {
     await this.provider.save(
       key,
       staging ? file.stream() : Readable.from(file.buffer),
-      { mimeType }
+      { mimeType, onProgress }
     )
 
     const wantThumbs = !!(

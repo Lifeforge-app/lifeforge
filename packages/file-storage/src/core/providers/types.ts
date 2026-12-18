@@ -6,8 +6,16 @@ export interface FileStream {
   size: number
 }
 
+export interface StorageSaveProgress {
+  loaded: number
+  total?: number
+}
+
+export type StorageProgressCallback = (progress: StorageSaveProgress) => void
+
 export interface ProviderSaveOptions {
   mimeType?: string
+  onProgress?: StorageProgressCallback
 }
 
 export interface StorageGetOptions {

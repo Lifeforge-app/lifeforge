@@ -6,6 +6,10 @@ export { generateThumbKey } from './core/utils'
 
 export { fileReferenceSchema } from './core/contract/fileReference'
 
-export type { StorageProvider } from './core/providers/types'
+export type {
+  StorageProgressCallback,
+  StorageProvider,
+  StorageSaveProgress
+} from './core/providers/types'
 
 export type { StagedFile } from './core/types'

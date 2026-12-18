@@ -59,6 +59,17 @@ export class S3StorageProvider implements StorageProvider {
       }
     })
 
+    if (options?.onProgress) {
+      const onProgress = options.onProgress
+
+      upload.on('httpUploadProgress', event => {
+        onProgress({
+          loaded: event.loaded ?? 0,
+          total: event.total
+        })
+      })
+    }
+
     await upload.done()
   }
 
