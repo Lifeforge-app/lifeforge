@@ -6,6 +6,11 @@ const PRINTABLE_ASCII = Array.from({ length: 95 }, (_, index) =>
   String.fromCharCode(32 + index)
 ).join('')
 
+const CHINESE_PREVIEW_TEXT =
+  '人人生而自由，在尊严和权利上一律平等。他们赋有理性和良心，并应以兄弟关系的精神相对待。'
+
+const PREVIEW_SUBSET_TEXT = `${PRINTABLE_ASCII}${CHINESE_PREVIEW_TEXT}`
+
 export interface OptimizedFont {
   fullBuffer: Buffer
   fullOriginalName: string
@@ -56,7 +61,7 @@ export async function optimizeFontFile(
   let previewBuffer: Buffer | null = null
 
   try {
-    const subset = await subsetFont(buffer, PRINTABLE_ASCII, {
+    const subset = await subsetFont(buffer, PREVIEW_SUBSET_TEXT, {
       targetFormat: 'woff2',
       noHinting: true
     })
