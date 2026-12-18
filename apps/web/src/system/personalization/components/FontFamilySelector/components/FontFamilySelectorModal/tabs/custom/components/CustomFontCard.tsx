@@ -2,17 +2,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
 import {
-  Box,
-  Card,
   ConfirmationModal,
   ContextMenu,
   ContextMenuItem,
-  Flex,
-  Icon,
-  Ring,
-  Text,
-  colorWithOpacity,
-  surface,
   toast,
   useModalStore,
   usePersonalization
@@ -21,7 +13,9 @@ import {
 import forgeAPI from '@/core/utils/forgeAPI'
 
 import type { CustomFont } from '..'
+import FontCard from '../../../components/FontCard'
 import { useFontFamilySelector } from '../../../contexts/FontFamilySelectorContext'
+import useCustomFontPreview from '../hooks/useCustomFontPreview'
 import CustomFontUploadModal from './CustomFontUploadModal'
 
 function CustomFontCard({ font }: { font: CustomFont }) {
@@ -32,6 +26,14 @@ function CustomFontCard({ font }: { font: CustomFont }) {
   const { selectedFont, setSelectedFont } = useFontFamilySelector()
 
   const isSelected = selectedFont?.replace(/^custom:/, '') === font.id
+  const { ref: previewRef, isLoaded: isPreviewLoaded } =
+    useCustomFontPreview(font)
+  const previewTextStyle = isPreviewLoaded
+    ? {
+        fontFamily: `"${font.family}", sans-serif`,
+        fontWeight: font.weight
+      }
+    : undefined
 
   const deleteMutation = useMutation(
     forgeAPI.fonts.custom.remove
@@ -67,87 +69,42 @@ function CustomFontCard({ font }: { font: CustomFont }) {
   }
 
   return (
-    <Ring
-      key={font.id}
-      asChild
-      ringColor="primary"
-      ringWidth={isSelected ? '2px' : '0px'}
-    >
-      <Card
-        isInteractive
-        align="center"
-        bg={surface.lightInteractive}
-        direction="row"
-        role="button"
-        tabIndex={0}
-        onClick={() => setSelectedFont(`custom:${font.id}`)}
-        onKeyDown={e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            setSelectedFont(
-              selectedFont === `custom:${font.id}` ? null : `custom:${font.id}`
-            )
-          }
-        }}
-      >
-        <Flex align="center" gap="md" width="100%">
-          <Flex
-            align="center"
-            bg={
-              isSelected
-                ? colorWithOpacity('custom-500', '10%')
-                : { base: 'bg-200', dark: 'bg-700' }
-            }
-            flexShrink="0"
-            height="3em"
-            justify="center"
-            r="lg"
-            width="3em"
-          >
-            <Icon
-              color={isSelected ? 'custom-500' : 'muted'}
-              icon="tabler:typography"
-              size="1.5em"
-            />
-          </Flex>
-          <Box>
-            <Text as="h3" weight="medium">
-              {font.displayName}
-            </Text>
-            <Text as="p" color="muted" size="sm">
-              {font.family} • Weight {font.weight}
-            </Text>
-          </Box>
-        </Flex>
-        <Flex align="center" gap="sm">
-          {isSelected && (
-            <Icon
-              color="primary"
-              icon="tabler:circle-check-filled"
-              size="1.5em"
-            />
-          )}
-          <ContextMenu>
-            <ContextMenuItem
-              icon="tabler:pencil"
-              label="Edit"
-              onClick={() => {
-                open(CustomFontUploadModal, {
-                  openType: 'edit',
-                  initialData: font
-                })
-              }}
-            />
-            <ContextMenuItem
-              dangerous
-              disabled={fontFamily === `custom:${font.id}`}
-              icon="tabler:trash"
-              label="Delete"
-              onClick={() => handleDeleteClick(font)}
-            />
-          </ContextMenu>
-        </Flex>
-      </Card>
-    </Ring>
+    <FontCard
+      ref={previewRef}
+      actions={
+        <ContextMenu>
+          <ContextMenuItem
+            icon="tabler:pencil"
+            label="Edit"
+            onClick={() => {
+              open(CustomFontUploadModal, {
+                openType: 'edit',
+                initialData: font
+              })
+            }}
+          />
+          <ContextMenuItem
+            dangerous
+            disabled={fontFamily === `custom:${font.id}`}
+            icon="tabler:trash"
+            label="Delete"
+            onClick={() => handleDeleteClick(font)}
+          />
+        </ContextMenu>
+      }
+      meta={`Weight ${font.weight}`}
+      previewStyle={previewTextStyle}
+      selected={isSelected}
+      title={font.displayName}
+      onClick={() => setSelectedFont(`custom:${font.id}`)}
+      onKeyDown={e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          setSelectedFont(
+            selectedFont === `custom:${font.id}` ? null : `custom:${font.id}`
+          )
+        }
+      }}
+    />
   )
 }
 

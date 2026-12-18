@@ -5,7 +5,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState
 } from 'react'
 
@@ -42,13 +41,15 @@ const GoogleFontContext = createContext<GoogleFontContextValue | null>(null)
 
 function GoogleFontProvider({ children }: { children: ReactNode }) {
   const { fontFamily } = usePersonalization()
-  const { selectedFont, setSelectedFont } = useFontFamilySelector()
+
+  const { scrollableRef, selectedFont, setSelectedFont } =
+    useFontFamilySelector()
+
   const fontsQuery = useQuery(forgeAPI.fonts.google.list.queryOptions())
   const pinnedFontsQuery = useQuery(forgeAPI.fonts.pins.list.queryOptions())
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [page, setPage] = useState(1)
-  const scrollableRef = useRef<ScrollbarHandle>(null)
 
   const categories = useMemo(
     () => [...new Set(fontsQuery.data?.items.map(font => font.category))],

@@ -74,7 +74,8 @@
       "displayName": "Display Name",
       "fontFamily": "Font Family",
       "fontWeight": "Font Weight",
-      "fontFile": "Font File"
+      "fontFile": "Font File",
+      "previewText": "Preview Text"
     },
     "modals": {
       "fontFamilySelector": "Font Family Selector",

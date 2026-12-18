@@ -1,21 +1,21 @@
 import { useQuery } from '@tanstack/react-query'
-import { useRef } from 'react'
+import { useState } from 'react'
 
 import type { FileReference } from '@lifeforge/api'
 import {
   Button,
-  EmptyStateScreen,
   Flex,
-  Scrollbar,
+  SearchInput,
   Stack,
   WithQuery,
-  useDivSize,
+  surface,
   useModalStore
 } from '@lifeforge/ui'
 
 import forgeAPI from '@/core/utils/forgeAPI'
 
-import CustomFontCard from './components/CustomFontCard'
+import { useFontFamilySelector } from '../../contexts/FontFamilySelectorContext'
+import CustomFontList from './components/CustomFontList'
 import CustomFontUploadModal from './components/CustomFontUploadModal'
 
 export type CustomFont = {
@@ -24,13 +24,20 @@ export type CustomFont = {
   family: string
   weight: number
   file: FileReference | null
+  previewFile: FileReference | null
 }
 
 function CustomFontSelector() {
   const { open } = useModalStore()
-  const containerRef = useRef<HTMLDivElement>(null)
-  const { height, width } = useDivSize(containerRef)
-  const customFontsQuery = useQuery(forgeAPI.fonts.custom.list.queryOptions())
+  const { scrollableRef } = useFontFamilySelector()
+  const [page, setPage] = useState(1)
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const customFontsQuery = useQuery(
+    forgeAPI.fonts.custom.list
+      .input({ page: page.toString(), q: searchQuery })
+      .queryOptions()
+  )
 
   const handleUploadClick = () => {
     open(CustomFontUploadModal, {
@@ -38,8 +45,28 @@ function CustomFontSelector() {
     })
   }
 
+  const handlePageChange = (page: number) => {
+    setPage(page)
+    scrollableRef.current?.scrollToTop()
+  }
+
+  const handleSearchChange = (query: string) => {
+    setSearchQuery(query)
+    setPage(1)
+    scrollableRef.current?.scrollToTop()
+  }
+
   return (
     <Stack flex="1" minHeight="0">
+      <SearchInput
+        bg={surface.lightInteractive}
+        debounceMs={300}
+        mb="sm"
+        namespace="common.personalization"
+        searchTarget="fontFamily.items.fontFamily"
+        value={searchQuery}
+        onChange={handleSearchChange}
+      />
       <Button
         icon="tabler:upload"
         mb="sm"
@@ -49,39 +76,16 @@ function CustomFontSelector() {
       >
         fontFamily.buttons.uploadButton
       </Button>
-      <Flex
-        ref={containerRef}
-        direction="column"
-        flex="1"
-        height="100%"
-        minHeight="0"
-      >
+      <Flex direction="column" flex="1" height="100%" minHeight="0">
         <WithQuery query={customFontsQuery}>
-          {fonts =>
-            fonts.length > 0 ? (
-              width > 0 &&
-              height > 0 && (
-                <Scrollbar style={{ height, width }}>
-                  <Stack>
-                    {fonts.map(font => (
-                      <CustomFontCard key={font.id} font={font} />
-                    ))}
-                  </Stack>
-                </Scrollbar>
-              )
-            ) : (
-              <Flex centered flex="1">
-                <EmptyStateScreen
-                  icon="tabler:file-typography"
-                  message={{
-                    id: 'customFont',
-                    namespace: 'common.personalization',
-                    tKey: 'fontFamily'
-                  }}
-                />
-              </Flex>
-            )
-          }
+          {data => (
+            <CustomFontList
+              data={data}
+              page={page}
+              searchQuery={searchQuery}
+              onPageChange={handlePageChange}
+            />
+          )}
         </WithQuery>
       </Flex>
     </Stack>
