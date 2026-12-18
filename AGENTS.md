@@ -110,12 +110,14 @@
 
 This workflow applies **only to users with maintainer access** to the repository. Other users must ignore it and follow the standard Git workflow.
 
-When a change is made to the core codebase and the current branch is `personal`, the change must land in `main` first, then `personal` must be synced:
+**This rule is mandatory and must be enforced on every commit.** Whenever you are about to commit any change (including code, docs, or `AGENTS.md`) and the current branch is `personal`, you must use the following workflow - even if the user only says "commit", "commit and push", or "push":
 
-1. Commit the change(s) on `personal` as usual.
+1. Commit the change(s) on `personal`.
 2. Cherry-pick the change commit(s) onto `main`.
 3. Push `main` to `upstream/main`.
 4. Rebase `personal` onto the updated `main` (the cherry-picked commits are dropped as already applied; keep any personal-specific commits).
 5. Force-push `personal` to `origin/personal` using `--force-with-lease`.
+
+Never push a commit directly to `origin/personal` when the current branch is `personal` and the change belongs in `main`. Before running any `git commit` or `git push`, check the current branch and apply this workflow if it is `personal`.
 
 If the current branch is already `main`, no sync workflow is needed - just commit and push to `upstream/main`.
