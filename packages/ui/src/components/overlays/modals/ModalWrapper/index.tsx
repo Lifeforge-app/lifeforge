@@ -1,5 +1,5 @@
 import { Dialog, DialogBackdrop, DialogPanel, Portal } from '@headlessui/react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { Scrollbar } from '@/components/layout/Scrollbar'
 import { Box, Flex } from '@/components/primitives'
@@ -8,6 +8,7 @@ import type { ModalRole } from '@/providers/ModalProvider'
 
 import {
   ModalA11yContext,
+  ModalInitialFocusContext,
   ModalPortalContainerContext
 } from '../ModalA11yContext'
 import * as styles from './ModalWrapper.css'
@@ -32,6 +33,7 @@ export function ModalWrapper({
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
     null
   )
+  const initialFocusRef = useRef<HTMLElement | null>(null)
 
   return (
     <Dialog
@@ -39,6 +41,7 @@ export function ModalWrapper({
       as={Box}
       className={styles.dialog({ open: isOpen })}
       inert={isOpen ? undefined : true}
+      initialFocus={initialFocusRef}
       inset="0"
       open={isOpen}
       position="fixed"
@@ -101,7 +104,9 @@ export function ModalWrapper({
         >
           <ModalA11yContext value={true}>
             <ModalPortalContainerContext value={portalContainer}>
-              <Scrollbar hideHorizontal>{children}</Scrollbar>
+              <ModalInitialFocusContext value={initialFocusRef}>
+                <Scrollbar hideHorizontal>{children}</Scrollbar>
+              </ModalInitialFocusContext>
             </ModalPortalContainerContext>
           </ModalA11yContext>
         </DialogPanel>

@@ -1004,9 +1004,6 @@ importers:
       react-number-format:
         specifier: ^5.4.5
         version: 5.4.5(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      react-otp-input:
-        specifier: ^3.1.1
-        version: 3.1.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       react-photo-album:
         specifier: ^3.6.0
         version: 3.6.0(@types/react@19.2.17)(react@19.2.7)
@@ -7249,12 +7246,6 @@ packages:
     peerDependencies:
       react: ^0.14 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^0.14 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-
-  react-otp-input@3.1.1:
-    resolution: {integrity: sha512-bjPavgJ0/Zmf/AYi4onj8FbH93IjeD+e8pWwxIJreDEWsU1ILR5fs8jEJmMGWSBe/yyvPP6X/W6Mk9UkOCkTPw==}
-    peerDependencies:
-      react: '>=16.8.6 || ^17.0.0 || ^18.0.0'
-      react-dom: '>=16.8.6 || ^17.0.0 || ^18.0.0'
 
   react-photo-album@3.6.0:
     resolution: {integrity: sha512-W9NgI+0XxOYF/FLQJ/ZiKsizNQtGtgDdiFgojmTmpBKDGeGiWKfSzmbw3v9WAqzimPeiFJ2sEb9DO0nHRHP/OA==}
@@ -15010,11 +15001,6 @@ snapshots:
       react-dom: 19.2.7(react@19.2.7)
 
   react-number-format@5.4.5(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
-    dependencies:
-      react: 19.2.7
-      react-dom: 19.2.7(react@19.2.7)
-
-  react-otp-input@3.1.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
     dependencies:
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)

@@ -13,7 +13,7 @@ export interface NumberInputProps {
   /** The icon to display in the input field. Should be a valid icon name from Iconify. Required for 'classic' style. */
   icon: string
   /** The current numeric value of the input. */
-  value: number
+  value?: number
   /** Callback function called when the input value changes. */
   onChange: (value: number) => void
   /** Whether the number input field is required for form validation. */
@@ -44,7 +44,7 @@ export interface NumberInputProps {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function NumberTextInputAdapter(props: any) {
-  const { onChange, getInputRef, ...rest } = props
+  const { onChange, getInputRef, ref, ...rest } = props
 
   const localRef = useRef<HTMLInputElement | null>(null)
 
@@ -55,6 +55,12 @@ function NumberTextInputAdapter(props: any) {
       } else {
         getInputRef.current = localRef.current
       }
+    }
+
+    if (typeof ref === 'function') {
+      ref(localRef.current)
+    } else if (ref) {
+      ref.current = localRef.current
     }
   })
 
@@ -108,15 +114,23 @@ export function NumberInput({
       onBlur={() => {
         let numericValue = value
 
-        if (min !== undefined && numericValue < min) {
+        if (
+          min !== undefined &&
+          numericValue !== undefined &&
+          numericValue < min
+        ) {
           numericValue = min
         }
 
-        if (max !== undefined && numericValue > max) {
+        if (
+          max !== undefined &&
+          numericValue !== undefined &&
+          numericValue > max
+        ) {
           numericValue = max
         }
 
-        if (numericValue !== value) {
+        if (numericValue !== undefined && numericValue !== value) {
           onChange(numericValue)
         }
       }}

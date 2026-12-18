@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react'
+import { createContext, type RefObject, useContext } from 'react'
 
 /**
  * True when a component is rendered inside the modal's dialog tree. Used by
@@ -27,4 +27,16 @@ export const ModalPortalContainerContext = createContext<HTMLElement | null>(
 
 export function useModalPortalContainer(): HTMLElement | null {
   return useContext(ModalPortalContainerContext)
+}
+
+/**
+ * Ref that receives the element marked `autoFocus` inside a modal. Headless UI
+ * focuses this element when the dialog opens instead of the first focusable
+ * element (the header close button).
+ */
+export const ModalInitialFocusContext =
+  createContext<RefObject<HTMLElement | null> | null>(null)
+
+export function useModalInitialFocus(): RefObject<HTMLElement | null> | null {
+  return useContext(ModalInitialFocusContext)
 }

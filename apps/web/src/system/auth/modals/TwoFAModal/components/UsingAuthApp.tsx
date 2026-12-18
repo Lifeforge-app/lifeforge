@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { usePromiseLoading } from '@lifeforge/api'
-import { OTPInputBox, Text } from '@lifeforge/ui'
+import { Button, NumberInput, Text } from '@lifeforge/ui'
 
 function UsingAuthApp({
   callback
@@ -10,21 +10,49 @@ function UsingAuthApp({
   callback: (otp: string) => Promise<void>
 }) {
   const { t } = useTranslation('common.auth')
-  const [otp, setOTP] = useState('')
+  const [otp, setOTP] = useState<number | undefined>(undefined)
   const [loading, onCallback] = usePromiseLoading(callback)
+
+  async function verifyOTP() {
+    await onCallback(otp === undefined ? '' : String(otp))
+  }
 
   return (
     <>
       <Text color="muted" mb="lg">
         {t('modals.twoFA.description')}
       </Text>
-      <OTPInputBox
-        lighter
-        otp={otp}
-        setOtp={setOTP}
-        verifyOTP={onCallback}
-        verifyOtpLoading={loading}
+      <NumberInput
+        autoFocus
+        icon="tabler:lock-access"
+        label="OTP"
+        namespace={false}
+        placeholder="000000"
+        value={otp}
+        onChange={value => {
+          setOTP(value === 0 ? undefined : value)
+        }}
+        onEnter={() => {
+          verifyOTP().catch(err => {
+            console.error(err)
+          })
+        }}
       />
+      <Button
+        icon="tabler:arrow-right"
+        iconPosition="end"
+        loading={loading}
+        mt="md"
+        namespace="common.vault"
+        width="100%"
+        onClick={() => {
+          verifyOTP().catch(err => {
+            console.error(err)
+          })
+        }}
+      >
+        otp.buttons.verify
+      </Button>
     </>
   )
 }

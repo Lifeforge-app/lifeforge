@@ -2,6 +2,7 @@ import clsx from 'clsx'
 
 import { Placeholder } from '@/components/inputs/shared/components/Placeholder'
 import { autoFocusableRef } from '@/components/inputs/shared/utils/autoFocusableRef'
+import { useModalInitialFocus } from '@/components/overlays/modals/ModalA11yContext'
 
 import type { InputSize, InputVariant } from '../../shared/types'
 import { textInputBoxRecipe } from './TextInputBox.css'
@@ -52,6 +53,7 @@ export function TextInputBox({
     variant,
     size: variant === 'plain' ? size : undefined
   })
+  const modalInitialFocus = useModalInitialFocus()
 
   return (
     <>
@@ -63,7 +65,12 @@ export function TextInputBox({
         focusColor="default"
       >
         <input
-          ref={autoFocusableRef(autoFocus, inputRef)}
+          ref={autoFocusableRef(
+            autoFocus,
+            inputRef,
+            undefined,
+            modalInitialFocus
+          )}
           aria-label={placeholder}
           autoComplete="off"
           className={clsx(inputClassName, className)}
