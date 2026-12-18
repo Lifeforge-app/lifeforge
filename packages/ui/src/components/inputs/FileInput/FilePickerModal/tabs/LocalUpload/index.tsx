@@ -14,6 +14,7 @@ export function LocalUpload() {
 
   const onDrop = useCallback((acceptedFiles: File[]) => {
     acceptedFiles[0]
+      .slice(0, 4100)
       .arrayBuffer()
       .then(buffer => {
         const mimeType = parse(buffer)
