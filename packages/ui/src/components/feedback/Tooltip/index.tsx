@@ -49,7 +49,7 @@ export function Tooltip({
           return node ? (
             <Box
               shadow
-              bg={{ base: 'bg-50', dark: 'bg-700' }}
+              bg={{ base: 'bg-50', dark: 'bg-800' }}
               maxHeight="24em"
               maxWidth="24em"
               overflowY="auto"
