@@ -1,4 +1,4 @@
-import { count, desc, eq } from 'drizzle-orm'
+import { count, desc, eq, ilike, or } from 'drizzle-orm'
 import { createSelectSchema } from 'drizzle-orm/zod'
 import { unlink } from 'node:fs/promises'
 import z from 'zod'
@@ -26,11 +26,12 @@ const fontUploadSchema = createSelectSchema(fontsFontFamilyUpload)
 
 export const list = forge
   .query({
-    description: 'List custom uploaded fonts with pagination',
+    description: 'List custom uploaded fonts with pagination and search',
     input: {
       query: z.object({
         page: z.string().optional(),
-        perPage: z.string().optional()
+        perPage: z.string().optional(),
+        q: z.string().optional()
       })
     },
     output: {
@@ -43,21 +44,30 @@ export const list = forge
       })
     }
   })
-  .callback(async ({ db, core, query: { page, perPage }, response }) => {
+  .callback(async ({ db, core, query: { page, perPage, q }, response }) => {
     const parsedPage = Math.max(1, parseInt(page ?? '1', 10) || 1)
     const parsedPerPage = Math.min(
       100,
       Math.max(1, parseInt(perPage ?? '10', 10) || 10)
     )
+    const searchTerm = q?.trim()
+
+    const where = searchTerm
+      ? or(
+          ilike(fontsFontFamilyUpload.displayName, `%${searchTerm}%`),
+          ilike(fontsFontFamilyUpload.family, `%${searchTerm}%`)
+        )
+      : undefined
 
     const [records, [totalRow]] = await Promise.all([
       db
         .select()
         .from(fontsFontFamilyUpload)
+        .where(where)
         .orderBy(desc(fontsFontFamilyUpload.created))
         .limit(parsedPerPage)
         .offset((parsedPage - 1) * parsedPerPage),
-      db.select({ value: count() }).from(fontsFontFamilyUpload)
+      db.select({ value: count() }).from(fontsFontFamilyUpload).where(where)
     ])
 
     const totalItems = totalRow?.value ?? 0
