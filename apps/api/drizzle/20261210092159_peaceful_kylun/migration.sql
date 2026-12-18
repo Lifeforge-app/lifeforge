@@ -1,1 +1,0 @@
-ALTER TABLE "users" ADD COLUMN "qr_login_enabled" boolean DEFAULT true NOT NULL;

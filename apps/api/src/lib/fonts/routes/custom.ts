@@ -1,11 +1,13 @@
-import { eq } from 'drizzle-orm'
+import { count, desc, eq } from 'drizzle-orm'
 import { createSelectSchema } from 'drizzle-orm/zod'
+import { unlink } from 'node:fs/promises'
 import z from 'zod'
 
 import { fileReferenceSchema } from '@lifeforge/file-storage'
 
 import forge from '../forge'
 import { fontsFontFamilyUpload } from '../schema.drizzle'
+import { optimizeFontFile, toWoff2FileName } from '../utils/optimizeFont'
 
 const VALID_FONT_EXTENSIONS = ['.ttf', '.otf', '.woff', '.woff2']
 
@@ -16,37 +18,77 @@ function isValidFontFile(filename: string): boolean {
 }
 
 const fontUploadSchema = createSelectSchema(fontsFontFamilyUpload)
-  .omit({ file: true })
+  .omit({ file: true, previewFile: true })
   .extend({
-    file: fileReferenceSchema.nullable()
+    file: fileReferenceSchema.nullable(),
+    previewFile: fileReferenceSchema.nullable()
   })
 
 export const list = forge
   .query({
-    description: 'List all custom uploaded fonts',
-    input: {},
+    description: 'List custom uploaded fonts with pagination',
+    input: {
+      query: z.object({
+        page: z.string().optional(),
+        perPage: z.string().optional()
+      })
+    },
     output: {
-      OK: z.array(fontUploadSchema)
+      OK: z.object({
+        items: z.array(fontUploadSchema),
+        page: z.number(),
+        perPage: z.number(),
+        totalItems: z.number(),
+        totalPages: z.number()
+      })
     }
   })
-  .callback(async ({ db, core, response }) => {
-    const records = await db.query.fontsFontFamilyUpload.findMany()
-
-    return response.ok(
-      await Promise.all(
-        records.map(async record => ({
-          id: record.id,
-          displayName: record.displayName,
-          family: record.family,
-          file: record.file
-            ? await core.storage.getReference(record.file)
-            : null,
-          weight: record.weight,
-          created: record.created,
-          updated: record.updated
-        }))
-      )
+  .callback(async ({ db, core, query: { page, perPage }, response }) => {
+    const parsedPage = Math.max(1, parseInt(page ?? '1', 10) || 1)
+    const parsedPerPage = Math.min(
+      100,
+      Math.max(1, parseInt(perPage ?? '10', 10) || 10)
     )
+
+    const [records, [totalRow]] = await Promise.all([
+      db
+        .select()
+        .from(fontsFontFamilyUpload)
+        .orderBy(desc(fontsFontFamilyUpload.created))
+        .limit(parsedPerPage)
+        .offset((parsedPage - 1) * parsedPerPage),
+      db.select({ value: count() }).from(fontsFontFamilyUpload)
+    ])
+
+    const totalItems = totalRow?.value ?? 0
+
+    return response.ok({
+      items: await Promise.all(
+        records.map(async record => {
+          const [file, previewFile] = await Promise.all([
+            record.file ? core.storage.getReference(record.file) : null,
+            record.previewFile
+              ? core.storage.getReference(record.previewFile)
+              : null
+          ])
+
+          return {
+            id: record.id,
+            displayName: record.displayName,
+            family: record.family,
+            file,
+            previewFile,
+            weight: record.weight,
+            created: record.created,
+            updated: record.updated
+          }
+        })
+      ),
+      page: parsedPage,
+      perPage: parsedPerPage,
+      totalItems,
+      totalPages: Math.ceil(totalItems / parsedPerPage)
+    })
   })
 
 export const get = forge
@@ -70,11 +112,17 @@ export const get = forge
       return response.notFound()
     }
 
+    const [file, previewFile] = await Promise.all([
+      record.file ? core.storage.getReference(record.file) : null,
+      record.previewFile ? core.storage.getReference(record.previewFile) : null
+    ])
+
     return response.ok({
       id: record.id,
       displayName: record.displayName,
       family: record.family,
-      file: record.file ? await core.storage.getReference(record.file) : null,
+      file,
+      previewFile,
       weight: record.weight,
       created: record.created,
       updated: record.updated
@@ -123,6 +171,7 @@ export const upload = forge
       }
 
       let existingFileKey: string | undefined
+      let existingPreviewKey: string | null | undefined
 
       if (id) {
         const existing = await db.query.fontsFontFamilyUpload.findFirst({
@@ -133,16 +182,51 @@ export const upload = forge
           return response.notFound()
         }
         existingFileKey = existing.file
+        existingPreviewKey = existing.previewFile
       }
 
+      let originalBuffer: Buffer
+
+      try {
+        originalBuffer = await file.read()
+      } finally {
+        await unlink(file.path).catch(() => {})
+      }
+
+      const optimized = await optimizeFontFile(
+        originalBuffer,
+        file.originalName,
+        file.mimeType
+      )
+
       const fileKey = await core.storage.save({
-        file,
+        file: {
+          buffer: optimized.fullBuffer,
+          originalName: optimized.fullOriginalName,
+          mimeType: optimized.fullMimeType
+        },
         currentKey: existingFileKey
       })
 
       if (!fileKey) {
         return response.badRequest('Failed to save font file')
       }
+
+      const previewKey = optimized.previewBuffer
+        ? await core.storage.save({
+            file: {
+              buffer: optimized.previewBuffer,
+              originalName: toWoff2FileName(file.originalName, '-preview'),
+              mimeType: 'font/woff2'
+            },
+            currentKey: existingPreviewKey ?? undefined
+          })
+        : existingPreviewKey
+          ? await core.storage.save({
+              file: 'removed',
+              currentKey: existingPreviewKey
+            })
+          : null
 
       if (id) {
         const [updated] = await db
@@ -152,6 +236,7 @@ export const upload = forge
             family,
             weight,
             file: fileKey.key,
+            previewFile: previewKey?.key ?? null,
             updated: new Date()
           })
           .where(eq(fontsFontFamilyUpload.id, id))
@@ -166,6 +251,7 @@ export const upload = forge
           displayName: updated.displayName,
           family: updated.family,
           file: fileKey,
+          previewFile: previewKey,
           weight: updated.weight,
           created: updated.created,
           updated: updated.updated
@@ -178,7 +264,8 @@ export const upload = forge
           displayName,
           family,
           weight,
-          file: fileKey.key
+          file: fileKey.key,
+          previewFile: previewKey?.key ?? null
         })
         .returning()
 
@@ -191,6 +278,7 @@ export const upload = forge
         displayName: created.displayName,
         family: created.family,
         file: fileKey,
+        previewFile: previewKey,
         weight: created.weight,
         created: created.created,
         updated: created.updated
@@ -221,6 +309,10 @@ export const remove = forge
 
     if (record.file) {
       await core.storage.delete(record.file)
+    }
+
+    if (record.previewFile) {
+      await core.storage.delete(record.previewFile)
     }
 
     await db

@@ -6,6 +6,7 @@ export const fontsFontFamilyUpload = pgTable('fonts__font_family_upload', {
   displayName: varchar('display_name', { length: 255 }).notNull(),
   family: varchar('family', { length: 255 }).notNull(),
   file: varchar('file', { length: 255 }).notNull(),
+  previewFile: varchar('preview_file', { length: 255 }),
   weight: real('weight').default(400).notNull(),
   created: timestamp('created', { mode: 'date' }).defaultNow().notNull(),
   updated: timestamp('updated', { mode: 'date' }).defaultNow().notNull()
