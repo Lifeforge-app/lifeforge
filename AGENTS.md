@@ -105,3 +105,17 @@
        return <div>...</div>
      }
      ```
+
+## Git Workflow for Core Changes on `personal`
+
+This workflow applies **only to users with maintainer access** to the repository. Other users must ignore it and follow the standard Git workflow.
+
+When a change is made to the core codebase and the current branch is `personal`, the change must land in `main` first, then `personal` must be synced:
+
+1. Commit the change(s) on `personal` as usual.
+2. Cherry-pick the change commit(s) onto `main`.
+3. Push `main` to `upstream/main`.
+4. Rebase `personal` onto the updated `main` (the cherry-picked commits are dropped as already applied; keep any personal-specific commits).
+5. Force-push `personal` to `origin/personal` using `--force-with-lease`.
+
+If the current branch is already `main`, no sync workflow is needed - just commit and push to `upstream/main`.
