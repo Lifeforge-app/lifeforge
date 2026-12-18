@@ -103,13 +103,7 @@ export function InputWrapper({
 
   return (
     <InputFocusProvider>
-      <Flex
-        direction="column"
-        gap="sm"
-        minWidth="0"
-        style={disabled ? { opacity: 0.5 } : undefined}
-        width="100%"
-      >
+      <Flex direction="column" gap="sm" minWidth="0" width="100%">
         <Transition>
           <Flex
             shadow
