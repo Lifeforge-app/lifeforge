@@ -59,7 +59,7 @@ export const me = forge
         : null,
       fontFamily: user.fontFamily || '',
       fontScale: user.fontScale || 1,
-      borderRadiusMultiplier: user.borderRadiusMultiplier || 1,
+      borderRadiusMultiplier: user.borderRadiusMultiplier ?? 1,
       bordered: user.bordered || false,
       language: user.language || 'en',
       dashboardLayout: user.dashboardLayout ?? null,

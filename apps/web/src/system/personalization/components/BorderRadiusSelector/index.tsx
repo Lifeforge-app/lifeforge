@@ -17,8 +17,8 @@ const BORDER_RADIUS_OPTIONS = [
   { value: 0, labelKey: 'none' },
   { value: 0.5, labelKey: 'small' },
   { value: 1, labelKey: 'default' },
-  { value: 2, labelKey: 'medium' },
-  { value: 3, labelKey: 'large' },
+  { value: 1.25, labelKey: 'medium' },
+  { value: 1.5, labelKey: 'large' },
   { value: 3.6, labelKey: 'full' }
 ] as const
 
@@ -26,6 +26,13 @@ function BorderRadiusSelector() {
   const { borderRadiusMultiplier } = usePersonalization()
   const { changeBorderRadiusMultiplier } = useUserPersonalization()
   const { t } = useTranslation('common.personalization')
+
+  const selectedOption = BORDER_RADIUS_OPTIONS.reduce((closest, option) =>
+    Math.abs(option.value - borderRadiusMultiplier) <
+    Math.abs(closest.value - borderRadiusMultiplier)
+      ? option
+      : closest
+  )
 
   return (
     <OptionsColumn
@@ -40,13 +47,7 @@ function BorderRadiusSelector() {
           <Flex align="center" gap="sm" maxWidth="12em" minWidth="0">
             <BorderRadiusIcon radius={borderRadiusMultiplier} />
             <Text truncate>
-              {t(
-                `borderRadiusSelector.options.${
-                  BORDER_RADIUS_OPTIONS.find(
-                    opt => opt.value === borderRadiusMultiplier
-                  )?.labelKey ?? 'default'
-                }`
-              )}
+              {t(`borderRadiusSelector.options.${selectedOption.labelKey}`)}
             </Text>
           </Flex>
         )}
