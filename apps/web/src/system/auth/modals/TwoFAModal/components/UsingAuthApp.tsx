@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { usePromiseLoading } from '@lifeforge/api'
-import { Button, NumberInput, Text } from '@lifeforge/ui'
+import { Button, Text, TextInput } from '@lifeforge/ui'
 
 function UsingAuthApp({
   callback
@@ -10,11 +10,11 @@ function UsingAuthApp({
   callback: (otp: string) => Promise<void>
 }) {
   const { t } = useTranslation('common.auth')
-  const [otp, setOTP] = useState<number | undefined>(undefined)
+  const [otp, setOTP] = useState('')
   const [loading, onCallback] = usePromiseLoading(callback)
 
   async function verifyOTP() {
-    await onCallback(otp === undefined ? '' : String(otp))
+    await onCallback(otp)
   }
 
   return (
@@ -22,15 +22,16 @@ function UsingAuthApp({
       <Text color="muted" mb="lg">
         {t('modals.twoFA.description')}
       </Text>
-      <NumberInput
+      <TextInput
         autoFocus
         icon="tabler:lock-access"
+        inputMode="numeric"
         label="OTP"
         namespace={false}
         placeholder="000000"
         value={otp}
         onChange={value => {
-          setOTP(value === 0 ? undefined : value)
+          setOTP(value.replace(/\D/g, '').slice(0, 6))
         }}
         onEnter={() => {
           verifyOTP().catch(err => {
