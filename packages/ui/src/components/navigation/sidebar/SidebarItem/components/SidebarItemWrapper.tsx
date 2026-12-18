@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { type Ref } from 'react'
+import { type DragEventHandler, type Ref } from 'react'
 
 import { Flex, Text, Transition } from '@/components/primitives'
 import { colorWithOpacity } from '@/system/colors/color-with-opacity'
@@ -12,7 +12,11 @@ export function SidebarItemWrapper({
   className,
   collapsed = false,
   onClick,
-  ref
+  ref,
+  onDragEnter,
+  onDragLeave,
+  onDragOver,
+  onDrop
 }: {
   active: boolean
   children: React.ReactNode
@@ -20,6 +24,10 @@ export function SidebarItemWrapper({
   collapsed?: boolean
   onClick?: () => void
   ref?: Ref<HTMLElement>
+  onDragEnter?: DragEventHandler<HTMLElement>
+  onDragLeave?: DragEventHandler<HTMLElement>
+  onDragOver?: DragEventHandler<HTMLElement>
+  onDrop?: DragEventHandler<HTMLElement>
 }) {
   return (
     <Transition>
@@ -41,6 +49,10 @@ export function SidebarItemWrapper({
           position="relative"
           px={collapsed ? 'sm' : 'md'}
           width="100%"
+          onDragEnter={onDragEnter}
+          onDragLeave={onDragLeave}
+          onDragOver={onDragOver}
+          onDrop={onDrop}
         >
           <Transition duration="0.1s">
             <Flex

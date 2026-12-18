@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { type DragEventHandler, useCallback, useState } from 'react'
 
 import { Box } from '@/components/primitives'
 import { useModuleSidebarState } from '@/providers'
@@ -58,6 +58,10 @@ interface SidebarItemProps {
     namespace?: string | false
     amount?: number
   }[]
+  onDragEnter?: DragEventHandler<HTMLElement>
+  onDragLeave?: DragEventHandler<HTMLElement>
+  onDragOver?: DragEventHandler<HTMLElement>
+  onDrop?: DragEventHandler<HTMLElement>
 }
 
 /**
@@ -81,7 +85,11 @@ export function SidebarItem({
   contextMenuItems,
   classNames,
   namespace,
-  subsection
+  subsection,
+  onDragEnter,
+  onDragLeave,
+  onDragOver,
+  onDrop
 }: SidebarItemProps) {
   const { setIsSidebarOpen } = useModuleSidebarState()
   const [subsectionExpanded, setSubsectionExpanded] = useState(active)
@@ -110,6 +118,10 @@ export function SidebarItem({
         active={active}
         className={classNames?.wrapper}
         onClick={handleNavigation}
+        onDragEnter={onDragEnter}
+        onDragLeave={onDragLeave}
+        onDragOver={onDragOver}
+        onDrop={onDrop}
       >
         {sideStripColor !== undefined && (
           <Box
