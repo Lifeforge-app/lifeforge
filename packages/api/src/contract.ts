@@ -12,26 +12,6 @@ export type EndpointUserSettingsUpdatePassword_OutputNO_CONTENT = void;
 export type EndpointUserSettingsUpdateProfile_OutputNO_CONTENT = void;
 export type EndpointUserPersonalizationDeleteBgImage_OutputNO_CONTENT = void;
 export type EndpointUserPersonalizationUpdatePersonalization_OutputNO_CONTENT = void;
-export type EndpointFontsCustomList_OutputOK = {
-  id: string;
-  displayName: string;
-  family: string;
-  weight: number;
-  created: string;
-  updated: string;
-  file: {
-    key: string;
-    originalName: string;
-    mimeType: string;
-    size: number;
-    thumbs: {
-      size: string;
-      key: string;
-      width: number;
-      height: number;
-    }[];
-  } | null;
-}[];
 export type EndpointFontsCustomRemove_OutputNO_CONTENT = void;
 export type EndpointFontsPinsList_OutputOK = string[];
 export type EndpointFontsPinsToggle_OutputNO_CONTENT = void;
@@ -625,14 +605,71 @@ export interface EndpointFontsCustomGet_OutputOK {
       height: number;
     }[];
   } | null;
+  previewFile: {
+    key: string;
+    originalName: string;
+    mimeType: string;
+    size: number;
+    thumbs: {
+      size: string;
+      key: string;
+      width: number;
+      height: number;
+    }[];
+  } | null;
 }
 export interface EndpointFontsCustomList {
   method: "get";
-  input: {};
+  input: {
+    query?: EndpointFontsCustomList_InputQuery;
+  };
   output: {
     OK: EndpointFontsCustomList_OutputOK;
   };
   media: null;
+}
+export interface EndpointFontsCustomList_InputQuery {
+  page?: string;
+  perPage?: string;
+  q?: string;
+}
+export interface EndpointFontsCustomList_OutputOK {
+  items: {
+    id: string;
+    displayName: string;
+    family: string;
+    weight: number;
+    created: string;
+    updated: string;
+    file: {
+      key: string;
+      originalName: string;
+      mimeType: string;
+      size: number;
+      thumbs: {
+        size: string;
+        key: string;
+        width: number;
+        height: number;
+      }[];
+    } | null;
+    previewFile: {
+      key: string;
+      originalName: string;
+      mimeType: string;
+      size: number;
+      thumbs: {
+        size: string;
+        key: string;
+        width: number;
+        height: number;
+      }[];
+    } | null;
+  }[];
+  page: number;
+  perPage: number;
+  totalItems: number;
+  totalPages: number;
 }
 export interface EndpointFontsCustomRemove {
   method: "post";
@@ -674,6 +711,18 @@ export interface EndpointFontsCustomUpload_OutputOK {
   created: string;
   updated: string;
   file: {
+    key: string;
+    originalName: string;
+    mimeType: string;
+    size: number;
+    thumbs: {
+      size: string;
+      key: string;
+      width: number;
+      height: number;
+    }[];
+  } | null;
+  previewFile: {
     key: string;
     originalName: string;
     mimeType: string;
