@@ -1,6 +1,5 @@
 import _ from 'lodash'
 import { createContext, useContext, useMemo, useState } from 'react'
-import tinycolor from 'tinycolor2'
 
 import { useLanguageEffect } from '@lifeforge/localization'
 
@@ -20,6 +19,7 @@ import type {
   IDashboardLayout,
   IPersonalizationData
 } from './interfaces/personalization_provider_interfaces'
+import { getMostReadableColor as resolveReadableColor } from './utils/readableColor'
 import { getColorPalette } from './utils/themeColors'
 
 const DEFAULT_VALUE: IPersonalizationData = {
@@ -33,12 +33,10 @@ const DEFAULT_VALUE: IPersonalizationData = {
   rawThemeColor: 'theme-lime',
   derivedThemeColor: THEME_COLOR_HEX['lime'],
   getMostReadableColor: (bg?: string) =>
-    tinycolor
-      .mostReadable(bg ?? THEME_COLOR_HEX['lime'], [
-        BG_THEME.zinc[100],
-        BG_THEME.zinc[800]
-      ])
-      .toHexString(),
+    resolveReadableColor(bg ?? THEME_COLOR_HEX['lime'], {
+      palette: BG_THEME.zinc,
+      surfaceColor: BG_THEME.zinc[900]
+    }),
   bgTemp: 'bg-neutral',
   bgTempPalette: BG_THEME['zinc'],
   bgImage: '',
@@ -149,21 +147,13 @@ export function PersonalizationProvider({
       : getColorPalette(bgTemp, 'bg')
   }, [bgTemp, derivedTheme])
   const getMostReadableColor = useMemo(() => {
-    const palette = bgTempPalette as Record<number, string> | undefined
+    const palette = bgTempPalette as Record<number, string>
 
-    const lightBg =
-      palette?.[100] && tinycolor(palette[100]).isValid()
-        ? palette[100]
-        : BG_THEME.zinc[100]
-
-    const darkBg =
-      palette?.[800] && tinycolor(palette[800]).isValid()
-        ? palette[800]
-        : BG_THEME.zinc[800]
+    const surfaceColor = derivedTheme === 'dark' ? palette[900] : palette[50]
 
     return (bg?: string): string =>
-      tinycolor.mostReadable(bg ?? themeColor, [lightBg, darkBg]).toHexString()
-  }, [themeColor, bgTempPalette])
+      resolveReadableColor(bg ?? themeColor, { palette, surfaceColor })
+  }, [themeColor, bgTempPalette, derivedTheme])
 
   useFontFamily(fontFamily, fontScale, forgeAPI)
   useThemeEffect(rootElement, derivedTheme, rawThemeColor, bgTemp)

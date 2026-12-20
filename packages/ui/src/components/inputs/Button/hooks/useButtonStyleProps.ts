@@ -1,18 +1,12 @@
 import { type CSSProperties } from 'react'
-import tinycolor from 'tinycolor2'
 
 import { type FlexProps } from '@/components/primitives'
 import { usePersonalization } from '@/providers'
+import {
+  getMostReadableColor,
+  isColorValid
+} from '@/providers/PersonalizationProvider/utils/readableColor'
 import { COLORS, isColorWithOpacity } from '@/system'
-import anyColorToHex from '@/utils/anyColorToHex'
-
-function toHex(color: string): string {
-  try {
-    return anyColorToHex(color) ?? color
-  } catch {
-    return color
-  }
-}
 
 function resolveBgColor(
   value: unknown,
@@ -55,7 +49,8 @@ export function useButtonStyleProps({
   style?: CSSProperties
   props: FlexProps & Record<string, unknown>
 }) {
-  const { derivedThemeColor, bgTempPalette } = usePersonalization()
+  const { derivedTheme, derivedThemeColor, bgTempPalette } =
+    usePersonalization()
 
   const { bg: explicitBg, ...restProps } = props
 
@@ -73,17 +68,17 @@ export function useButtonStyleProps({
   }
 
   if (variant === 'primary') {
-    const bgToDetect = resolvedBg || derivedThemeColor
+    const bgToDetect =
+      resolvedBg && isColorValid(resolvedBg) ? resolvedBg : derivedThemeColor
 
-    const hexBg = toHex(bgToDetect)
+    const surfaceColor =
+      derivedTheme === 'dark' ? bgTempPalette[900] : bgTempPalette[50]
 
-    const isBgLight = tinycolor(hexBg).isLight()
-
-    const lightTextColor = bgTempPalette[100] || '#f4f4f5'
-
-    const darkTextColor = bgTempPalette[850] || bgTempPalette[800] || '#27272a'
-
-    const invertedTextColor = isBgLight ? darkTextColor : lightTextColor
+    const invertedTextColor = getMostReadableColor(bgToDetect, {
+      palette: bgTempPalette,
+      fallbackBackground: derivedThemeColor,
+      surfaceColor
+    })
 
     buttonStyle = {
       // @ts-expect-error - CSS variable
