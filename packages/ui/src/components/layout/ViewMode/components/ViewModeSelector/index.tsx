@@ -38,6 +38,11 @@ export function ViewModeSelector<
       align="center"
       bg={{ base: 'bg-50', dark: 'bg-900' }}
       gap="xs"
+      height={
+        size === 'small'
+          ? undefined
+          : 'calc(1.5em + 2em * var(--custom-font-scale))'
+      }
       p={size === 'small' ? 'xs' : 'sm'}
       r="lg"
       {...rest}
@@ -72,8 +77,10 @@ export function ViewModeSelector<
                       darkHover: 'bg-800'
                     }
               }
-              flex="1"
+              aspectRatio={text ? undefined : '1'}
+              flex={text ? '1' : 'none'}
               gap="sm"
+              height={size === 'small' ? undefined : '100%'}
               px="sm"
               py="sm"
               r="md"
