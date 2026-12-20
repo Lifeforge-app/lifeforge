@@ -105,7 +105,9 @@ export function ModalWrapper({
           <ModalA11yContext value={true}>
             <ModalPortalContainerContext value={portalContainer}>
               <ModalInitialFocusContext value={initialFocusRef}>
-                <Scrollbar hideHorizontal>{children}</Scrollbar>
+                <Scrollbar hideHorizontal reserveScrollbarLane={false}>
+                  {children}
+                </Scrollbar>
               </ModalInitialFocusContext>
             </ModalPortalContainerContext>
           </ModalA11yContext>
