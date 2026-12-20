@@ -5,8 +5,8 @@ import { CURRENCIES } from './constants'
 
 export { CURRENCIES } from './constants'
 
-const CURRENCY_OPTIONS = Object.entries(CURRENCIES).map(([code, data]) => ({
-  label: `${code} - ${data[0]}`,
+const CURRENCY_OPTIONS = Object.entries(CURRENCIES).map(([code, currency]) => ({
+  label: `${code} - ${currency.name}`,
   value: code
 }))
 
@@ -48,7 +48,7 @@ export function CurrencyCodeInput({
   const renderContent = (selected: string) => {
     const currency = CURRENCIES[selected]
 
-    return currency ? `${selected} - ${currency[0]}` : selected
+    return currency ? `${selected} - ${currency.name}` : selected
   }
 
   const options = (

@@ -1,179 +1,1071 @@
-export const CURRENCIES: Record<string, string[]> = {
-  AFN: ['Afghani', 'AFG', '؋', 'AF'],
-  ALL: ['Lek', 'ALB', 'Lek', 'AL'],
-  DZD: ['Algerian Dinar', 'DZA', 'د.ج', 'DZ'],
-  USD: ['US Dollar', 'USA', '$', 'US'],
-  EUR: ['Euro', 'ESP', '€', 'ES'],
-  AOA: ['Kwanza', 'AGO', 'Kz', 'AO'],
-  XCD: ['East Caribbean Dollar', 'VCT', '$', 'VC'],
-  ARS: ['Argentine Peso', 'ARG', '$', 'AR'],
-  AMD: ['Armenian Dram', 'ARM', 'Դ', 'AM'],
-  AWG: ['Aruban Florin', 'ABW', 'ƒ', 'AW'],
-  AUD: ['Australian Dollar', 'TUV', '$', 'AU'],
-  AZN: ['Azerbaijanian Manat', 'AZE', '₼', 'AZ'],
-  BSD: ['Bahamian Dollar', 'BHS', '$', 'BS'],
-  BHD: ['Bahraini Dinar', 'BHR', 'ب.د', 'BH'],
-  BDT: ['Taka', 'BGD', '৳', 'BD'],
-  BBD: ['Barbados Dollar', 'BRB', '$', 'BB'],
-  BYN: ['Belarussian Ruble', 'BLR', 'Br', 'BY'],
-  BZD: ['Belize Dollar', 'BLZ', 'BZ$', 'BZ'],
-  XOF: ['CFA Franc BCEAO', 'TGO', 'CFA', 'TG'],
-  BMD: ['Bermudian Dollar', 'BMU', '$', 'BM'],
-  BTN: ['Ngultrum', 'BTN', '', 'BT'],
-  INR: ['Indian Rupee', 'IND', '₹', 'IN'],
-  BOB: ['Boliviano', 'BOL', '$b', 'BO'],
-  BOV: ['Mvdol', 'BOL', '$b', 'BO'],
-  BAM: ['Convertible Mark', 'BIH', 'KM', 'BA'],
-  BWP: ['Pula', 'BWA', 'P', 'BW'],
-  NOK: ['Norwegian Krone', 'NOR', 'kr', 'NO'],
-  BRL: ['Brazilian Real', 'BRA', 'R$', 'BR'],
-  BND: ['Brunei Dollar', 'BRN', '$', 'BN'],
-  BGN: ['Bulgarian Lev', 'BGR', 'лв', 'BG'],
-  BIF: ['Burundi Franc', 'BDI', '₣', 'BI'],
-  CVE: ['Cabo Verde Escudo', 'CPV', '$', 'CV'],
-  KHR: ['Riel', 'KHM', '៛', 'KH'],
-  XAF: ['CFA Franc BEAC', 'GNB', '₣', 'GN'],
-  CAD: ['Canadian Dollar', 'CAN', '$', 'CA'],
-  KYD: ['Cayman Islands Dollar', 'CYM', '$', 'KY'],
-  CLF: ['Unidad de Fomento', 'CHL', 'UF', 'CL'],
-  CLP: ['Chilean Peso', 'CHL', '$', 'CL'],
-  CNY: ['Yuan Renminbi', 'CHN', '¥', 'CN'],
-  COP: ['Colombian Peso', 'COL', '$', 'CO'],
-  COU: ['Unidad de Valor Real', 'COL', '$', 'CO'],
-  KMF: ['Comoro Franc', 'COM', 'CF', 'KM'],
-  CDF: ['Congolese Franc', 'COD', '₣', 'CD'],
-  NZD: ['New Zealand Dollar', 'NIU', '$', 'NZ'],
-  CRC: ['Costa Rican Colon', 'CRI', '₡', 'CR'],
-  HRK: ['Kuna', 'HRV', 'kn', 'HR'],
-  CUC: ['Peso Convertible', 'CUB', 'CUC$', 'CU'],
-  CUP: ['Cuban Peso', 'CUB', '₱', 'CU'],
-  ANG: ['Netherlands Antillean Guilder', 'ANT', 'ƒ', 'AN'],
-  CZK: ['Czech Koruna', 'CZE', 'Kč', 'CZ'],
-  DKK: ['Danish Krone', 'DNK', 'kr', 'DK'],
-  DJF: ['Djibouti Franc', 'DJI', '₣', 'DJ'],
-  DOP: ['Dominican Peso', 'DOM', 'RD$', 'DO'],
-  EGP: ['Egyptian Pound', 'EGY', '£', 'EG'],
-  SVC: ['El Salvador Colon', 'SLV', '$', 'SV'],
-  ERN: ['Nakfa', 'ERI', 'Nfk', 'ER'],
-  ETB: ['Ethiopian Birr', 'ETH', '', 'ET'],
-  FKP: ['Falkland Islands Pound', 'FLK', '£', 'FK'],
-  FJD: ['Fiji Dollar', 'FJI', '$', 'FJ'],
-  XPF: ['CFP Franc', 'PYF', '₣', 'PF'],
-  GMD: ['Dalasi', 'GMB', 'D', 'GM'],
-  GEL: ['Lari', 'GEO', 'ლ', 'GE'],
-  GHS: ['Ghana Cedi', 'GHA', '¢', 'GH'],
-  GIP: ['Gibraltar Pound', 'GIB', '£', 'GI'],
-  GTQ: ['Quetzal', 'GTM', 'Q', 'GT'],
-  GBP: ['Pound Sterling', 'GBR', '£', 'GB'],
-  GNF: ['Guinea Franc', 'GIN', '₣', 'GN'],
-  GYD: ['Guyana Dollar', 'GUY', '$', 'GY'],
-  HTG: ['Gourde', 'HTI', 'G', 'HT'],
-  HNL: ['Lempira', 'HND', 'L', 'HN'],
-  HKD: ['Hong Kong Dollar', 'HKG', '$', 'HK'],
-  HUF: ['Forint', 'HUN', 'Ft', 'HU'],
-  ISK: ['Iceland Krona', 'ISL', 'kr', 'IS'],
-  IDR: ['Rupiah', 'IDN', 'Rp', 'ID'],
-  XDR: ['SDR (Special Drawing Right)', 'XDR', 'SDR', 'XD'],
-  IRR: ['Iranian Rial', 'IRN', '﷼', 'IR'],
-  IQD: ['Iraqi Dinar', 'IRQ', 'ع.د', 'IQ'],
-  ILS: ['New Israeli Sheqel', 'ISR', '₪', 'IL'],
-  JMD: ['Jamaican Dollar', 'JAM', 'J$', 'JM'],
-  JPY: ['Yen', 'JPN', '¥', 'JP'],
-  JOD: ['Jordanian Dinar', 'JOR', 'د.ا', 'JO'],
-  KZT: ['Tenge', 'KAZ', 'лв', 'KZ'],
-  KES: ['Kenyan Shilling', 'KEN', 'Sh', 'KE'],
-  KPW: ['North Korean Won', 'PRK', '₩', 'KP'],
-  KRW: ['Won', 'KOR', '₩', 'KR'],
-  KWD: ['Kuwaiti Dinar', 'KWT', 'د.ك', 'KW'],
-  KGS: ['Som', 'KGZ', 'лв', 'KG'],
-  LAK: ['Kip', 'LAO', '₭', 'LA'],
-  LBP: ['Lebanese Pound', 'LBN', '£', 'LB'],
-  LSL: ['Loti', 'LSO', 'L', 'LS'],
-  ZAR: ['Rand', 'ZAF', 'R', 'ZA'],
-  LRD: ['Liberian Dollar', 'LBR', '$', 'LR'],
-  LYD: ['Libyan Dinar', 'LBY', 'ل.د', 'LY'],
-  CHF: ['Swiss Franc', 'CHE', 'CHF', 'CH'],
-  MOP: ['Pataca', 'MAC', 'P', 'MO'],
-  MGA: ['Malagasy Ariary', 'MDG', '', 'MG'],
-  MWK: ['Kwacha', 'MWI', 'MK', 'MW'],
-  MYR: ['Malaysian Ringgit', 'MYS', 'RM', 'MY'],
-  MVR: ['Rufiyaa', 'MDV', 'ރ.', 'MV'],
-  MRU: ['Ouguiya', 'MRT', 'UM', 'MR'],
-  MUR: ['Mauritius Rupee', 'MUS', '₨', 'MU'],
-  XUA: ['ADB Unit of Account', 'XUA', 'XUA', 'XA'],
-  MXN: ['Mexican Peso', 'MEX', '$', 'MX'],
-  MXV: ['Mexican Unidad de Inversion (UDI)', 'MEX', 'MXV', 'MX'],
-  MDL: ['Moldovan Leu', 'MDA', 'L', 'MD'],
-  MNT: ['Tugrik', 'MNG', ' د.إ', 'MN'],
-  MAD: ['Moroccan Dirham', 'MAR', 'د.م.', 'MA'],
-  MZN: ['Mozambique Metical', 'MOZ', 'MT', 'MZ'],
-  MMK: ['Kyat', 'MMR', 'K', 'MM'],
-  NAD: ['Namibia Dollar', 'NAM', '$', 'NA'],
-  NPR: ['Nepalese Rupee', 'NPL', '₨', 'NP'],
-  NIO: ['Cordoba Oro', 'NIC', 'C$', 'NI'],
-  NGN: ['Naira', 'NGA', '₦', 'NG'],
-  OMR: ['Rial Omani', 'OMN', '﷼', 'OM'],
-  PKR: ['Pakistan Rupee', 'PAK', '₨', 'PK'],
-  PAB: ['Balboa', 'PAN', 'B/.', 'PA'],
-  PGK: ['Kina', 'PNG', 'K', 'PG'],
-  PYG: ['Guarani', 'PRY', 'Gs', 'PY'],
-  PEN: ['Nuevo Sol', 'PER', 'S/.', 'PE'],
-  PHP: ['Philippine Peso', 'PHL', '₱', 'PH'],
-  PLN: ['Zloty', 'POL', 'zł', 'PL'],
-  QAR: ['Qatari Rial', 'QAT', '﷼', 'QA'],
-  MKD: ['Denar', 'MKD', 'ден', 'MK'],
-  RON: ['Romanian Leu', 'ROU', 'lei', 'RO'],
-  RUB: ['Russian Ruble', 'RUS', '₽', 'RU'],
-  RWF: ['Rwanda Franc', 'RWA', '₣', 'RW'],
-  SHP: ['Saint Helena Pound', 'SHN', '£', 'SH'],
-  WST: ['Tala', 'WSM', 'T', 'WS'],
-  STN: ['Dobra', 'STP', 'Db', 'ST'],
-  SAR: ['Saudi Riyal', 'SAU', '﷼', 'SA'],
-  RSD: ['Serbian Dinar', 'SRB', 'Дин.', 'RS'],
-  SCR: ['Seychelles Rupee', 'SYC', '₨', 'SC'],
-  SLL: ['Leone', 'SLE', 'Le', 'SL'],
-  SGD: ['Singapore Dollar', 'SGP', '$', 'SG'],
-  XSU: ['Sucre', 'SUR', 'S/.', 'XS'],
-  SBD: ['Solomon Islands Dollar', 'SLB', '$', 'SB'],
-  SOS: ['Somali Shilling', 'SOM', 'S', 'SO'],
-  SSP: ['South Sudanese Pound', 'SSD', '£', 'SS'],
-  LKR: ['Sri Lanka Rupee', 'LKA', '₨', 'LK'],
-  SDG: ['Sudanese Pound', 'SDN', '£', 'SD'],
-  SLE: ['Sierra Leone Leone', 'SLL', 'Le', 'SL'],
-  SRD: ['Surinam Dollar', 'SUR', '$', 'SR'],
-  SZL: ['Lilangeni', 'SWZ', 'L', 'SZ'],
-  SEK: ['Swedish Krona', 'SWE', 'kr', 'SE'],
-  CHE: ['WIR Euro', 'CHE', '€', 'CH'],
-  CHW: ['WIR Franc', 'CHE', 'Fr.', 'CH'],
-  SYP: ['Syrian Pound', 'SYR', '£', 'SY'],
-  TWD: ['New Taiwan Dollar', 'TWN', 'NT$', 'TW'],
-  TJS: ['Somoni', 'TJK', 'ЅМ', 'TJ'],
-  TZS: ['Tanzanian Shilling', 'TZA', 'Sh', 'TZ'],
-  THB: ['Baht', 'THA', '฿', 'TH'],
-  TOP: ['Pa’anga', 'TON', 'T$', 'TO'],
-  TTD: ['Trinidad and Tobago Dollar', 'TTO', 'TT$', 'TT'],
-  TND: ['Tunisian Dinar', 'TUN', 'د.ت', 'TN'],
-  TRY: ['Turkish Lira', 'TUR', '₺', 'TR'],
-  TMT: ['Turkmenistan New Manat', 'TKM', 'm', 'TM'],
-  UGX: ['Uganda Shilling', 'UGA', 'Sh', 'UG'],
-  UAH: ['Hryvnia', 'UKR', '₴', 'UA'],
-  AED: ['UAE Dirham', 'ARE', ' د.إ', 'AE'],
-  USN: ['US Dollar (Next day)', 'USA', 'US$', 'US'],
-  UYI: ['Uruguay Peso en Unidades Indexadas (URUIURUI)', 'URY', '$U', 'UY'],
-  UYU: ['Peso Uruguayo', 'URY', '$U', 'UY'],
-  UZS: ['Uzbekistan Sum', 'UZB', 'лв', 'UZ'],
-  VUV: ['Vatu', 'VUT', 'Vt', 'VU'],
-  VEF: ['Bolivar', 'VEN', 'Bs', 'VE'],
-  VED: ['Bolivar', 'VEN', 'Bs', 'VE'],
-  VND: ['Dong', 'VNM', '₫', 'VN'],
-  YER: ['Yemeni Rial', 'YEM', '﷼', 'YE'],
-  ZMW: ['Zambian Kwacha', 'ZMB', 'ZK', 'ZM'],
-  ZWL: ['Zimbabwe Dollar', 'ZWE', '$', 'ZW'],
-  FOK: ['Faroese Krona', 'FRO', 'kr', 'FO'],
-  GGP: ['Guernsey Pound', 'GGY', '£', 'GG'],
-  IMP: ['Manx Pound', 'IMN', '£', 'IM'],
-  JEP: ['Jersey Pound', 'JEY', '£', 'JE'],
-  KID: ['Kitts and Nevis Dollar', 'KNA', ' $', 'KN'],
-  TVD: ['Tuvalu Dollar', 'TUV', '$', 'TV'],
-  VES: ['Venezuelan Bolívar', 'VEN', 'Bs', 'VE']
+export type CurrencyInfo = {
+  name: string
+  countryAlpha3: string
+  symbol: string
+  country: string
+}
+
+export const CURRENCIES: Record<string, CurrencyInfo> = {
+  AFN: {
+    name: 'Afghani',
+    countryAlpha3: 'AFG',
+    symbol: '؋',
+    country: 'AF'
+  },
+  ALL: {
+    name: 'Lek',
+    countryAlpha3: 'ALB',
+    symbol: 'Lek',
+    country: 'AL'
+  },
+  DZD: {
+    name: 'Algerian Dinar',
+    countryAlpha3: 'DZA',
+    symbol: 'د.ج',
+    country: 'DZ'
+  },
+  USD: {
+    name: 'US Dollar',
+    countryAlpha3: 'USA',
+    symbol: '$',
+    country: 'US'
+  },
+  EUR: {
+    name: 'Euro',
+    countryAlpha3: 'ESP',
+    symbol: '€',
+    country: 'ES'
+  },
+  AOA: {
+    name: 'Kwanza',
+    countryAlpha3: 'AGO',
+    symbol: 'Kz',
+    country: 'AO'
+  },
+  XCD: {
+    name: 'East Caribbean Dollar',
+    countryAlpha3: 'VCT',
+    symbol: '$',
+    country: 'VC'
+  },
+  ARS: {
+    name: 'Argentine Peso',
+    countryAlpha3: 'ARG',
+    symbol: '$',
+    country: 'AR'
+  },
+  AMD: {
+    name: 'Armenian Dram',
+    countryAlpha3: 'ARM',
+    symbol: 'Դ',
+    country: 'AM'
+  },
+  AWG: {
+    name: 'Aruban Florin',
+    countryAlpha3: 'ABW',
+    symbol: 'ƒ',
+    country: 'AW'
+  },
+  AUD: {
+    name: 'Australian Dollar',
+    countryAlpha3: 'TUV',
+    symbol: '$',
+    country: 'AU'
+  },
+  AZN: {
+    name: 'Azerbaijanian Manat',
+    countryAlpha3: 'AZE',
+    symbol: '₼',
+    country: 'AZ'
+  },
+  BSD: {
+    name: 'Bahamian Dollar',
+    countryAlpha3: 'BHS',
+    symbol: '$',
+    country: 'BS'
+  },
+  BHD: {
+    name: 'Bahraini Dinar',
+    countryAlpha3: 'BHR',
+    symbol: 'ب.د',
+    country: 'BH'
+  },
+  BDT: {
+    name: 'Taka',
+    countryAlpha3: 'BGD',
+    symbol: '৳',
+    country: 'BD'
+  },
+  BBD: {
+    name: 'Barbados Dollar',
+    countryAlpha3: 'BRB',
+    symbol: '$',
+    country: 'BB'
+  },
+  BYN: {
+    name: 'Belarussian Ruble',
+    countryAlpha3: 'BLR',
+    symbol: 'Br',
+    country: 'BY'
+  },
+  BZD: {
+    name: 'Belize Dollar',
+    countryAlpha3: 'BLZ',
+    symbol: 'BZ$',
+    country: 'BZ'
+  },
+  XOF: {
+    name: 'CFA Franc BCEAO',
+    countryAlpha3: 'TGO',
+    symbol: 'CFA',
+    country: 'TG'
+  },
+  BMD: {
+    name: 'Bermudian Dollar',
+    countryAlpha3: 'BMU',
+    symbol: '$',
+    country: 'BM'
+  },
+  BTN: {
+    name: 'Ngultrum',
+    countryAlpha3: 'BTN',
+    symbol: '',
+    country: 'BT'
+  },
+  INR: {
+    name: 'Indian Rupee',
+    countryAlpha3: 'IND',
+    symbol: '₹',
+    country: 'IN'
+  },
+  BOB: {
+    name: 'Boliviano',
+    countryAlpha3: 'BOL',
+    symbol: '$b',
+    country: 'BO'
+  },
+  BOV: {
+    name: 'Mvdol',
+    countryAlpha3: 'BOL',
+    symbol: '$b',
+    country: 'BO'
+  },
+  BAM: {
+    name: 'Convertible Mark',
+    countryAlpha3: 'BIH',
+    symbol: 'KM',
+    country: 'BA'
+  },
+  BWP: {
+    name: 'Pula',
+    countryAlpha3: 'BWA',
+    symbol: 'P',
+    country: 'BW'
+  },
+  NOK: {
+    name: 'Norwegian Krone',
+    countryAlpha3: 'NOR',
+    symbol: 'kr',
+    country: 'NO'
+  },
+  BRL: {
+    name: 'Brazilian Real',
+    countryAlpha3: 'BRA',
+    symbol: 'R$',
+    country: 'BR'
+  },
+  BND: {
+    name: 'Brunei Dollar',
+    countryAlpha3: 'BRN',
+    symbol: '$',
+    country: 'BN'
+  },
+  BGN: {
+    name: 'Bulgarian Lev',
+    countryAlpha3: 'BGR',
+    symbol: 'лв',
+    country: 'BG'
+  },
+  BIF: {
+    name: 'Burundi Franc',
+    countryAlpha3: 'BDI',
+    symbol: '₣',
+    country: 'BI'
+  },
+  CVE: {
+    name: 'Cabo Verde Escudo',
+    countryAlpha3: 'CPV',
+    symbol: '$',
+    country: 'CV'
+  },
+  KHR: {
+    name: 'Riel',
+    countryAlpha3: 'KHM',
+    symbol: '៛',
+    country: 'KH'
+  },
+  XAF: {
+    name: 'CFA Franc BEAC',
+    countryAlpha3: 'GNB',
+    symbol: '₣',
+    country: 'GN'
+  },
+  CAD: {
+    name: 'Canadian Dollar',
+    countryAlpha3: 'CAN',
+    symbol: '$',
+    country: 'CA'
+  },
+  KYD: {
+    name: 'Cayman Islands Dollar',
+    countryAlpha3: 'CYM',
+    symbol: '$',
+    country: 'KY'
+  },
+  CLF: {
+    name: 'Unidad de Fomento',
+    countryAlpha3: 'CHL',
+    symbol: 'UF',
+    country: 'CL'
+  },
+  CLP: {
+    name: 'Chilean Peso',
+    countryAlpha3: 'CHL',
+    symbol: '$',
+    country: 'CL'
+  },
+  CNY: {
+    name: 'Yuan Renminbi',
+    countryAlpha3: 'CHN',
+    symbol: '¥',
+    country: 'CN'
+  },
+  COP: {
+    name: 'Colombian Peso',
+    countryAlpha3: 'COL',
+    symbol: '$',
+    country: 'CO'
+  },
+  COU: {
+    name: 'Unidad de Valor Real',
+    countryAlpha3: 'COL',
+    symbol: '$',
+    country: 'CO'
+  },
+  KMF: {
+    name: 'Comoro Franc',
+    countryAlpha3: 'COM',
+    symbol: 'CF',
+    country: 'KM'
+  },
+  CDF: {
+    name: 'Congolese Franc',
+    countryAlpha3: 'COD',
+    symbol: '₣',
+    country: 'CD'
+  },
+  NZD: {
+    name: 'New Zealand Dollar',
+    countryAlpha3: 'NIU',
+    symbol: '$',
+    country: 'NZ'
+  },
+  CRC: {
+    name: 'Costa Rican Colon',
+    countryAlpha3: 'CRI',
+    symbol: '₡',
+    country: 'CR'
+  },
+  HRK: {
+    name: 'Kuna',
+    countryAlpha3: 'HRV',
+    symbol: 'kn',
+    country: 'HR'
+  },
+  CUC: {
+    name: 'Peso Convertible',
+    countryAlpha3: 'CUB',
+    symbol: 'CUC$',
+    country: 'CU'
+  },
+  CUP: {
+    name: 'Cuban Peso',
+    countryAlpha3: 'CUB',
+    symbol: '₱',
+    country: 'CU'
+  },
+  ANG: {
+    name: 'Netherlands Antillean Guilder',
+    countryAlpha3: 'ANT',
+    symbol: 'ƒ',
+    country: 'AN'
+  },
+  CZK: {
+    name: 'Czech Koruna',
+    countryAlpha3: 'CZE',
+    symbol: 'Kč',
+    country: 'CZ'
+  },
+  DKK: {
+    name: 'Danish Krone',
+    countryAlpha3: 'DNK',
+    symbol: 'kr',
+    country: 'DK'
+  },
+  DJF: {
+    name: 'Djibouti Franc',
+    countryAlpha3: 'DJI',
+    symbol: '₣',
+    country: 'DJ'
+  },
+  DOP: {
+    name: 'Dominican Peso',
+    countryAlpha3: 'DOM',
+    symbol: 'RD$',
+    country: 'DO'
+  },
+  EGP: {
+    name: 'Egyptian Pound',
+    countryAlpha3: 'EGY',
+    symbol: '£',
+    country: 'EG'
+  },
+  SVC: {
+    name: 'El Salvador Colon',
+    countryAlpha3: 'SLV',
+    symbol: '$',
+    country: 'SV'
+  },
+  ERN: {
+    name: 'Nakfa',
+    countryAlpha3: 'ERI',
+    symbol: 'Nfk',
+    country: 'ER'
+  },
+  ETB: {
+    name: 'Ethiopian Birr',
+    countryAlpha3: 'ETH',
+    symbol: '',
+    country: 'ET'
+  },
+  FKP: {
+    name: 'Falkland Islands Pound',
+    countryAlpha3: 'FLK',
+    symbol: '£',
+    country: 'FK'
+  },
+  FJD: {
+    name: 'Fiji Dollar',
+    countryAlpha3: 'FJI',
+    symbol: '$',
+    country: 'FJ'
+  },
+  XPF: {
+    name: 'CFP Franc',
+    countryAlpha3: 'PYF',
+    symbol: '₣',
+    country: 'PF'
+  },
+  GMD: {
+    name: 'Dalasi',
+    countryAlpha3: 'GMB',
+    symbol: 'D',
+    country: 'GM'
+  },
+  GEL: {
+    name: 'Lari',
+    countryAlpha3: 'GEO',
+    symbol: 'ლ',
+    country: 'GE'
+  },
+  GHS: {
+    name: 'Ghana Cedi',
+    countryAlpha3: 'GHA',
+    symbol: '¢',
+    country: 'GH'
+  },
+  GIP: {
+    name: 'Gibraltar Pound',
+    countryAlpha3: 'GIB',
+    symbol: '£',
+    country: 'GI'
+  },
+  GTQ: {
+    name: 'Quetzal',
+    countryAlpha3: 'GTM',
+    symbol: 'Q',
+    country: 'GT'
+  },
+  GBP: {
+    name: 'Pound Sterling',
+    countryAlpha3: 'GBR',
+    symbol: '£',
+    country: 'GB'
+  },
+  GNF: {
+    name: 'Guinea Franc',
+    countryAlpha3: 'GIN',
+    symbol: '₣',
+    country: 'GN'
+  },
+  GYD: {
+    name: 'Guyana Dollar',
+    countryAlpha3: 'GUY',
+    symbol: '$',
+    country: 'GY'
+  },
+  HTG: {
+    name: 'Gourde',
+    countryAlpha3: 'HTI',
+    symbol: 'G',
+    country: 'HT'
+  },
+  HNL: {
+    name: 'Lempira',
+    countryAlpha3: 'HND',
+    symbol: 'L',
+    country: 'HN'
+  },
+  HKD: {
+    name: 'Hong Kong Dollar',
+    countryAlpha3: 'HKG',
+    symbol: '$',
+    country: 'HK'
+  },
+  HUF: {
+    name: 'Forint',
+    countryAlpha3: 'HUN',
+    symbol: 'Ft',
+    country: 'HU'
+  },
+  ISK: {
+    name: 'Iceland Krona',
+    countryAlpha3: 'ISL',
+    symbol: 'kr',
+    country: 'IS'
+  },
+  IDR: {
+    name: 'Rupiah',
+    countryAlpha3: 'IDN',
+    symbol: 'Rp',
+    country: 'ID'
+  },
+  XDR: {
+    name: 'SDR (Special Drawing Right)',
+    countryAlpha3: 'XDR',
+    symbol: 'SDR',
+    country: 'XD'
+  },
+  IRR: {
+    name: 'Iranian Rial',
+    countryAlpha3: 'IRN',
+    symbol: '﷼',
+    country: 'IR'
+  },
+  IQD: {
+    name: 'Iraqi Dinar',
+    countryAlpha3: 'IRQ',
+    symbol: 'ع.د',
+    country: 'IQ'
+  },
+  ILS: {
+    name: 'New Israeli Sheqel',
+    countryAlpha3: 'ISR',
+    symbol: '₪',
+    country: 'IL'
+  },
+  JMD: {
+    name: 'Jamaican Dollar',
+    countryAlpha3: 'JAM',
+    symbol: 'J$',
+    country: 'JM'
+  },
+  JPY: {
+    name: 'Yen',
+    countryAlpha3: 'JPN',
+    symbol: '¥',
+    country: 'JP'
+  },
+  JOD: {
+    name: 'Jordanian Dinar',
+    countryAlpha3: 'JOR',
+    symbol: 'د.ا',
+    country: 'JO'
+  },
+  KZT: {
+    name: 'Tenge',
+    countryAlpha3: 'KAZ',
+    symbol: 'лв',
+    country: 'KZ'
+  },
+  KES: {
+    name: 'Kenyan Shilling',
+    countryAlpha3: 'KEN',
+    symbol: 'Sh',
+    country: 'KE'
+  },
+  KPW: {
+    name: 'North Korean Won',
+    countryAlpha3: 'PRK',
+    symbol: '₩',
+    country: 'KP'
+  },
+  KRW: {
+    name: 'Won',
+    countryAlpha3: 'KOR',
+    symbol: '₩',
+    country: 'KR'
+  },
+  KWD: {
+    name: 'Kuwaiti Dinar',
+    countryAlpha3: 'KWT',
+    symbol: 'د.ك',
+    country: 'KW'
+  },
+  KGS: {
+    name: 'Som',
+    countryAlpha3: 'KGZ',
+    symbol: 'лв',
+    country: 'KG'
+  },
+  LAK: {
+    name: 'Kip',
+    countryAlpha3: 'LAO',
+    symbol: '₭',
+    country: 'LA'
+  },
+  LBP: {
+    name: 'Lebanese Pound',
+    countryAlpha3: 'LBN',
+    symbol: '£',
+    country: 'LB'
+  },
+  LSL: {
+    name: 'Loti',
+    countryAlpha3: 'LSO',
+    symbol: 'L',
+    country: 'LS'
+  },
+  ZAR: {
+    name: 'Rand',
+    countryAlpha3: 'ZAF',
+    symbol: 'R',
+    country: 'ZA'
+  },
+  LRD: {
+    name: 'Liberian Dollar',
+    countryAlpha3: 'LBR',
+    symbol: '$',
+    country: 'LR'
+  },
+  LYD: {
+    name: 'Libyan Dinar',
+    countryAlpha3: 'LBY',
+    symbol: 'ل.د',
+    country: 'LY'
+  },
+  CHF: {
+    name: 'Swiss Franc',
+    countryAlpha3: 'CHE',
+    symbol: 'CHF',
+    country: 'CH'
+  },
+  MOP: {
+    name: 'Pataca',
+    countryAlpha3: 'MAC',
+    symbol: 'P',
+    country: 'MO'
+  },
+  MGA: {
+    name: 'Malagasy Ariary',
+    countryAlpha3: 'MDG',
+    symbol: '',
+    country: 'MG'
+  },
+  MWK: {
+    name: 'Kwacha',
+    countryAlpha3: 'MWI',
+    symbol: 'MK',
+    country: 'MW'
+  },
+  MYR: {
+    name: 'Malaysian Ringgit',
+    countryAlpha3: 'MYS',
+    symbol: 'RM',
+    country: 'MY'
+  },
+  MVR: {
+    name: 'Rufiyaa',
+    countryAlpha3: 'MDV',
+    symbol: 'ރ.',
+    country: 'MV'
+  },
+  MRU: {
+    name: 'Ouguiya',
+    countryAlpha3: 'MRT',
+    symbol: 'UM',
+    country: 'MR'
+  },
+  MUR: {
+    name: 'Mauritius Rupee',
+    countryAlpha3: 'MUS',
+    symbol: '₨',
+    country: 'MU'
+  },
+  XUA: {
+    name: 'ADB Unit of Account',
+    countryAlpha3: 'XUA',
+    symbol: 'XUA',
+    country: 'XA'
+  },
+  MXN: {
+    name: 'Mexican Peso',
+    countryAlpha3: 'MEX',
+    symbol: '$',
+    country: 'MX'
+  },
+  MXV: {
+    name: 'Mexican Unidad de Inversion (UDI)',
+    countryAlpha3: 'MEX',
+    symbol: 'MXV',
+    country: 'MX'
+  },
+  MDL: {
+    name: 'Moldovan Leu',
+    countryAlpha3: 'MDA',
+    symbol: 'L',
+    country: 'MD'
+  },
+  MNT: {
+    name: 'Tugrik',
+    countryAlpha3: 'MNG',
+    symbol: ' د.إ',
+    country: 'MN'
+  },
+  MAD: {
+    name: 'Moroccan Dirham',
+    countryAlpha3: 'MAR',
+    symbol: 'د.م.',
+    country: 'MA'
+  },
+  MZN: {
+    name: 'Mozambique Metical',
+    countryAlpha3: 'MOZ',
+    symbol: 'MT',
+    country: 'MZ'
+  },
+  MMK: {
+    name: 'Kyat',
+    countryAlpha3: 'MMR',
+    symbol: 'K',
+    country: 'MM'
+  },
+  NAD: {
+    name: 'Namibia Dollar',
+    countryAlpha3: 'NAM',
+    symbol: '$',
+    country: 'NA'
+  },
+  NPR: {
+    name: 'Nepalese Rupee',
+    countryAlpha3: 'NPL',
+    symbol: '₨',
+    country: 'NP'
+  },
+  NIO: {
+    name: 'Cordoba Oro',
+    countryAlpha3: 'NIC',
+    symbol: 'C$',
+    country: 'NI'
+  },
+  NGN: {
+    name: 'Naira',
+    countryAlpha3: 'NGA',
+    symbol: '₦',
+    country: 'NG'
+  },
+  OMR: {
+    name: 'Rial Omani',
+    countryAlpha3: 'OMN',
+    symbol: '﷼',
+    country: 'OM'
+  },
+  PKR: {
+    name: 'Pakistan Rupee',
+    countryAlpha3: 'PAK',
+    symbol: '₨',
+    country: 'PK'
+  },
+  PAB: {
+    name: 'Balboa',
+    countryAlpha3: 'PAN',
+    symbol: 'B/.',
+    country: 'PA'
+  },
+  PGK: {
+    name: 'Kina',
+    countryAlpha3: 'PNG',
+    symbol: 'K',
+    country: 'PG'
+  },
+  PYG: {
+    name: 'Guarani',
+    countryAlpha3: 'PRY',
+    symbol: 'Gs',
+    country: 'PY'
+  },
+  PEN: {
+    name: 'Nuevo Sol',
+    countryAlpha3: 'PER',
+    symbol: 'S/.',
+    country: 'PE'
+  },
+  PHP: {
+    name: 'Philippine Peso',
+    countryAlpha3: 'PHL',
+    symbol: '₱',
+    country: 'PH'
+  },
+  PLN: {
+    name: 'Zloty',
+    countryAlpha3: 'POL',
+    symbol: 'zł',
+    country: 'PL'
+  },
+  QAR: {
+    name: 'Qatari Rial',
+    countryAlpha3: 'QAT',
+    symbol: '﷼',
+    country: 'QA'
+  },
+  MKD: {
+    name: 'Denar',
+    countryAlpha3: 'MKD',
+    symbol: 'ден',
+    country: 'MK'
+  },
+  RON: {
+    name: 'Romanian Leu',
+    countryAlpha3: 'ROU',
+    symbol: 'lei',
+    country: 'RO'
+  },
+  RUB: {
+    name: 'Russian Ruble',
+    countryAlpha3: 'RUS',
+    symbol: '₽',
+    country: 'RU'
+  },
+  RWF: {
+    name: 'Rwanda Franc',
+    countryAlpha3: 'RWA',
+    symbol: '₣',
+    country: 'RW'
+  },
+  SHP: {
+    name: 'Saint Helena Pound',
+    countryAlpha3: 'SHN',
+    symbol: '£',
+    country: 'SH'
+  },
+  WST: {
+    name: 'Tala',
+    countryAlpha3: 'WSM',
+    symbol: 'T',
+    country: 'WS'
+  },
+  STN: {
+    name: 'Dobra',
+    countryAlpha3: 'STP',
+    symbol: 'Db',
+    country: 'ST'
+  },
+  SAR: {
+    name: 'Saudi Riyal',
+    countryAlpha3: 'SAU',
+    symbol: '﷼',
+    country: 'SA'
+  },
+  RSD: {
+    name: 'Serbian Dinar',
+    countryAlpha3: 'SRB',
+    symbol: 'Дин.',
+    country: 'RS'
+  },
+  SCR: {
+    name: 'Seychelles Rupee',
+    countryAlpha3: 'SYC',
+    symbol: '₨',
+    country: 'SC'
+  },
+  SLL: {
+    name: 'Leone',
+    countryAlpha3: 'SLE',
+    symbol: 'Le',
+    country: 'SL'
+  },
+  SGD: {
+    name: 'Singapore Dollar',
+    countryAlpha3: 'SGP',
+    symbol: '$',
+    country: 'SG'
+  },
+  XSU: {
+    name: 'Sucre',
+    countryAlpha3: 'SUR',
+    symbol: 'S/.',
+    country: 'XS'
+  },
+  SBD: {
+    name: 'Solomon Islands Dollar',
+    countryAlpha3: 'SLB',
+    symbol: '$',
+    country: 'SB'
+  },
+  SOS: {
+    name: 'Somali Shilling',
+    countryAlpha3: 'SOM',
+    symbol: 'S',
+    country: 'SO'
+  },
+  SSP: {
+    name: 'South Sudanese Pound',
+    countryAlpha3: 'SSD',
+    symbol: '£',
+    country: 'SS'
+  },
+  LKR: {
+    name: 'Sri Lanka Rupee',
+    countryAlpha3: 'LKA',
+    symbol: '₨',
+    country: 'LK'
+  },
+  SDG: {
+    name: 'Sudanese Pound',
+    countryAlpha3: 'SDN',
+    symbol: '£',
+    country: 'SD'
+  },
+  SLE: {
+    name: 'Sierra Leone Leone',
+    countryAlpha3: 'SLL',
+    symbol: 'Le',
+    country: 'SL'
+  },
+  SRD: {
+    name: 'Surinam Dollar',
+    countryAlpha3: 'SUR',
+    symbol: '$',
+    country: 'SR'
+  },
+  SZL: {
+    name: 'Lilangeni',
+    countryAlpha3: 'SWZ',
+    symbol: 'L',
+    country: 'SZ'
+  },
+  SEK: {
+    name: 'Swedish Krona',
+    countryAlpha3: 'SWE',
+    symbol: 'kr',
+    country: 'SE'
+  },
+  CHE: {
+    name: 'WIR Euro',
+    countryAlpha3: 'CHE',
+    symbol: '€',
+    country: 'CH'
+  },
+  CHW: {
+    name: 'WIR Franc',
+    countryAlpha3: 'CHE',
+    symbol: 'Fr.',
+    country: 'CH'
+  },
+  SYP: {
+    name: 'Syrian Pound',
+    countryAlpha3: 'SYR',
+    symbol: '£',
+    country: 'SY'
+  },
+  TWD: {
+    name: 'New Taiwan Dollar',
+    countryAlpha3: 'TWN',
+    symbol: 'NT$',
+    country: 'TW'
+  },
+  TJS: {
+    name: 'Somoni',
+    countryAlpha3: 'TJK',
+    symbol: 'ЅМ',
+    country: 'TJ'
+  },
+  TZS: {
+    name: 'Tanzanian Shilling',
+    countryAlpha3: 'TZA',
+    symbol: 'Sh',
+    country: 'TZ'
+  },
+  THB: {
+    name: 'Baht',
+    countryAlpha3: 'THA',
+    symbol: '฿',
+    country: 'TH'
+  },
+  TOP: {
+    name: 'Pa’anga',
+    countryAlpha3: 'TON',
+    symbol: 'T$',
+    country: 'TO'
+  },
+  TTD: {
+    name: 'Trinidad and Tobago Dollar',
+    countryAlpha3: 'TTO',
+    symbol: 'TT$',
+    country: 'TT'
+  },
+  TND: {
+    name: 'Tunisian Dinar',
+    countryAlpha3: 'TUN',
+    symbol: 'د.ت',
+    country: 'TN'
+  },
+  TRY: {
+    name: 'Turkish Lira',
+    countryAlpha3: 'TUR',
+    symbol: '₺',
+    country: 'TR'
+  },
+  TMT: {
+    name: 'Turkmenistan New Manat',
+    countryAlpha3: 'TKM',
+    symbol: 'm',
+    country: 'TM'
+  },
+  UGX: {
+    name: 'Uganda Shilling',
+    countryAlpha3: 'UGA',
+    symbol: 'Sh',
+    country: 'UG'
+  },
+  UAH: {
+    name: 'Hryvnia',
+    countryAlpha3: 'UKR',
+    symbol: '₴',
+    country: 'UA'
+  },
+  AED: {
+    name: 'UAE Dirham',
+    countryAlpha3: 'ARE',
+    symbol: ' د.إ',
+    country: 'AE'
+  },
+  USN: {
+    name: 'US Dollar (Next day)',
+    countryAlpha3: 'USA',
+    symbol: 'US$',
+    country: 'US'
+  },
+  UYI: {
+    name: 'Uruguay Peso en Unidades Indexadas (URUIURUI)',
+    countryAlpha3: 'URY',
+    symbol: '$U',
+    country: 'UY'
+  },
+  UYU: {
+    name: 'Peso Uruguayo',
+    countryAlpha3: 'URY',
+    symbol: '$U',
+    country: 'UY'
+  },
+  UZS: {
+    name: 'Uzbekistan Sum',
+    countryAlpha3: 'UZB',
+    symbol: 'лв',
+    country: 'UZ'
+  },
+  VUV: {
+    name: 'Vatu',
+    countryAlpha3: 'VUT',
+    symbol: 'Vt',
+    country: 'VU'
+  },
+  VEF: {
+    name: 'Bolivar',
+    countryAlpha3: 'VEN',
+    symbol: 'Bs',
+    country: 'VE'
+  },
+  VED: {
+    name: 'Bolivar',
+    countryAlpha3: 'VEN',
+    symbol: 'Bs',
+    country: 'VE'
+  },
+  VND: {
+    name: 'Dong',
+    countryAlpha3: 'VNM',
+    symbol: '₫',
+    country: 'VN'
+  },
+  YER: {
+    name: 'Yemeni Rial',
+    countryAlpha3: 'YEM',
+    symbol: '﷼',
+    country: 'YE'
+  },
+  ZMW: {
+    name: 'Zambian Kwacha',
+    countryAlpha3: 'ZMB',
+    symbol: 'ZK',
+    country: 'ZM'
+  },
+  ZWL: {
+    name: 'Zimbabwe Dollar',
+    countryAlpha3: 'ZWE',
+    symbol: '$',
+    country: 'ZW'
+  },
+  FOK: {
+    name: 'Faroese Krona',
+    countryAlpha3: 'FRO',
+    symbol: 'kr',
+    country: 'FO'
+  },
+  GGP: {
+    name: 'Guernsey Pound',
+    countryAlpha3: 'GGY',
+    symbol: '£',
+    country: 'GG'
+  },
+  IMP: {
+    name: 'Manx Pound',
+    countryAlpha3: 'IMN',
+    symbol: '£',
+    country: 'IM'
+  },
+  JEP: {
+    name: 'Jersey Pound',
+    countryAlpha3: 'JEY',
+    symbol: '£',
+    country: 'JE'
+  },
+  KID: {
+    name: 'Kitts and Nevis Dollar',
+    countryAlpha3: 'KNA',
+    symbol: ' $',
+    country: 'KN'
+  },
+  TVD: {
+    name: 'Tuvalu Dollar',
+    countryAlpha3: 'TUV',
+    symbol: '$',
+    country: 'TV'
+  },
+  VES: {
+    name: 'Venezuelan Bolívar',
+    countryAlpha3: 'VEN',
+    symbol: 'Bs',
+    country: 'VE'
+  }
 }
