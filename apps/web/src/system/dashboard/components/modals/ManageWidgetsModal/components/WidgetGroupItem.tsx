@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { Box, Flex, Stack, Text } from '@lifeforge/ui'
+import { SectionHeader, Stack } from '@lifeforge/ui'
 
 import type { WidgetEntry } from '@/system/dashboard/providers/WidgetProvider'
 
@@ -17,17 +17,7 @@ function WidgetGroupItem({
 
   return (
     <Stack as="li" gap="sm">
-      <Flex align="center" gap="md">
-        <Box bg="custom-500" height="1.5em" r="full" width="3px" />
-        <Text
-          color="muted"
-          tracking="wide"
-          transform="uppercase"
-          weight="semibold"
-        >
-          {t('title')}
-        </Text>
-      </Flex>
+      <SectionHeader title={t('title')} />
       <Stack as="ul" gap="xs">
         {items.map(
           ([

@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
 
+import { SectionHeader } from '@/components/display'
 import { Card } from '@/components/layout'
 import { ModalHeader } from '@/components/overlays'
-import { Box, Flex, Grid, Stack, Text } from '@/components/primitives'
+import { Box, Flex, Grid, Stack } from '@/components/primitives'
 import { surface } from '@/system'
 
 import { ColorSwatch } from './components/ColorSwatch'
@@ -30,20 +31,7 @@ function ChineseTraditionalColorsModal({
       <Flex direction="column" gap="xl">
         {CHINESE_TRADITIONAL_COLORS.map(({ group, colors }) => (
           <Stack key={group} gap="sm">
-            <Flex align="center" gap="sm" pl="md" position="relative">
-              <Box
-                bg="custom-500"
-                bottom="0"
-                left="0"
-                position="absolute"
-                r="full"
-                top="0"
-                width="0.25em"
-              />
-              <Text as="h2" size="lg" weight="semibold">
-                {t(`colorPicker.groups.${group}`)}
-              </Text>
-            </Flex>
+            <SectionHeader title={t(`colorPicker.groups.${group}`)} />
             <Card bg={surface.light} overflow="hidden" p="none" width="100%">
               <Grid
                 gap="sm"
