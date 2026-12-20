@@ -39,7 +39,7 @@ export async function loadModuleRoutes(options: {
 }): Promise<Record<string, ModuleEntry>> {
   const { modulesDir, isProduction } = options
 
-  if (!isProduction && !hooksRegistered) {
+  if (!hooksRegistered) {
     registerDevResolverHooks()
     hooksRegistered = true
   }
