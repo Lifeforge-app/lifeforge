@@ -26,6 +26,8 @@ export * from './RRuleInput'
 
 export * from './CurrencyInput'
 
+export * from './CurrencyCodeInput'
+
 export * from './SearchInput'
 
 export * from './TagsInput'

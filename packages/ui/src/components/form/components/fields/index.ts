@@ -8,6 +8,8 @@ export * from './ComboboxField'
 
 export * from './CurrencyField'
 
+export * from './CurrencyCodeField'
+
 export * from './DateField'
 
 export * from './FileField'
