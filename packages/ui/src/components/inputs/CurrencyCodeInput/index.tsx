@@ -1,3 +1,5 @@
+import { Text } from '@/components/primitives'
+
 import { ListboxInput } from '../ListboxInput'
 import { ListboxOption } from '../ListboxInput/components/ListboxOption'
 import type { InputVariants } from '../shared/types'
@@ -48,7 +50,16 @@ export function CurrencyCodeInput({
   const renderContent = (selected: string) => {
     const currency = CURRENCIES[selected]
 
-    return currency ? `${selected} - ${currency.name}` : selected
+    return currency ? (
+      <>
+        {selected}
+        <Text as="span" display={{ base: 'none', sm: 'inline' }}>
+          {` - ${currency.name}`}
+        </Text>
+      </>
+    ) : (
+      selected
+    )
   }
 
   const options = (
