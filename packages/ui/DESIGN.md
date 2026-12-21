@@ -831,10 +831,10 @@ The image primitive renders a real `<img>` with consistent fitting, loading and 
 
 #### Props
 
-- `src?: string` - when empty, `fallback` is rendered.
+- `src?: string` - when empty, `fallbackIcon` is rendered.
 - `alt: string` - required; use `""` for decorative images.
 - `fit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down'` (default `cover`).
-- `fallback?: ReactNode | string` - always rendered behind the image and defaults to `tabler:photo-off`. It acts as a placeholder while loading and shows through when the image is missing or fails. A string is rendered as a subtle Iconify icon (`bg-300` / dark `bg-700`) whose size scales with the frame; a React element is rendered as-is. Pass `null` to disable it. Give the image a sized frame (`width`/`height`/`aspectRatio`) so the fallback layer is visible.
+- `fallbackIcon?: ReactNode | string` - always rendered behind the image and defaults to `tabler:photo-off`. It acts as a placeholder while loading and shows through when the image is missing or fails. A string is rendered as a subtle Iconify icon (`bg-300` / dark `bg-700`) whose size scales with the frame; a React element is rendered as-is. Pass `null` to disable it. Give the image a sized frame (`width`/`height`/`aspectRatio`) so the fallback layer is visible.
 - The fallback frame defaults to `bg-200` / dark `bg-800`; override it with `bg` (use `bg="transparent"` for transparent images).
 - `objectPosition?: string` - CSS `object-position`.
 - `loading?: 'lazy' | 'eager'` (default `lazy`) and `decoding?: 'async' | 'sync' | 'auto'` (default `async`).
@@ -844,7 +844,7 @@ The image primitive renders a real `<img>` with consistent fitting, loading and 
 <Flex align="center" aspectRatio="1" justify="center" r="lg" width="12em">
   <Image
     alt=""
-    fallback="tabler:photo-off"
+    fallbackIcon="tabler:photo-off"
     height="100%"
     src={photo}
     width="100%"

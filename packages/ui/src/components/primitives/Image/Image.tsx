@@ -14,7 +14,7 @@ export type ImageProps = Omit<
   BoxProps<'img'>,
   'alt' | 'as' | 'asChild' | 'src'
 > & {
-  /** The image source. When omitted, `fallback` is rendered instead. */
+  /** The image source. When omitted, `fallbackIcon` is rendered instead. */
   src?: string
   /** Alternative text. Use an empty string for decorative images. */
   alt: string
@@ -30,7 +30,7 @@ export type ImageProps = Omit<
    * The image needs a sized frame (`width`/`height`/`aspectRatio`) for the
    * fallback layer to be visible.
    */
-  fallback?: ImageFallback
+  fallbackIcon?: ImageFallback
   /** CSS `object-position` for the image. */
   objectPosition?: string
 }
@@ -39,7 +39,7 @@ export function Image({
   src,
   alt,
   fit = 'cover',
-  fallback = 'tabler:photo-off',
+  fallbackIcon = 'tabler:photo-off',
   objectPosition,
   loading = 'lazy',
   decoding = 'async',
@@ -60,8 +60,8 @@ export function Image({
   const failed = !src || failedSrc === src
 
   const fallbackContent =
-    fallback === null || fallback === false ? null : (
-      <ImageFallbackLayer fallback={fallback} />
+    fallbackIcon === null || fallbackIcon === false ? null : (
+      <ImageFallbackLayer fallback={fallbackIcon} />
     )
 
   if (fallbackContent === null) {

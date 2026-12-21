@@ -19,7 +19,7 @@ const meta = {
       control: { type: 'select' },
       options: ['async', 'sync', 'auto']
     },
-    fallback: { control: false },
+    fallbackIcon: { control: false },
     fit: {
       control: { type: 'select' },
       options: ['cover', 'contain', 'fill', 'none', 'scale-down']
@@ -99,7 +99,7 @@ export const Avatar: Story = {
       />
       <Image
         alt=""
-        fallback={<Icon color="muted" icon="tabler:user" size="2em" />}
+        fallbackIcon={<Icon color="muted" icon="tabler:user" size="2em" />}
         fit="cover"
         height="4em"
         r="full"
