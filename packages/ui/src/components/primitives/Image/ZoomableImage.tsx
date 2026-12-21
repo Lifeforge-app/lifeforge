@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import Zoom, { type UncontrolledProps } from 'react-medium-image-zoom'
 
-import { Box } from '../Box'
+import { Box, type BoxProps } from '../Box'
 import { Image, type ImageProps } from './Image'
 
-export type ZoomableImageProps = ImageProps & {
+export type ZoomableImageProps = BoxProps & {
+  imageProps: ImageProps
   /** Source used for the zoomed image. Defaults to `src`. */
   zoomSrc?: string
   /** Space between the zoomed image and the viewport edge. Defaults to 40. */
@@ -14,24 +15,11 @@ export type ZoomableImageProps = ImageProps & {
 }
 
 export function ZoomableImage({
+  imageProps: { src, alt, bg: imageBg, onError, ...restImageProps },
   zoomSrc,
   zoomMargin = 40,
   zoomProps,
-  src,
-  alt,
-  fit,
-  fallback,
-  objectPosition,
-  loading,
-  decoding,
-  crossOrigin,
-  fetchPriority,
-  referrerPolicy,
-  sizes,
-  srcSet,
-  bg,
-  onLoad,
-  onError,
+  bg: frameBg,
   ...frameProps
 }: ZoomableImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
@@ -42,31 +30,21 @@ export function ZoomableImage({
 
   const image = (
     <Image
+      {...restImageProps}
       alt={alt}
-      bg={bg}
-      crossOrigin={crossOrigin}
-      decoding={decoding}
-      fallback={fallback}
-      fetchPriority={fetchPriority}
-      fit={fit}
+      bg={imageBg ?? frameBg}
       height="100%"
-      loading={loading}
-      objectPosition={objectPosition}
-      referrerPolicy={referrerPolicy}
-      sizes={sizes}
       src={failed ? undefined : src}
-      srcSet={srcSet}
       width="100%"
       onError={event => {
         setFailedSrc(src ?? null)
         onError?.(event)
       }}
-      onLoad={onLoad}
     />
   )
 
   return (
-    <Box bg={bg} overflow="hidden" {...frameProps}>
+    <Box bg={frameBg} overflow="hidden" {...frameProps}>
       {!src || failed ? (
         image
       ) : (

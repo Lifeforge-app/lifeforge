@@ -856,17 +856,23 @@ The image primitive renders a real `<img>` with consistent fitting, loading and 
 
 `ZoomableImage` wraps `Image` with `react-medium-image-zoom`, so modules do not need to import that package directly.
 
+- `imageProps: ImageProps` - image-specific props such as `src`, `alt`, `fit`, and `fallbackIcon`.
 - `zoomSrc?: string` - source for the zoomed image; defaults to `src`.
 - `zoomMargin?: number` - default `40`.
 - `zoomProps?: Omit<UncontrolledProps, 'children' | 'zoomMargin'>` - forwards options such as `ZoomContent`, `IconZoom`, `IconUnzoom` and `zoomImg`.
 
+Frame props such as `width`, `height`, `aspectRatio`, `r`, and `bg` are passed directly to `ZoomableImage`.
+
 ```tsx
 <ZoomableImage
-  alt="NASA image"
-  fit="cover"
-  height="100%"
-  src={previewUrl}
-  width="100%"
+  aspectRatio="16 / 9"
+  r="lg"
+  width="32em"
+  imageProps={{
+    alt: 'NASA image',
+    fit: 'cover',
+    src: previewUrl
+  }}
   zoomSrc={hdUrl}
 />
 ```

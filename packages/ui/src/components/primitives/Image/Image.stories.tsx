@@ -138,15 +138,16 @@ export const Framed: Story = {
 export const Zoomable: Story = {
   render: () => (
     <Flex centered p="3xl" width="100%">
-      <Box aspectRatio="16 / 9" overflow="hidden" r="lg" width="32em">
-        <ZoomableImage
-          alt="Zoomable placeholder"
-          fit="cover"
-          height="100%"
-          src={IMAGE_SRC}
-          width="100%"
-        />
-      </Box>
+      <ZoomableImage
+        aspectRatio="16 / 9"
+        r="lg"
+        width="32em"
+        imageProps={{
+          alt: 'Zoomable placeholder',
+          fit: 'cover',
+          src: IMAGE_SRC
+        }}
+      />
     </Flex>
   )
 }
