@@ -15,7 +15,7 @@ import {
   Transition
 } from '@/components/primitives'
 
-import { buttonRecipe } from './Button.css'
+import { buttonRecipe, customBg } from './Button.css'
 import { ButtonIcon } from './components/ButtonIcon'
 import { useButtonStyleProps } from './hooks/useButtonStyleProps'
 
@@ -83,7 +83,7 @@ export function Button<T extends ElementType = 'button'>({
     dangerous
   })
 
-  const { buttonStyle, restProps } = useButtonStyleProps({
+  const { buttonStyle, hasCustomBg, restProps } = useButtonStyleProps({
     variant,
     style,
     props: props as any
@@ -104,7 +104,11 @@ export function Button<T extends ElementType = 'button'>({
           ref={ref}
           align="center"
           as={as ?? ('button' as ElementType)}
-          className={clsx(recipeClassName, className)}
+          className={clsx(
+            recipeClassName,
+            hasCustomBg && customBg,
+            className
+          )}
           disabled={loading || disabled}
           flexShrink="0"
           gap="sm"

@@ -1,9 +1,28 @@
+import { style } from '@vanilla-extract/css'
 import { recipe } from '@vanilla-extract/recipes'
 
 import { plain, plainDangerous } from './styles/plain.css'
 import { primary, primaryDangerous } from './styles/primary.css'
 import { secondary, secondaryDangerous } from './styles/secondary.css'
 import { tertiary, tertiaryDangerous } from './styles/tertiary.css'
+
+export const customBg = style({
+  selectors: {
+    '&&': {
+      backgroundColor: 'var(--button-bg)'
+    },
+    '&&:hover:not(:disabled)': {
+      backgroundColor: 'var(--button-hover-bg, var(--button-bg))'
+    },
+    '.dark &&': {
+      backgroundColor: 'var(--button-bg-dark, var(--button-bg))'
+    },
+    '.dark &&:hover:not(:disabled)': {
+      backgroundColor:
+        'var(--button-hover-bg-dark, var(--button-hover-bg, var(--button-bg)))'
+    }
+  }
+})
 
 export const buttonRecipe = recipe({
   variants: {

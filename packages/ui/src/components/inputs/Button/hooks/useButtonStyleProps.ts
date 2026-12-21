@@ -8,6 +8,33 @@ import {
 } from '@/providers/PersonalizationProvider/utils/readableColor'
 import { COLORS, isColorWithOpacity } from '@/system'
 
+const NON_DERIVABLE_TOKENS = new Set(['transparent', 'inherit'])
+
+function deriveHoverColor(color: string): string | undefined {
+  if (NON_DERIVABLE_TOKENS.has(color.trim())) {
+    return undefined
+  }
+
+  return `color-mix(in srgb, ${color} 85%, black)`
+}
+
+function getConditionValue(
+  value: unknown,
+  condition: 'base' | 'hover' | 'dark' | 'darkHover'
+): unknown {
+  if (value && typeof value === 'object' && 'base' in value) {
+    if (condition === 'base') {
+      return value.base
+    }
+
+    return condition in value
+      ? (value as Record<string, unknown>)[condition]
+      : undefined
+  }
+
+  return condition === 'base' ? value : undefined
+}
+
 function resolveBgColor(
   value: unknown,
   derivedThemeColor: string,
@@ -54,13 +81,47 @@ export function useButtonStyleProps({
 
   const { bg: explicitBg, ...restProps } = props
 
-  const resolvedBg = resolveBgColor(
-    explicitBg,
-    derivedThemeColor,
-    bgTempPalette
-  )
+  const baseValue = getConditionValue(explicitBg, 'base')
+  const hoverValue = getConditionValue(explicitBg, 'hover')
+  const darkValue = getConditionValue(explicitBg, 'dark')
+  const darkHoverValue = getConditionValue(explicitBg, 'darkHover')
 
-  const bgStyle = resolvedBg ? { backgroundColor: resolvedBg } : undefined
+  const resolvedBg = resolveBgColor(baseValue, derivedThemeColor, bgTempPalette)
+
+  const resolvedHoverBg =
+    hoverValue !== undefined
+      ? resolveBgColor(hoverValue, derivedThemeColor, bgTempPalette)
+      : resolvedBg !== undefined && resolvedBg !== null
+        ? deriveHoverColor(resolvedBg)
+        : undefined
+
+  const resolvedDarkBg =
+    darkValue !== undefined
+      ? resolveBgColor(darkValue, derivedThemeColor, bgTempPalette)
+      : undefined
+
+  const resolvedDarkHoverBg =
+    darkHoverValue !== undefined
+      ? resolveBgColor(darkHoverValue, derivedThemeColor, bgTempPalette)
+      : resolvedDarkBg !== undefined && resolvedDarkBg !== null
+        ? deriveHoverColor(resolvedDarkBg)
+        : undefined
+
+  const bgVars: Record<string, string> = {}
+
+  if (resolvedBg) {
+    bgVars['--button-bg'] = resolvedBg
+    bgVars['--button-hover-bg'] = resolvedHoverBg ?? resolvedBg
+
+    if (resolvedDarkBg) {
+      bgVars['--button-bg-dark'] = resolvedDarkBg
+      bgVars['--button-hover-bg-dark'] = resolvedDarkHoverBg ?? resolvedDarkBg
+    } else if (resolvedDarkHoverBg) {
+      bgVars['--button-hover-bg-dark'] = resolvedDarkHoverBg
+    }
+  }
+
+  const bgStyle = resolvedBg ? (bgVars as unknown as CSSProperties) : undefined
 
   let buttonStyle: CSSProperties = {
     ...bgStyle,
@@ -87,5 +148,5 @@ export function useButtonStyleProps({
     }
   }
 
-  return { buttonStyle, restProps }
+  return { buttonStyle, hasCustomBg: Boolean(resolvedBg), restProps }
 }
