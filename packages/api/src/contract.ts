@@ -10,6 +10,8 @@ export type EndpointUserExists_OutputOK = boolean;
 export type EndpointUserSettingsDeleteAvatar_OutputNO_CONTENT = void;
 export type EndpointUserSettingsUpdatePassword_OutputNO_CONTENT = void;
 export type EndpointUserSettingsUpdateProfile_OutputNO_CONTENT = void;
+export type EndpointUserSettingsTestSmtp_OutputNO_CONTENT = void;
+export type EndpointUserSettingsUpdateSmtp_OutputNO_CONTENT = void;
 export type EndpointUserPersonalizationDeleteBgImage_OutputNO_CONTENT = void;
 export type EndpointUserPersonalizationUpdatePersonalization_OutputNO_CONTENT = void;
 export type EndpointFontsCustomRemove_OutputNO_CONTENT = void;
@@ -135,6 +137,9 @@ export interface Contract {
       updateAvatar: EndpointUserSettingsUpdateAvatar;
       updatePassword: EndpointUserSettingsUpdatePassword;
       updateProfile: EndpointUserSettingsUpdateProfile;
+      getSmtp: EndpointUserSettingsGetSmtp;
+      testSmtp: EndpointUserSettingsTestSmtp;
+      updateSmtp: EndpointUserSettingsUpdateSmtp;
     };
     personalization: {
       deleteBgImage: EndpointUserPersonalizationDeleteBgImage;
@@ -430,6 +435,57 @@ export interface EndpointUserSettingsUpdateProfile_InputBody {
     email?: string;
     name?: string;
     dateOfBirth?: string;
+  };
+}
+export interface EndpointUserSettingsGetSmtp {
+  method: "get";
+  input: {};
+  output: {
+    OK: EndpointUserSettingsGetSmtp_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointUserSettingsGetSmtp_OutputOK {
+  host: string;
+  port: number;
+  secure: boolean;
+  username: string;
+  passwordConfigured: boolean;
+  fromName: string;
+  fromEmail: string;
+}
+export interface EndpointUserSettingsTestSmtp {
+  method: "post";
+  input: {
+    body?: EndpointUserSettingsTestSmtp_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointUserSettingsTestSmtp_OutputNO_CONTENT;
+  };
+  media: null;
+}
+export interface EndpointUserSettingsTestSmtp_InputBody {
+  recipient: string;
+}
+export interface EndpointUserSettingsUpdateSmtp {
+  method: "post";
+  input: {
+    body?: EndpointUserSettingsUpdateSmtp_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointUserSettingsUpdateSmtp_OutputNO_CONTENT;
+  };
+  media: null;
+}
+export interface EndpointUserSettingsUpdateSmtp_InputBody {
+  data: {
+    host: string;
+    port: number;
+    secure: boolean;
+    username: string;
+    password?: string;
+    fromName: string;
+    fromEmail: string;
   };
 }
 export interface EndpointUserPersonalizationDeleteBgImage {

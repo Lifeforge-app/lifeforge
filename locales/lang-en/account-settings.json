@@ -11,7 +11,15 @@
       "dateOfBirth": "Date of Birth",
       "twoFA": "Two-Factor Authentication",
       "oauth": "OAuth Providers",
-      "scanToLogin": "Scan to Login"
+      "scanToLogin": "Scan to Login",
+      "smtpHost": "SMTP Host",
+      "smtpPort": "SMTP Port",
+      "smtpSecure": "Secure Connection",
+      "smtpUsername": "SMTP Username",
+      "smtpPassword": "SMTP Password",
+      "smtpFromName": "From Name",
+      "smtpFromEmail": "From Email",
+      "smtpActions": "Save & Test"
     },
     "desc": {
       "profilePicture": "Upload a profile picture to personalize your account.",
@@ -22,12 +30,21 @@
       "dateOfBirth": "Set your date of birth, and we'll give you a surprise!",
       "twoFA": "Enable two-factor authentication when logging into the system.",
       "oauth": "Configure OAuth providers to enable third-party logins.",
-      "scanToLogin": "Allow signing in by scanning a QR code from an authenticated device."
+      "scanToLogin": "Allow signing in by scanning a QR code from an authenticated device.",
+      "smtpHost": "The hostname of the SMTP server used to send emails.",
+      "smtpPort": "The port the SMTP server listens on, usually 587 or 465.",
+      "smtpSecure": "Enable implicit TLS, typically used with port 465. Leave off for STARTTLS on port 587.",
+      "smtpUsername": "The username used to authenticate with the SMTP server.",
+      "smtpPassword": "The password associated with the SMTP username.",
+      "smtpFromName": "The display name shown as the sender of outgoing emails.",
+      "smtpFromEmail": "The email address used as the sender of outgoing emails.",
+      "smtpActions": "Save the SMTP configuration or send a test email to verify the connection."
     },
     "empty": "Not Set"
   },
   "modals": {
     "oauthConfig": "OAuth Providers Configuration",
+    "testSmtp": "Send Test Email",
     "username": {
       "update": "Update Username"
     },
@@ -59,7 +76,9 @@
   },
   "buttons": {
     "changePassword": "Change Password",
-    "configure": "Configure"
+    "configure": "Configure",
+    "save": "Save",
+    "sendTestEmail": "Send Test Email"
   },
   "inputs": {
     "dateOfBirth": "Date of Birth",
@@ -82,6 +101,39 @@
       "provider": "Provider",
       "clientId": "Client ID",
       "clientSecret": "Client Secret"
+    },
+    "smtpHost": {
+      "label": "SMTP Host",
+      "placeholder": "smtp.example.com"
+    },
+    "smtpPort": {
+      "label": "SMTP Port",
+      "placeholder": "587"
+    },
+    "smtpSecure": {
+      "label": "Use Secure Connection (TLS/SSL)",
+      "description": "Enable implicit TLS (typically port 465). Leave off for STARTTLS on port 587."
+    },
+    "smtpUsername": {
+      "label": "Username",
+      "placeholder": "Enter SMTP username"
+    },
+    "smtpPassword": {
+      "label": "Password",
+      "placeholder": "Enter SMTP password",
+      "placeholderConfigured": "Leave blank to keep the saved password"
+    },
+    "smtpFromName": {
+      "label": "From Name",
+      "placeholder": "LifeForge"
+    },
+    "smtpFromEmail": {
+      "label": "From Email",
+      "placeholder": "noreply@example.com"
+    },
+    "testRecipient": {
+      "label": "Recipient Email",
+      "placeholder": "Enter recipient email address"
     }
   },
   "messages": {
@@ -92,7 +144,21 @@
     "oauth": {
       "changeConfirm": "Are you sure you want to change the OAuth credentials?",
       "changeAlert": "Updating the client ID and secret will replace existing ones. This action is not reversible."
+    },
+    "smtp": {
+      "saveSuccess": "SMTP configuration saved successfully.",
+      "saveError": "Failed to save SMTP configuration.",
+      "testSuccess": "Test email sent successfully.",
+      "testError": "Failed to send test email."
     }
+  },
+  "validation": {
+    "smtpHostRequired": "SMTP host is required",
+    "smtpPortInvalid": "Port must be a whole number between 1 and 65535",
+    "smtpFromEmailRequired": "From email is required",
+    "smtpFromEmailInvalid": "Invalid email address",
+    "smtpRecipientRequired": "Recipient email is required",
+    "smtpRecipientInvalid": "Invalid email address"
   },
   "misc": {
     "enabled": "Enabled",
@@ -102,6 +168,7 @@
   },
   "tabs": {
     "personalInformation": "Personal Information",
-    "accountAndSecurity": "Account & Security"
+    "accountAndSecurity": "Account & Security",
+    "smtpConfiguration": "SMTP Configuration"
   }
 }

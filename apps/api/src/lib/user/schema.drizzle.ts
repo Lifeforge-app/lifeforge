@@ -1,6 +1,7 @@
 import { type RelationsBuilder } from 'drizzle-orm'
 import {
   boolean,
+  integer,
   json,
   pgTable,
   real,
@@ -40,6 +41,13 @@ export const users = pgTable('users', {
   language: varchar('language', { length: 50 }).default('en').notNull(),
   auth_password_hash: varchar('auth_password_hash', { length: 255 }),
   qrLoginEnabled: boolean('qr_login_enabled').default(true).notNull(),
+  smtpHost: varchar('smtp_host', { length: 255 }),
+  smtpPort: integer('smtp_port'),
+  smtpSecure: boolean('smtp_secure').default(false).notNull(),
+  smtpUsername: varchar('smtp_username', { length: 255 }),
+  smtpPassword: varchar('smtp_password', { length: 500 }),
+  smtpFromName: varchar('smtp_from_name', { length: 255 }),
+  smtpFromEmail: varchar('smtp_from_email', { length: 255 }),
   created: timestamp('created', { mode: 'date' }).defaultNow().notNull(),
   updated: timestamp('updated', { mode: 'date' }).defaultNow().notNull()
 })

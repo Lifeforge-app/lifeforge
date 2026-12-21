@@ -118,6 +118,8 @@ export function _TextInput({
         {isPassword && (
           <Button
             icon={showPassword ? 'tabler:eye' : 'tabler:eye-off'}
+            iconProps={variant === 'plain' ? { leading: 'none' } : undefined}
+            p={variant === 'plain' ? 'xs' : 'md'}
             variant="plain"
             onMouseDown={() => {
               setShowPassword(true)

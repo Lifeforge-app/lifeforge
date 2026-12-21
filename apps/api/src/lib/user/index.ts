@@ -7,6 +7,7 @@ import * as authRoutes from './routes/auth'
 import * as meRoutes from './routes/me'
 import * as personalizationRoutes from './routes/personalization'
 import * as settingsRoutes from './routes/settings'
+import * as smtpRoutes from './routes/smtp'
 
 export default forgeRouter({
   exists: forge
@@ -25,6 +26,9 @@ export default forgeRouter({
     }),
   auth: authRoutes,
   me: meRoutes.me,
-  settings: settingsRoutes,
+  settings: {
+    ...settingsRoutes,
+    ...smtpRoutes
+  },
   personalization: personalizationRoutes
 })

@@ -10,6 +10,7 @@ import getAPIKeyFactory from '@functions/database/getAPIKey'
 import createFetchAI from '@functions/external/ai'
 import searchLocations from '@functions/external/location'
 import parseOCR from '@functions/external/ocr'
+import { createSendMail } from '@functions/mail'
 import convertPDFToImage from '@functions/media/convertPDFToImage'
 import {
   addToTaskPool,
@@ -85,6 +86,9 @@ export function createCoreContext({
     crypto: {
       decrypt,
       encrypt
+    },
+    mail: {
+      send: createSendMail(db)
     }
   }
 }

@@ -57,6 +57,7 @@
     "morgan": "^1.10.0",
     "multer": "^2.2.0",
     "node-cache": "^5.1.2",
+    "nodemailer": "^10.6.8",
     "openai": "^6.7.0",
     "otplib": "^13.5.0",
     "pdf2pic": "^3.2.0",
@@ -74,6 +75,7 @@
     "@types/express-serve-static-core": "4.19.6",
     "@types/jsdom": "^28.0.3",
     "@types/morgan": "^1.9.9",
+    "@types/nodemailer": "^8.0.2",
     "@vitest/ui": "^4.0.2",
     "axios": "^1.18.1"
   }

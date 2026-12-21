@@ -43,7 +43,11 @@ export type {
   EncryptFunc,
   ParseOCRFunc,
   FetchAIFunc,
-  SearchLocationsFunc
+  SearchLocationsFunc,
+  SendMailFunc,
+  SendMailOptions,
+  MailAttachment,
+  MailAction
 } from './typescript/core/core_context.types'
 
 export type { ITempFileManager } from './typescript/core/tempfile_manager.types'

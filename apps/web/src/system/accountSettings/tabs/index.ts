@@ -12,6 +12,11 @@ export const TabbedView = createTabbedView({
       id: 'account-and-security',
       name: 'common.account-settings:tabs.accountAndSecurity',
       icon: 'tabler:lock'
+    },
+    {
+      id: 'smtp-configuration',
+      name: 'common.account-settings:tabs.smtpConfiguration',
+      icon: 'tabler:mail'
     }
   ]
 })

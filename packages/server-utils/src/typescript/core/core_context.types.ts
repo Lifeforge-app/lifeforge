@@ -66,6 +66,35 @@ export type DecryptFunc = (encrypted: string, key: string) => string
 
 export type EncryptFunc = (data: string, key: string) => string
 
+export interface MailAttachment {
+  filename: string
+  content: string | Uint8Array
+  contentType?: string
+  cid?: string
+  contentDisposition?: 'attachment' | 'inline'
+}
+
+export interface MailAction {
+  label: string
+  url: string
+}
+
+export interface SendMailOptions {
+  to: string | string[]
+  cc?: string | string[]
+  bcc?: string | string[]
+  replyTo?: string | string[]
+  subject: string
+  title?: string
+  previewText?: string
+  content: string
+  text?: string
+  action?: MailAction
+  attachments?: MailAttachment[]
+}
+
+export type SendMailFunc = (options: SendMailOptions) => Promise<void>
+
 export interface CoreContext {
   logging: Logger
   storage: FileStorage
@@ -90,5 +119,8 @@ export interface CoreContext {
   crypto: {
     decrypt: DecryptFunc
     encrypt: EncryptFunc
+  }
+  mail: {
+    send: SendMailFunc
   }
 }
