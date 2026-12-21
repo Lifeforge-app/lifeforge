@@ -6,7 +6,10 @@ import {
   getMostReadableColor,
   isColorValid
 } from '@/providers/PersonalizationProvider/utils/readableColor'
-import { COLORS, isColorWithOpacity } from '@/system'
+import {
+  getColorConditionValue,
+  resolveConcreteColor
+} from '@/system'
 
 const NON_DERIVABLE_TOKENS = new Set(['transparent', 'inherit'])
 
@@ -16,55 +19,6 @@ function deriveHoverColor(color: string): string | undefined {
   }
 
   return `color-mix(in srgb, ${color} 85%, black)`
-}
-
-function getConditionValue(
-  value: unknown,
-  condition: 'base' | 'hover' | 'dark' | 'darkHover'
-): unknown {
-  if (value && typeof value === 'object' && 'base' in value) {
-    if (condition === 'base') {
-      return value.base
-    }
-
-    return condition in value
-      ? (value as Record<string, unknown>)[condition]
-      : undefined
-  }
-
-  return condition === 'base' ? value : undefined
-}
-
-function resolveBgColor(
-  value: unknown,
-  derivedThemeColor: string,
-  bgTempPalette: Record<number, string>
-): string | undefined {
-  if (typeof value === 'string') {
-    if (value === 'primary' || value === 'custom-500') {
-      return derivedThemeColor
-    }
-
-    if (value.startsWith('bg-')) {
-      const shade = Number(value.replace('bg-', ''))
-
-      if (shade in bgTempPalette) {
-        return bgTempPalette[shade]
-      }
-    }
-
-    return COLORS[value as keyof typeof COLORS] ?? value
-  }
-
-  if (isColorWithOpacity(value)) {
-    return value.toString()
-  }
-
-  if (value && typeof value === 'object' && 'base' in value) {
-    return resolveBgColor(value.base, derivedThemeColor, bgTempPalette)
-  }
-
-  return undefined
 }
 
 export function useButtonStyleProps({
@@ -81,29 +35,31 @@ export function useButtonStyleProps({
 
   const { bg: explicitBg, ...restProps } = props
 
-  const baseValue = getConditionValue(explicitBg, 'base')
-  const hoverValue = getConditionValue(explicitBg, 'hover')
-  const darkValue = getConditionValue(explicitBg, 'dark')
-  const darkHoverValue = getConditionValue(explicitBg, 'darkHover')
+  const colorContext = { derivedTheme, derivedThemeColor, bgTempPalette }
 
-  const resolvedBg = resolveBgColor(baseValue, derivedThemeColor, bgTempPalette)
+  const baseValue = getColorConditionValue(explicitBg, 'base')
+  const hoverValue = getColorConditionValue(explicitBg, 'hover')
+  const darkValue = getColorConditionValue(explicitBg, 'dark')
+  const darkHoverValue = getColorConditionValue(explicitBg, 'darkHover')
+
+  const resolvedBg = resolveConcreteColor(baseValue, colorContext)
 
   const resolvedHoverBg =
     hoverValue !== undefined
-      ? resolveBgColor(hoverValue, derivedThemeColor, bgTempPalette)
-      : resolvedBg !== undefined && resolvedBg !== null
+      ? resolveConcreteColor(hoverValue, colorContext)
+      : resolvedBg !== undefined
         ? deriveHoverColor(resolvedBg)
         : undefined
 
   const resolvedDarkBg =
     darkValue !== undefined
-      ? resolveBgColor(darkValue, derivedThemeColor, bgTempPalette)
+      ? resolveConcreteColor(darkValue, colorContext)
       : undefined
 
   const resolvedDarkHoverBg =
     darkHoverValue !== undefined
-      ? resolveBgColor(darkHoverValue, derivedThemeColor, bgTempPalette)
-      : resolvedDarkBg !== undefined && resolvedDarkBg !== null
+      ? resolveConcreteColor(darkHoverValue, colorContext)
+      : resolvedDarkBg !== undefined
         ? deriveHoverColor(resolvedDarkBg)
         : undefined
 
