@@ -858,8 +858,7 @@ The image primitive renders a real `<img>` with consistent fitting, loading and 
 
 - `imageProps: ImageProps` - image-specific props such as `src`, `alt`, `fit`, and `fallbackIcon`.
 - `zoomSrc?: string` - source for the zoomed image; defaults to `src`.
-- `zoomMargin?: number` - default `40`.
-- `zoomProps?: Omit<UncontrolledProps, 'children' | 'zoomMargin'>` - forwards options such as `ZoomContent`, `IconZoom`, `IconUnzoom` and `zoomImg`.
+- `zoomProps?: Omit<UncontrolledProps, 'children' | 'zoomMargin'>` - forwards options such as `ZoomContent`, `IconZoom`, `IconUnzoom` and `zoomImg`. The zoom margin is fixed at `40`.
 
 Frame props such as `width`, `height`, `aspectRatio`, `r`, and `bg` are passed directly to `ZoomableImage`.
 

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import Zoom, { type UncontrolledProps } from 'react-medium-image-zoom'
 
+import { surface } from '@/system'
+
 import { Box, type BoxProps } from '../Box'
 import { Image, type ImageProps } from './Image'
 
@@ -8,18 +10,15 @@ export type ZoomableImageProps = BoxProps & {
   imageProps: ImageProps
   /** Source used for the zoomed image. Defaults to `src`. */
   zoomSrc?: string
-  /** Space between the zoomed image and the viewport edge. Defaults to 40. */
-  zoomMargin?: number
   /** Additional props forwarded to `react-medium-image-zoom`. */
   zoomProps?: Omit<UncontrolledProps, 'children' | 'zoomMargin'>
 }
 
 export function ZoomableImage({
-  imageProps: { src, alt, bg: imageBg, onError, ...restImageProps },
+  imageProps: { src, alt, onError, ...restImageProps },
   zoomSrc,
-  zoomMargin = 40,
   zoomProps,
-  bg: frameBg,
+  bg = surface.defaultInteractive,
   ...frameProps
 }: ZoomableImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
@@ -32,7 +31,6 @@ export function ZoomableImage({
     <Image
       {...restImageProps}
       alt={alt}
-      bg={imageBg ?? frameBg}
       height="100%"
       src={failed ? undefined : src}
       width="100%"
@@ -44,7 +42,7 @@ export function ZoomableImage({
   )
 
   return (
-    <Box bg={frameBg} overflow="hidden" {...frameProps}>
+    <Box bg={bg} overflow="hidden" {...frameProps}>
       {!src || failed ? (
         image
       ) : (
@@ -54,7 +52,7 @@ export function ZoomableImage({
             src: zoomSrc ?? src,
             ...zoomImg
           }}
-          zoomMargin={zoomMargin}
+          zoomMargin={40}
           {...restZoomProps}
         >
           {image}
