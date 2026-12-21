@@ -1,0 +1,59 @@
+import Commit from '@/components/progress/Commit.astro';
+import { Image } from '@lifeforge/ui';
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="68916f5c01e156e18489df34a6dd702da3941868" />: Pushing schemas to the database now ensures the `pg_trgm` extension is enabled. The extension powers PostgreSQL's trigram matching for fast fuzzy text search and trigram indexes (`gin_trgm_ops`), so schema pushes that use it no longer fail on databases where it has not been installed yet.
+
+- <Commit hash="96ba894a45df0d604ea6e12266afc102def5311e" />: The server now validates `MASTER_KEY`, `JWT_SIGNING_KEY`, and `DATABASE_URL` at startup and reports every missing variable at once, with a hint to run `pnpm forge secrets hydrate`.
+
+- <Commit hash="76a8cc1f3857e047077ad81dae3db8b97620fa2e" />: Added `pnpm forge db test` to check the database connection.
+
+- <Commit hash="3e7e89028f8f2341a67e6f81c07cbbef7e9d28cb" />, <Commit hash="f80080948af4ae88da615e1114ce6f184cc00735" />, <Commit hash="4ba31bb10742bfff4f8214d0ba91f85386954313" />, <Commit hash="1d31028bb574aa8817b051729587f51e9b85e1de" />, <Commit hash="cd3ff6b470e55292be3bd5d7cfead7158e704e5a" />, <Commit hash="d60b5fe84447ee892be2654a9032b0969f6b8cfb" />, <Commit hash="0e9977d567322daa167298d0d3edca0a969a02b5" />, <Commit hash="4f3700bd43d7f061849d9da992dfa549ddf0a763" />, <Commit hash="d694c485d0278f0d2d1b96ac7bf10128cb7917cb" />, <Commit hash="6dcb4d803c2b3a4c6c8fd76c5fdaaeb9e71de4ff" />: Made module installs and upgrades safer. Each module is finalized independently, failed builds no longer leave a broken installation behind, upgrades restore the previous version on failure, and failed dependency installs clean up the copied directory. Uninstalling a module now asks for confirmation, supports `--yes`, and can remove its database tables and enums with `--purge`. Module details can be viewed without the GitHub CLI, and CLI commands run without a shell.
+
+- <Commit hash="1205a25459659019fb002dab09c48703a7203aeb" />: Removed the obsolete Docker deployment setup, which no longer built or ran the current stack. It will be reintroduced soon.
+
+- <Commit hash="49d26cfee6a9fe00f104799538d8c8d68d8b3934" />: Removed the obsolete localization URL from the environment example and disabled S3 defaults.
+
+- <Commit hash="295b30f4cb88999a4e1537cab0aa4833845c33de" />, <Commit hash="545042b3ecadf2055b2a0a7e3eb39e755a24a4df" />, <Commit hash="87c5bdd01ba46194f6331e219cf201127304bd91" />, <Commit hash="7d9f82046abfa59481258706ef98de5d78bc70fe" />, <Commit hash="913aa06108074cff872b1ff127f3ee0d1ca6a3da" />: Updated pnpm to the latest version and refreshed the dependency lockfile.
+
+- <Commit hash="9f4f20893917df1eac7b383b847528239dab9289" />: Switched the project license from **CC BY-NC-SA 4.0** to **PolyForm Noncommercial 1.0.0**.
+
+### ✨ Features
+
+- <Commit hash="ee54291b18b7d35be1c93b76cd157e666c79a82a" />, <Commit hash="f8ec737a5aaf9f7356f98b548dd2c07c96164176" />, <Commit hash="4e7c5440b9b04c0482718936139504278f498235" />, <Commit hash="b34f61faaa0f7b9daf3de76e87052bbcb45139b8" />, <Commit hash="9ee7b042dee45ef54efa7691875b363b6f4b4906" />: Added a brand new `forge secrets` CLI for managing secrets encrypted with SOPS and age, so sensitive configuration such as `MASTER_KEY`, `JWT_SIGNING_KEY`, database credentials, and storage keys can be safely committed to the repository instead of being kept in plaintext `.env` files. It includes `init` to generate an age key and encrypted secrets file, `edit`, `hydrate` to build `env/.env.local`, `check`, and `paper` to produce a printable recovery sheet with a QR-coded private key for offline backup. Hydration reports when the storage option is set to S3 but the required credentials are missing, and the secrets and file storage environment variables are documented in `env/.env.example`.
+
+    <Image
+      alt="forge secrets CLI help"
+      aspectRatio="1764 / 1078"
+      fit="contain"
+      r="lg"
+      shadow
+      src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w50-2.webp"
+      style={{ margin: '1.5rem auto', maxWidth: '100%' }}
+      width="44rem"
+    />
+
+- <Commit hash="8aff9dee448f6bf0a03b721c713cd4436d18ce2e" />: Added a **Scan to login** toggle under account security settings. When turned off, QR login is disabled on the server and the scan-to-login button is hidden from the login screen.
+
+    ![](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w50-1.webp)
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="4cf1ea5c5759c5ae109185b78bb1f6007e41a1f0" />: Added a reusable `SwitchField` form component with icon, label, optional description, and validation error display.
+
+- <Commit hash="331a77c87bf81d5d7953c1c92d3f57290c7f81b4" />: `Icon` can now render during server-side rendering when its icon data is already registered, with an `ssr` prop to control the behavior. This is for documentation purposes only: the docs site now uses Astro, and icons need to render during static page generation instead of waiting for client hydration.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="2e71af28b078b63e7a10bc6d92d9aae3c99bffe4" />: Socket connections now authenticate with the current access token instead of the old session value, connecting only once a token is available and disconnecting when it is cleared.
+
+- <Commit hash="6fec276d5ceeba0a47bc1f9502875c3b6b21aa88" />: The module runtime now detects when a module's server bundle has been rebuilt and reloads its routes automatically instead of keeping the cached version.
+
+- <Commit hash="404c458bc820a45a248b247213a5633450c046aa" />: Modals can no longer be dismissed by clicking the backdrop, ensuring forms and confirmations are closed explicitly.
+
+- <Commit hash="bcee76406ee87cd83f82d3a3c237d98dbcba6037" />, <Commit hash="efb94d90e491a509572b22c213ed7cea51aa3cb4" />: Sized OTP inputs and the two-factor authentication modal to their content instead of stretching them to a fixed width.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="b87a944df16fe4aba7a8308d3a3b7a1c188a14a7" />: Documented in `AGENTS.md` that project tooling must run through pnpm and that `tsc` must not be invoked directly.

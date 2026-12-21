@@ -1,0 +1,17 @@
+import Commit from '@/components/progress/Commit.astro';
+import SliderInputDemo from '@/components/progress/SliderInputDemo';
+import { Box } from '@lifeforge/ui';
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="438b56a32281ef0a56cec71b0494518862ddec6b" />: `SliderInput` now accepts a `center` prop so the filled track grows outward from that value instead of the minimum. This enables two-sided, center-origin sliders with a visible center marker.
+
+    <Box my="md" px="md" style={{ marginInline: 'auto', maxWidth: '24rem' }}>
+      <SliderInputDemo client:load />
+    </Box>
+
+- <Commit hash="e8f077951352021a2daac66a784bb9360a25254e" />: `SidebarTitle` now accepts and forwards layout props to its wrapper element.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="34015abe2344a5e81bc61bc8fb8b28f8cacbafcc" />: Fixed the `SearchInput` text field not filling the available width.

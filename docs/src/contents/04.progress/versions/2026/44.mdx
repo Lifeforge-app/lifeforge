@@ -1,0 +1,132 @@
+import Commit from '@/components/progress/Commit.astro';
+import ActivityCalendarDemo from '@/components/progress/ActivityCalendarDemo';
+import ButtonColorDemo from '@/components/progress/ButtonColorDemo';
+import ImageDemo from '@/components/progress/ImageDemo';
+import ModalDemo from '@/components/progress/ModalDemo';
+import TableDemo from '@/components/progress/TableDemo';
+import { Flex } from '@lifeforge/ui';
+
+### ✨ Features
+
+- <Commit hash="8347db12e3bbf4ab52621d19acf66939423d3a84" />: Added the `ActivityCalendar` component with theme-aware colors, tooltips, an optional year picker, localized labels, and an empty-state fallback.
+
+    <Flex centered direction="column" my="md" px="md">
+      <ActivityCalendarDemo client:only="react" />
+    </Flex>
+
+- <Commit hash="bef7b9012875a93b5d03cfda1b8257a80c88fc46" />: The main sidebar now scrolls to the active item automatically when the page loads.
+
+- <Commit hash="b1b04e82c07ed5d9e4636c70ce6b8dd7677a0735" />: `ModuleHeader` now allows its description to be overridden.
+
+- <Commit hash="6adc4003825586d381021ed5d03e74908c3a2a1d" />: `Button` now supports custom background colors.
+
+    <Flex centered my="md" px="md">
+      <ButtonColorDemo client:load />
+    </Flex>
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="63c92d3e4e70cab040f55cadb3b4d5864bab7f39" />: Database schema pushing now supports PostgreSQL enums, creating missing enum types before running schema diffs to avoid drizzle-kit resolver failures.
+
+- <Commit hash="5af37bc78fee0d15dfa170a410450446c056b365" />: `existsIn` schemas can now use `{ select: true }` to expose the validated rows to route callbacks as `existing.one(table, value)`, limited to tables the route actually guards.
+
+    ```ts
+    import { forge } from '@lifeforge/server-utils'
+    import z from 'zod'
+
+    import { events } from '../schema'
+
+    export const updateEvent = forge
+      .mutation({
+        input: {
+          body: z.object({
+            eventId: forge.existsIn(z.string(), events, { select: true })
+          })
+        }
+      })
+      .callback(async ({ body, existing }) => {
+        const event = existing.one(events, body.eventId)
+
+        // `event` is the validated row from the events table
+      })
+    ```
+
+- <Commit hash="1e19c6288a9808a1d0ede29cc11413e3a586fc51" />: Unified encryption into a single AES-256-GCM helper on both server and client and removed `crypto-js`.
+
+- <Commit hash="d782ea1d608f47f1a2dfbebaa1e0d2e59aacffdb" />: API contracts now generate type-only declarations.
+
+- <Commit hash="d56a8a48e9f8f0ab1745aa7578635cb38e5c47b3" />, <Commit hash="2bb6df37a7763b6b53bdaf81b5167f9c3255f846" />: Fixed core helpers targeting core routes and made untyped endpoints ignore the proxy scope.
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="5166261ff1be693eec8dbf9fa8ee11ca15777268" />, <Commit hash="bee61e36583a70e98c163313f424f85e74d84eb6" />: Added table primitives (`Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHeaderCell`, `TableCell`, and `TableCaption`) with striped rows, header/footer separators, alignment and total-row variants.
+
+    <Flex direction="column" my="md" px="md">
+      <TableDemo />
+    </Flex>
+
+- <Commit hash="464a62c0c7cdea7abfd42dd4a2eba7b475478946" />, <Commit hash="7eb678d7d019175dc8e0c5ad634150b1e998b8b5" />, <Commit hash="3f7925393f89accddc002b8b430554e191905508" />: Added the `Image` primitive with cover/contain fitting, lazy loading, async decoding, fallback icons, and `ZoomableImage` for zoomable previews. Responsive display styles can override image styles, and existing app images were migrated to the primitive.
+
+    <Flex centered my="md" px="md">
+      <ImageDemo client:only="react" />
+    </Flex>
+
+- <Commit hash="f12aced62d540f2fe30f45d8c2e9555be62e41ca" />, <Commit hash="0094f3ff0dc161657deba361bbd7ae4c8e1c3cc0" />, <Commit hash="3f659c0f0a4def9f1d474858e326448c1966f70e" />, <Commit hash="14edcb80db23f6df57e9d92bd0d4b1e6d4daf801" />: Replaced the vendored scrollbar with OverlayScrollbars, constrained scroll containers to stop double scrolling, reserved the scrollbar lane only when scrollable, and added scrollbar bottom padding and a global page gutter.
+
+- <Commit hash="71ff90cb260d2a51528ceb57a0f83473891a7076" />, <Commit hash="d0bd34c0828fe21eebb554b888877d79a2e5f9c9" />, <Commit hash="28a17aa972f22a33b59f884d8f4650b20ee3640f" />, <Commit hash="9639ad0b063cc690a1b7b9f46e30cc0a6d31c4d9" />, <Commit hash="d0d69255573ccb0ae514ac0f6660503e18d539e8" />, <Commit hash="f4fb81b704ca400efaab8c33bcd6e520d075c884" />: Reworked modals with Headless UI `Dialog` for focus trapping, ARIA labeling, scroll locking and background inertness. Modals stay open on Escape, confirmation modals are marked as `alertdialog`, modal scrollbars use flex sizing, header spacing uses primitives, and portalled overlays inside modals remain clickable.
+
+    <Flex centered my="md" px="md">
+      <ModalDemo client:load />
+    </Flex>
+
+- <Commit hash="416b2b2d0a157c8961ce6b9feed527bd6bfdaf43" />, <Commit hash="d5192844508388ccb948c85572d2cf1c36af8807" />, <Commit hash="daa5738dd66e52ea6e7863fd5b8f31d3075eb4ba" />: Reworked `VirtualGrid` with dynamic row measurement and removed its offscreen measurement pass, and reused it for the icon picker.
+
+- <Commit hash="70746ec41dc5d2eb0396bef80bb61d019ce53b36" />, <Commit hash="c0e239267c3ab842ee8db65bce3540ff98a136c6" />: Tightened `LocationInput` layout and status tooltip, extracted its options, and updated it to use `WithQuery` components.
+
+- <Commit hash="b4d560b7c005a174d1726d54b642e1dad1a87cea" />: `DateInput` no longer renders a calendar/clock action button when the field is empty or disabled — only the clear button appears when the value can be cleared, and space for the button is reserved only while it is shown.
+
+- <Commit hash="139aa3412fbde2cbc598c40df6a91841af2d453e" />, <Commit hash="3d98f72c41ae397a168ee544d8c557a9fd3728ad" />, <Commit hash="52cd7f9246f5f2371c3776fe1124eda81c3dad3b" />: Preserved `colorWithOpacity` backgrounds on `Card`, forwarded `Button` props through `GoBackButton`, and removed redundant `NumberInput` prop casts.
+
+- <Commit hash="183ce1b5018bcaece72dd2cc86ecac31724087e8" />: The selected check icon in listbox options now uses the same neutral color and spacing as selected context menu items.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="34728d157a016ed706dd170e8082ea817c780016" />: Fixed the font family and file picker modals collapsing.
+
+- <Commit hash="bc37a8a1e681244f38967c3192280671734c16d4" />: Fixed the broken `UserCreationPage` wordmark — the logo icon and label now share one row, and the icon and accent dot scale independently.
+
+- <Commit hash="3d827f280607a40b1aae89a8b036b2f68496cbf9" />: Fixed `WithQuery` rendering nothing when a query returned no result; it now shows a default `NotFoundScreen`.
+
+- <Commit hash="124853f3005c1423aea041d9e48ec5d5ecd34a77" />, <Commit hash="d50c901c8cdc9efe437f60556e89693c45e11006" />: Fixed login rejecting usernames. The login field now accepts either an email address or a username through a free-form `emailOrUsername` field, with the auth contract and tests updated.
+
+- <Commit hash="87535de82de19af8fe58b6010bafbd4eb8b632bd" />: Removed the `corsAnywhere` proxy endpoint, which allowed authenticated callers to make the server fetch arbitrary URLs including internal and cloud-metadata addresses.
+
+- <Commit hash="deb1f464b2cc3ac1d2be7687115a425e9b5f3e23" />: Non-ASCII upload filenames are now decoded as UTF-8 instead of mojibake.
+
+- <Commit hash="faed855e4eb98a1149ad1fd2ad4ca71a8a3866e3" />: The module runtime watcher now ignores dot-directories.
+
+- <Commit hash="dcdd0a342a112065b2b030d79ac36d64855dbad9" />: CLI tools now report child process failures when stdio is inherited.
+
+- <Commit hash="f472c305d8f9d3e085e52a737cf03037fab9e8ba" />: Corrected the JWT signing key name in the token error message.
+
+- <Commit hash="be9476b5ac6d7c7ca5f0f77de97ae0599301425d" />, <Commit hash="558135c25b4680f7547c882222261487b69c8263" />, <Commit hash="6cd53c67059f9dfed38e2db9d8affb3f66c4e67a" />: Stopped tracking `modules-lock.json`, removed unused scripts, and replaced or removed unused and unmaintained dependencies.
+
+- <Commit hash="faab0db5f6bfe1eb966e5a69fcd296eef3de9eca" />: Clarified the documentation update note in the README.
+
+- <Commit hash="3c1b139a41d27695e59a96a41c9c4bf26bbfe13c" />, <Commit hash="b48a2ab331e1251a501976f8259abfee227522db" />, <Commit hash="c9807ce51ff839d70b881e60ccaaf890e4d69751" />, <Commit hash="fcc3effe9447267fe00ae5dbe53b3178f9f3c647" />, <Commit hash="d530a7be9394750b89e61c98b50b0b444eb68b3e" />, <Commit hash="14f364ebae8e9c4b9f24701dc3d3c85f7224d31f" />, <Commit hash="98e4bc0deb4cc7af0c8ae3dd0a0760fa10fff3fd" />: Refreshed the dependency lockfile.
+
+- <Commit hash="44877d2ed2b6f77bc43cb62116df21ee8c2526ca" />, <Commit hash="dbf979dd063bbd55b6fd25420534d1b39e8d4e66" />, <Commit hash="00f0860d03fdd1ffa7c4a5a70081a7b78484c6b8" />, <Commit hash="0212f92d03aaf694510bb24695e1327866456e6c" />, <Commit hash="570f7d3499a76523762ab77ab1ed1e7ef4df706b" />, <Commit hash="8e8c8b1c864121e8911f99b84e87480821a09e93" />, <Commit hash="1999e661879dd90c7a0a31ebc75f0a567c4b83af" />: Cleaned up linting: stopped linting generated/build output, stopped silently skipping files and allowed SVG tags, applied Prettier, fixed typing and lint findings.
+
+- <Commit hash="ecc90690509ff630370db2c467abb501b71a72b9" />, <Commit hash="ad246342f220b6a24131e49d9d46af1c4e7303f6" />, <Commit hash="a0f4824dd1152f82a8566e8f44c3da885f93da3b" />: Upgraded pnpm to 12.15.0 and adjusted project tooling and pnpm `allowBuilds` for canvas dependencies.
+
+- <Commit hash="dff5c652e68c03d8fe4754dc03aadcef12461a5c" />: CI now gates builds on lint and typecheck and adds caching.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="61926ea05259b2e67f06b40f84348575e82da116" />: Updated all documentation references to `docs.lifeforge.dev`.
+
+- <Commit hash="60775e59f361fb9e7450dd22bc8de9b308f881f8" />: Rewrote the server DSL migration guide as a usage guide.
+
+- <Commit hash="11f7b8bf43847dc3513bd2e9a27873c7f7d64312" />, <Commit hash="c3a30940b0fd2b394d58a35035eb7776e89e5046" />, <Commit hash="2e65010f0c86c3a1aad5a5b971b82f3bd91eb71a" />, <Commit hash="ebf7a6c2d7b3fd6487fbcaf4adedc93b9d372e22" />: Synced Storybook toolbar globals with the preview canvas, stopped externalizing bare imports, and added stories for the toast provider and `ViewMode`.
+
+- <Commit hash="c12399c084b28fe3a36895d76c9ea4d058b1adb6" />: Added an ESLint rule prohibiting native elements in apps and modules.

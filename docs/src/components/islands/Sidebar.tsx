@@ -27,7 +27,7 @@ function Sidebar({ routes, pathname }: Props) {
         minHeight="0"
         position={{ base: 'fixed', xl: 'static' }}
         width={{ base: '100%', sm: '75%', md: '50%', xl: '20em' }}
-        zIndex="9999"
+        zIndex="100"
       >
         <Flex direction="column" height="100%" overflowY="auto">
           <Stack gap="lg" p="2xl">

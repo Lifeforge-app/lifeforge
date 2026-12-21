@@ -1,0 +1,13 @@
+import Commit from '@/components/progress/Commit.astro';
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="573deeb49cc7132c7d7180f0fb5c8db1a392e52b" />: `ZoomableImage` now owns its own frame, handling rounding, background, and overflow itself and forwarding remaining props to the frame element. Callers no longer need a wrapping `Box`.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="0464f569efeb6906579f0cdb981190ea7a289ff2" />: Fixed file input image previews overflowing their container, which could push the Remove button outside on short viewports and overflow horizontally for wide images.
+
+- <Commit hash="ccb7ca7d10c90153505b434f52b1cc3b15a462e0" />: Moved the database migration toolkit into the database-migration skill and refreshed the lockfile.
+
+- <Commit hash="d2baacd71138d41cac9bf96edd597b9de3a49b31" />: Removed the obsolete API crypto migration script used for migrating legacy encryption formats.

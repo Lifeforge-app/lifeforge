@@ -1,0 +1,53 @@
+import Commit from '@/components/progress/Commit.astro';
+import CurrencyCodeInputDemo from '@/components/progress/CurrencyCodeInputDemo';
+import { Box, MetadataRow, MetadataSection, SectionHeader, Text } from '@lifeforge/ui';
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="d5b7a9127edac21d4aa0b2e0485220a50228f45c" />: Fixed stale server modules after a rebuild in production. The module's `?v=<mtime>` cache-busting query is now propagated to its relative server imports (such as `schema.js`) via module resolver hooks registered in production, so rebuilt chunks reload alongside the entry instead of being served from Node's module cache. Development `@/` alias resolution is preserved.
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="4e9c06a93dd7f1a5114135a020e2a4407a9f825d" />, <Commit hash="4612b31b17c141edc107ae8448450708a14b39f5" />, <Commit hash="9451d7c833d124864f67b52f13b44fb04c08b349" />: Added reusable `CurrencyCodeInput` and `CurrencyCodeField` components, with currency metadata stored as objects. On mobile, the selected currency shows only its code to save space.
+
+    <Box my="md" px="md" style={{ marginInline: 'auto', maxWidth: '24rem' }}>
+      <CurrencyCodeInputDemo client:load />
+    </Box>
+
+- <Commit hash="5b5d8c31a98b8236d7e237db1245d7a1fc0a05f7" />: Added reusable `MetadataSection` components for structured metadata display.
+
+    <Box my="md" px="md" style={{ marginInline: 'auto', maxWidth: '24rem' }}>
+      <MetadataSection title="Details">
+        <MetadataRow icon="tabler:ruler-measure" label="Size">
+          <Text align="right">6"</Text>
+        </MetadataRow>
+        <MetadataRow icon="tabler:palette" label="Material">
+          <Text align="right">Paper</Text>
+        </MetadataRow>
+        <MetadataRow icon="tabler:map-pin" label="Location">
+          <Text align="right">Johor Bahru, Malaysia</Text>
+        </MetadataRow>
+        <MetadataRow icon="tabler:currency-dollar" label="Price">
+          <Text align="right">MYR 4.00</Text>
+        </MetadataRow>
+      </MetadataSection>
+    </Box>
+
+- <Commit hash="3a1f18ce05f1794a09f2109af78ae110fbb36548" />: Added a shared `SectionHeader` component and migrated existing section headers across the UI library to use it.
+
+    <Box my="md" px="md" style={{ marginInline: 'auto', maxWidth: '24rem' }}>
+      <SectionHeader title="Details" />
+      <Text color="muted" mt="sm">
+        Section content
+      </Text>
+    </Box>
+
+- <Commit hash="33748db97bcc313406db6173b61cea7ae60a01a6" />, <Commit hash="4d6fcd190a57213af7d9e8b27c0b43369bceb890" />, <Commit hash="bd2e0c9936f84252825e59ff64b46f06ca7e5a3c" />: Refined the image primitive API: `Image`'s `fallback` prop is now `fallbackIcon`, and `ZoomableImage` takes frame props directly while image props are passed through `imageProps`. `ZoomableImage` now defaults its frame background to `surface.defaultInteractive`, keeps the zoom margin fixed at `40`, and no longer passes the frame background to the inner image.
+
+- <Commit hash="d7b02a8f79a1bc09af72e433db0468b798899c02" />: Matched `ViewModeSelector` height to `SearchInput` and squared icon-only view-mode items.
+- <Commit hash="7e6f49ca40b77f397f142b3d6db9f18ea9e42f2e" />: Button text colors now use a WCAG contrast calculation, extracted into a shared `readableColor` utility with tests.
+- <Commit hash="42aad4f0f132989285f9887082f819be788e3ff2" />: Buttons with custom background colors now get an automatic darker hover color, respecting explicit `hover`, `dark`, and `darkHover` colors when provided.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="66087b46206987ee3bf1959e2cf4a76ee6d12b0c" />: Fixed modal shaking caused by scrollbar feedback.

@@ -1,0 +1,57 @@
+import Commit from '@/components/progress/Commit.astro';
+import { Image } from '@lifeforge/ui';
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="de98b8db9eadb9b893b25905248184284bbe9abf" />, <Commit hash="d3d58737684e3632c655a5babdb83645e75ad827" />: Added support for public module share routes under `/share/:moduleName/*`, accessible without authentication from both the main and auth routers. Modules can expose a `share` component in their config, which is loaded through the module federation remote and rendered inside a `ModuleMetadataProvider` with loading, error, and not-found states. To back these pages, a shared Socket.IO namespace (`/shared`) was added: modules register a channel authenticator that validates the handshake payload and returns a room key, and can then emit events to that room. In Forge route contexts, the raw `io` property has been replaced by a `socket` object, where `socket.internal` is the original Socket.IO server and `socket.shared` is a module-bound helper with `registerChannel` and `emit`.
+
+- <Commit hash="b6d7fbc982133f179b046ec9164aafe9d64bbc05" />: Module runtime now reloads on file change events as well as add and unlink events, so editing module files triggers a reload without needing to add or remove a file.
+
+- <Commit hash="57a2acb7d499c8dc1620eb107ba20fd1d6178032" />: File storage saves can now report upload progress through an `onProgress` callback. The S3 provider listens to upload progress events and reports loaded bytes and total size, with the new progress and callback types exported from `@lifeforge/file-storage`.
+
+- <Commit hash="eb15fbe579a89e77c191ff55d74a4b984563c4fd" />: Core language pack watching is now enabled in all environments instead of only production, keeping the locale registry in sync whenever a language pack is installed, upgraded, or removed.
+
+### ✨ Features
+
+- <Commit hash="e419e32b033caa2b760ba7e0d68a0c8ae7c26398" />, <Commit hash="1033e5142e3032a0c62ccc502f3fc838c32b0eb9" />: Personalization can now be applied to the login page through a new **Apply theme to login** setting. When enabled, the login page fetches the saved theme, colors, background, font, font scale, border radius, bordered mode, and language through unauthenticated endpoints and waits for the saved theme to apply before rendering. Saved custom and Google fonts are also loaded on the login page behind the same toggle, while the theme remains hidden when the toggle is off.
+
+    ![](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w51-2.webp)
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="1406f5c882a265f573b66ec9559b7b517b5fc5bf" />, <Commit hash="12f8c62dbc97899ec6886e22eb8833bd9ab1f962" />: Removed the `OTPInputBox` component in favor of a single six-digit numeric `TextInput`, used in both the two-factor login prompt and the two-factor setup confirmation screen. The input strips non-digit characters, preserves leading zeros, limits input to six digits, and supports submitting with Enter or the verify button. Modals with an `autoFocus` input now also pass its ref to Headless UI as the dialog's initial focus target, so the input receives focus instead of the header close button.
+
+    ![](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w51-1.webp)
+
+- <Commit hash="8376daa61530429ed6b81021dcc0acf00b026bcc" />, <Commit hash="0fff232753977de7e4436b2179d3cb215d2e1f8c" />, <Commit hash="7f414eec2b51ab404a7a7381a8ab3e5d2c3ece2a" />, <Commit hash="3f75be0f7bd82ae2b4be79aebd52e5cf70695de6" />, <Commit hash="6a50c8862a30bbb9149806e98fac2e811c9c4bb5" />, <Commit hash="5e173be41c7ffee45b6e7f6884b10beae8d3a0b8" />, <Commit hash="e9fdde6ca5f11813830884c758d8e0494dadd7ac" />: Overhauled the font family selector. Google and custom fonts now use consistent cards with a large preview area, clear selected state, metadata, and actions, and the preview text can be switched between English and Chinese. Custom fonts are optimized on upload for faster previews, and the custom font list now supports search and pagination and appears immediately when first opened.
+
+    ![](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w51-3.webp)
+
+- <Commit hash="696ef07f316fa8b2b3e3d695396fc2f3b408ddab" />: `SidebarItem` now accepts and forwards `onDragEnter`, `onDragLeave`, `onDragOver`, and `onDrop` event handlers to its wrapper element.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="f346f2e04ab9677f521a3f7963f8d11524bbcc49" />: Fixed zero border radius being replaced with the default multiplier (`0 || 1` → `0 ?? 1`), rebalanced the medium and large border radius presets, and made the selector display the closest matching option label for custom values.
+
+    <Image
+      alt="Border radius options"
+      aspectRatio="290 / 514"
+      fit="contain"
+      r="lg"
+      shadow
+      src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w51-4.webp"
+      style={{ margin: '1.5rem auto', maxWidth: '100%' }}
+      width="18.125rem"
+    />
+
+- <Commit hash="0a272ea4a8d95bb555f3101945b9c7dfc9feec0d" />: Local file uploads in the `FileInput` component's file picker (`FilePickerModal` → `LocalUpload` tab) now sniff only the first 4,100 bytes for MIME type detection instead of reading the entire file into memory.
+
+- <Commit hash="a9dde3be629fa477e4870c3a8683d76454a5cc85" />: Darkened the tooltip background in dark mode for better contrast.
+
+- <Commit hash="8d766a0ab31b78ce06357945de3a2c3fffffba8a" />: Removed a duplicate `0.5` opacity from the outer input wrapper when disabled. The inner input already applied its own `0.5` opacity, so the two layers compounded into an overly faded `0.25` effective opacity; disabled inputs now use the intended single `0.5` opacity.
+
+- <Commit hash="0fff232753977de7e4436b2179d3cb215d2e1f8c" />: Removed leftover migration files that were no longer needed.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="10ee2e38701458cd3533da0e2f9353870a1e7ee9" />, <Commit hash="9896c5dc3685b742a5b16e97259ca4c6ae5531ef" />: Documented the maintainer workflow for changes on the `personal` branch in `AGENTS.md` and enforced it before every commit, including cherry-picking changes to `main`, rebasing `personal`, and force-pushing it safely.

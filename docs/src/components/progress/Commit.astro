@@ -1,5 +1,5 @@
 ---
-import { TagChip } from '@lifeforge/ui'
+import { Icon } from '@lifeforge/ui'
 
 interface Props {
   hash: string
@@ -8,16 +8,50 @@ interface Props {
 const { hash } = Astro.props
 ---
 
-<TagChip
-  as="a"
+<a
+  class="commit commit-chip"
   href={`https://github.com/lifeforge-app/lifeforge/commit/${hash}`}
-  icon="tabler:git-commit"
-  label={hash.slice(0, 7)}
-  mx="xs"
-  referrerPolicy="no-referrer"
+  referrerpolicy="no-referrer"
   rel="noreferrer"
-  size="sm"
-  style={{ fontFamily: "'JetBrains Mono', monospace" }}
   target="_blank"
-  variant="outlined"
-/>
+>
+  <Icon icon="tabler:git-commit" size="1.15em" />
+  <code>{hash.slice(0, 7)}</code>
+</a>
+
+<style>
+  .commit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    margin-inline: 0.25rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-bg-200);
+    color: var(--color-bg-600);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none !important;
+    transition: background-color 150ms ease-in-out;
+    vertical-align: middle;
+  }
+
+  .commit-chip:hover {
+    background-color: var(--color-bg-300);
+  }
+
+  :global(.dark) .commit-chip {
+    background-color: var(--color-bg-800);
+    color: var(--color-bg-400);
+  }
+
+  :global(.dark) .commit-chip:hover {
+    background-color: var(--color-bg-700);
+  }
+
+  .commit-chip code {
+    font-size: 0.875em !important;
+    color: inherit !important;
+  }
+</style>

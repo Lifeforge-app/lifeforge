@@ -1,0 +1,17 @@
+import Commit from '@/components/progress/Commit.astro';
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="4898515fae5c751c5acb387c20bdcea70527f570" />: `Scrollbar` now accepts a `reserveScrollbarLane` prop (default `true`). Setting it to `false` lets the scrollbar overlay the content instead of reserving space for a lane. The main sidebar uses this so its scrollbar overlays the items, avoiding uneven margins on the left and right that looked off.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="e19630e239132426fec965f7a8a6b32a42356e11" />: Fixed collapsed main sidebar items not staying centered and full width, and hid the item content while collapsed.
+
+- <Commit hash="ca832337080cb9b34d5768643433f224e1bcaac6" />: Fixed encrypted requests with empty mutation bodies failing to parse on the server by serializing them as an empty object before encryption.
+
+- <Commit hash="6a82dbfac4123d600fbdc2fa17e8666cde081366" />: Fixed tapping a context menu or tooltip inside a modal on touch devices closing the modal and swallowing the tap, by registering the modal's portal container with Headless UI.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="8846ba3219f963fa8ba01b9d8c52ac5ba16c67d0" />: Added the `module-screenshots` skill for capturing module screenshots.
