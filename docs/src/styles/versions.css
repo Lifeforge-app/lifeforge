@@ -1,5 +1,11 @@
 /* --------------------------------- Versions ------------------------------ */
 
+.changelog-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
 .version-summary {
   cursor: pointer;
   list-style: none;
@@ -7,6 +13,10 @@
 
 .version-summary::-webkit-details-marker {
   display: none;
+}
+
+.version-content > :first-child {
+  margin-top: 0;
 }
 
 .version-chevron {
