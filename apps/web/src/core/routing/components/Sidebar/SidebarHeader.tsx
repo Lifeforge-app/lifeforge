@@ -2,9 +2,8 @@ import {
   Box,
   Button,
   Flex,
-  Icon,
+  LifeForgeLogo,
   SearchInput,
-  Text,
   surface,
   useMainSidebarState
 } from '@lifeforge/ui'
@@ -28,19 +27,7 @@ function SidebarHeader({
         overflow={!sidebarExpanded ? 'hidden' : 'auto'}
         px="lg"
       >
-        <Flex asChild align="center" flexShrink="0" gap="sm">
-          <Text as="h1" size="xl" weight="semibold" whiteSpace="nowrap">
-            <Icon color="primary" icon="tabler:hammer" />
-            {sidebarExpanded && (
-              <Text tracking="wide">
-                LifeForge
-                <Text color="primary" size="2xl">
-                  .
-                </Text>
-              </Text>
-            )}
-          </Text>
-        </Flex>
+        <LifeForgeLogo showText={sidebarExpanded} size="sm" />
         {sidebarExpanded && (
           <Button icon="tabler:menu" variant="plain" onClick={toggleSidebar} />
         )}

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import {
   Button,
   Flex,
-  Icon,
+  LifeForgeLogo,
   Stack,
   Text,
   TextInput,
@@ -96,17 +96,7 @@ function UserCreationPage() {
 
   return (
     <Flex centered direction="column" px="xl" width="100%">
-      <Flex asChild centered gap="sm" mb="xl">
-        <Text as="h1" weight="semibold" whiteSpace="nowrap">
-          <Icon color="primary" icon="tabler:hammer" size="2.5em" />
-          <Text size="3xl">
-            LifeForge
-            <Text color="primary" size="xl">
-              .
-            </Text>
-          </Text>
-        </Text>
-      </Flex>
+      <LifeForgeLogo mb="xl" size="lg" />
       <Text
         align="center"
         as="h2"

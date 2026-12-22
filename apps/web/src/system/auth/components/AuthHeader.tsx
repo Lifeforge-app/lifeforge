@@ -1,23 +1,13 @@
 import { useTranslation } from 'react-i18next'
 
-import { Box, Flex, Icon, Text } from '@lifeforge/ui'
+import { LifeForgeLogo, Text } from '@lifeforge/ui'
 
 function AuthHeader() {
   const { t } = useTranslation('common.auth')
 
   return (
     <>
-      <Flex asChild align="center" gap="xs" mb="lg">
-        <Text as="h1" size="3xl" weight="semibold" whiteSpace="nowrap">
-          <Icon color="primary" icon="tabler:hammer" />
-          <Box>
-            LifeForge
-            <Text color="primary" size="2xl">
-              .
-            </Text>
-          </Box>
-        </Text>
-      </Flex>
+      <LifeForgeLogo mb="lg" />
       <Text
         align="center"
         as="h2"

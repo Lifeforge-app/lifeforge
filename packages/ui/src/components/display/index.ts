@@ -11,3 +11,5 @@ export * from './OptionsColumn'
 export * from './TagChip'
 
 export * from './TagsFilter'
+
+export * from './LifeForgeLogo'
