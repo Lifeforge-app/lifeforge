@@ -4,6 +4,7 @@ import type { ModuleGroup } from '@lifeforge/configs'
 import { LoadingScreen, NotFoundScreen } from '@lifeforge/ui'
 
 import Auth from '@/system/auth'
+import ResetPasswordPage from '@/system/auth/pages/ResetPasswordPage'
 
 import { PublicSharePage } from '../components/PublicSharePage'
 import RootLayout from '../components/RootLayout'
@@ -72,6 +73,10 @@ export async function createRouterConfig({
       element: <PublicSharePage />
     },
     {
+      path: '/reset-password',
+      element: <ResetPasswordPage />
+    },
+    {
       path: '/',
       ErrorBoundary: RouteErrorScreen,
       element: <RootLayout />,
@@ -102,6 +107,10 @@ export function createAuthRouterConfig(): RouteObject[] {
     {
       path: '/share/:moduleName/*',
       element: <PublicSharePage />
+    },
+    {
+      path: '/reset-password',
+      element: <ResetPasswordPage />
     },
     {
       path: '/',

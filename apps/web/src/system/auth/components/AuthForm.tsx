@@ -1,10 +1,20 @@
 // import * as webauthn from '@passwordless-id/webauthn'
+import { useMutation } from '@tanstack/react-query'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
 import { useAuth, usePromiseLoading } from '@lifeforge/api'
-import { Stack, TextInput, toast, useModalStore } from '@lifeforge/ui'
+import {
+  Button,
+  Flex,
+  Stack,
+  TextInput,
+  toast,
+  useModalStore
+} from '@lifeforge/ui'
+
+import forgeAPI from '@/core/utils/forgeAPI'
 
 import TwoFAModal from '../modals/TwoFAModal'
 import AuthSignInButton from './AuthSignInButtons'
@@ -19,6 +29,17 @@ function AuthForm({ providers }: { providers: string[] }) {
   const { open } = useModalStore()
   const { t } = useTranslation('common.auth')
   const { authenticate } = useAuth()
+
+  const passwordResetMutation = useMutation(
+    forgeAPI.auth.passwordReset.request.mutationOptions({
+      onSuccess: () => {
+        toast.success(t('messages.passwordResetSent'))
+      },
+      onError: (error: Error) => {
+        toast.error(error.message || t('messages.unknownError'))
+      }
+    })
+  )
 
   const INPUT_FIELDS = [
     {
@@ -117,6 +138,24 @@ function AuthForm({ providers }: { providers: string[] }) {
           onKeyDown={onInputKeyDown}
         />
       ))}
+      <Flex justify="end">
+        <Button
+          icon={
+            passwordResetMutation.isPending
+              ? 'svg-spinners:ring-resize'
+              : undefined
+          }
+          loading={passwordResetMutation.isPending}
+          namespace="common.auth"
+          p="sm"
+          variant="plain"
+          onClick={() => {
+            passwordResetMutation.mutate(undefined)
+          }}
+        >
+          forgotPassword
+        </Button>
+      </Flex>
       <AuthSignInButton
         loading={loading}
         providers={providers}

@@ -66,6 +66,9 @@ export type EndpointAuthOauthProvidersListOptions_OutputOK = {
 export type EndpointAuthOauthProvidersRemove_OutputNO_CONTENT = void;
 export type EndpointAuthOauthProvidersToggle_OutputNO_CONTENT = void;
 export type EndpointAuthOauthProvidersUpsert_OutputNO_CONTENT = void;
+export type EndpointAuthPasswordResetRequest_OutputNO_CONTENT = void;
+export type EndpointAuthPasswordResetReset_OutputNO_CONTENT = void;
+export type EndpointAuthPasswordResetVerify_OutputOK = boolean;
 export type EndpointAuthQrLoginStatus_OutputOK =
   | {
       status: "pending";
@@ -195,6 +198,11 @@ export interface Contract {
         toggle: EndpointAuthOauthProvidersToggle;
         upsert: EndpointAuthOauthProvidersUpsert;
       };
+    };
+    passwordReset: {
+      request: EndpointAuthPasswordResetRequest;
+      reset: EndpointAuthPasswordResetReset;
+      verify: EndpointAuthPasswordResetVerify;
     };
     qrLogin: {
       approve: EndpointAuthQrLoginApprove;
@@ -1171,6 +1179,42 @@ export interface EndpointAuthOauthProvidersUpsert_InputQuery {
 export interface EndpointAuthOauthProvidersUpsert_InputBody {
   clientId: string;
   clientSecret: string;
+}
+export interface EndpointAuthPasswordResetRequest {
+  method: "post";
+  input: {};
+  output: {
+    NO_CONTENT: EndpointAuthPasswordResetRequest_OutputNO_CONTENT;
+  };
+  media: null;
+}
+export interface EndpointAuthPasswordResetReset {
+  method: "post";
+  input: {
+    body?: EndpointAuthPasswordResetReset_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointAuthPasswordResetReset_OutputNO_CONTENT;
+  };
+  media: null;
+}
+export interface EndpointAuthPasswordResetReset_InputBody {
+  token: string;
+  password: string;
+  passwordConfirm: string;
+}
+export interface EndpointAuthPasswordResetVerify {
+  method: "get";
+  input: {
+    query?: EndpointAuthPasswordResetVerify_InputQuery;
+  };
+  output: {
+    OK: EndpointAuthPasswordResetVerify_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointAuthPasswordResetVerify_InputQuery {
+  token: string;
 }
 export interface EndpointAuthQrLoginApprove {
   method: "post";

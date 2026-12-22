@@ -315,7 +315,10 @@
     "or": "or",
     "buttons": {
       "signIn": "Sign In",
-      "proceed": "Proceed"
+      "proceed": "Proceed",
+      "forgotPassword": "Forgot password?",
+      "resetPassword": "Reset Password",
+      "backToSignIn": "Back to Sign In"
     },
     "inputs": {
       "emailOrUsername": {
@@ -377,7 +380,17 @@
       "invalidFields": "Invalid fields. Please fill in a valid email address and password.",
       "quotaExceeded": "Maximum amount of tries reached. Please try again later.",
       "unknownError": "Unknown error. Please try again later.",
-      "invalidLoginAttempt": "Invalid login attempt. Please try again."
+      "invalidLoginAttempt": "Invalid login attempt. Please try again.",
+      "passwordResetSent": "Password reset link sent to the account email.",
+      "passwordResetInvalid": "This reset link is invalid or has expired. Please request a new one."
+    },
+    "resetPassword": {
+      "title": "Reset Your Password",
+      "desc": "Choose a new password for your account.",
+      "invalidTitle": "Invalid Reset Link",
+      "invalidDesc": "This password reset link is invalid or has expired.",
+      "successTitle": "Password Reset",
+      "successDesc": "Your password has been updated. You can now sign in with your new password."
     },
     "qrLogin": {
       "title": "Scan to Login",

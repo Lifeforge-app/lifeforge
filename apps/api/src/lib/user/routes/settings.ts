@@ -112,10 +112,17 @@ export const updateProfile = forge
       username?: string
       name?: string
       dateOfBirth?: string
+      passwordResetTokenHash?: string | null
+      passwordResetExpiresAt?: Date | null
       updated?: Date
     } = {}
 
-    if (data.email) updateData.email = data.email
+    if (data.email) {
+      updateData.email = data.email
+      updateData.passwordResetTokenHash = null
+      updateData.passwordResetExpiresAt = null
+    }
+
     if (data.username) updateData.username = data.username
     if (data.name) updateData.name = data.name
 
@@ -177,6 +184,8 @@ export const updatePassword = forge
       .update(users)
       .set({
         auth_password_hash: newPasswordHash,
+        passwordResetTokenHash: null,
+        passwordResetExpiresAt: null,
         updated: new Date()
       })
       .where(eq(users.id, user.id))

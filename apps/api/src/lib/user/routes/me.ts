@@ -20,6 +20,8 @@ export const me = forge
             APIKeysMasterPasswordHash: true,
             twoFASecret: true,
             auth_password_hash: true,
+            passwordResetTokenHash: true,
+            passwordResetExpiresAt: true,
             qrLoginEnabled: true,
             smtpHost: true,
             smtpPort: true,

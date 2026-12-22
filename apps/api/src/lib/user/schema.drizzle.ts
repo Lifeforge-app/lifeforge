@@ -40,6 +40,12 @@ export const users = pgTable('users', {
   applyThemeToLogin: boolean('apply_theme_to_login').default(false).notNull(),
   language: varchar('language', { length: 50 }).default('en').notNull(),
   auth_password_hash: varchar('auth_password_hash', { length: 255 }),
+  passwordResetTokenHash: varchar('password_reset_token_hash', {
+    length: 255
+  }),
+  passwordResetExpiresAt: timestamp('password_reset_expires_at', {
+    mode: 'date'
+  }),
   qrLoginEnabled: boolean('qr_login_enabled').default(true).notNull(),
   smtpHost: varchar('smtp_host', { length: 255 }),
   smtpPort: integer('smtp_port'),
