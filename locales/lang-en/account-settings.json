@@ -27,6 +27,7 @@
       "displayName": "The name displayed to other users.",
       "email": "The email address you use to log in to your account.",
       "password": "Set a strong password to protect your account.",
+      "passwordReset": "Send a password reset link to the account email to change your password.",
       "dateOfBirth": "Set your date of birth, and we'll give you a surprise!",
       "twoFA": "Enable two-factor authentication when logging into the system.",
       "oauth": "Configure OAuth providers to enable third-party logins.",
@@ -78,6 +79,7 @@
     "changePassword": "Change Password",
     "configure": "Configure",
     "save": "Save",
+    "sendResetEmail": "Send Reset Email",
     "sendTestEmail": "Send Test Email"
   },
   "inputs": {
@@ -150,6 +152,10 @@
       "saveError": "Failed to save SMTP configuration.",
       "testSuccess": "Test email sent successfully.",
       "testError": "Failed to send test email."
+    },
+    "passwordReset": {
+      "sent": "Password reset link sent to the account email.",
+      "error": "Failed to send password reset email."
     }
   },
   "validation": {

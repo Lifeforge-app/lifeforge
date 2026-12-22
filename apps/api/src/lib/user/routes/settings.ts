@@ -164,6 +164,12 @@ export const updatePassword = forge
       return response.unauthorized()
     }
 
+    if (user.smtpHost && user.smtpFromEmail) {
+      return response.badRequest(
+        'Password reset email is configured. Use the email reset flow instead.'
+      )
+    }
+
     const passwordHash = user.auth_password_hash
 
     if (!passwordHash) {
