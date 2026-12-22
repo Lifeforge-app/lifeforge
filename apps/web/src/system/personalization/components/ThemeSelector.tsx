@@ -78,7 +78,7 @@ function ThemeSelector() {
                       />
                     </Box>
                   )}
-                  <Image alt={id} fallback={null} r="lg" src={imageSrc} />
+                  <Image alt={id} fallbackIcon={null} r="lg" src={imageSrc} />
                 </Box>
               </Bordered>
             </Transition>

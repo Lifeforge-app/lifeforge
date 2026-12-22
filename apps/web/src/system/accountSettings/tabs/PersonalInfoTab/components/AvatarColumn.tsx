@@ -79,7 +79,7 @@ function AvatarColumn() {
         shadow
         alt=""
         bg={{ base: 'bg-100', dark: 'bg-800' }}
-        fallback={<Icon color="muted" icon="tabler:user" size="1.5em" />}
+        fallbackIcon={<Icon color="muted" icon="tabler:user" size="1.5em" />}
         fit="cover"
         flexShrink="0"
         height="3em"

@@ -53,7 +53,7 @@ function SidebarBottomBar() {
                   shadow
                   alt=""
                   bg={{ base: 'bg-100', dark: 'bg-700' }}
-                  fallback={<Icon color="muted" icon="tabler:user" />}
+                  fallbackIcon={<Icon color="muted" icon="tabler:user" />}
                   fit="cover"
                   flexShrink="0"
                   height="2.5em"
