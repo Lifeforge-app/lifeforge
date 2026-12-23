@@ -962,6 +962,22 @@ Since `Button` extends `FlexProps` (which extends `BoxProps`), **any layout prop
 2. **Smart i18n Translation:** If the children is a string, it automatically attempts to search for translations across various namespaces (e.g., `buttons.cancel`, `common.buttons:cancel`).
 3. **Loading Spinners:** Renders the pre-animated `svg-spinners:ring-resize` icon automatically.
 
+> [!IMPORTANT]
+> **Never wrap `Button` children in `t()`.** Pass the raw translation key or button label directly - `Button` resolves it internally using the `namespace` prop (defaults to `common.buttons`). Wrapping with `t()` produces an already-translated string that the button then fails to resolve, resulting in missing translations.
+>
+> ```tsx
+> // ❌ Incorrect - redundant t(), button translation lookup breaks
+> <Button onClick={onSubmit}>{t('buttons.proceed')}</Button>
+>
+> // ✅ Correct - Button auto-translates the key
+> <Button onClick={onSubmit}>buttons.proceed</Button>
+>
+> // ✅ Correct when using another namespace (e.g. module or auth keys)
+> <Button namespace="common.auth" onClick={onClose}>
+>   qrLogin.close
+> </Button>
+> ```
+
 #### Example:
 
 ```tsx
@@ -1101,7 +1117,7 @@ interface MenuProps {
 }
 ```
 
-- **ContextMenuItem:** Represents a single button in the dropdown menu. It is wrapped in `WithDivide` to automatically render separators. It supports `checked` (renders checkmark), `loading` (shows spinner), and `dangerous` (turns red) states.
+- **ContextMenuItem:** Represents a single button in the dropdown menu. It is wrapped in `WithDivide` to automatically render separators. It supports `checked` (renders checkmark), `loading` (shows spinner), and `dangerous` (turns red) states. Its `label` is automatically translated: pass the raw key/label string (e.g. `label="edit"` or `label="downloadRender"`), never `label={t(...)}`. Use the `namespace` prop when the key lives outside `common.buttons`.
 - **ContextMenuGroup:** Renders sub-sections inside the menu.
 
 #### Example:
@@ -1501,7 +1517,7 @@ function UserCreationPage() {
           mt="md"
           onClick={handleSubmit}
         >
-          {t('buttons.proceed')}
+          buttons.proceed
         </Button>
       </Stack>
     </Flex>
@@ -1852,6 +1868,7 @@ Before submitting a pull request, verify that you have adhered to all core desig
 - [ ] **Strict font-sizing rules:** Prohibited `text-xs` is never used. Default size is `text-base` (omit size prop), and titles use sizes `>= text-lg`.
 - [ ] **Correct loaders:** Form/button loading states use the pre-animated `svg-spinners:ring-resize` icon and **never** use custom `animate-spin` utilities.
 - [ ] **Type safety:** Typescript `any` is never used. All prop overrides and custom handlers are explicitly typed.
+- [ ] **No redundant `t()` on auto-translating props:** Components such as `Button`, `ContextMenuItem`, `ModalHeader`, `ModuleHeader`, and form fields resolve locale keys internally. Pass the raw key string (and set `namespace` when needed) - never wrap those props/children with `t()`. Reserve explicit `t()` for plain `Text`, `Tabs` item names, placeholders, toasts, and other props that don't auto-translate.
 - [ ] **Datetime manipulation:** Standard JavaScript `Date` is never used. `day.js` is imported for any date calculations.
 - [ ] **Check ArbitraryProps first:** Before reaching for inline `style` or `.css.ts`, check if the CSS property is available via `ArbitraryProps` (e.g. `aspectRatio`, `overflow`, `flex`, `flexGrow`, `flexShrink`, `flexBasis`).
 - [ ] **Component deconstruction:** If a component's JSX grows beyond a single conceptual block, extract sub-sections into their own component files under a `components/` subdirectory.
