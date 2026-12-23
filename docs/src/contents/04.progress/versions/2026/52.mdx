@@ -1,12 +1,56 @@
 import Commit from '@/components/progress/Commit.astro';
 import CurrencyCodeInputDemo from '@/components/progress/CurrencyCodeInputDemo';
-import { Box, MetadataRow, MetadataSection, SectionHeader, Text } from '@lifeforge/ui';
+import { Box, Flex, Image, LifeForgeLogo, MetadataRow, MetadataSection, SectionHeader, Text } from '@lifeforge/ui';
 
 ### 🏗️ Infrastructure & Technical Improvements
 
 - <Commit hash="d5b7a9127edac21d4aa0b2e0485220a50228f45c" />: Fixed stale server modules after a rebuild in production. The module's `?v=<mtime>` cache-busting query is now propagated to its relative server imports (such as `schema.js`) via module resolver hooks registered in production, so rebuilt chunks reload alongside the entry instead of being served from Node's module cache. Development `@/` alias resolution is preserved.
 
+- <Commit hash="2efac15446ed30cd2819ec6c1f81e6ac27750797" />: Removed the custom transport encryption layer, along with its client provider and API encryption helpers, simplifying requests and responses to use standard HTTP transport. Welp, apparently the additional layer of encryption on top of TLS was just kinda redundant.
+
+### ✨ Features
+
+- <Commit hash="5ea6826cc009f09291bfca7ea14bc23d44c05f17" />: Added SMTP configuration in account settings with a test email action, plus a shared mail context and email template with the LifeForge logo for sending emails from core and modules.
+
+    ![](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w52-1.webp)
+
+- <Commit hash="8ceb491fbe3fb564cb327c187f9d5d5b59aed355" />, <Commit hash="bf3f1fd379f5c3815d8d1c382e907600123142b3" />: Added an email password reset flow, including a **Forgot password** button on the login screen. Requesting a reset sends a link with a 30-minute token and a one-minute request cooldown, and the reset page allows choosing a new password while revoking existing sessions. When SMTP is configured, password changes in account settings use the email reset flow instead; when SMTP is not configured, the legacy password change flow using the current and new password remains available.
+
+    <Flex gap="lg" justify="center" my="md" px="md" wrap="wrap">
+      <Box flex="1 1 18rem">
+        <Image
+          alt="Login screen with Forgot password button"
+          aspectRatio="1224 / 1288"
+          fit="contain"
+          r="lg"
+          shadow
+          src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w52-2.webp"
+          width="100%"
+        />
+      </Box>
+      <Box flex="1 1 18rem">
+        <Image
+          alt="Password reset email"
+          aspectRatio="1244 / 934"
+          fit="contain"
+          r="lg"
+          shadow
+          src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w52-3.webp"
+          width="100%"
+        />
+      </Box>
+    </Flex>
+
 ### 🎨 UI Components & Design System
+
+- <Commit hash="08ae96f09781ba73d671c5e7bbe99c518d7bdeba" />, <Commit hash="5f61a2a3e308791d2305d55d9f399d8f3b0881be" />: Extracted the shared `LifeForgeLogo` component with size and text visibility options, and reused it in the sidebar and auth pages.
+
+    <Flex centered gap="xl" my="md" px="md" wrap="wrap">
+      <LifeForgeLogo size="sm" />
+      <LifeForgeLogo size="md" />
+      <LifeForgeLogo size="lg" />
+      <LifeForgeLogo showText={false} size="lg" />
+    </Flex>
 
 - <Commit hash="4e9c06a93dd7f1a5114135a020e2a4407a9f825d" />, <Commit hash="4612b31b17c141edc107ae8448450708a14b39f5" />, <Commit hash="9451d7c833d124864f67b52f13b44fb04c08b349" />: Added reusable `CurrencyCodeInput` and `CurrencyCodeField` components, with currency metadata stored as objects. On mobile, the selected currency shows only its code to save space.
 
@@ -44,10 +88,40 @@ import { Box, MetadataRow, MetadataSection, SectionHeader, Text } from '@lifefor
 
 - <Commit hash="33748db97bcc313406db6173b61cea7ae60a01a6" />, <Commit hash="4d6fcd190a57213af7d9e8b27c0b43369bceb890" />, <Commit hash="bd2e0c9936f84252825e59ff64b46f06ca7e5a3c" />: Refined the image primitive API: `Image`'s `fallback` prop is now `fallbackIcon`, and `ZoomableImage` takes frame props directly while image props are passed through `imageProps`. `ZoomableImage` now defaults its frame background to `surface.defaultInteractive`, keeps the zoom margin fixed at `40`, and no longer passes the frame background to the inner image.
 
+    ```tsx
+    <Image
+      alt="Cover"
+      fallbackIcon="tabler:photo-off"
+      fit="cover"
+      src={photo}
+      width="100%"
+    />
+
+    <ZoomableImage
+      aspectRatio="16 / 9"
+      r="lg"
+      width="24em"
+      zoomSrc={hdPhoto}
+      imageProps={{ alt: 'Preview', fit: 'cover', src: photo }}
+    />
+    ```
+
 - <Commit hash="d7b02a8f79a1bc09af72e433db0468b798899c02" />: Matched `ViewModeSelector` height to `SearchInput` and squared icon-only view-mode items.
 - <Commit hash="7e6f49ca40b77f397f142b3d6db9f18ea9e42f2e" />: Button text colors now use a WCAG contrast calculation, extracted into a shared `readableColor` utility with tests.
 - <Commit hash="42aad4f0f132989285f9887082f819be788e3ff2" />: Buttons with custom background colors now get an automatic darker hover color, respecting explicit `hover`, `dark`, and `darkHover` colors when provided.
 
 ### 🐛 Bug Fixes & Chores
 
+- <Commit hash="0fae06b40da4be321befcec8579845890da696cc" />: Fixed QR login completion on the target device — the device now claims the approved session itself, keeps polling as a fallback when a socket event is missed, and binds the refresh token to the target device's IP.
+
+- <Commit hash="d332bc57bdd98642feb21b38ca2a633720666b0c" />: Localized the QR login error screen's close button through `common.auth`.
+
+- <Commit hash="aa8effd52dc830a02d8e3fad1094794b58f3d3af" />: Updated web image usages to the renamed `Image` `fallbackIcon` prop.
+
 - <Commit hash="66087b46206987ee3bf1959e2cf4a76ee6d12b0c" />: Fixed modal shaking caused by scrollbar feedback.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="ae603acfa392d8862832fd514a274af9c2dc6b72" />: Documented that interactive components with built-in translation (`Button`, `ContextMenuItem`, `ModalHeader`, `ModuleHeader`, and form fields) should receive raw translation keys or labels directly rather than being wrapped in `t()`, and updated the UI checklist accordingly.
+
+- <Commit hash="ca39c55eee5193076e77aad21152ddb54dddc7ba" />: Removed the redundant Chinese traditional colors sorting script.

@@ -1,5 +1,5 @@
 ---
-import { TAILWIND_PALETTE, TagChip } from '@lifeforge/ui'
+import { Icon } from '@lifeforge/ui'
 
 interface Props {
   number: string | number
@@ -8,17 +8,52 @@ interface Props {
 const { number } = Astro.props
 ---
 
-<TagChip
-  as="a"
-  color={TAILWIND_PALETTE['violet'][500]}
+<a
+  class="commit-chip"
   href={`https://github.com/lifeforge-app/lifeforge/pull/${number}`}
-  icon="tabler:git-pull-request"
-  label={`#${number}`}
-  mx="xs"
-  referrerPolicy="no-referrer"
+  referrerpolicy="no-referrer"
   rel="noreferrer"
-  size="sm"
-  style={{ fontFamily: "'JetBrains Mono', monospace" }}
   target="_blank"
-  variant="outlined"
-/>
+>
+  <Icon icon="tabler:git-pull-request" size="1.15em" />
+  <code>#{number}</code>
+</a>
+
+<style>
+  .commit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    margin-inline: 0.25rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+    border: 1px solid rgba(142, 81, 255, 0.25);
+    border-radius: 9999px;
+    background-color: rgba(142, 81, 255, 0.13);
+    color: oklch(60.6% 0.25 292.717);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none !important;
+    transition: background-color 150ms ease-in-out;
+    vertical-align: middle;
+  }
+
+  .commit-chip:hover {
+    background-color: rgba(142, 81, 255, 0.22);
+  }
+
+  :global(.dark) .commit-chip {
+    border-color: rgba(142, 81, 255, 0.35);
+    background-color: rgba(142, 81, 255, 0.18);
+    color: oklch(72% 0.2 292.717);
+  }
+
+  :global(.dark) .commit-chip:hover {
+    background-color: rgba(142, 81, 255, 0.28);
+  }
+
+  .commit-chip code {
+    font-size: 0.875em !important;
+    color: inherit !important;
+  }
+</style>

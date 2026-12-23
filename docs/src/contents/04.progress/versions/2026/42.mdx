@@ -1,0 +1,43 @@
+import Commit from '@/components/progress/Commit.astro';
+
+### ✨ Features
+
+- <Commit hash="fd8789b743098d1ddd18c52315ed063294b589a7" />, <Commit hash="be83da8b79fbf78def0ecaa9130ceb77c4bb0f63" />: Replaced the npm-based module registry with a GitHub-hosted index. Modules and locales are resolved from the [`lifeforge-app/registry`](https://github.com/LifeForge-app/registry) repository, downloaded from the index-pinned release commit, verified against `modules-lock.json`, and published by tagging and updating the index. Module and locale repositories must now use dash-case names.
+
+- <Commit hash="0d61cbbefc68d2a7bdbcf8d5af71a92fd808e40e" />: Added `forge db push`, which applies only additive schema changes through Drizzle's diff engine without dropping existing objects. Module installs and upgrades use the same routine to sync only the affected module's schema.
+
+- <Commit hash="c0c773cd1032a596f09c53e19ee6518399815f63" />, <Commit hash="d8a5b04928db14c5ba47b9afd79ba6e69ddffb11" />: `forge start` can now start a single service (`forge start server` or `forge start client`) with forwarded arguments, and clears the terminal before starting production services.
+
+- <Commit hash="96a408e110fcc63d8681c665e3e49462ee88ae08" />: The development server now watches the `modules/` directory, so modules installed while it is running are picked up without a restart.
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="0e3ec20bf04ab46ed7c62922a25426a52d524162" />: Consolidated module runtime into `@lifeforge/module-runtime` with registry and loader entry points. Modules now emit `client/dist/forge-manifest.json` at build time for production, metadata parsing is shared in `@lifeforge/configs`, and modules hot-reload without restarting the server.
+
+- <Commit hash="cd306c26e1b09ad8d7632ab0ee19949a70a6d7c0" />: Module server builds now emit a compiled `schema.js`, which Drizzle config uses as a fallback for cleaned installs. Fixed schema registry parts being keyed by hash instead of the short module id.
+
+- <Commit hash="fe7b2d5afb836ba7a65a6afe7fa275f1976b08e9" />: Made the module `id` a first-class field and renamed the hash field to `remoteId`, updating module lookups, locales, federation, and the API contract accordingly.
+
+- <Commit hash="26bcdc802d895ef7912b54506a652f0139c65022" />: `getModuleByPath` now returns the resolved module entry directly.
+
+- <Commit hash="75c5bf005c163a14790cf3732329bbedbe4ebf89" />: Removed the vestigial `isDevMode` and `hasDist` flags. Production module loading now validates the presence of `client/dist/remoteEntry.js` and rejects modules without it.
+
+- <Commit hash="84e2ce4bf9f3694a83147ce79088c0fad8e4625b" />: Shared registry state across duplicate instantiations and tracked module identity and caller through a loading context, replacing the stack-trace heuristic. `fetchAI` is now bound to the route's caller module.
+
+- <Commit hash="a96a75568494f8551b947c52cf8e9515b4afde1f" />: Rendered ForgeCLI output with `@clack/prompts` across all commands, replacing the previous CLI logger and adding a nesting-safe single-spinner helper.
+
+- <Commit hash="f0be6824bd459b534c426c96fdccec1c6eb0dc1a" />: Module and locale commands now discover installed packages by scanning `modules/` and `locales/` directories instead of relying on `package.json`, keeping entries keyed by package name with their real directory.
+
+- <Commit hash="05ec9f3b2a49ddae0a9049495ec791d06a593cb8" />: Reorganized ForgeCLI commands and shared utilities, including splitting GitHub helpers into dedicated modules.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="a596bf6015712e9d24dea8c803d938cb79f310a6" />: Stopped static module asset responses from falling through to later handlers, and added a federation remote fallback when a development source import fails.
+
+- <Commit hash="9c2b29bb0adaf96148aa43ddc8b5354c4b7c5d0e" />: Resolved the caller module id outside the loader by detecting the module directory from the stack, so tools like Drizzle Kit can load module schema files directly.
+
+- <Commit hash="a4432c081424b81283cfc6631f5d36200c90ca6c" />: Resolved `noUncheckedIndexedAccess` errors and lint warnings across the workspace.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="20c7e79ef6965d4b004425323d5f907899f0a1fc" />, <Commit hash="af8ce87818b1e39c06f09273e0a89b759e127acc" />: Revised the README to reflect the completed UI migration and updated project status, legacy version details, and styling notes.
