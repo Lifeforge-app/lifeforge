@@ -1,0 +1,17 @@
+import Commit from '@/components/progress/Commit.astro';
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="e38ced2fb705b87a9a3b6228b0dfb46e01dd5d72" />: Decoupled module ID resolution from filesystem structures by moving `ModuleRegistry` into `@lifeforge/server-utils` and resolving caller module IDs at runtime through the registry, with rollback support when module imports fail.
+
+- <Commit hash="ec8cea31f34bffea5dab48a091bab2c96b965089" />: Restructured the `@lifeforge/api` package layout into client, proxy, crypto, hooks, and types folders. Also fixed the access key rotation 401 bug by moving retry/refresh handling into Axios response interceptors and preventing concurrent refresh replays with a case-insensitive token check.
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="cd7cb0b6a132d24ba933a83110960550d408ae65" />: Unified component slot APIs: `ModuleHeader` and `ModalHeader` now take a single `trailing` slot, `ContextMenu` uses `componentProps` and `Box` props instead of style overrides, `Button` uses `iconProps` instead of `iconStyle`, and `SearchInput` gained an `onClear` callback.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="569c25e3e8a696bcfd81e55ac42f517a4b78499b" />: DRYed up route construction and fixed the 404 screen not showing for lazily loaded modules on non-existent routes.
+
+- <Commit hash="41003fff8761fe0b18ddf271d044711de543863a" />: Applied code linting fixes to the form system migration instructions.

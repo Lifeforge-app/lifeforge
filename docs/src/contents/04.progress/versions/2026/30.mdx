@@ -1,0 +1,52 @@
+import Commit from '@/components/progress/Commit.astro';
+import PR from '@/components/progress/PR.astro';
+
+### ✨ Features
+
+- <PR number={135} />: Authentication now runs on custom auth and OAuth handlers instead of PocketBase's built-in system, with TOTP and QR login implemented on the new auth system, persistent cookies, in-memory RSA keys, environment-configurable CORS origins, and obsolete endpoints removed.
+
+- <PR number={137} />: Module registration is now centralized in an internal registry inside the API itself — not a public registry where you can browse modules published by different people. Modules and widgets also load lazily on demand, fetching widgets from the API. Storybook was upgraded to 10.5.2.
+
+- <Commit hash="610a00e3d48528104d1cb5366f8832708fe4b145" />: Custom font uploads now automatically infer font metadata.
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="5bf4b13aa4b548d2f760cffd7bd830a22a5b38c4" />, <Commit hash="c644385e85c6d2e8b2ec8312a64809f76293afd5" />: Added a centralized cache manager with unit tests and fixed environment variable detection during test setup.
+
+- <Commit hash="abcc56f8884d4fb8b4f80bc46c8bd858a7f40a4b" />: Extracted PocketBase-related implementation and types into a dedicated `@lifeforge/pocketbase` package.
+
+- <Commit hash="64aaac99a6916cd7c8040310cccde1b1a1a7afd7" />: Migrated module federation from **@originjs/vite-plugin-federation** to the official **@module-federation/vite** plugin and **@module-federation/runtime**.
+
+- <Commit hash="15a342ca6b43f025329f98a4fae24e297cb81021" />, <Commit hash="a8ebe598866c9ced608a036e46f3090858228729" />, <Commit hash="5246172535dddb57872a6408c8cf98cca67f31d20" />: Restructured the client folder layout, renamed `src/routes` to `src/routing`, and removed redundant `.Provider` suffix usage.
+
+- <Commit hash="a2dafc8f33dc38aa7bc1811f27a5c154d47bdc35" />, <Commit hash="a8266bae8da2811c25b276aa56a2126587dba094" />, <Commit hash="47b9310e4beedb4e837bdc195dd8b9e2848302db" />, <Commit hash="49aba16df79848acfa2340424967bf6edbd35cd0" />: Cleaned up and updated dependencies, switched Bun references to pnpm, improved build scripts, and isolated module build failures so one module failing does not stop subsequent builds.
+
+- <Commit hash="575a1bcff38ca77042ff1887deed2ebba85d8eb3" />, <Commit hash="8f9e475dd5458aed936a98b46d442d0c77d9bca1" />, <Commit hash="ccf129b676b8b0362b858c3f0b8dec2d5462c24a" />: Removed redundant contract file generation and module federation scanning during manifest generation, and relaxed the `package.json` schema check for modules.
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="2192572891cc91bb4a4a202bc6a79ecae17b68aa" />: Added the `ComboboxField` form field.
+
+- <Commit hash="7fe05c50a62c694b6cb329526f2a59e623194d30" />, <Commit hash="e0d3ceed87e77027c948d1f060dbeba3d22136f6" />: `SliderInput` now supports entering a custom value by clicking its value label and adds a `renderValue` function.
+
+- <Commit hash="57b101bcf0fdfbaf28f11097bfbc0147d23dfcff" />: Added an `onEnter` prop to all keyboard-related inputs.
+
+- <Commit hash="52fb0042ad19614d4bc3dccf68c40ecaa1616936" />: Removed the `onImageRemoved` prop from `FileInput` and added an `onChange` prop to `FileField`.
+
+- <Commit hash="e09353abc6946fb62e9beffcb420de0077c3b61c" />: Added not-found handling to `WithQuery` with `APIError` support and new `notFoundFallback` and `onNotFound` props.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="8e75b5a1b0c9916a660ce84573ce4f36164c1de6" />, <Commit hash="eecdef5dab35b278807f6ae69d3b20267db5668f" />, <Commit hash="96c167f43cefa9e8dff7007d83fd427830e09022" />: Fixed production-mode module federation loading in development mode, module singleton issues, and removed unused props.
+
+- <Commit hash="9839ff8de17c7ea2e916707f9b29e390e5fac77f" />, <Commit hash="f9cad4d8542d377623e2d1873321208167f7800d" />, <Commit hash="d40948f83be36d3f8435d75e20884d7953755557" />, <Commit hash="9b931262da1aebd7adfd21bb40bc53e5230b5980" />, <Commit hash="e48c4d0d6f205a49c0cea48bdab46370d9a9aaaf" />, <Commit hash="deab7428553f12a6ad5d1e98f416fec69fa206a7" />: Fixed TypeScript/config issues across client, UI tests, PocketBase types, and missing contract indices.
+
+- <Commit hash="6ab0175412c002c3ab739ecaacef06d6231ffd5d" />, <Commit hash="8349f3de78bf30d8b1ac5530e930cc535e584399" />, <Commit hash="d21c1f2cf0acf5d652a3fb02b9df69d86ab220aa" />, <Commit hash="ce6e84937e20ed5139bcd5df640dd7a37aa4775f" />: Fixed `TagsInput` overflow, listbox widths on mobile personalization, localization in the custom font upload modal, and a component key issue.
+
+- <Commit hash="1624903ea6c07e19f117ae53be0c4521d2300a9a" />, <Commit hash="de4f98a10ded171b632a727772a000b5aa6084d2" />, <Commit hash="dce5c4da451bf1f452cfc2c339b423425eb30bed" />, <Commit hash="8c09e90a04883461c74a7575be8f251af5cc81a2" />: Miscellaneous fixes, minor server fixes, removal of an unused variable, and code formatting adjustments.
+
+- <Commit hash="15b167fcfed0adf6858d6adda2b39718ecafed75" />, <Commit hash="f99109e12050aa62bf587323fdbb57ec22ed7bed" />, <Commit hash="c2de5d002ac713fc4d5bfc6d1d3db18bc4540603" />, <Commit hash="f09b68efe865e9afbf0995f9c10d6c39b8387a56" />: Replaced em dashes with normal dashes, linted and formatted the codebase, and removed a redundant console log.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="5f880b4d9c923f5b9544dcd4c22f5acad21a8050" />: Updated the instructions for creating a dashboard widget.

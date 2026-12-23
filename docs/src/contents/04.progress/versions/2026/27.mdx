@@ -1,0 +1,25 @@
+import Commit from '@/components/progress/Commit.astro';
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="58b6e07580ea0e92dabb87b264cf542bbb9382c7" />: Fixed a dashboard issue caused by code referencing `process.env` in the browser by defining a minimal `window.process.env` shim before bootstrapping the client.
+
+- <Commit hash="a92296dfc047bf1d0d5b0424206586e8e6ae4965" />: Fixed localization strings in the create backup modal.
+
+- <Commit hash="5a0c070815e56b7cc8c0608df4da20edf9a8a951" />: Fixed translation handling in `useForgeMutation` by checking whether the i18n instance supports `exists` before using it.
+
+- <Commit hash="81e406ae1ca900f5e9a3810c93b51e273264157d" />: Miscellaneous fixes for module config types, the federation module client, and `ErrorScreen`.
+
+- <Commit hash="2a8218ea22590edf8b3a5b61a65caf6fc4dd7c55" />: Fixed modal opening timing issues in `ModalManager` and `ModalProvider`.
+
+- <Commit hash="e8e4434efefb42a2486ebb3d89628fd1055f7fec" />: Overhauled subsection localization across `ModuleHeader`, sidebar subsection items, and module manager labels.
+
+- <Commit hash="e6b8e17ecae9ef107dbf74f58bc0c4607459459d" />: Fixed label width issues in `ColorInput`, `ComboboxInput`, `DateInput`, `IconInput`, `ListboxInput`, and `InputLabel`.
+
+- <Commit hash="6202e3158d5c097f44207f40c908c885360b27e7" />, <Commit hash="e3926e17117bdffe70c17461142255b561094049" />: Updated Storybook configuration and fixed the scrollable story container height.
+
+- <Commit hash="6d4c8740c9781bc70e0c4eb4140198cbefdcf5e6" />, <Commit hash="ce58b21271d0e529c9aec1892c0dd82268e96ad1" />: Removed a redundant console log and a redundant icon size definition.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="8dd462177f21affc670788ae652f8f52f5b72ab8" />, <Commit hash="9bda0261d8012d5adea0509d5b2f5f95973483a4" />: Updated `AGENTS.md` and added a convention for `nuqs` search filters.

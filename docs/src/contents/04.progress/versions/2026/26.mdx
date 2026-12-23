@@ -1,0 +1,106 @@
+import Commit from '@/components/progress/Commit.astro';
+import { Image } from '@lifeforge/ui';
+
+### ✨ Features
+
+- <Commit hash="9a8d9b4d19a2263371e810e4e8c2406272ada312" />: The server now shuts down after 5 failed login attempts. Soon I figured out that this is an absolutely ridiculous decision. Imagine anyone shutting down your entire server by simply performing 5 failed login attempts. It was rolled back in <Commit hash="8e8052bbb67aeaf3bc8c9f373fa59305d55a1fc1" />, which replaced it with an IP-based login rate limiter with escalating cooldowns.
+
+- <Commit hash="c2909199396e2b04581e5ba9dde2e3eceb9ddc0f" />: Loaded modules are now tracked in memory for more accurate module availability checks.
+
+- <Commit hash="0f99eda75ee074c5e4157ba2a99b0fc5e8764050" />: The widget list in the manage widgets modal is now grouped by module.
+
+    <Image
+      alt="Manage widgets modal grouped by module"
+      aspectRatio="1386 / 1788"
+      fit="contain"
+      my="md"
+      r="lg"
+      shadow
+      src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w26-1.webp"
+      style={{ marginInline: 'auto', maxWidth: '100%', width: '40rem' }}
+      width="100%"
+    />
+
+- <Commit hash="76090b91c38ca042efbb7a91ac5b77f4ffd2df39" />: The module manager can now create missing translation categories in bulk.
+
+    <Image
+      alt="Bulk creating missing translation categories"
+      aspectRatio="1386 / 1808"
+      fit="contain"
+      my="md"
+      r="lg"
+      shadow
+      src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w26-2.webp"
+      style={{ marginInline: 'auto', maxWidth: '100%', width: '40rem' }}
+      width="100%"
+    />
+
+- <Commit hash="fdd672a21db61ee2b36c97b66473ff8516644013" />: Added preloading for the common i18n namespace.
+
+- <Commit hash="e6264cde6e7fa442f3cfc1da593f7af84bf68e45" />: Decrypted API keys are now cached in memory to avoid repeated decryption.
+
+- <Commit hash="38c623db879037387333950193977a98bcbc6010" />: Added the `useForgeMutation` hook with automatic toast error notifications.
+
+- <Commit hash="127314c10b56d4fa43a54bd07aaaa222fdab3aaf" />: Improved the layout and display of the module required list modal in the API keys management module.
+
+    <Image
+      alt="Modules required list modal"
+      aspectRatio="1610 / 876"
+      fit="contain"
+      my="md"
+      r="lg"
+      shadow
+      src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w26-3.webp"
+      style={{ marginInline: 'auto', maxWidth: '100%', width: '44rem' }}
+      width="100%"
+    />
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="302e10cc09333e135d874265757fc0e111524fc7" />: Restructured `@lifeforge/api` types and exports with barrel files.
+
+- <Commit hash="a2e3de54b216d075fb2a827f913081068034ae5c" />: Applied a broad set of i18n improvements across form inputs, labels, and modal headers.
+
+- <Commit hash="f64824b935f5e013e8d866d886ddf007e187e7db" />: Components now accept `namespace={false}` to skip translation and render labels directly.
+
+- <Commit hash="28e294f9fa255b1f6fd56016412ce2a3fa2c45e3" />: Added i18n translations for alert types and removed sidebar category keys.
+
+- <Commit hash="9affb4975b1dc1fa2e46dd6bd70ef04af8fc8dc1" />: Added `onCreate` and `onRecoveryRequested` callbacks to `WithMasterPassword`.
+
+- <Commit hash="a4f8db29f711c2aaa3161e062590fef5a1b63240" />: Replaced the `Tooltip` `iconClassName` prop with `iconProps`.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="ee850ae4a52a1c49a56a8bc4a7ec6b5ac1cbade8" />: Fixed modules not loading on first login until the page was refreshed.
+
+- <Commit hash="fa4861eecd9bcaeee2af54e7eb6e9a7df539ceea" />, <Commit hash="1592000332956de7f128788dfc8d44e6dbb79998" />, <Commit hash="94fd09def81b6e1a3402a222039ffc2adde6a78c" />: Fixed locale preloading and removed the namespace preload.
+
+- <Commit hash="5ce2895daf052a4e9091511f1551902e552d188f" />, <Commit hash="a2a68d7d404fa5f6eee7cf1feab136eb4714f894" />: Fixed localization issues and i18n namespace/null-safety issues.
+
+- <Commit hash="ddcbe2ecff465cabe5d61c2f35388813a06372f6" />, <Commit hash="bc65c917ca6b8abb2d09d3f998daac4bed9a973f" />: Fixed localization and responsive issues on the login page, locked screen, sidebar, and API status wrapper.
+
+- <Commit hash="33d8400db23515870617daf5b7c7ba05e37a7c07" />, <Commit hash="e5bf0df07a0de427d087513f293655954974e72b" />, <Commit hash="57d49896d8e41a5e84cfb4f7d26357d6d68b6c61" />, <Commit hash="400d0f78f9bd02d19bec274806fd5db55dd0ee18" />: Applied various UI fixes across `LocationInput`, `ContextMenu`, `Prose`, `ErrorScreen`, `ModuleHeader`, `Pagination`, `TagsFilter`, the icon picker, and sidebar items.
+
+- <Commit hash="ffc06402d90b04f67cca4e98ddebd13332e05941" />: Vertically centered the sidebar item number badge.
+
+- <Commit hash="73febb2ac2aec9e0a06ca5b7c9b755d12934eeff" />, <Commit hash="ebed81f4cb78c5054a83ce6b8b6bae07850029d7" />: Fixed minor `SearchInput` and `useInputLabel` localization issues.
+
+- <Commit hash="1a696c94a43ef9d4bfdea5fc4a8410701b65ff07" />: Encryption now generates a fresh RSA keypair on every server restart.
+
+- <Commit hash="07f31090c24be59a7138ed1507a462f658032f73" />: Removed `masterPasswordHash` and `hasMasterPassword` from the user schema.
+
+- <Commit hash="c14ea4b5701a8c1b2d2343496830ec0bf3f4e335" />: Removed the missing key reporting API and switched to a client-side placeholder.
+
+- <Commit hash="9ede3a609c80dcff435c06f406347c0c4b26e818" />: Filtered non-route properties from contract generation.
+
+- <Commit hash="77368b881409356d0c74ddeb9cfdb024c5936dfc" />, <Commit hash="9366cd44a301280883974a18a0ca1595ae9d0b5a" />, <Commit hash="ba8ead41d0fbd11bc1fc411645f2f1f4f87ae20a" />: Miscellaneous fixes for caller module resolution, contracts, the manage widgets modal, and Turbo configuration.
+
+- <Commit hash="2317560f01f44bd3281904c833056236b9866aec" />: Removed unused `common.fetch` action keys.
+
+- <Commit hash="2ed5e2df0cd7d7607dc971167176c3c88ae00b5d" />, <Commit hash="989360c0e4443702cd7cba71efbb5b5fd56f29b9" />, <Commit hash="4137217cc62b3d02876df1a4a13535c19d77df99" />: Fixed TypeScript config casing, minor type issues in account settings and Storybook i18n setup, and moved `ModalManager` inside `Suspense`.
+
+- <Commit hash="3295ccd2008807a736d29c778080d91e9d8952b2" />: Added back the English locale files.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="d7de43ed1655994c2fff339c2bbb815d3f7e61c5" />: Added a locale consistency checker script.

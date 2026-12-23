@@ -1,0 +1,21 @@
+import Commit from '@/components/progress/Commit.astro';
+import DateInputDemo from '@/components/progress/DateInputDemo';
+import { Box } from '@lifeforge/ui';
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="926ff6f369eede9dd30f10c6eecc815bb86c9ca4" />: Reworked `DateInput` into a modal-based date picker with a calendar grid and header, time selector, and year/month selector modal, replacing the previous inline dropdown calendar.
+
+    <Box my="md" px="md" style={{ marginInline: 'auto', maxWidth: '28rem' }}>
+      <DateInputDemo client:load />
+    </Box>
+
+- <Commit hash="9e7008e91bc9c0b536724f955a847e5e54d116e8" />: Configured the dark PWA status bar and manifest metadata (`id`, `start_url`, `scope`, maskable icon), and improved personalization stability by applying preference changes locally before syncing and guarding missing saved values.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="fff077871fcbc8532a42e4c3d7233c4fd1d32de3" />: Updated `CheckboxField` to use the `useLabel` hook for consistent label handling.
+
+- <Commit hash="9c8049751e4187f9951c8693af3d154cb70ff1ae" />: Removed a redundant localization wrapper in the weekly form of `RRuleInput`.
+
+- <Commit hash="c0d7f4e7d19d65d7e604251fdf33e2272808451b" />, <Commit hash="8397c2d9d98d63b5ce641d974f39f0eb1731e62c" />: Fixed the listbox overflow issue when multiple options are selected.

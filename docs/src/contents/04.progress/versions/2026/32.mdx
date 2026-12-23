@@ -1,0 +1,27 @@
+import Commit from '@/components/progress/Commit.astro';
+
+### ✨ Features
+
+- <Commit hash="d12a514aaacdfbbac11f8d70b01c60c089ee196a" />: Dashboard widgets now load independently with per-widget Suspense boundaries and loading spinners instead of blocking the dashboard behind a full-screen loading state. Widget metadata is now discovered from widgets registered in `client/manifest.ts`.
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="1c22c525c53d966ab5efd115217c9ea4239902c6" />: Added support for granular route rate limiting through a `rateLimit` contract option (default `true`). Routes can opt out individually, replacing hardcoded skip paths in the rate limiting middleware, and core query routes like `/media`, `/status`, and `/locales` declare their exemptions directly.
+
+- <Commit hash="79bc61d92cf23246420817f4b7ca5831d96232c1" />: Disabled reasoning for the DeepSeek AI provider.
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="6f3b0d1ef5a5cf88731f0035f398a976a4ed17ea" />, <Commit hash="b4fba1b25666a81fecf9362a8965b05043f573a5" />: Added locale strings for `RRuleInput` forms and updated the component to use them.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="8d754812a3475259d2048d7423e6f041d81b40bb" />: Fixed modal inputs becoming unclickable by excluding the `pointer-events` property when copying body styles to the root element, preventing Radix's dynamic pointer-events locks from being applied permanently.
+
+- <Commit hash="2ff658fc2ba1d4538dbc7ee5d50b6da2e6cda43a" />: Module server builds now target the SSR environment, resolving bundling failures for dependencies with top-level await.
+
+- <Commit hash="8c7963e9292315b78b2922f156052f1d20e9a306" />: Fixed the loading state display for dashboard widgets.
+
+- <Commit hash="e69810f1e27dee9fb61dbbcadc6835f961cc530a" />: Fixed the width issue in `ViewImageModal`.
+
+- <Commit hash="ad54cecc063279cf3e8934bb6a66af5208c76602" />: Minor fixes for sidebar item content and the context menu.
