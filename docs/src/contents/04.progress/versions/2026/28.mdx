@@ -1,0 +1,107 @@
+import Commit from '@/components/progress/Commit.astro';
+import { Box, Image } from '@lifeforge/ui';
+import DateRangeDemo from '@/components/progress/DateRangeDemo';
+
+### ✨ Features
+
+- <Commit hash="44165bce4b771849a446f1419026ec4293a8cf6e" />: API keys marked as exposed can now be retrieved by any caller without per-module access validation. Non-exposed API keys still require the caller module to be granted access.
+
+    <Image
+      alt="API key marked as exposable"
+      aspectRatio="2458 / 160"
+      fit="contain"
+      my="md"
+      r="lg"
+      shadow
+      src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w28-1.webp"
+      width="100%"
+    />
+
+- <Commit hash="cad12a6d2c33fbf85635f22fc70ba876b9d4eb83" />: Modules can now define an alias route.
+
+    ```ts
+    import { createForgeContractBuilder } from '@lifeforge/server-utils'
+
+    import { entries } from './schema'
+
+    // Also expose this module's routes under /journal/...
+    export const forge = createForgeContractBuilder(
+      { entries },
+      { modulePathAlias: 'journal' }
+    )
+    ```
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="4e8b27bc682d8ec43873bd29a546e4ac31644cf2" />: Restructured the UI component folders into categories such as layout, data display, navigation, inputs, and utilities.
+
+- <Commit hash="8a6b896b3e4584a869a6e5313ea3cc37b079ac32" />: Renamed the `controller` props to `contract` in the `WithQueryData` wrapper and updated usages.
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="02d4bdd3c332edf7a7d3c0025809bc88c6401834" />: Added support for selectable date ranges in `DateInput`.
+
+    <Box my="md" px="md" style={{ marginInline: 'auto', maxWidth: '28rem' }}>
+      <DateRangeDemo client:load />
+    </Box>
+
+- <Commit hash="15ab3b96278b83c5d64b8e3a206cd3400d96b637" />: Improved `ListboxInput` content layout so the selected value fills the available width, aligns left, and truncates properly.
+
+- <Commit hash="863448cf52a1cc83db9bbe7fb65fead267521c9d" />, <Commit hash="c5b2d10bbf3bec371847d35c8cd956ee8d778f2a" />, <Commit hash="a3fbda5a33167e74fb5293a4d1fb878583fada17" />: Added the internal `TabbedView` and `ViewMode` layout composition helpers and the `useNuqsOrBasicState` hook, replacing the initial `WithTab`/`WithViewMode` implementation, and migrated the font family selector modal to the new `TabbedView` API and context-based tab structure (no visual changes).
+
+    ```tsx
+    import { createTabbedView, createViewMode } from '@lifeforge/ui'
+
+    const TaskTabs = createTabbedView({
+      tabs: [
+        { id: 'all', name: 'All' },
+        { id: 'pending', name: 'Pending' }
+      ],
+      namespace: false,
+      useNuqs: false
+    })
+
+    const TaskView = createViewMode({
+      modes: [
+        { icon: 'tabler:list', text: 'List', value: 'list' },
+        { icon: 'uil:apps', text: 'Grid', value: 'grid' }
+      ],
+      namespace: false,
+      persistInLocalStorage: false,
+      useNuqs: false
+    })
+
+    function TaskPage() {
+      const { currentTab } = TaskTabs.useContext()
+
+      // Use currentTab to filter or render the active tab content
+
+      return (
+        <TaskTabs.Root>
+          <TaskTabs.Selector />
+          <TaskTabs.When tabId="all">...</TaskTabs.When>
+          <TaskTabs.When tabId="pending">...</TaskTabs.When>
+
+          <TaskView.Root>
+            <TaskView.Selector />
+            <TaskView.When mode="list">...</TaskView.When>
+            <TaskView.When mode="grid">...</TaskView.When>
+          </TaskView.Root>
+        </TaskTabs.Root>
+      )
+    }
+    ```
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="f47b15a8e55bdff62ff3b73a5cf970891aa11c2f" />: Updated the main sidebar to use the `Scrollbar` component from `@lifeforge/ui`.
+
+- <Commit hash="fccb97fc7da81a5f67f3f700b5d9824ed44576f4" />: Fixed the height issue in the scrollable story container.
+
+- <Commit hash="f865cf8884ffa932e02e437d3a13f4d4fc784aa4" />: Fixed the localization header for core modules in `ModuleHeader`.
+
+- <Commit hash="8428ffe245618576131ec62aca2f5d35dcaa89e9" />: Removed an unused federation function.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="51af42949e4cdf91e233d74958b436b55bdd66b1" />, <Commit hash="6d4487235848ce18b98f8aba9da8f4761699d6cd" />, <Commit hash="615f2250c7d8244507e646a0ae4eff11dc2167ae" />: Updated agent and developer instructions and added module structure documentation.

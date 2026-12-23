@@ -1,0 +1,47 @@
+import Commit from '@/components/progress/Commit.astro';
+
+### ✨ Features
+
+- <Commit hash="f5205161ac085a6ea9b1e0a19a7a7577a73a7ed3" />: Moved the built-in Dashboard widgets (Clock, Date, and Quotes) into the dedicated `lifeforge--utility-widgets` module.
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="a081c0e7fd4ea103954a8679cd18f2ba0a6f26cf" />: Introduced Turborepo for the monorepo build pipeline.
+
+- <Commit hash="de5a042546fe038ba6bdb5730cf4a41428994eea" />: Applied a massive codebase folder restructuring across the monorepo.
+
+- <Commit hash="29b411c6fee6ca10b440700f3b0135c90425edb9" />: Extracted i18n into the `@lifeforge/localization` package.
+
+- <Commit hash="3bce51522a357a63dbb11acef1421d4a5ac08b00" />, <Commit hash="301f5f8010df58301b3beff21417263172f7cf38" />, <Commit hash="74d0ef395aa73370a3a9c41562e1478ecbe95ecd" />, <Commit hash="b151dad0ef43a7449886dea43716734f94855cef" />: Extracted shared configs, federation, log, and server-utils packages, improved configs folder structure, and added the Vanilla Extract Vite plugin to the base module config.
+
+- <Commit hash="8a569446567f88f6f5b50c7138e024651d3d1d4a" />, <Commit hash="776b752dd0f79b458a1db7fed6e6bcd00600436b" />, <Commit hash="2310d8f9404f7193fcdcc1fbd7d594481c128d9b" />, <Commit hash="64be3f01b7d8269480c668ab7e1695a0b9064bc5" />: Extracted the API client and providers from `@lifeforge/shared` into `@lifeforge/api`, moved UI-related providers into `@lifeforge/ui`, and removed the old shared library.
+
+- <Commit hash="8e7856967a2cb2bfa566f1e5bfd59410bf503ded" />: Reworked module route registration and the Forge API proxy client SDK.
+
+- <Commit hash="99e37bd4d8d8f0a2770a4d1034046537ea6606e6" />, <Commit hash="5f906c1c99fdee2d4d4d0485006cf4f1d11f52c0" />, <Commit hash="cb9d81058c1da144e11fe9f316e51e4c6e748b8c" />: Moved the contract file outside `src`, moved `traceRouteStack` to `server-utils`, and updated the SDK.
+
+- <Commit hash="c03781e3728af865f981896c67ed45d12fdc7278" />, <Commit hash="17b9838ff37e6e15374ee64eb3d45d6ff8544bde" />, <Commit hash="5a3038e5688d60407b3971e42718db09d118605f" />, <Commit hash="c665ca1864dfc16f40264b9d227ded259c050dc0" />, <Commit hash="4afef7bfaf0da3188d2b514e228f91ceea0090cf" />: Migrated the ESLint config to TypeScript with modular rules, added a local `padding-react-hooks` rule with auto-fixes, and applied codebase linting fixes.
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="4e81131a4b6f70b61d0519aa4ab56334ea74575f" />: Replaced `custom-500` with the `primary` semantic color token and enhanced `TagChip`, `Text`, and `Ring` components.
+
+- <Commit hash="b55292b577688c567951e5392dd6ad7700d2c69a" />: Unified input surface styles using surface tokens, standardized input heights, and adjusted hover opacity.
+
+- <Commit hash="8bee3cdc37ada560cd26e79e01a7fb9146693649" />: Migrated toast notifications from `react-toastify` to `@lifeforge/ui`.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="1e1ebe2bda6bf8c82df5535c83f7900134cdc7cc" />: Fixed background resolution in the `Card` component.
+
+- <Commit hash="dc48e3281b4e30ceb15d441d3d6e1f05968808d3" />: Fixed noticeable FAB and pagination component issues.
+
+- <Commit hash="ab1732e5fb14493d1330f4765f1027f1f9b74fe3" />, <Commit hash="4c99d6a83ef27a948baadc6df078352e681c8d63" />: Applied miscellaneous fixes and updated locale keys.
+
+- <Commit hash="851dc2178835d0f64413ea689294f0d6f99f1644" />, <Commit hash="d57e3f04090f56972814944b0e2a2c6b8d3623dd" />: Applied Prettier/ESLint formatting and removed outdated module templates.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="87a56f2882ea9dcf3543b7fc1281770b354381b7" />: Added the primitives-first rule, updated color tokens to `primary`, and bumped the Vite plugin to 5.2.2.
+
+- <Commit hash="d0c7f6bccc8f0252c3283d3c16b7a763786878cd" />, <Commit hash="8cfa4621a36b7d097699b813a0e23ea861c6a112" />: Added `AGENTS.md` with OpenCode instructions and removed outdated migration workflow instructions.

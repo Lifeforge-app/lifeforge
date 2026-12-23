@@ -120,8 +120,12 @@ import { Box, Flex, Image, LifeForgeLogo, MetadataRow, MetadataSection, SectionH
 
 - <Commit hash="66087b46206987ee3bf1959e2cf4a76ee6d12b0c" />: Fixed modal shaking caused by scrollbar feedback.
 
+- <Commit hash="a9849644c64047960d6af2f1ab7a63dd0e1a1cb9" />: Fixed the date picker's year/month selector to respect the `startDate` and `endDate` range.
+
 ### 📖 Documentation & Tooling
 
 - <Commit hash="ae603acfa392d8862832fd514a274af9c2dc6b72" />: Documented that interactive components with built-in translation (`Button`, `ContextMenuItem`, `ModalHeader`, `ModuleHeader`, and form fields) should receive raw translation keys or labels directly rather than being wrapped in `t()`, and updated the UI checklist accordingly.
 
 - <Commit hash="ca39c55eee5193076e77aad21152ddb54dddc7ba" />: Removed the redundant Chinese traditional colors sorting script.
+
+- <Commit hash="e5590b3b2e5bcb83c62321870ea0276bde9ec105" />: `pnpm forge locales validate` now validates a locale's translation keys against the English reference and fails on missing or extra keys. Locale commands also accept a locale code or directory name in addition to the package id, and the standalone locale check script was removed.

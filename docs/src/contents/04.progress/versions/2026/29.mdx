@@ -1,0 +1,23 @@
+import Commit from '@/components/progress/Commit.astro';
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="74dcd5272b1931a85b63f666b20e761a04f2e562" />: Migrated the project and CLI tooling from Bun to pnpm.
+
+- <Commit hash="ea41b00116ba0e8ed393eb30489b046f532a2087" />, <Commit hash="fc2dc78be17c7c4effa21e7ad989b582450ad542" />: Changed build tooling from esbuild to Vite and added pnpm `allowBuilds` configuration.
+
+- <Commit hash="15ca60e46b3dbf6025033fb24bfe0b0fbbe619a7" />: Removed unused dependencies.
+
+- <Commit hash="bcb90dfee0f3ab554497dcb61cdd514f8e393cb2" />: Removed the outdated module creation script and template helpers from ForgeCLI.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="390527b4f8df9c70ea64f324ff05700f810b5423" />: Fixed minor TypeScript issues in the module manager and UI exports.
+
+- <Commit hash="bc17b6cd6026817ab256791cb4a3964f389c9b31" />: Fixed i18n initialization for Storybook and updated its preview wrapper.
+
+- <Commit hash="75bcf2953f48a6a7e639c9f95c249387e04af175" />: Fixed the common namespace preload provider for localization.
+
+- <Commit hash="ccc158629dc391271876907fa9d18fec44a7613b" />: Added `nuqs` to the shared external packages used by the client and module builds.
+
+- <Commit hash="6a67f3a41c23bff037b54b0bce52bf345c91e29e" />, <Commit hash="c14bb8307ce296c60138a06378f320078e57cb47" />: Fixed minor issues in `ViewMode`, the view-mode selectors, and the file picker modal, and updated the form system migration instructions.

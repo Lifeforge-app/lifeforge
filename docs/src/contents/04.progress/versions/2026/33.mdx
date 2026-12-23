@@ -1,0 +1,26 @@
+import Commit from '@/components/progress/Commit.astro';
+import PR from '@/components/progress/PR.astro';
+
+### ✨ Features
+
+- <Commit hash="1316f72f3470034837374b3e0df934b052e10dc7" />: Reintroduced the manual password change flow with a change password modal in account settings and an `updatePassword` endpoint that verifies the current password before saving the new one, with validations for current, new, and confirmed passwords.
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="bd56b84f96085d20634f180935191eb42fb2239e" />, <Commit hash="9c49d37c6ff3b1adb3171f2da55efd8a9ccc5829" />, <Commit hash="d73841c6e7e1fd1c75533878e5ce5acee2770eba" />, <Commit hash="0093f272e11d3808dad4c3ce21717f839a0c9adf" />, <Commit hash="d05e7f94fbcb7c8b6ff8ce89ccbf16de91d2f798" />, <Commit hash="283bfde077a8a15f9f528df391d82e5fa890ce45" />: Improved cross-platform support on Windows across the API and CLI, including server startup and paths, dev tooling and module paths, cross-platform PocketBase download with redirect handling, PocketBase detection via health endpoint with awaited async checks, shared external dependency regex, and portable forge path handling with updated pnpm/cross-env/rimraf setup.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="c259ed2a602ec060d56c5e2a9ecb29a28ed764f1" />: Persisted the password hash when creating the first user during onboarding to match the new auth system.
+
+- <Commit hash="3a697ce04b8f152cf350183ebd877e18d65d64da" />: Used built-in i18n labels for the user creation form inputs.
+
+- <Commit hash="cc718765ae2c13eb12035c513d5be555be32840c" />: Guarded against undefined `enabledWidgets` in dashboard components.
+
+- <Commit hash="029f19a002646cd4e9f117c1674ced201a219d51" />: Minor UI fix for the OAuth configuration column on the settings page.
+
+- <Commit hash="b24856c2b5bb588b1781b8b629a7cae1866197f6" />, <Commit hash="1509470ab583c69c36e7c5515d8302cd343de49c" />: Ignored the PocketBase executable binary and normalized line endings to LF through `.gitattributes`.
+
+### 📖 Documentation & Tooling
+
+- <PR number={139} />, <Commit hash="9861a364d03bd4733faef9c4c26653dcf73f7013" />: Updated the broken star history chart in the README translations to a working source.
