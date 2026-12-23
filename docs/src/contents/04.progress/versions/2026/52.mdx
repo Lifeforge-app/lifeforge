@@ -4,6 +4,10 @@ import { Box, Flex, Image, LifeForgeLogo, MetadataRow, MetadataSection, SectionH
 
 ### 🏗️ Infrastructure & Technical Improvements
 
+- <Commit hash="a9b528ff6e5386e20d029f1514e0102480124800" />: Duplicate API routes are now detected during server startup and hot reload before any routes are mounted, failing loudly with the conflicting method, path, and owning module. Route trees now accept only Forge controllers, so plain Express Routers and other raw route values are rejected.
+
+- <Commit hash="927b74d2f58058c0b47207310da1e08b298b684e" />, <Commit hash="ec16bc6afa4779138e57882df09f7f75b7d139f5" />: Replaced hashed module route prefixes and module aliases with a single URL-safe namespace derived from the package name (for example `/modules/books_library`), validated for unique names and cleared against module directory names. The same namespace is used across API routing, client proxies, federation remotes, share pages, client routes, and database table prefixes. Core module-management endpoints moved to `/moduleManager` so `/modules` is reserved for installed modules.
+
 - <Commit hash="d5b7a9127edac21d4aa0b2e0485220a50228f45c" />: Fixed stale server modules after a rebuild in production. The module's `?v=<mtime>` cache-busting query is now propagated to its relative server imports (such as `schema.js`) via module resolver hooks registered in production, so rebuilt chunks reload alongside the entry instead of being served from Node's module cache. Development `@/` alias resolution is preserved.
 
 - <Commit hash="2efac15446ed30cd2819ec6c1f81e6ac27750797" />: Removed the custom transport encryption layer, along with its client provider and API encryption helpers, simplifying requests and responses to use standard HTTP transport. Welp, apparently the additional layer of encryption on top of TLS was just kinda redundant.
