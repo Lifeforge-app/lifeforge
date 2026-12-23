@@ -1,0 +1,61 @@
+import Commit from '@/components/progress/Commit.astro';
+import { Image } from '@lifeforge/ui';
+
+### ✨ Features
+
+- <Commit hash="d79ae5b98de8fdcdf639aeb36d1347146c4775bb" />: Added a **Chinese Traditional Colors** palette to the color picker, grouped by color family.
+
+    <Image
+      alt="Chinese Traditional Colors palette"
+      aspectRatio="2366 / 1800"
+      fit="contain"
+      my="md"
+      r="lg"
+      shadow
+      src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w43-1.webp"
+      width="100%"
+    />
+
+- <Commit hash="69fa34535d526307de538b3e9f1feecdea12d888" />: The server now watches core locale files in production and reloads locales automatically when they are installed, updated, or removed.
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="4c3990950c903b584e4bbecd2f4c17bf86c6fdda" />: Replaced `rem` units with `em` across the UI library and app, so component sizes scale with the global root font size.
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <Commit hash="e6ebc0535f5cdf2720566650c3af72eb890f4a4f" />: Dev federation remotes now reuse the host's React, API, UI, and i18n instances instead of loading duplicate copies.
+
+- <Commit hash="4b93e7c57940f9d2ff1dc66fce3ab1d39b16799f" />: Modules without source in development now fall back to their built manifest, preserving subsections, widgets, and provider info.
+
+- <Commit hash="fdfec6270a27901e7a554113087d2b09401572ad" />: Module federation entry files (`remoteEntry.js`) are now served with `Cache-Control: no-store` so rebuilt modules load fresh code.
+
+- <Commit hash="5cd33b5cc185e71837150e80c01128903b297e06" />: Publishing a module now validates the repository URL, branch upstream, and GitHub reachability before bumping the version or creating a commit and tag.
+
+- <Commit hash="96f78f4233b2c768301500e79c62667d6bebacbd" />: Upgrading a development-mode module now preserves its `.git` folder and source, and CLI command failures include the command's output for easier diagnosis.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="84894eaa458dc758d7fdd3bc29a7c30ec6075e91" />: Kept the sidebar number badge stable and tightened the sidebar cancel button padding.
+
+- <Commit hash="59347e5297d0f1efe2cd17dc040d5379111f9c2a" />: Made the dashboard drag overlay theme-aware and removed the oversized edit hint icon.
+
+- <Commit hash="10cfd47a1cb4a94b2da205aeaeafa8787460dda8" />: Custom tooltip renders now supply only the inner content, keeping the default tooltip box, padding, max size, and text styles.
+
+- <Commit hash="b2f217b166be18cf25a1dd784828babcd4cf9074" />: Widget children now fill the available body height.
+
+- <Commit hash="4c7e3131a059197a52b8d59defdb0a492aafaa04" />: Used root-relative font sizes in the not-found screen.
+
+- <Commit hash="9cf4af36dac462f0dcbdfa1758f1220e2c36e6d0" />: Anchored combobox and listbox labels to the content row so they stay aligned regardless of the global font scale.
+
+- <Commit hash="8e9f99652058f1374d3b3cd9d31d514856fe392e" />: Used the background palette for the readable color fallback in the personalization provider.
+
+- <Commit hash="065cb14210f401dfcec499facb86257a272eb7b8" />: Synced the lockfile with the installed modules.
+
+- <Commit hash="7220b9ac43b63ed3453029a0a83b0fa71c242c48" />: Replaced em dashes with hyphens across docs, comments, and strings.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="61f8fa00c20b3b2fa359e2de523e789624c8044d" />: Documented batched `nuqs` filter updates, explaining why consecutive `updateFilter` calls can drop updates and adding the `setFilters` helper.
+
+- <Commit hash="9bd35d3aa3eaff4af6b80bd7e07425aa1802181e" />: Added a script for sorting the Chinese traditional colors data.

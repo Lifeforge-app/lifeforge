@@ -4,6 +4,7 @@ import {
   Button,
   Flex,
   Icon,
+  LifeForgeLogo,
   Text,
   Transition,
   colorWithOpacity
@@ -31,21 +32,20 @@ function Header() {
           zIndex="55"
         >
           <Flex align="center" as="a" gap="sm" href="/">
-            <Icon color="primary" icon="tabler:hammer" size="1.75em" />
+            <Box display={{ base: 'block', sm: 'none' }}>
+              <LifeForgeLogo showText={false} size="sm" />
+            </Box>
+            <Box display={{ base: 'none', sm: 'block' }}>
+              <LifeForgeLogo size="sm" />
+            </Box>
             <Text
               as="span"
               display="inline-block"
               leading="none"
               size="xl"
-              weight="semibold"
+              weight="medium"
             >
-              <Text display={{ base: 'none', sm: 'inline' }}>
-                LifeForge
-                <Text color="primary">.</Text>
-              </Text>
-              <Text ml={{ base: 'none', sm: 'sm' }} weight="medium">
-                Docs
-              </Text>
+              Docs
             </Text>
           </Flex>
           <Flex align="center" gap="sm" justify="end" width="100%">

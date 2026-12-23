@@ -1,0 +1,245 @@
+import Commit from '@/components/progress/Commit.astro';
+import PR from '@/components/progress/PR.astro';
+import BackgroundGradientDemo from '@/components/progress/BackgroundGradientDemo';
+import ColorInputDemo from '@/components/progress/ColorInputDemo';
+import FabDemo from '@/components/progress/FabDemo';
+import ListboxDemo from '@/components/progress/ListboxDemo';
+import TooltipDemo from '@/components/progress/TooltipDemo';
+import { Box, Image } from '@lifeforge/ui';
+
+### ✨ Features
+
+- <Commit hash="bb275ac9ace5e149bb4fbf04f2b8ee7161dbb377" />: Reworked the procedurally generated background palette to build shades in OKLCH with fixed lightness steps and controlled chroma (capped for backgrounds), replacing the old three-stop white-to-color-to-black RGB gradient. This gives smoother, more even tint and shade scales that stay subtle for backgrounds instead of turning muddy or overly saturated, without depending on the active theme's midtone.
+
+    <Box my="md" px="md">
+      <BackgroundGradientDemo client:load />
+    </Box>
+
+- <Commit hash="0e954ac0d3bb1adcabae076e3f14cc9f5755141a" />: Wrapped module routes in a route-level error boundary so module rendering errors show a localized error screen instead of crashing the app shell.
+
+- <Commit hash="ddf56d9a38bb2b41386e92704d3f395788e22e59" />, <Commit hash="a18028bd780ef0cf5318490e1f79f8b382d638a5" />: Removed the route listing from the core codebase in favor of a separate API endpoint explorer module.
+
+    <Image
+      alt="API Endpoint Explorer"
+      aspectRatio="2484 / 2022"
+      fit="contain"
+      my="md"
+      r="lg"
+      shadow
+      src="https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/26w40-1.webp"
+      width="100%"
+    />
+
+- <Commit hash="0e2f6bbcc0afc87d0fcf9da0a007c13fcbafd2d2" />: Route tracing now attaches per-endpoint metadata (`noAuth`, `encrypted`, `isDownloadable`, `media`, `input`, `output`, and `callerModule`) to registered handlers and carries it through the stack.
+
+### 🏗️ Infrastructure & Technical Improvements
+
+- <PR number={148} />: Migrated the backend from PocketBase to Drizzle ORM and PostgreSQL, with module schema declarations, auth middleware and token validation, and a migration toolkit for porting PocketBase collections to module schemas. Also fixed 2FA pending-session handling and TOTP window tolerance.
+
+- <Commit hash="f0194a88c13c1c3e240852f8c2efe3c9237cddf0" />, <Commit hash="9a852c8e9ad393f1710067a34a61beb4d850a401" />: Reworked the file storage SDK around staged uploads, split into `@lifeforge/file-storage` core and server entry points, made providers stream-only, served `/files/get` publicly, and added tests for the SDK.
+
+    ```ts
+    // Shared schema describing a stored file reference
+    import { fileReferenceSchema } from '@lifeforge/file-storage'
+
+    export const updateAvatar = forge
+      .mutation({
+        // Accept the upload as a staged file
+        media: { file: { optional: false } },
+        // Return the stored file reference to the client
+        output: { OK: fileReferenceSchema }
+      })
+      .callback(async ({ media: { file }, core, db, response }) => {
+        const record = await db.query.users.findFirst()
+
+        const ref = await core.storage.save({
+          currentKey: record?.avatar, // Delete the previous avatar on replace
+          file, // Commit the staged upload (validated StagedFile)
+          thumbs: ['256x0'] // Generate a 256px-wide image thumbnail
+        })
+
+        // Persist only the key; metadata stays in the files table
+        await db.update(users).set({ avatar: ref?.key ?? null })
+
+        // Includes key, original name, MIME type, size, and thumbs
+        return response.ok(ref)
+      })
+    ```
+
+    ```ts
+    // Fetch a stored file or one of its thumbnails by key
+    const url = forgeAPI.getMedia({ key: ref.key, thumb: '256x0' })
+    ```
+
+- <Commit hash="688ba2dd782329c2308d827adb8467ae1ab134d4" />: Added `forge.existsIn` existence checks and mapped database errors (foreign key violations to 404, unique violations to 409).
+
+    ```ts
+    import { events } from '../schema.drizzle'
+
+    export const getEvent = forge
+      .query({
+        input: {
+          query: z.object({
+            // Missing records return 404 before the callback runs
+            id: forge.existsIn(z.string(), events)
+          })
+        },
+        output: { OK: eventSchema }
+      })
+      .callback(async ({ query, db, response }) => {
+        // Foreign key and unique constraint errors map to 404 and 409
+        const [event] = await db
+          .select()
+          .from(events)
+          .where(eq(events.id, query.id))
+
+        return response.ok(event!)
+      })
+    ```
+
+- <Commit hash="79028712a8098b05a7341b32f83491f7ae7017b9" />: Centralized output status definitions into a response module, making success helpers route-specific and error helpers universally available on every route.
+
+    ```ts
+    import z from 'zod'
+
+    export const createEvent = forge
+      .mutation({
+        input: {
+          body: z.object({ title: z.string() })
+        },
+        // Only success statuses are declared for this route
+        output: { CREATED: eventSchema }
+      })
+      .callback(async ({ body, db, response }) => {
+        const [event] = await db.insert(events).values(body).returning()
+
+        if (!event) {
+          // Error helpers are available on every route:
+          // badRequest, unauthorized, forbidden, notFound, conflict
+          return response.badRequest('Could not create event')
+        }
+
+        // Success helper is inferred from the declared output
+        return response.created(event)
+      })
+    ```
+
+- <Commit hash="7bd565b509beba5769f48d4c4a97082c1a7c2a31" />: Dates are now serialized by the framework (`z.date()` → ISO string) instead of being converted in each route.
+
+- <Commit hash="e7d0c586fe1753ce8b5ee820df6872e1ba75c5c7" />: Extracted the fonts endpoints and storage into a dedicated `fonts` core module and updated the personalization font selectors.
+
+- <Commit hash="2040cbc5693f2a085ffd77d07e0e6a30813c4e47" />: Added download support to the media API. `getMedia` and `/files/get` accept a `download` option that sets `Content-Disposition: attachment` with the original filename, and regular file requests no longer perform a metadata lookup on the hot path.
+
+- <Commit hash="d3bc972cd5ff2ef4d84005906987c3a1805d9dd9" />: Added an OpenAI-compatible OpenRouter AI provider with structured JSON output and reasoning disabled.
+
+- <Commit hash="0b450d17c9d4e7093f6160a953535bd90375d0f5" />, <Commit hash="4672f4b9f997dc2fdb4131f01a05d95d391c9ebe" />, <Commit hash="e1620cd134dcdd779148dc71407c4155d133435e" />, <Commit hash="872529d30008ae990a2199e233b2a7d83441ce3d" />, <Commit hash="a9f263dde94db962e55f20bfcafbe438f200a795" />: Enabled `noUncheckedIndexedAccess` across the workspace and guarded the resulting possibly-undefined values in the API, CLI, configs, and app, plus passed the core contract to the docs forge proxy.
+
+- <Commit hash="4d390e4d7d3c1d9552b376fb8dbc16677a5a03db" />: Enabled the `@typescript-eslint/no-unnecessary-*` rules.
+
+- <Commit hash="2dbdcc53d43dcc009f0c8ec790c6e62fdee8c20e" />: Extracted widget component and breakpoint dimension lookups from `DashboardGrid` into `WidgetProvider` and a `useWidgetDimension` hook.
+
+### 🎨 UI Components & Design System
+
+- <Commit hash="a6e189e47fd847c5132d0462874baa40ae9ef46f" />, <Commit hash="80a169771dc3c31facc273b8098a583c14452959" />, <Commit hash="a08b6103e5d4c2aafa67d22c5f07536b2220352e" />, <Commit hash="862808526b0906e9c2125981d051c5e50680e6f0" />, <Commit hash="3886bf6562cad1bca68f17bca15ae1f716b629e1" />, <Commit hash="2c302088bae364fe6d71e9a4b406732ad86dc572" />, <Commit hash="88230b9a1915d8cb9428de758d860814d9e03702" />: Reworked tooltips into a portal-rendered generic `Tooltip` attached via `data-tooltip-id`, added `IconTooltip` for the icon-trigger pattern and migrated consumers, refined tooltip contrast and sizing, and re-exported `react-tooltip` to avoid version mismatches.
+
+    <Box my="md" px="md">
+      <TooltipDemo client:only="react" />
+    </Box>
+
+- <Commit hash="8d6bbd07c63513a730e48156a5bc9005204c8426" />: `FAB` now supports opening a context menu.
+
+    <Box my="md" px="md">
+      <FabDemo client:only="react" />
+    </Box>
+
+- <Commit hash="383f196f8c27714760ebadfa0c77ce16a13e4e04" />: `ColorInput` now accepts an `icon` prop, replacing the previously fixed `tabler:palette` icon.
+
+    <Box my="md" px="md" style={{ marginInline: 'auto', maxWidth: '20rem' }}>
+      <ColorInputDemo client:load />
+    </Box>
+
+- <Commit hash="81ea5d10a37a2c7d8f6ef7ab3b6d7c7899f6ed9b" />: Added subtitle support to `ModalHeader`, extracted the icon picker's virtualized grid into a reusable `IconList`, credited color and icon sources in picker modals, and fixed icon set list responsiveness.
+
+- <Commit hash="f75f5cbae020c5abfcd5b337e061a23ab4b184d5" />: Added `white` and `black` color tokens and a `none` border side option.
+
+- <Commit hash="8cc455314ffd7a93c104d3de74fe5694e2da047d" />, <Commit hash="8641837ed08ac71db58e878648b09baf6a03ea9c" />: Anchored the theme color palette's `500` token directly to the selected color and interpolated tints and shades in OKLCH space, dropping the redundant theme argument from palette generation.
+
+- <Commit hash="df41f2f3768be00dd2cb3252611a80ea6546d571" />: `Tabs` now forwards `Flex` props.
+
+- <Commit hash="77b61063805f88790e2e0b1af3368f5b2728b09c" />: `useModuleTranslation` now returns the active module namespace as `ns` alongside the translation helpers.
+
+- <Commit hash="f988a48d6604805fbafc73994175813e24317e41" />: All inputs now accept `wrapperProps` to customize their outer `InputWrapper`.
+
+- <Commit hash="99990a5fdba4300cd541ee85ac4d910a4763e7a0" />: Multi-select listbox options now render checkboxes instead of check icons, and array values show as selected in `ListboxField`.
+
+    <Box my="md" px="md" style={{ marginInline: 'auto', maxWidth: '24rem' }}>
+      <ListboxDemo client:load variant="multiple" />
+    </Box>
+
+- <Commit hash="00d683076bfdb41db4b478707287a16730d7cf29" />: Listbox fields now support disabled options.
+
+    <Box my="md" px="md" style={{ marginInline: 'auto', maxWidth: '24rem' }}>
+      <ListboxDemo client:load variant="disabled" />
+    </Box>
+
+- <Commit hash="cb504a0f9f1e1d38ab2e0407c59e5d6697e5b4a4" />: Rebased border radius tokens on the spacing grid so nested corners stay concentric, documented the nested-corner rule, and aligned the border radius selector preview with the new scale.
+
+- <Commit hash="254784592e873cab194b9a01b328243435564e7e" />: Unified interactive surfaces on `surface.lightInteractive` for `Listbox`, input wrappers, and file input, removing redundant background overrides.
+
+- <Commit hash="d835c55e561c843d5101c8818ebb582821e05cea" />, <Commit hash="7a227acbdc97353f122a7c785a8ba7c59f6904a2" />, <Commit hash="0c5ec4e7f22d17a07a8d09f47668c8e57897b457" />, <Commit hash="280cd4a60ddd4f4b40e4e1c9ab5df48b73130635" />: Added an optional `zIndex` prop to `Tooltip` applied at both responsive breakpoints, lowered the default portal z-index from `9999` to `1`, and removed a redundant portal type cast.
+
+- <Commit hash="d0f6ec00b5b3d867359687b1b690c0877d9dc7f5" />: `EmptyStateScreen` now accepts `Flex` props.
+
+### 🐛 Bug Fixes & Chores
+
+- <Commit hash="e970b190a777d1e865cd13fab39a26ef13d1a6fe" />: Fixed module path aliases leaking to ancestor route trees, which mounted the whole app under a single module's alias.
+
+- <Commit hash="8414356b1a10410ab0fc228f015aae351b957777" />: Fixed locale discovery and matching logic.
+
+- <Commit hash="368065ab6541975b9521301711027ac11117085e" />: Propagated the client-only `hidden` flag through the server manifest so federated modules can be hidden from the sidebar, and centralized manifest parsing into a single `parseManifest` pass.
+
+- <Commit hash="551a96add0390122c3e67c3a45cfe43d6c01296d" />, <Commit hash="95a4411c3271c8948e64396fcd41a9205aaf4c3b" />: `ModuleHeader` now resolves its translation key from an explicit `namespace` prop instead of deriving one from the title, and its icon/title rendering was simplified.
+
+- <Commit hash="0294cbe19dee7007bf5f4508bc8e71848450e368" />: Sized `Listbox` to its content instead of a fixed height.
+
+- <Commit hash="b1862cf21fd950cdfcabb55e8f978ccc84f975e8" />: Removed the border radius from the inner text input box.
+
+- <Commit hash="341c3fdd86b18f16b87c8a0b651c2aff576dc571" />: Removed rounded corners from `TextAreaInput`.
+
+- <Commit hash="08fc43a903120e5263c08f9123646002a96707d4" />: Truncated long text in `DateInput`.
+
+- <Commit hash="d63033dce30b432af080f1f989f138d0906a8fe2" />: Prevented widget content overflow and guarded the date picker confirm action when no date is selected.
+
+- <Commit hash="39e28040ef227343f565eb4160b87038bb7857c7" />: Fixed the text alignment issue on the login page.
+
+- <Commit hash="636ae01e874e9a821d9bbb85e2514426f732667a" />: Improved the responsive layout of API key entry and module required cards.
+
+- <Commit hash="a533988a1b4c05a40d2843b23a2c4f9fbc233595" />: Fixed the locales for `RRuleInput`.
+
+- <Commit hash="c55ca9cd4671b9d2c88ca4253ed9f6db14635814" />: Omitted `icon` from context menu props.
+
+- <Commit hash="c315a8828c65de5ef61cbe96f6733cf04b1f9ce4" />, <Commit hash="d7811ea5b32a44075fad9ebe2a320d97a0fa8496" />: Removed redundant props and applied linting fixes.
+
+- <Commit hash="1fd8af4ac090a16fad0a774480553a96efe5856e" />, <Commit hash="329ed3872868b5eec84b9bffa130c02609d4da72" />, <Commit hash="5d05812a52bb6ff42488e4708d9b3a557e843e6a" />: Removed the outdated yt-dlp binary and an obsolete migration file, and updated the lockfile.
+
+- <Commit hash="b7516f798a65e51b273858d34e5672b588bc660c" />, <Commit hash="ed46b2e73b6b9f5ec8d26356c63edb000d480275" />, <Commit hash="05a99ff6d47adccfd47a2892a8a76a2fda25714e" />: Fixed printing to use a light background with black text, apply background styles in print output, and use a fixed font scale.
+
+- <Commit hash="bad09d668cc2f3a1fbf5d93f4ad0fcb72d12899b" />: Modals now scroll using the custom `Scrollbar`, keeping their rounded corners intact. Added `hideHorizontal` to `Scrollbar` to clip horizontal overflow and avoid clipping the last row.
+
+- <Commit hash="c2ffb532c8068d53d0b549900e44e4e7ce98e462" />, <Commit hash="7453ecf6f1b524550317a21d0825985182a040e4" />: Fixed the sidebar item number badge overlapping the label and aligned sidebar item trailing space with section titles.
+
+- <Commit hash="8f9e265275c20174e83fd80a4206f1e27e51e217" />, <Commit hash="28113430b909f583cf7c1462315845634022f748" />: Tapping a `SearchInput` action button no longer focuses the text field (preventing the mobile keyboard from opening), and input text is kept clear of the action button.
+
+- <Commit hash="b0d2c30fa0821571963217baa7344472b9e82629" />: Prevented accidental text selection app-wide except inside inputs.
+
+- <Commit hash="dd4d9834dbdfc70a4dda25842e6cedb713c5d904" />: File previews now remount when their URL changes.
+
+- <Commit hash="0d63a15ec9f6ebb768e0e67bce3142391a16a833" />: Custom fonts now fall back to the default font when the font file is missing or fails to load.
+
+- <Commit hash="98a9a900461320906624bc4bcad00f81fdd160d2" />, <Commit hash="d690810e7f358d76623cc4422da9ba079c5d17ec" />: Cleaned up formatting in the custom font selector and switched widget action icons to `si:widget-fill`.
+
+- <Commit hash="c2c63bf709db41bbfa4fb9ca8cb537863a6dea59" />, <Commit hash="f49bee453aa91e58f34c7532e8742bf31ee250a0" />, <Commit hash="a284c137af133aade4655e870c8061b7f9695ae6" />: Tracked opencode skills and added a dedicated `.opencode/.gitignore`.
+
+### 📖 Documentation & Tooling
+
+- <Commit hash="a410ac53a6272ac63113f9f2a679c5527af94232" />: Amended the agent instructions.
