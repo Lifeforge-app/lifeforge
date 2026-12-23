@@ -65,7 +65,7 @@ function WidgetProvider({ children }: { children: React.ReactNode }) {
       setLoading(true)
 
       try {
-        const serverWidgets = await forgeAPI.modules.widgets.query()
+        const serverWidgets = await forgeAPI.moduleManager.widgets.query()
         const loadedWidgets: Record<string, WidgetEntry> = {}
 
         for (const widget of serverWidgets) {

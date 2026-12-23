@@ -88,7 +88,7 @@ function Categories() {
         newCategoryTranslations[key] = value
       }
 
-      await forgeAPI.modules.categories.update.mutate({
+      await forgeAPI.moduleManager.categories.update.mutate({
         data: newCategoryTranslations
       })
 
@@ -124,7 +124,7 @@ function Categories() {
             newCategoryTranslations[item.key] = item.value
           }
 
-          await forgeAPI.modules.categories.update.mutate({
+          await forgeAPI.moduleManager.categories.update.mutate({
             data: newCategoryTranslations
           })
 

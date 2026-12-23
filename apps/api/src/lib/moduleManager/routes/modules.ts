@@ -5,7 +5,7 @@ import {
   moduleSchema,
   moduleWidgetSchema
 } from '@lifeforge/configs'
-import { ModuleRegistry } from '@lifeforge/module-runtime/registry'
+import { moduleRegistry } from '@lifeforge/module-runtime/registry'
 
 import forge from '../forge'
 
@@ -20,7 +20,7 @@ export const manifest = forge
     }
   })
   .callback(async ({ response }) =>
-    response.ok({ modules: ModuleRegistry.manifests })
+    response.ok({ modules: moduleRegistry.manifests })
   )
 
 export const list = forge
@@ -31,7 +31,7 @@ export const list = forge
       OK: z.array(moduleSchema)
     }
   })
-  .callback(async ({ response }) => response.ok(ModuleRegistry.list))
+  .callback(async ({ response }) => response.ok(moduleRegistry.list))
 
 export const checkModuleAvailability = forge
   .query({
@@ -46,7 +46,7 @@ export const checkModuleAvailability = forge
     }
   })
   .callback(async ({ query: { id }, response }) =>
-    response.ok(ModuleRegistry.isAvailable(id))
+    response.ok(moduleRegistry.isAvailable(id))
   )
 
 export const widgets = forge
@@ -57,4 +57,4 @@ export const widgets = forge
       OK: z.array(moduleWidgetSchema)
     }
   })
-  .callback(async ({ response }) => response.ok(ModuleRegistry.widgets))
+  .callback(async ({ response }) => response.ok(moduleRegistry.widgets))

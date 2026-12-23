@@ -20,7 +20,7 @@ import ModuleItem from './components/ModuleItem'
 function Modules() {
   const { categoryTranslations } = useFederation()
   const { language } = usePersonalization()
-  const modulesQuery = useQuery(forgeAPI.modules.list.queryOptions())
+  const modulesQuery = useQuery(forgeAPI.moduleManager.list.queryOptions())
 
   const groupedModules = useMemo(() => {
     if (!modulesQuery.data) return {}

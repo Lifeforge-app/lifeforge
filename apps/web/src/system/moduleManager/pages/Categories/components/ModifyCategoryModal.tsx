@@ -116,7 +116,7 @@ function ModifyCategoryModal({
     try {
       const languages = cat.value.map(([key]) => key)
 
-      const result = await forgeAPI.modules.categories.aiTranslate.mutate({
+      const result = await forgeAPI.moduleManager.categories.aiTranslate.mutate({
         key: cat.key,
         languages
       })

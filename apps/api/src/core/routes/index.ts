@@ -6,7 +6,7 @@ import express from 'express'
 import path from 'path'
 
 import { createModuleRuntime } from '@lifeforge/module-runtime/loader'
-import { forgeRouter } from '@lifeforge/server-utils'
+import { type RouterInput, forgeRouter } from '@lifeforge/server-utils'
 
 import { initDrizzle } from '../drizzle'
 import coreRoutes from './core.routes'
@@ -61,7 +61,7 @@ router.use('/modules/:moduleName/*', (req, res, next) => {
   })
 })
 
-const moduleRuntime = createModuleRuntime({
+const moduleRuntime = createModuleRuntime<RouterInput>({
   modulesDir: path.join(ROOT_DIR, 'modules'),
   isProduction: IS_PRODUCTION,
   outerRouter: router,
@@ -71,10 +71,7 @@ const moduleRuntime = createModuleRuntime({
     return registerRoutes(
       forgeRouter({
         ...coreRoutes,
-        modules: forgeRouter({
-          ...coreRoutes.modules,
-          ...appRoutes
-        })
+        modules: appRoutes
       })
     )
   }

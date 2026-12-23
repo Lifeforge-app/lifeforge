@@ -62,7 +62,7 @@ const coreRoutes = forgeRouter({
   auth: (await import('@lib/auth')).default,
   pixabay: (await import('@lib/pixabay')).default,
   locations: (await import('@lib/locations')).default,
-  modules: (await import('@lib/modules')).default,
+  moduleManager: (await import('@lib/moduleManager')).default,
   ai: (await import('@lib/ai')).default,
   files: (await import('@lib/files')).default,
   ping,

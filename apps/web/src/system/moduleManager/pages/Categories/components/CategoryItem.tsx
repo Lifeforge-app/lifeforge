@@ -58,7 +58,7 @@ function CategoryItem({
 
       delete newCategoryTranslations[key]
 
-      await forgeAPI.modules.categories.update.mutate({
+      await forgeAPI.moduleManager.categories.update.mutate({
         data: newCategoryTranslations
       })
 
