@@ -21,6 +21,8 @@ interface UseQRLoginSessionOptions {
   onSuccess: () => void
 }
 
+const POLL_INTERVAL_MS = 3000
+
 export default function useQRLoginSession({
   onSuccess
 }: UseQRLoginSessionOptions) {
@@ -33,15 +35,39 @@ export default function useQRLoginSession({
   const sessionIdRef = useRef<string>('')
   const socketRef = useRef<Socket | null>(null)
   const pollingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const handlingApprovalRef = useRef(false)
 
-  const handleApproved = useCallback(
-    async (accessToken: string) => {
+  const stopPolling = useCallback(() => {
+    if (pollingIntervalRef.current) {
+      clearInterval(pollingIntervalRef.current)
+      pollingIntervalRef.current = null
+    }
+  }, [])
+
+  const disconnectSocket = useCallback(() => {
+    if (socketRef.current) {
+      socketRef.current.disconnect()
+      socketRef.current = null
+    }
+  }, [])
+
+  const completeLogin = useCallback(
+    async (sessionId: string) => {
+      if (handlingApprovalRef.current) return
+
+      handlingApprovalRef.current = true
+      stopPolling()
+      disconnectSocket()
       setStatus('approved')
       clearStoredSession()
 
-      setAccessToken(accessToken)
-
       try {
+        const { accessToken } = await forgeAPI.auth.qrLogin.claim.mutateRaw({
+          sessionId
+        })
+
+        setAccessToken(accessToken)
+
         const meData = await forgeAPI.user.me.queryRaw()
 
         setUserData(meData.userData)
@@ -53,50 +79,45 @@ export default function useQRLoginSession({
         )
         onSuccess()
       } catch {
+        handlingApprovalRef.current = false
         setStatus('error')
         toast.error(t('messages.unknownError'))
       }
     },
-    [setAuth, setUserData, t, onSuccess]
+    [disconnectSocket, onSuccess, setAuth, setUserData, stopPolling, t]
   )
 
   const startPolling = useCallback(
     (sessionId: string) => {
-      if (pollingIntervalRef.current) return
+      stopPolling()
 
       pollingIntervalRef.current = setInterval(async () => {
+        if (handlingApprovalRef.current) return
+
         try {
           const response = await forgeAPI.auth.qrLogin.status
             .input({ sessionId })
             .queryRaw()
 
           if (response.status === 'approved') {
-            clearInterval(pollingIntervalRef.current!)
-            pollingIntervalRef.current = null
-
-            await forgeAPI.auth.qrLogin.claim.mutateRaw({ sessionId })
-
-            await handleApproved(response.accessToken)
+            await completeLogin(sessionId)
           } else if (response.status === 'expired') {
-            clearInterval(pollingIntervalRef.current!)
-            pollingIntervalRef.current = null
+            stopPolling()
+            disconnectSocket()
             clearStoredSession()
             setStatus('expired')
           }
         } catch {
           // Ignore polling errors
         }
-      }, 3000)
+      }, POLL_INTERVAL_MS)
     },
-    [handleApproved]
+    [completeLogin, disconnectSocket, stopPolling]
   )
 
   const connectWebSocket = useCallback(
     (sessionId: string) => {
-      if (socketRef.current) {
-        socketRef.current.disconnect()
-        socketRef.current = null
-      }
+      disconnectSocket()
 
       const apiHost = import.meta.env.VITE_API_HOST || window.location.origin
       const socket = io(`${apiHost}/qr-login`, {
@@ -109,32 +130,21 @@ export default function useQRLoginSession({
         socket.emit('joinQRSession', sessionId)
       })
 
-      socket.on('sessionApproved', async (data: { accessToken: string }) => {
-        await forgeAPI.auth.qrLogin.claim.mutateRaw({ sessionId })
-        await handleApproved(data.accessToken)
-      })
-
-      socket.on('error', () => {
-        startPolling(sessionId)
-      })
-
-      socket.on('disconnect', () => {
-        if (status !== 'approved' && status !== 'expired') {
-          startPolling(sessionId)
-        }
+      // Polling runs continuously as a fallback, so a missed socket event
+      // still results in the target device claiming the approved session.
+      socket.on('sessionApproved', () => {
+        void completeLogin(sessionId)
       })
     },
-    [handleApproved, startPolling, status]
+    [completeLogin, disconnectSocket]
   )
 
   const initializeSession = useCallback(
     async (forceNew = false) => {
       setStatus('loading')
-
-      if (pollingIntervalRef.current) {
-        clearInterval(pollingIntervalRef.current)
-        pollingIntervalRef.current = null
-      }
+      stopPolling()
+      disconnectSocket()
+      handlingApprovalRef.current = false
 
       if (!forceNew) {
         const storedSession = getStoredSession()
@@ -145,6 +155,7 @@ export default function useQRLoginSession({
           setExpiresAt(storedSession.expiresAt)
           setStatus('ready')
           connectWebSocket(storedSession.sessionId)
+          startPolling(storedSession.sessionId)
 
           return
         }
@@ -178,12 +189,13 @@ export default function useQRLoginSession({
         })
 
         connectWebSocket(sessionId)
+        startPolling(sessionId)
       } catch {
         setStatus('error')
         toast.error(t('messages.unknownError'))
       }
     },
-    [t, connectWebSocket]
+    [connectWebSocket, disconnectSocket, startPolling, stopPolling, t]
   )
 
   const refreshSession = useCallback(() => {
@@ -204,6 +216,8 @@ export default function useQRLoginSession({
       if (remaining === 0) {
         setStatus('expired')
         clearStoredSession()
+        stopPolling()
+        disconnectSocket()
       }
     }
 
@@ -212,19 +226,14 @@ export default function useQRLoginSession({
     const interval = setInterval(updateTimer, 1000)
 
     return () => clearInterval(interval)
-  }, [expiresAt, status])
+  }, [disconnectSocket, expiresAt, status, stopPolling])
 
   useEffect(() => {
     initializeSession()
 
     return () => {
-      if (socketRef.current) {
-        socketRef.current.disconnect()
-      }
-
-      if (pollingIntervalRef.current) {
-        clearInterval(pollingIntervalRef.current)
-      }
+      disconnectSocket()
+      stopPolling()
     }
   }, [])
 

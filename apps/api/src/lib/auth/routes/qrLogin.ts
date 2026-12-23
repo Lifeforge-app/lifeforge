@@ -28,7 +28,7 @@ export const register = forge
       })
     }
   })
-  .callback(async ({ body: { browserInfo }, response }) => {
+  .callback(async ({ body: { browserInfo }, req, response }) => {
     if (!(await isQrLoginEnabled())) {
       return response.forbidden()
     }
@@ -38,6 +38,7 @@ export const register = forge
     sessions.set(sessionId, {
       sessionId,
       browserInfo,
+      ip: req.ip || req.socket.remoteAddress || '127.0.0.1',
       status: 'pending',
       accessToken: '',
       refreshToken: '',
@@ -88,12 +89,13 @@ export const approve = forge
     const accessToken = signAccessToken(user.id)
     const refreshToken = generateRefreshToken()
     const family = generateFamily()
-    const ip = req.ip || req.socket.remoteAddress || '127.0.0.1'
 
     await storeRefreshToken({
       token: refreshToken,
       family,
-      ip
+      // Bind the refresh token to the target device's IP (the device that
+      // registered the QR session), not the approving device's IP.
+      ip: session.ip
     })
 
     session.status = 'approved'
@@ -150,13 +152,9 @@ export const status = forge
     }
 
     if (session.status === 'approved') {
-      const { accessToken } = session
-
-      sessions.del(sessionId)
-
       return response.ok({
         status: 'approved' as const,
-        accessToken
+        accessToken: session.accessToken
       })
     }
 
