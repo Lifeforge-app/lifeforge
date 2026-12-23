@@ -31,11 +31,12 @@ function ErrorScreen({
       <Button
         icon="tabler:x"
         mt="md"
+        namespace="common.auth"
         variant="secondary"
         width="100%"
         onClick={onClose}
       >
-        Close
+        qrLogin.close
       </Button>
     </Stack>
   )

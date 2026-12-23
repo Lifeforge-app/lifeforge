@@ -408,7 +408,8 @@
       "scanQRCode": "Scan QR Code to Login",
       "invalidQR": "Invalid QR code",
       "sessionNotFound": "Session not found or expired",
-      "alreadyApproved": "Session already approved"
+      "alreadyApproved": "Session already approved",
+      "close": "Close"
     }
   },
   "vault": {
