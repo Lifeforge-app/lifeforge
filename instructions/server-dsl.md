@@ -193,7 +193,6 @@ Use it when the route writes to the response itself (images, streams, redirects)
 export const image = forge
   .query({
     description: 'Render a strip image',
-    encrypted: false,
     isDownloadable: true,
     noAuth: true,
     output: 'custom'
