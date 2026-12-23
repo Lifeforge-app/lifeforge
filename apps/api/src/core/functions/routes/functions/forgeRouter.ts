@@ -1,6 +1,6 @@
 import { Router } from 'express'
 
-import {
+import type {
   ForgeContract,
   ForgeRouter,
   RouterInput
@@ -8,15 +8,7 @@ import {
 
 import { disableRateLimitForRoute } from '../../../middlewares/rateLimitingMiddleware'
 import { registerController } from './controllerLogic'
-
-function isRouter(value: unknown): value is Router {
-  return !!(
-    value &&
-    typeof value === 'object' &&
-    'use' in value &&
-    typeof (value as Record<string, unknown>).use === 'function'
-  )
-}
+import { RouteConflictTracker } from './routeConflicts'
 
 function isForgeController(value: unknown): value is ForgeContract {
   return !!(
@@ -27,55 +19,130 @@ function isForgeController(value: unknown): value is ForgeContract {
   )
 }
 
-interface AliasScan {
-  aliases: Set<string>
-  hasUnAliasedController: boolean
+function isRouteNamespace(value: unknown): value is RouterInput {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    (Object.getPrototypeOf(value) === Object.prototype ||
+      Object.getPrototypeOf(value) === null)
+  )
 }
 
-function collectAliases(routes: RouterInput, scan: AliasScan): void {
-  for (const value of Object.values(routes)) {
+/**
+ * Pre-validation plan entry: pure data describing what will be mounted.
+ * A group is a nested route plan compiled into a generated Express router
+ * after validation.
+ */
+type RoutePlanEntry =
+  | {
+      type: 'controller'
+      routeName: string
+      controller: ForgeContract
+      method: string
+      fullPath: string
+      disableRateLimit: boolean
+    }
+  | {
+      type: 'group'
+      routeName: string
+      target: RoutePlanEntry[]
+    }
+
+interface BuildRouterPlanOptions {
+  routes: RouterInput
+  parentPath: string
+  plan: RoutePlanEntry[]
+  conflictTracker: RouteConflictTracker
+}
+
+function buildRouterPlan({
+  routes,
+  parentPath,
+  plan,
+  conflictTracker
+}: BuildRouterPlanOptions): void {
+  for (const [route, value] of Object.entries(routes)) {
+    const routeName = route.replace(/\$/g, '--')
+    const currentPath = `${parentPath}/${routeName}`
+
     if (isForgeController(value)) {
-      if (value.modulePathAlias) {
-        scan.aliases.add(value.modulePathAlias)
-      } else {
-        scan.hasUnAliasedController = true
-      }
-    } else if (typeof value === 'object' && !isRouter(value)) {
-      collectAliases(value as RouterInput, scan)
+      const config = value.getValue()
+
+      conflictTracker.recordEndpoint(
+        config.method.toUpperCase(),
+        currentPath,
+        config.callerModule
+      )
+
+      plan.push({
+        type: 'controller',
+        routeName,
+        controller: value,
+        method: config.method,
+        fullPath: currentPath,
+        disableRateLimit: config.rateLimit === false
+      })
+    } else if (isRouteNamespace(value)) {
+      const nestedPlan: RoutePlanEntry[] = []
+
+      buildRouterPlan({
+        routes: value,
+        parentPath: currentPath,
+        plan: nestedPlan,
+        conflictTracker
+      })
+
+      plan.push({
+        type: 'group',
+        routeName,
+        target: nestedPlan
+      })
+    } else {
+      throw new Error(
+        `Invalid route "${route}" at path "${currentPath}": plain Express Routers ` +
+          `and non-Forge route values are not allowed. Define routes with Forge controllers only.`
+      )
     }
   }
 }
 
 /**
- * Returns the module path alias for a route tree only when **every** controller
- * in the tree shares the same alias. Ancestor trees (the core routes plus the
- * `modules` container) also contain unaliased core controllers, so they resolve
- * to `undefined` and each module's alias is mounted at the module's own level
- * instead of the whole app being nested under it.
+ * Post-validation phase: compiles a validated plan into Express routers,
+ * registering controllers in plan order.
  */
-function extractAlias(routes: RouterInput): string | undefined {
-  const scan: AliasScan = {
-    aliases: new Set<string>(),
-    hasUnAliasedController: false
+function compileRoutePlan(plan: RoutePlanEntry[]): Router {
+  const router = Router()
+
+  for (const entry of plan) {
+    if (entry.type === 'controller') {
+      if (entry.disableRateLimit) {
+        disableRateLimitForRoute(entry.method, entry.fullPath)
+      }
+
+      registerController(entry.controller, router, entry.routeName)
+    } else {
+      router.use(`/${entry.routeName}`, compileRoutePlan(entry.target))
+    }
   }
 
-  collectAliases(routes, scan)
-
-  if (scan.hasUnAliasedController || scan.aliases.size !== 1) {
-    return undefined
-  }
-
-  return scan.aliases.values().next().value
+  return router
 }
 
 /**
  * Registers routes from a ForgeRouter configuration into an Express Router.
  *
- * This function recursively processes a router configuration object and creates
- * the corresponding Express routes. It handles three types of route values:
+ * This function builds a validated mount plan from the route tree first, which
+ * detects duplicate API endpoints and throws a single error listing every
+ * conflict together with the owning modules. Only once the plan is
+ * conflict-free are Express routers and controllers created.
+ *
+ * It handles two types of route values:
  * - ForgeControllerBuilder instances: Registered directly with their route path
- * - Express Router instances: Mounted as sub-routers
  * - Nested objects: Processed recursively to create nested route structures
+ *
+ * Any other value (including plain Express Routers) fails loudly during plan
+ * validation.
  *
  * @template T - The type of the router input configuration, extending RouterInput
  * @param forgeRouter - The ForgeRouter configuration object containing route definitions
@@ -96,61 +163,21 @@ function extractAlias(routes: RouterInput): string | undefined {
 function registerRoutes<T extends RouterInput>(
   forgeRouter: ForgeRouter<T>
 ): Router {
-  const expressRouter = Router()
-  const registeredAliases = new Set<string>()
+  const conflictTracker = new RouteConflictTracker()
+  const plan: RoutePlanEntry[] = []
 
-  function registerRoutesRecursive(
-    routes: RouterInput,
-    router: Router,
-    parentPath = ''
-  ): void {
-    const alias = extractAlias(routes)
+  // Pre-validation phase: build a pure mount plan, recording any conflicts.
+  buildRouterPlan({
+    routes: forgeRouter,
+    parentPath: '',
+    plan,
+    conflictTracker
+  })
 
-    if (alias && !registeredAliases.has(alias)) {
-      registeredAliases.add(alias)
+  conflictTracker.assertNoConflicts()
 
-      const aliasRouter = Router()
-
-      registerRoutesRecursive(routes, aliasRouter, `/${alias}`)
-
-      expressRouter.use(`/${alias}`, aliasRouter)
-    }
-
-    for (const [route, controller] of Object.entries(routes)) {
-      const finalRoute = route.replace(/\$/g, '--')
-
-      const currentPath = `${parentPath}/${finalRoute}`
-
-      if (isForgeController(controller)) {
-        const config = controller.getValue()
-
-        if (config.rateLimit === false) {
-          disableRateLimitForRoute(config.method, currentPath)
-        }
-        registerController(controller, router, finalRoute)
-      } else if (isRouter(controller)) {
-        router.use(`/${finalRoute}`, controller)
-      } else if (typeof controller === 'object') {
-        const nestedRouter = Router()
-
-        registerRoutesRecursive(
-          controller as RouterInput,
-          nestedRouter,
-          currentPath
-        )
-
-        router.use(`/${finalRoute}`, nestedRouter)
-      } else {
-        console.warn(
-          `Skipping route "${route}" at path "${currentPath}": not a valid controller, router, or nested object. Value type: ${typeof controller}, Value: ${JSON.stringify(controller).slice(0, 100)}`
-        )
-      }
-    }
-  }
-
-  registerRoutesRecursive(forgeRouter, expressRouter)
-
-  return expressRouter
+  // Post-validation phase: compile the plan into real Express routers.
+  return compileRoutePlan(plan)
 }
 
 export { registerRoutes }
