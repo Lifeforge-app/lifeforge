@@ -6,8 +6,14 @@ import { useDatePicker } from '../contexts/DatePickerContext'
 import { YearMonthSelectorModal } from './YearMonthSelectorModal'
 
 export function CalendarHeader() {
-  const { currentYearMonth, setCurrentMonth, prevDisabled, nextDisabled } =
-    useDatePicker()
+  const {
+    currentYearMonth,
+    setCurrentMonth,
+    prevDisabled,
+    nextDisabled,
+    startDate,
+    endDate
+  } = useDatePicker()
 
   const { open } = useModalStore()
 
@@ -32,6 +38,8 @@ export function CalendarHeader() {
           onClick={() =>
             open(YearMonthSelectorModal, {
               yearMonth: currentYearMonth,
+              startDate,
+              endDate,
               onSelect: (year, month) =>
                 setCurrentMonth(prev =>
                   prev.set('year', year).set('month', month)
