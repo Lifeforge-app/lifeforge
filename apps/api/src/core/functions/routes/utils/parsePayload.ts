@@ -1,4 +1,3 @@
-import { decryptPayload } from '@functions/encryption'
 import { Request } from 'express'
 import z from 'zod'
 
@@ -11,14 +10,8 @@ import { splitMediaAndData } from './splitMediaAndData'
 export default function parseBodyPayload<TMedia extends MediaConfig>(
   req: Request,
   mediaConfig: TMedia,
-  isEncrypted: boolean,
   validator?: z.ZodTypeAny
 ) {
-  // Handles body data that is encrypted
-  if (isEncrypted) {
-    req.body = decryptPayload(req.body)
-  }
-
   // Handles body data that contain media files
   const { data, media } = splitMediaAndData(
     mediaConfig,

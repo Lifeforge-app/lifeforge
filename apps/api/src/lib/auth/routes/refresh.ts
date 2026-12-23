@@ -13,7 +13,6 @@ export const refresh = forge
   .mutation({
     description: 'Refresh access token using refresh token cookie',
     noAuth: true,
-    encrypted: false,
     input: {},
     output: {
       OK: z.object({

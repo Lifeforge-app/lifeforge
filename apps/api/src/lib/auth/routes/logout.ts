@@ -8,7 +8,6 @@ export const logout = forge
   .mutation({
     description: 'Invalidate refresh token and clear session',
     noAuth: true,
-    encrypted: false,
     input: {},
     output: {
       OK: z.boolean()

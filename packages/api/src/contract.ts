@@ -120,7 +120,6 @@ export type EndpointModulesCategoriesAiTranslate_OutputOK = {
 } | null;
 export type EndpointAiImageGenerationGenerateImage_OutputOK = string;
 export type EndpointPing_OutputOK = string;
-export type EndpointEncryptionPublicKey_OutputOK = string;
 
 export interface Contract {
   "": EndpointRoot;
@@ -241,7 +240,6 @@ export interface Contract {
   };
   ping: EndpointPing;
   status: EndpointStatus;
-  encryptionPublicKey: EndpointEncryptionPublicKey;
 }
 export interface EndpointRoot {
   method: "get";
@@ -1550,12 +1548,4 @@ export interface EndpointStatus {
 }
 export interface EndpointStatus_OutputOK {
   environment: string;
-}
-export interface EndpointEncryptionPublicKey {
-  method: "get";
-  input: {};
-  output: {
-    OK: EndpointEncryptionPublicKey_OutputOK;
-  };
-  media: null;
 }

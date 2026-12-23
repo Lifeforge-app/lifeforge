@@ -24,7 +24,6 @@ const MASTER_KEY = process.env.MASTER_KEY!
 export const generate = forge
   .mutation({
     description: 'Generate 2FA authenticator app setup link',
-    encrypted: false,
     input: {},
     output: {
       OK: z.object({
@@ -57,7 +56,6 @@ export const generate = forge
 export const enable = forge
   .mutation({
     description: 'Verify OTP and enable two-factor authentication',
-    encrypted: false,
     input: {
       body: z.object({
         otp: z.string(),
@@ -105,7 +103,6 @@ export const enable = forge
 export const disable = forge
   .mutation({
     description: 'Disable two-factor authentication',
-    encrypted: false,
     input: {},
     output: {
       NO_CONTENT: true
@@ -130,7 +127,6 @@ export const verify = forge
   .mutation({
     description: 'Verify two-factor authentication code during login',
     noAuth: true,
-    encrypted: false,
     input: {
       body: z.object({
         otp: z.string(),

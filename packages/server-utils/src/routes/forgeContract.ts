@@ -72,7 +72,6 @@ function makeBuilder<
       }
       output: TOutput
       noAuth?: boolean
-      encrypted?: boolean
       isDownloadable?: boolean
       media?: TMedia
       middlewares?: RequestHandler[]
@@ -137,7 +136,6 @@ function makeBuilder<
               isDownloadable: metadata.isDownloadable ?? false,
               media: metadata.media ?? null,
               noAuth: metadata.noAuth ?? false,
-              encrypted: metadata.encrypted ?? true,
               rateLimit: metadata.rateLimit ?? true,
               callback: callbackWrapper,
               callerModule: actualCallerModule
@@ -161,7 +159,6 @@ function makeBuilder<
       }
       output: TOutput
       noAuth?: boolean
-      encrypted?: boolean
       isDownloadable?: boolean
       media?: TMedia
       middlewares?: RequestHandler[]
@@ -183,7 +180,6 @@ function makeBuilder<
       }
       output: TOutput
       noAuth?: boolean
-      encrypted?: boolean
       isDownloadable?: boolean
       media?: TMedia
       middlewares?: RequestHandler[]

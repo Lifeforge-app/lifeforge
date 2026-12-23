@@ -33,7 +33,6 @@ export const authorize = forge
   .query({
     description: 'Start OAuth authorization flow',
     noAuth: true,
-    encrypted: false,
     input: {
       query: z.object({
         provider: z.string()
@@ -87,7 +86,6 @@ export const verify = forge
   .mutation({
     description: 'Verify OAuth authorization callback',
     noAuth: true,
-    encrypted: false,
     input: {
       body: z.object({
         provider: z.string(),

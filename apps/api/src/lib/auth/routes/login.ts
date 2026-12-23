@@ -20,7 +20,6 @@ export const login = forge
   .mutation({
     description: 'Authenticate user with email and password',
     noAuth: true,
-    encrypted: false,
     input: {
       body: z.object({
         emailOrUsername: z.string(),

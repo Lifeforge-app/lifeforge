@@ -8,7 +8,6 @@ function makeValue(output: Record<string, unknown>) {
     method: 'get' as const,
     description: 'test',
     noAuth: false,
-    encrypted: true,
     isDownloadable: false,
     media: null,
     schema: {},

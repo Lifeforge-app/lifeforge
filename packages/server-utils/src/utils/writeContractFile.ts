@@ -67,7 +67,6 @@ export function serializeEndpointValue(val: any): {
   method: any
   description: any
   noAuth: any
-  encrypted: any
   isDownloadable: any
   media: any
   input: {
@@ -80,7 +79,6 @@ export function serializeEndpointValue(val: any): {
     method: val.method,
     description: val.description,
     noAuth: val.noAuth,
-    encrypted: val.encrypted,
     isDownloadable: val.isDownloadable,
     media: val.media ?? null,
     input: {

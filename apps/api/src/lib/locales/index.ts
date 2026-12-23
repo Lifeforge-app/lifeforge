@@ -38,7 +38,6 @@ const listLanguages = forge
   .query({
     description: 'List all languages',
     noAuth: true,
-    encrypted: false,
     rateLimit: false,
     input: {},
     output: {

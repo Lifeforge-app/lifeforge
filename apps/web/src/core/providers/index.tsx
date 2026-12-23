@@ -5,7 +5,6 @@ import {
   APIEndpointProvider,
   APIOnlineStatusProvider,
   AuthProvider,
-  EncryptionProvider,
   SocketProvider,
   setForgeMutationErrorHandler
 } from '@lifeforge/api'
@@ -17,7 +16,6 @@ import {
 import {
   APIOnlineStatusWrapper,
   BackgroundProvider,
-  EncryptionWrapper,
   ErrorScreen,
   LoadingScreen,
   MainSidebarStateProvider,
@@ -81,10 +79,6 @@ const PROVIDERS = defineProviders([
       loadingFallback: <LoadingScreen message="Initializing localization..." />
     }
   ],
-
-  // Provider that initializes end-to-end encryption (fetches server public key)
-  [EncryptionProvider, { apiHost: import.meta.env.VITE_API_HOST }],
-  [EncryptionWrapper],
 
   // Provider that handles authentication, very obviously
   [AuthProvider],

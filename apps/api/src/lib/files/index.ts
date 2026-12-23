@@ -14,7 +14,6 @@ import forge from './forge'
 const get = forge
   .query({
     description: 'Retrieve a stored file or thumbnail',
-    encrypted: false,
     rateLimit: false,
     noAuth: true,
     input: {

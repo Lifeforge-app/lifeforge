@@ -6,13 +6,11 @@
  * - Request/response validation using Zod schemas
  * - Built-in error handling and standardized responses
  * - Existence checking for referenced entities
- * - Encryption/decryption support
  * - File upload handling
  *
  * The main export is:
  * - `registerController`: Function to register a ForgeControllerBuilder with an Express router
  */
-import { encryptResponse } from '@functions/encryption'
 import type { Request, Response, Router } from 'express'
 
 import { scopeDbForModule } from '@lifeforge/drizzle'
@@ -29,7 +27,6 @@ import {
 
 import authMiddleware from '../../../middlewares/authMiddleware'
 import { createCoreContext } from '../utils/coreContext'
-import getAESKey from '../utils/getAESKey'
 import parseBodyPayload from '../utils/parsePayload'
 import parseQuery from '../utils/parseQuery'
 import { clientError, serverError, success } from '../utils/response'
@@ -50,7 +47,6 @@ function createHandler(
     noDefaultResponse,
     isDownloadable,
     media,
-    encrypted,
     callback,
     callerModule,
     output
@@ -61,12 +57,10 @@ function createHandler(
       ? `${callerModule.source}:${callerModule.id}`
       : undefined
 
-    const aesKey = getAESKey(req, res, encrypted, callerModuleId)
-
     try {
       parseQuery(req, input.query)
 
-      parseBodyPayload(req, media || {}, encrypted, input.body)
+      parseBodyPayload(req, media || {}, input.body)
 
       const existing = await checkRecordExistence({
         db: req.db,
@@ -128,13 +122,7 @@ function createHandler(
         })
       }
 
-      success(
-        res,
-        encrypted && aesKey
-          ? (encryptResponse(payload, aesKey) as unknown)
-          : payload,
-        status
-      )
+      success(res, payload, status)
     } catch (err) {
       const databaseError = mapDatabaseError(err)
 
@@ -173,7 +161,7 @@ function createHandler(
 
 /**
  * Registers a ForgeControllerBuilder with an Express router.
- * Creates the request handler with all business logic (auth, validation, encryption, error handling)
+ * Creates the request handler with all business logic (auth, validation, error handling)
  * and mounts it on the router with appropriate middlewares.
  *
  * @param controller - The ForgeControllerBuilder instance to register

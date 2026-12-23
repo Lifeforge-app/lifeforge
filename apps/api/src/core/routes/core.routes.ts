@@ -1,4 +1,3 @@
-import { getPublicKey } from '@functions/encryption'
 import dayjs from 'dayjs'
 import path from 'path'
 import z from 'zod'
@@ -11,7 +10,6 @@ const welcome = forge
   .query({
     description: 'Welcome to LifeForge API',
     noAuth: true,
-    encrypted: false,
     output: {
       OK: z.literal('Get ready to forge your life!')
     }
@@ -24,7 +22,6 @@ const ping = forge
   .mutation({
     description: 'Ping the server',
     noAuth: true,
-    encrypted: false,
     input: {
       body: z.object({
         timestamp: z.number().min(0)
@@ -42,7 +39,6 @@ const status = forge
   .query({
     description: 'Get server status',
     noAuth: true,
-    encrypted: false,
     rateLimit: false,
     input: {},
     output: {
@@ -57,18 +53,6 @@ const status = forge
     })
   )
 
-const encryptionPublicKey = forge
-  .query({
-    description: 'Get server public key for end-to-end encryption',
-    noAuth: true,
-    encrypted: false,
-    input: {},
-    output: {
-      OK: z.string()
-    }
-  })
-  .callback(async ({ response }) => response.ok(getPublicKey()))
-
 const coreRoutes = forgeRouter({
   '': welcome,
   locales: (await import('@lib/locales')).default,
@@ -82,8 +66,7 @@ const coreRoutes = forgeRouter({
   ai: (await import('@lib/ai')).default,
   files: (await import('@lib/files')).default,
   ping,
-  status,
-  encryptionPublicKey
+  status
 })
 
 writeContractFileToClient(

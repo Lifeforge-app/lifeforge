@@ -11,7 +11,6 @@ export type Route = {
     query?: unknown
   }
   noAuth?: boolean
-  encrypted?: boolean
   isDownloadable?: boolean
   media?: unknown
   input?: {
@@ -94,7 +93,6 @@ export default function traceRouteStack(
 
       route.description = controllerLayerMeta.description
       route.noAuth = controllerLayerMeta.noAuth
-      route.encrypted = controllerLayerMeta.encrypted
       route.isDownloadable = controllerLayerMeta.isDownloadable
       route.media = controllerLayerMeta.media
       route.input = controllerLayerMeta.input

@@ -11,7 +11,6 @@ const userSelectSchema = createSelectSchema(users)
 export const me = forge
   .query({
     description: 'Get current user data',
-    encrypted: false,
     input: {},
     output: {
       OK: z.object({

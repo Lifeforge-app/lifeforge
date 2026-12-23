@@ -580,10 +580,6 @@ In addition to the core methods mentioned above, there are some other useful met
   This method can be used to disable authentication for public endpoints, such
   as login and registration.
 
-- `.noEncryption()`: By default, all API handlers use RSA + AES hybrid
-  encryption. This method disables encryption for endpoints that return public
-  information, binary data, or need maximum performance for non-sensitive data.
-
 - `.statusCode()`: This method is used to set the HTTP status code
   for the response. By default, all handlers return a `200 OK` status
   code. However, you can use this method to set a different status code, such as

@@ -16,7 +16,6 @@ export const register = forge
   .mutation({
     description: 'Register a new QR login session',
     noAuth: true,
-    encrypted: false,
     input: {
       body: z.object({
         browserInfo: z.string()
@@ -54,7 +53,6 @@ export const register = forge
 export const approve = forge
   .mutation({
     description: 'Approve a QR login request from an authenticated device',
-    encrypted: false,
     input: {
       body: z.object({
         sessionId: z.string().uuid()
@@ -120,7 +118,6 @@ export const status = forge
   .query({
     description: 'Check QR login session status',
     noAuth: true,
-    encrypted: false,
     input: {
       query: z.object({
         sessionId: z.string().uuid()
@@ -182,7 +179,6 @@ export const claim = forge
   .mutation({
     description: 'Claim approved QR login session and set auth cookie',
     noAuth: true,
-    encrypted: false,
     input: {
       body: z.object({
         sessionId: z.string().uuid()
@@ -214,7 +210,6 @@ export const settings = forge
   .query({
     description: 'Get whether scan-to-login is enabled',
     noAuth: true,
-    encrypted: false,
     input: {},
     output: {
       OK: z.object({

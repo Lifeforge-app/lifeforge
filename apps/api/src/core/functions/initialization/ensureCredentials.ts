@@ -1,5 +1,4 @@
 import { ROOT_DIR } from '@constants'
-import { ensureKeysExist } from '@functions/encryption'
 import { coreLogger } from '@functions/logging'
 import chalk from 'chalk'
 import dotenv from 'dotenv'
@@ -31,6 +30,4 @@ export default function ensureCredentials(): void {
 
     process.exit(1)
   }
-
-  ensureKeysExist()
 }

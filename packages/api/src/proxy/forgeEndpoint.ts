@@ -7,12 +7,6 @@ import {
   type ResponseWrapper,
   fetchAPI
 } from '../client/fetch'
-import {
-  createEncryptionSession,
-  decryptResponse,
-  encryptRequest,
-  isEncryptedResponse
-} from '../crypto/encryption'
 import type { InferRawInput, InferRawOutput } from '../types/socket'
 import { type ProxyScope, forgeConfig } from './scope'
 import { getFormData, hasFile, joinObjectsRecursively } from './utils'
@@ -139,7 +133,6 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
 
   /**
    * Generates a React Query `UseQueryOptions` object for the current endpoint.
-   * Uses end-to-end encryption by default for all queries.
    * @param options Optional overrides (excluding `queryKey` and `queryFn`)
    * @returns Options for use in React Query's `useQuery`
    */
@@ -159,8 +152,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   }
 
   /**
-   * Generates a React Query `UseQueryOptions` object for raw (unencrypted) queries.
-   * Use this for endpoints that have `.noEncryption()` enabled on the server.
+   * Generates a React Query `UseQueryOptions` object for raw queries.
    * @param options Optional overrides (excluding `queryKey` and `queryFn`)
    * @returns Options for use in React Query's `useQuery`
    */
@@ -183,7 +175,6 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
 
   /**
    * Generates a React Query `UseMutationOptions` object for the current endpoint.
-   * Uses end-to-end encryption by default for all mutations.
    * @param options Optional overrides (excluding `mutationKey` and `mutationFn`)
    * @returns Options for use in React Query's `useMutation`
    */
@@ -204,8 +195,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   }
 
   /**
-   * Generates a React Query `UseMutationOptions` object for raw (unencrypted) mutations.
-   * Use this for endpoints that have `.noEncryption()` enabled on the server.
+   * Generates a React Query `UseMutationOptions` object for raw mutations.
    * @param options Optional overrides (excluding `mutationKey` and `mutationFn`)
    * @returns Options for use in React Query's `useMutation`
    */
@@ -233,43 +223,16 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   }
 
   /**
-   * Triggers an end-to-end encrypted GET request to the current endpoint.
-   * This is the default query method - all endpoints use encryption by default.
+   * Triggers a GET request to the current endpoint.
    *
-   * @returns Promise resolving to the decrypted API response
+   * @returns Promise resolving to the API response
    */
   async query(): Promise<InferRawOutput<T>> {
-    const { apiHost, prefix } = this._resolvedConfig
-
-    const path = this._getPath(prefix)
-
-    // Create encryption session (generates AES key and encrypts it with server's public key)
-    const { encryptedKey, session } = await createEncryptionSession()
-
-    // Send GET request with encrypted AES key in header
-    const response = await fetchAPI<{ iv: string; data: string; tag: string }>(
-      apiHost,
-      path,
-      {
-        method: 'GET',
-        headers: {
-          'X-LifeForge-Key': encryptedKey
-        }
-      }
-    )
-
-    // Check if response is encrypted and decrypt it
-    if (isEncryptedResponse(response)) {
-      return await decryptResponse<InferRawOutput<T>>(response, session)
-    }
-
-    // If not encrypted (shouldn't happen with encrypted endpoints), return as-is
-    return response
+    return this.queryRaw()
   }
 
   /**
-   * Triggers a raw (unencrypted) GET request to the current endpoint.
-   * Use this for endpoints that have `.noEncryption()` enabled on the server.
+   * Triggers a raw GET request to the current endpoint.
    *
    * @returns Promise resolving to the API response
    */
@@ -306,9 +269,8 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   }
 
   /**
-   * Triggers a raw (unencrypted) POST request to the current endpoint.
-   * Use this for endpoints that have `.noEncryption()` enabled on the server,
-   * or for file uploads with FormData.
+   * Triggers a raw POST request to the current endpoint.
+   * Supports file uploads with FormData.
    *
    * @param data The body data for the request
    * @returns Promise resolving to the API response
@@ -362,78 +324,15 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   }
 
   /**
-   * Triggers an end-to-end encrypted POST request to the current endpoint.
-   * This is the default mutation method - all endpoints use encryption by default.
+   * Triggers a POST request to the current endpoint.
    *
-   * This method:
-   * 1. Generates a random AES key
-   * 2. Encrypts the AES key with the server's RSA public key
-   * 3. Encrypts the request body with AES-GCM
-   * 4. Sends the encrypted payload to the server
-   * 5. Decrypts the response using the same AES key
+   * If the data contains files (File or Blob objects), it is sent as FormData.
    *
-   * Note: If the data contains files (File or Blob objects), this method
-   * automatically falls back to raw (unencrypted) mode since FormData
-   * cannot be encrypted.
-   *
-   * Prerequisites:
-   * - Server public key must be set via `setServerPublicKey()`
-   *
-   * For endpoints with `.noEncryption()` on the server, use `mutateRaw()` instead.
-   *
-   * @param data The body data for the request (will be encrypted)
-   * @returns Promise resolving to the decrypted API response
-   *
-   * @example
-   * ```typescript
-   * import { setServerPublicKey } from 'shared/utils/encryption'
-   *
-   * // Fetch and set the server's public key (once at app init)
-   * const publicKey = await forgeAPI.encryptionPublicKey.query()
-   * await setServerPublicKey(publicKey)
-   *
-   * // Make encrypted requests (default behavior)
-   * const result = await forgeAPI.someEndpoint.mutate({
-   *   sensitiveData: 'encrypted automatically'
-   * })
-   * ```
+   * @param data The body data for the request
+   * @returns Promise resolving to the API response
    */
   async mutate(data: InferRawInput<T>['body']): Promise<InferRawOutput<T>> {
-    const { apiHost, prefix } = this._resolvedConfig
-
-    const path = this._getPath(prefix)
-
-    const payloadData = data
-
-    // If data contains files, fall back to raw mode (server also disables encryption for media endpoints)
-    const isFormData =
-      typeof FormData !== 'undefined' &&
-      (payloadData as any) instanceof FormData
-
-    if (isFormData || hasFile(payloadData)) {
-      return this.mutateRaw(payloadData)
-    }
-
-    // Encrypt the request
-    const { payload, session } = await encryptRequest(payloadData as any)
-
-    // Send encrypted payload
-    const response = await fetchAPI<{ iv: string; data: string; tag: string }>(
-      apiHost,
-      path,
-      {
-        method: 'POST',
-        body: payload as unknown as Record<string, unknown>
-      }
-    )
-
-    // Check if response is encrypted and decrypt it
-    if (isEncryptedResponse(response)) {
-      return await decryptResponse<InferRawOutput<T>>(response, session)
-    }
-
-    // If not encrypted (shouldn't happen with encrypted endpoints), return as-is
-    return response
+    return this.mutateRaw(data)
   }
 
   /**

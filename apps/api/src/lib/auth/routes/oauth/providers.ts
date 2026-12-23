@@ -12,7 +12,6 @@ export const listEnabled = forge
   .query({
     description: 'List enabled OAuth providers for the login portal',
     noAuth: true,
-    encrypted: false,
     input: {},
     output: {
       OK: z.array(
