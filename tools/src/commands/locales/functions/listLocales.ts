@@ -65,7 +65,14 @@ export function listLocalesWithMeta(): LocaleInfo[] {
   return scanLocales()
 }
 
-/** Resolves an installed language pack by its package id. */
+/** Resolves an installed language pack by package id, code, or directory name. */
 export function resolveLocale(id: string): LocaleInfo | undefined {
-  return scanLocales().find(locale => locale.id === id)
+  return scanLocales().find(
+    locale =>
+      locale.id === id ||
+      locale.name === id ||
+      locale.code === id ||
+      path.basename(locale.dir) === id ||
+      locale.code.toLowerCase() === id.toLowerCase()
+  )
 }

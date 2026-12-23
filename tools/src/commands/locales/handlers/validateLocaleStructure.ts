@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import z from 'zod'
 
+import { checkLocaleKeys } from '../functions/checkLocaleKeys'
 import { resolveLocale } from '../functions/listLocales'
 
 const localesPackageJSONSchema = z.object({
@@ -81,6 +82,39 @@ export function validateLocaleStructureHandler(lang: string) {
       log.error(`Locale "${lang}" contains invalid JSON files "${file}"`)
 
       process.exit(1)
+    }
+  }
+
+  if (path.basename(targetDir) !== 'lang-en') {
+    const referenceDir = path.join(path.dirname(targetDir), 'lang-en')
+
+    if (fs.existsSync(referenceDir)) {
+      const keyIssues = checkLocaleKeys(targetDir, referenceDir)
+
+      if (keyIssues.length > 0) {
+        log.error(`Locale ${chalk.blue(lang)} key validation failed:`)
+
+        for (const issue of keyIssues) {
+          if (issue.missingFile) {
+            log.error(`  - Missing file: ${issue.file}`)
+            continue
+          }
+
+          if (issue.missing.length > 0) {
+            log.error(
+              `  - ${issue.file}: ${issue.missing.length} missing key(s):`
+            )
+            issue.missing.forEach(key => log.error(`      - ${key}`))
+          }
+
+          if (issue.extra.length > 0) {
+            log.error(`  - ${issue.file}: ${issue.extra.length} extra key(s):`)
+            issue.extra.forEach(key => log.error(`      + ${key}`))
+          }
+        }
+
+        process.exit(1)
+      }
     }
   }
 
