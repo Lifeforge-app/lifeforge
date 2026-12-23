@@ -10,25 +10,25 @@ interface LifeForgeLogoProps {
 
 const SIZE_CONFIG = {
   sm: {
-    gap: 'sm',
+    gap: 'xs',
     iconSize: undefined,
     textSize: 'xl',
     tracking: 'wide',
-    dotSize: '2xl'
+    dotSize: 'xl'
   },
   md: {
     gap: 'xs',
     iconSize: undefined,
     textSize: '3xl',
     tracking: undefined,
-    dotSize: '2xl'
+    dotSize: 'xl'
   },
   lg: {
-    gap: 'sm',
-    iconSize: '2.5em',
-    textSize: '3xl',
+    gap: 'xs',
+    iconSize: '3rem',
+    textSize: '4xl',
     tracking: undefined,
-    dotSize: 'xl'
+    dotSize: '2xl'
   }
 } as const
 
@@ -43,15 +43,21 @@ export function LifeForgeLogo({
     <Flex asChild align="center" flexShrink="0" gap={config.gap} mb={mb}>
       <Text
         as="h1"
+        leading="none"
         size={config.textSize}
         weight="semibold"
         whiteSpace="nowrap"
       >
         <Icon color="primary" icon="tabler:hammer" size={config.iconSize} />
         {showText && (
-          <Text tracking={config.tracking}>
+          <Text leading="none" tracking={config.tracking}>
             LifeForge
-            <Text color="primary" size={config.dotSize}>
+            <Text
+              color="primary"
+              leading="none"
+              size={config.dotSize}
+              style={{ lineHeight: 0 }}
+            >
               .
             </Text>
           </Text>
