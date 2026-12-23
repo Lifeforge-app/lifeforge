@@ -80,7 +80,7 @@ function APIKeyStatusProvider({
                         icon="tabler:arrow-right"
                         iconPosition="end"
                         namespace="common.api-keys"
-                        to="/api-keys"
+                        to="/api_keys"
                         width="100%"
                       >
                         configAPIKeys

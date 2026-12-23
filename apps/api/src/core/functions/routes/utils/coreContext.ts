@@ -23,13 +23,13 @@ import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js'
 import { FileStorage } from '@lifeforge/file-storage'
 import { createFileMetadataStore } from '@lifeforge/file-storage/server'
 import { type Logger, createLogger } from '@lifeforge/log'
-import { ModuleRegistry } from '@lifeforge/module-runtime/registry'
+import { moduleRegistry } from '@lifeforge/module-runtime/registry'
 import { CoreContext } from '@lifeforge/server-utils'
 
 import { storageProvider } from '../../../storage'
 
 async function checkModulesAvailability(moduleId: string): Promise<boolean> {
-  return ModuleRegistry.isAvailable(moduleId)
+  return moduleRegistry.isAvailable(moduleId)
 }
 
 const loggerCache = createCache<Logger>('loggers')

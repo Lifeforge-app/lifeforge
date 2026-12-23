@@ -5,7 +5,7 @@ import postgres from 'postgres'
 
 import { composeRelations, defineModuleSchema } from '@lifeforge/drizzle'
 import { filesSchema } from '@lifeforge/file-storage/server'
-import { ModuleRegistry } from '@lifeforge/module-runtime/registry'
+import { moduleRegistry } from '@lifeforge/module-runtime/registry'
 
 import * as apiKeysSchema from '../lib/apiKeys/schema.drizzle'
 import * as authSchema from '../lib/auth/schema.drizzle'
@@ -35,7 +35,7 @@ const coreDefinition = defineModuleSchema(coreTables, r =>
   )
 )
 
-ModuleRegistry.registerSchemaPart('core', coreDefinition)
+moduleRegistry.registerSchemaPart('core', coreDefinition)
 
 const coreRelations = defineRelations(
   coreDefinition.tables,
@@ -54,6 +54,6 @@ export { db }
 export function initDrizzle(): void {
   db = drizzle({
     client,
-    relations: composeRelations(ModuleRegistry.schemaParts)
+    relations: composeRelations(moduleRegistry.schemaParts)
   }) as unknown as PostgresJsDatabase<CoreRelations>
 }

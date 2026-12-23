@@ -1,5 +1,4 @@
 import fs from 'fs'
-import _ from 'lodash'
 import path from 'path'
 
 import { getLoadingModuleId } from './loadingModule'
@@ -58,29 +57,4 @@ export function resolveCallerModuleId(stack?: string): string | undefined {
   const moduleDir = detectCallerModuleDir(stack ?? new Error().stack)
 
   return moduleDir ? readModuleIdFromPackageJson(moduleDir) : undefined
-}
-
-/**
- * Derives a module's namespace from its official id:
- * - `@lifeforge/lifeforge--calendar` → `calendar`
- * - `@lifeforge/melvinchia3636--invoice-maker` → `melvinchia3636___invoice_maker`
- */
-export function deriveModuleNamespace(moduleId: string): string {
-  const scopedName = moduleId.includes('/')
-    ? moduleId.slice(moduleId.lastIndexOf('/') + 1)
-    : moduleId
-
-  const separator = scopedName.indexOf('--')
-
-  const author = separator === -1 ? '' : scopedName.slice(0, separator)
-
-  const moduleName = _.snakeCase(
-    separator === -1 ? scopedName : scopedName.slice(separator + 2)
-  )
-
-  if (!author || author === 'lifeforge') {
-    return moduleName
-  }
-
-  return `${author}___${moduleName}`
 }

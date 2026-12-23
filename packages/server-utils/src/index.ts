@@ -10,8 +10,6 @@ export { checkRecordExistence } from './database/checkRecordExistence'
 
 export { mapDatabaseError } from './database/mapDatabaseError'
 
-export { ModuleRegistry } from '@lifeforge/module-runtime/registry'
-
 export {
   default as forgeRouter,
   type RouterInput,

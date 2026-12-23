@@ -10,7 +10,7 @@ import { type ProxyScope, forgeConfig } from './scope'
  * Creates a type-safe, proxy-based API client that mirrors your route contract structure.
  *
  * The generic is the generated `Contract` declaration for this owner (core or a
- * module). Routing metadata (`remoteId`) is bound by the host after a federated
+ * module). Routing metadata (`namespace`) is bound by the host after a federated
  * module loads, so no generated value is needed at runtime.
  */
 export function createForgeProxy<T>(scope: ProxyScope = {}): ProxyTree<T> {

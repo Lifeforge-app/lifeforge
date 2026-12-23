@@ -25,7 +25,7 @@ function SidebarBottomBar() {
     if (window.innerWidth < 1024) {
       toggleSidebar()
     }
-    navigate('/account-settings')
+    navigate('/account_settings')
   }, [navigate, toggleSidebar])
   const handleLoggingOut = useCallback(() => {
     logout()

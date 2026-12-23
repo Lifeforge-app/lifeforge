@@ -14,6 +14,7 @@ import {
   useMainSidebarState
 } from '@lifeforge/ui'
 
+import { getModuleRouteBase } from '../../utils/routeBuilder'
 import MainSidebarTitle from './MainSidebarTitle'
 
 function SidebarItems({ query }: { query: string }) {
@@ -96,10 +97,7 @@ function SidebarItems({ query }: { query: string }) {
                         <MainSidebarTitle title={item.title} />
                       )}
                     {filteredModules.map(subItem => {
-                      const strippedName = subItem.name.replace(/^@[^/]+\//, '')
-                      const link = strippedName.startsWith('lifeforge--')
-                        ? strippedName.split('--')[1]
-                        : strippedName
+                      const link = getModuleRouteBase(subItem)
                       const isActive = location.pathname.startsWith(`/${link}`)
 
                       return (

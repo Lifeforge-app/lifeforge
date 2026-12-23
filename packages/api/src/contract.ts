@@ -93,11 +93,11 @@ export type EndpointLocationsSearch_OutputOK = {
     longitude: number;
   };
 }[];
-export type EndpointModulesCheckModuleAvailability_OutputOK = boolean;
-export type EndpointModulesList_OutputOK = {
+export type EndpointModuleManagerCheckModuleAvailability_OutputOK = boolean;
+export type EndpointModuleManagerList_OutputOK = {
   name: string;
   id: string;
-  remoteId: string;
+  namespace: string;
   displayName: string;
   version: string;
   description: string;
@@ -105,7 +105,7 @@ export type EndpointModulesList_OutputOK = {
   icon: string;
   category: string;
 }[];
-export type EndpointModulesWidgets_OutputOK = {
+export type EndpointModuleManagerWidgets_OutputOK = {
   id: string;
   icon: string;
   minW?: number;
@@ -115,7 +115,7 @@ export type EndpointModulesWidgets_OutputOK = {
   moduleName: string;
   componentName: string;
 }[];
-export type EndpointModulesCategoriesAiTranslate_OutputOK = {
+export type EndpointModuleManagerCategoriesAiTranslate_OutputOK = {
   [k: string]: string;
 } | null;
 export type EndpointAiImageGenerationGenerateImage_OutputOK = string;
@@ -219,15 +219,15 @@ export interface Contract {
   locations: {
     search: EndpointLocationsSearch;
   };
-  modules: {
-    checkModuleAvailability: EndpointModulesCheckModuleAvailability;
-    list: EndpointModulesList;
-    manifest: EndpointModulesManifest;
-    widgets: EndpointModulesWidgets;
+  moduleManager: {
+    checkModuleAvailability: EndpointModuleManagerCheckModuleAvailability;
+    list: EndpointModuleManagerList;
+    manifest: EndpointModuleManagerManifest;
+    widgets: EndpointModuleManagerWidgets;
     categories: {
-      aiTranslate: EndpointModulesCategoriesAiTranslate;
-      list: EndpointModulesCategoriesList;
-      update: EndpointModulesCategoriesUpdate;
+      aiTranslate: EndpointModuleManagerCategoriesAiTranslate;
+      list: EndpointModuleManagerCategoriesList;
+      update: EndpointModuleManagerCategoriesUpdate;
     };
   };
   ai: {
@@ -1391,40 +1391,40 @@ export interface EndpointLocationsSearch {
 export interface EndpointLocationsSearch_InputQuery {
   q: string;
 }
-export interface EndpointModulesCheckModuleAvailability {
+export interface EndpointModuleManagerCheckModuleAvailability {
   method: "get";
   input: {
-    query?: EndpointModulesCheckModuleAvailability_InputQuery;
+    query?: EndpointModuleManagerCheckModuleAvailability_InputQuery;
   };
   output: {
-    OK: EndpointModulesCheckModuleAvailability_OutputOK;
+    OK: EndpointModuleManagerCheckModuleAvailability_OutputOK;
   };
   media: null;
 }
-export interface EndpointModulesCheckModuleAvailability_InputQuery {
+export interface EndpointModuleManagerCheckModuleAvailability_InputQuery {
   id: string;
 }
-export interface EndpointModulesList {
+export interface EndpointModuleManagerList {
   method: "get";
   input: {};
   output: {
-    OK: EndpointModulesList_OutputOK;
+    OK: EndpointModuleManagerList_OutputOK;
   };
   media: null;
 }
-export interface EndpointModulesManifest {
+export interface EndpointModuleManagerManifest {
   method: "get";
   input: {};
   output: {
-    OK: EndpointModulesManifest_OutputOK;
+    OK: EndpointModuleManagerManifest_OutputOK;
   };
   media: null;
 }
-export interface EndpointModulesManifest_OutputOK {
+export interface EndpointModuleManagerManifest_OutputOK {
   modules: {
     name: string;
     id: string;
-    remoteId: string;
+    namespace: string;
     displayName: string;
     icon: string;
     category: string;
@@ -1444,59 +1444,59 @@ export interface EndpointModulesManifest_OutputOK {
     }[];
   }[];
 }
-export interface EndpointModulesWidgets {
+export interface EndpointModuleManagerWidgets {
   method: "get";
   input: {};
   output: {
-    OK: EndpointModulesWidgets_OutputOK;
+    OK: EndpointModuleManagerWidgets_OutputOK;
   };
   media: null;
 }
-export interface EndpointModulesCategoriesAiTranslate {
+export interface EndpointModuleManagerCategoriesAiTranslate {
   method: "post";
   input: {
-    body?: EndpointModulesCategoriesAiTranslate_InputBody;
+    body?: EndpointModuleManagerCategoriesAiTranslate_InputBody;
   };
   output: {
-    OK: EndpointModulesCategoriesAiTranslate_OutputOK;
+    OK: EndpointModuleManagerCategoriesAiTranslate_OutputOK;
   };
   media: null;
 }
-export interface EndpointModulesCategoriesAiTranslate_InputBody {
+export interface EndpointModuleManagerCategoriesAiTranslate_InputBody {
   key: string;
   languages: string[];
 }
-export interface EndpointModulesCategoriesList {
+export interface EndpointModuleManagerCategoriesList {
   method: "get";
   input: {};
   output: {
-    OK: EndpointModulesCategoriesList_OutputOK;
+    OK: EndpointModuleManagerCategoriesList_OutputOK;
   };
   media: null;
 }
-export interface EndpointModulesCategoriesList_OutputOK {
+export interface EndpointModuleManagerCategoriesList_OutputOK {
   [k: string]: {
     [k: string]: string;
   };
 }
-export interface EndpointModulesCategoriesUpdate {
+export interface EndpointModuleManagerCategoriesUpdate {
   method: "post";
   input: {
-    body?: EndpointModulesCategoriesUpdate_InputBody;
+    body?: EndpointModuleManagerCategoriesUpdate_InputBody;
   };
   output: {
-    OK: EndpointModulesCategoriesUpdate_OutputOK;
+    OK: EndpointModuleManagerCategoriesUpdate_OutputOK;
   };
   media: null;
 }
-export interface EndpointModulesCategoriesUpdate_InputBody {
+export interface EndpointModuleManagerCategoriesUpdate_InputBody {
   data: {
     [k: string]: {
       [k: string]: string;
     };
   };
 }
-export interface EndpointModulesCategoriesUpdate_OutputOK {
+export interface EndpointModuleManagerCategoriesUpdate_OutputOK {
   success: boolean;
 }
 export interface EndpointAiImageGenerationGenerateImage {

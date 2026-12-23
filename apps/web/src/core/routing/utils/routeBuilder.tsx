@@ -2,7 +2,11 @@ import { Suspense } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 import type { RouteObject } from 'react-router'
 
-import type { ModuleConfig, ModuleGroup } from '@lifeforge/configs'
+import {
+  type ModuleConfig,
+  type ModuleGroup,
+  deriveModuleNamespace
+} from '@lifeforge/configs'
 import type { FederatedModule } from '@lifeforge/federation'
 import {
   ErrorScreen,
@@ -98,21 +102,21 @@ export function createModuleRoute(
       loadingMessage
     }
 
-    const strippedName = item.name.replace(/^@[^/]+\//, '')
-
     return {
-      path: `/${strippedName.startsWith('lifeforge--') ? strippedName.split('--')[1] : strippedName}`,
+      path: `/${getModuleRouteBase(item)}`,
       children: buildChildRoutes(routeConfig)
     }
   }
 
-  const strippedName = item.name.replace(/^@[^/]+\//, '')
-  const baseRoute = strippedName.startsWith('lifeforge--')
-    ? strippedName.split('--')[1]
-    : strippedName
-
   return {
-    path: `/${baseRoute}/*`,
+    path: `/${getModuleRouteBase(item)}/*`,
     element: <LazyRouteLoader item={item} loadingMessage={loadingMessage} />
   }
+}
+
+export function getModuleRouteBase(item: {
+  name: string
+  namespace?: string
+}): string {
+  return item.namespace ?? deriveModuleNamespace(item.name)
 }

@@ -1,7 +1,10 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
-import { setLoadingModuleId } from './loadingModule'
-import { deriveModuleNamespace, resolveCallerModuleId } from './moduleNamespace'
+import {
+  deriveModuleNamespace,
+  isValidModuleNamespace,
+  toRemoteName
+} from '../module-namespace'
 
 describe('deriveModuleNamespace', () => {
   it('strips the npm scope before deriving', () => {
@@ -31,18 +34,22 @@ describe('deriveModuleNamespace', () => {
   })
 })
 
-describe('resolveCallerModuleId', () => {
-  afterEach(() => {
-    setLoadingModuleId(undefined)
+describe('isValidModuleNamespace', () => {
+  it('accepts safe namespaces', () => {
+    expect(isValidModuleNamespace('books_library')).toBe(true)
+    expect(isValidModuleNamespace('melvinchia3636___invoice_maker')).toBe(true)
   })
 
-  it('returns the id the loader is currently importing', () => {
-    setLoadingModuleId('lifeforge--calendar')
-
-    expect(resolveCallerModuleId()).toBe('lifeforge--calendar')
+  it('rejects unsafe or overly long namespaces', () => {
+    expect(isValidModuleNamespace('')).toBe(false)
+    expect(isValidModuleNamespace('Books')).toBe(false)
+    expect(isValidModuleNamespace('books/library')).toBe(false)
+    expect(isValidModuleNamespace('a'.repeat(65))).toBe(false)
   })
+})
 
-  it('returns undefined when nothing is being imported', () => {
-    expect(resolveCallerModuleId()).toBeUndefined()
+describe('toRemoteName', () => {
+  it('prefixes the namespace with m_', () => {
+    expect(toRemoteName('books_library')).toBe('m_books_library')
   })
 })

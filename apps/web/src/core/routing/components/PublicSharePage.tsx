@@ -1,7 +1,7 @@
 import { type ComponentType, Suspense, useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 
-import type { ModuleConfig } from '@lifeforge/configs'
+import { type ModuleConfig, deriveModuleNamespace } from '@lifeforge/configs'
 import {
   ModuleMetadataProvider,
   loadRemoteModuleConfig
@@ -19,17 +19,6 @@ interface LoadedShareModule {
 }
 
 const MODULE_NAME_REGEX = /^[a-zA-Z0-9][a-zA-Z0-9_-]*$/
-
-async function getRemoteId(moduleName: string): Promise<string> {
-  const digest = await crypto.subtle.digest(
-    'SHA-256',
-    new TextEncoder().encode(`@lifeforge/${moduleName}`)
-  )
-
-  return Array.from(new Uint8Array(digest))
-    .map(byte => byte.toString(16).padStart(2, '0'))
-    .join('')
-}
 
 export function PublicSharePage() {
   const { moduleName = '' } = useParams()
@@ -53,11 +42,11 @@ export function PublicSharePage() {
         installDevSharedModules()
 
         const name = `@lifeforge/${moduleName}`
-        const remoteId = await getRemoteId(moduleName)
+        const namespace = deriveModuleNamespace(name)
         const mod = {
           name,
           id: moduleName,
-          remoteId,
+          namespace,
           displayName: moduleName,
           icon: 'tabler:puzzle',
           category: '',
@@ -99,7 +88,7 @@ export function PublicSharePage() {
 
   if (error === 'notFound') {
     return (
-      <Flex width="100%" height="100%" overflowY="auto">
+      <Flex height="100%" overflowY="auto" width="100%">
         <NotFoundScreen />
       </Flex>
     )
@@ -107,7 +96,7 @@ export function PublicSharePage() {
 
   if (error) {
     return (
-      <Flex width="100%" height="100%" overflowY="auto">
+      <Flex height="100%" overflowY="auto" width="100%">
         <ErrorScreen message={error} />
       </Flex>
     )

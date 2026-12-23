@@ -1,8 +1,8 @@
-export { ModuleRegistry } from './ModuleRegistry'
+export { ModuleRegistry, moduleRegistry } from './ModuleRegistry'
 
 export { getLoadingModuleId, setLoadingModuleId } from './loadingModule'
 
-export { deriveModuleNamespace, resolveCallerModuleId } from './moduleNamespace'
+export { resolveCallerModuleId } from './resolveCallerModuleId'
 
 export type {
   BuiltModuleSchema,

@@ -1,74 +1,100 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ModuleEntry } from '@lifeforge/configs'
+import { type ModuleEntry, deriveModuleNamespace } from '@lifeforge/configs'
 
 import { ModuleRegistry } from './ModuleRegistry'
 
 const entry = (name: string): ModuleEntry =>
-  ({ name, id: name.replace(/^@lifeforge\//, '') }) as ModuleEntry
+  ({
+    name,
+    id: name.replace(/^@lifeforge\//, ''),
+    namespace: deriveModuleNamespace(name)
+  }) as ModuleEntry
 
 describe('ModuleRegistry path resolution', () => {
   it('resolves the module id only at a directory boundary', () => {
-    ModuleRegistry.register(
+    const registry = new ModuleRegistry()
+
+    registry.register(
       entry('@lifeforge/lifeforge--foo'),
-      '/repo/modules/foo'
+      '/repo/modules/lifeforge--foo'
     )
-    ModuleRegistry.register(
+    registry.register(
       entry('@lifeforge/lifeforge--foo-bar'),
-      '/repo/modules/foo-bar'
+      '/repo/modules/lifeforge--foo-bar'
     )
 
     expect(
-      ModuleRegistry.getModuleIdByPath('/repo/modules/foo-bar/server/index.ts')
+      registry.getModuleIdByPath('/repo/modules/lifeforge--foo-bar/server/index.ts')
     ).toBe('lifeforge--foo-bar')
 
     expect(
-      ModuleRegistry.getModuleIdByPath('/repo/modules/foo/server/index.ts')
+      registry.getModuleIdByPath('/repo/modules/lifeforge--foo/server/index.ts')
     ).toBe('lifeforge--foo')
   })
 
   it('returns undefined for paths outside any module', () => {
+    const registry = new ModuleRegistry()
+
     expect(
-      ModuleRegistry.getModuleIdByPath('/repo/packages/drizzle/src/index.ts')
+      registry.getModuleIdByPath('/repo/packages/drizzle/src/index.ts')
     ).toBeUndefined()
   })
 
   it('maps a module id back to its path', () => {
-    ModuleRegistry.register(
+    const registry = new ModuleRegistry()
+
+    registry.register(
       entry('@lifeforge/lifeforge--bar'),
-      '/repo/modules/bar'
+      '/repo/modules/lifeforge--bar'
     )
 
-    expect(ModuleRegistry.getPath('lifeforge--bar')).toBe('/repo/modules/bar')
+    expect(registry.getPath('lifeforge--bar')).toBe(
+      '/repo/modules/lifeforge--bar'
+    )
+  })
+
+  it('rejects duplicate module namespaces', () => {
+    const registry = new ModuleRegistry()
+
+    registry.register(entry('@lifeforge/lifeforge--baz-qux'))
+
+    expect(() =>
+      registry.register(entry('@lifeforge/lifeforge--baz_qux'))
+    ).toThrowError(/Duplicate module namespace "baz_qux"/)
   })
 })
 
 describe('ModuleRegistry schema parts', () => {
   it('registers and resolves a schema part by the short module id', () => {
-    ModuleRegistry.registerSchemaPart('lifeforge--baz', {
+    const registry = new ModuleRegistry()
+
+    registry.registerSchemaPart('lifeforge--baz', {
       tables: {},
       relations: () => ({}),
       keyMap: { items: 'baz__items' }
     })
 
-    expect(ModuleRegistry.getModuleKeyMap('lifeforge--baz')).toEqual({
+    expect(registry.getModuleKeyMap('lifeforge--baz')).toEqual({
       items: 'baz__items'
     })
   })
 
   it('removes the schema part on unregister (keyed by short id)', () => {
-    ModuleRegistry.register(
+    const registry = new ModuleRegistry()
+
+    registry.register(
       entry('@lifeforge/lifeforge--baz'),
-      '/repo/modules/baz'
+      '/repo/modules/lifeforge--baz'
     )
-    ModuleRegistry.registerSchemaPart('lifeforge--baz', {
+    registry.registerSchemaPart('lifeforge--baz', {
       tables: {},
       relations: () => ({}),
       keyMap: { items: 'baz__items' }
     })
 
-    ModuleRegistry.unregister('@lifeforge/lifeforge--baz')
+    registry.unregister('@lifeforge/lifeforge--baz')
 
-    expect(ModuleRegistry.getModuleKeyMap('lifeforge--baz')).toBeUndefined()
+    expect(registry.getModuleKeyMap('lifeforge--baz')).toBeUndefined()
   })
 })

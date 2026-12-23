@@ -2,7 +2,7 @@ import { decrypt } from '@functions/auth/encryption'
 import { createServiceLogger } from '@functions/logging'
 import chalk from 'chalk'
 
-import { ModuleRegistry } from '@lifeforge/module-runtime/registry'
+import { moduleRegistry } from '@lifeforge/module-runtime/registry'
 
 import { db } from '../../drizzle'
 
@@ -18,7 +18,7 @@ export async function validateCallerAccess(
     return
   }
 
-  const entry = ModuleRegistry.entries.find(
+  const entry = moduleRegistry.entries.find(
     candidate =>
       candidate.name === callerModule.id ||
       candidate.name.endsWith('/' + callerModule.id)

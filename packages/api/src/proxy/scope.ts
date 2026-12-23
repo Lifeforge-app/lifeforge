@@ -1,9 +1,9 @@
 /**
- * Per-proxy routing metadata. The host binds `remoteId` after a federated
- * module is loaded, so modules never need to know their own remote name.
+ * Per-proxy routing metadata. The host binds `namespace` after a federated
+ * module is loaded, so modules never need to know their own route namespace.
  */
 export interface ProxyScope {
-  remoteId?: string
+  namespace?: string
 }
 
 /** Global configuration shared by every forge proxy in the app. */

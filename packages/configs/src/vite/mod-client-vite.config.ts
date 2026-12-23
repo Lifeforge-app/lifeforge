@@ -1,7 +1,6 @@
 import { federation } from '@module-federation/vite'
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin'
 import react from '@vitejs/plugin-react'
-import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import {
@@ -14,6 +13,7 @@ import {
 
 import { SHARED_DEPS, SHARED_PACKAGES } from '../constants/shared-packages'
 import extractModuleMetadata from '../metadata/extractModuleMetadata'
+import { deriveModuleNamespace, toRemoteName } from '../module-namespace'
 
 /**
  * Emits the module's parsed metadata (`forge-manifest.json`) alongside the
@@ -58,8 +58,8 @@ export function defineModuleClientConfig(
     )
 
   const moduleName = pkg.name.replace('@lifeforge/', '')
-  const remoteId = crypto.createHash('sha256').update(pkg.name).digest('hex')
-  const remoteName = `m_${remoteId}`
+  const namespace = deriveModuleNamespace(pkg.name)
+  const remoteName = toRemoteName(namespace)
 
   return defineConfig(configEnv => {
     const isDev = configEnv.command === 'serve'

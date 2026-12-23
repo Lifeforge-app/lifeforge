@@ -6,7 +6,7 @@ import type { z } from 'zod'
 import { defineModuleSchema } from '@lifeforge/drizzle'
 import {
   type BuiltModuleSchema,
-  ModuleRegistry,
+  moduleRegistry,
   type ModuleSchema,
   getLoadingModuleId
 } from '@lifeforge/module-runtime/registry'
@@ -33,7 +33,6 @@ export interface ForgeContractOptions<
 > {
   schema?: TModuleSchema
   moduleId?: string
-  modulePathAlias?: string
 }
 
 type TablesOf<T> = T extends { tables: infer TT } ? TT : Record<string, PgTable>
@@ -53,8 +52,8 @@ type ForgeBuilderFor<
 function makeBuilder<
   TSchema extends AnyRelations = AnyRelations,
   TTables extends Record<string, PgTable> = Record<string, PgTable>
->(config: { callerModule?: string; modulePathAlias?: string }) {
-  const { callerModule, modulePathAlias } = config
+>(config: { callerModule?: string }) {
+  const { callerModule } = config
 
   function buildRoute<
     TMethod extends 'get' | 'post',
@@ -95,7 +94,6 @@ function makeBuilder<
 
         return {
           __isForgeContract: true as const,
-          modulePathAlias,
           getValue() {
             const callbackWrapper = async function (
               ctx: ForgeExpressContext<TSchema>
@@ -199,7 +197,7 @@ export function createForgeContractBuilder<
   TSchema extends AnyRelations = AnyRelations,
   TOptions extends ForgeContractOptions = ForgeContractOptions
 >(options?: TOptions): ForgeBuilderFor<TSchema, TOptions> {
-  const { schema, moduleId, modulePathAlias } = options ?? {}
+  const { schema, moduleId } = options ?? {}
 
   if (schema) {
     const callerModuleId = getLoadingModuleId()
@@ -211,13 +209,12 @@ export function createForgeContractBuilder<
     )
 
     if (callerModuleId) {
-      ModuleRegistry.registerSchemaPart(callerModuleId, definition)
+      moduleRegistry.registerSchemaPart(callerModuleId, definition)
     }
   }
 
   return makeBuilder({
-    callerModule: moduleId,
-    modulePathAlias
+    callerModule: moduleId
   })
 }
 

@@ -7,7 +7,7 @@ import fs from 'fs'
 import path from 'path'
 import z from 'zod'
 
-import { ModuleRegistry } from '@lifeforge/module-runtime/registry'
+import { moduleRegistry } from '@lifeforge/module-runtime/registry'
 import {
   createForgeContractBuilder,
   forgeRouter
@@ -88,7 +88,7 @@ const getLocale = forge
 
     if (namespace === 'apps') {
       const target = moduleApps.find(modulePath => {
-        const entry = ModuleRegistry.getModuleByPath(modulePath)
+        const entry = moduleRegistry.getModuleByPath(modulePath)
 
         if (!entry) {
           return false
@@ -159,7 +159,7 @@ const getLocale = forge
               )
 
               const moduleName =
-                ModuleRegistry.getModuleByPath(modulePath)?.name ??
+                moduleRegistry.getModuleByPath(modulePath)?.name ??
                 path.basename(modulePath)
 
               return [
@@ -213,7 +213,7 @@ const listUnsupportedModules = forge
 
     const normalizedSelected = finalLang.toLowerCase()
 
-    const unsupported = ModuleRegistry.entries
+    const unsupported = moduleRegistry.entries
       .filter(
         m => !m.supportedLangs.some(l => l.toLowerCase() === normalizedSelected)
       )

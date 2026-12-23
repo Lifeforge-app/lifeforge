@@ -1,5 +1,4 @@
 import { execSync } from 'child_process'
-import crypto from 'crypto'
 import fs from 'fs'
 import path from 'path'
 
@@ -7,6 +6,8 @@ import {
   type ModuleBundledMetadata,
   type ModuleEntry,
   type ModuleWidget,
+  assertValidModuleNamespace,
+  deriveModuleNamespace,
   moduleBundledMetadataSchema
 } from '@lifeforge/configs'
 
@@ -91,11 +92,9 @@ export default async function gatherModuleMetadata(
     const { package: packageJSON } = bundledMetadata
 
     const id = packageJSON.name.replace(/^@lifeforge\//, '')
+    const namespace = deriveModuleNamespace(packageJSON.name)
 
-    const remoteId = crypto
-      .createHash('sha256')
-      .update(packageJSON.name)
-      .digest('hex')
+    assertValidModuleNamespace(namespace, packageJSON.name)
 
     const localesPath = path.join(moduleDir, 'locales')
     const supportedLangs =
@@ -152,7 +151,7 @@ export default async function gatherModuleMetadata(
 
     return {
       id,
-      remoteId,
+      namespace,
       name: packageJSON.name,
       displayName: packageJSON.displayName,
       version: packageJSON.version,

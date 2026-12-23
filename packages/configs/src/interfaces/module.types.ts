@@ -82,7 +82,7 @@ export const moduleWidgetSchema = widgetConfigSchema.extend({
 export const moduleEntrySchema = z.object({
   name: z.string(),
   id: z.string(),
-  remoteId: z.string(),
+  namespace: z.string(),
   displayName: z.string(),
   version: z.string(),
   description: z.string(),
@@ -109,7 +109,7 @@ export const moduleEntrySchema = z.object({
 export const moduleManifestSchema = moduleEntrySchema.pick({
   name: true,
   id: true,
-  remoteId: true,
+  namespace: true,
   displayName: true,
   icon: true,
   category: true,
@@ -123,7 +123,7 @@ export const moduleManifestSchema = moduleEntrySchema.pick({
 export const moduleSchema = moduleEntrySchema.pick({
   name: true,
   id: true,
-  remoteId: true,
+  namespace: true,
   displayName: true,
   version: true,
   description: true,
@@ -153,7 +153,7 @@ export interface ModuleGroup {
   items: (ModuleConfig & {
     name: string
     id?: string
-    remoteId?: string
+    namespace?: string
     icon: string
     category: string
     APIKeyAccess?: Record<string, { usage: string; required: boolean }>

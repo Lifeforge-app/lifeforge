@@ -15,7 +15,7 @@ import type { Request, Response, Router } from 'express'
 
 import { scopeDbForModule } from '@lifeforge/drizzle'
 import { fieldsUploadMiddleware } from '@lifeforge/file-storage/server'
-import { ModuleRegistry } from '@lifeforge/module-runtime/registry'
+import { moduleRegistry } from '@lifeforge/module-runtime/registry'
 import {
   BaseResponse,
   ForgeContract,
@@ -85,7 +85,7 @@ function createHandler(
         db: scopeDbForModule(
           req.db,
           callerModule
-            ? ModuleRegistry.getModuleKeyMap(callerModule.id)
+            ? moduleRegistry.getModuleKeyMap(callerModule.id)
             : undefined
         ),
         body: req.body,

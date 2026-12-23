@@ -9,7 +9,8 @@ import type { ProxyScope } from '@lifeforge/api'
 import {
   type ModuleConfig,
   type ModuleGroup,
-  moduleConfigSchema
+  moduleConfigSchema,
+  toRemoteName
 } from '@lifeforge/configs'
 
 import { type FederatedModule } from '../utils/fetchModuleData'
@@ -90,7 +91,7 @@ export async function loadRemoteModuleConfig(
   const moduleConfig: ModuleGroup['items'][number] = {
     name: mod.name,
     id: mod.id,
-    remoteId: mod.remoteId,
+    namespace: mod.namespace,
     icon: mod.icon,
     category: mod.category,
     routes: unwrapped.routes,
@@ -110,7 +111,7 @@ export async function loadRemoteModuleConfig(
     throw new Error(`Module ${mod.name} did not expose a proxy scope`)
   }
 
-  scope.remoteId = mod.remoteId
+  scope.namespace = mod.namespace
 
   return moduleConfig
 }
@@ -121,7 +122,7 @@ export const registeredRemotesSet = new Set<string>()
  * Loads module config via federation (from remoteEntry.js)
  */
 async function loadFromFederation(mod: FederatedModule): Promise<ModuleConfig> {
-  const remoteName = `m_${mod.remoteId}`
+  const remoteName = toRemoteName(mod.namespace)
 
   if (!registeredRemotesSet.has(remoteName)) {
     const remoteConfig = {

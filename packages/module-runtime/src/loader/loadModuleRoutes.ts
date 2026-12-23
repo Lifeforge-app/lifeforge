@@ -3,23 +3,21 @@ import fs from 'fs'
 import path from 'path'
 import { pathToFileURL } from 'url'
 
-import type { ModuleEntry } from '@lifeforge/configs'
-
-import { ModuleRegistry } from '../registry/ModuleRegistry'
+import { moduleRegistry } from '../registry/ModuleRegistry'
 import { setLoadingModuleId } from '../registry/loadingModule'
 import gatherModuleMetadata from './gatherModuleMetadata'
 import { loaderLogger } from './logger'
 import registerDevResolverHooks from './registerDevResolverHooks'
 
-/** Cache of remoteId -> imported server route tree, reused across reloads. */
-const routeTrees = new Map<string, ModuleEntry>()
+/** Cache of namespace -> imported server route tree, reused across reloads. */
+const routeTrees = new Map<string, unknown>()
 
-/** Cache of remoteId -> mtime of the server file that produced the route tree. */
+/** Cache of namespace -> mtime of the server file that produced the route tree. */
 const routeVersions = new Map<string, number>()
 
-function forgetModule(remoteId: string): void {
-  routeTrees.delete(remoteId)
-  routeVersions.delete(remoteId)
+function forgetModule(namespace: string): void {
+  routeTrees.delete(namespace)
+  routeVersions.delete(namespace)
 }
 
 let hooksRegistered = false
@@ -33,10 +31,10 @@ let hooksRegistered = false
  * modules whose directory disappeared are unregistered, and newly installed
  * modules are imported.
  */
-export async function loadModuleRoutes(options: {
+export async function loadModuleRoutes<TRoutes = unknown>(options: {
   modulesDir: string
   isProduction: boolean
-}): Promise<Record<string, ModuleEntry>> {
+}): Promise<Record<string, TRoutes>> {
   const { modulesDir, isProduction } = options
 
   if (!hooksRegistered) {
@@ -45,9 +43,9 @@ export async function loadModuleRoutes(options: {
   }
 
   if (!fs.existsSync(modulesDir)) {
-    for (const entry of ModuleRegistry.entries) {
-      ModuleRegistry.unregister(entry.name)
-      forgetModule(entry.remoteId)
+    for (const entry of moduleRegistry.entries) {
+      moduleRegistry.unregister(entry.name)
+      forgetModule(entry.namespace)
     }
 
     loaderLogger.warn('Modules directory not found, no module routes loaded')
@@ -56,12 +54,12 @@ export async function loadModuleRoutes(options: {
   }
 
   // Drop modules whose directory has been removed from disk.
-  for (const entry of ModuleRegistry.entries) {
-    const moduleDir = ModuleRegistry.getPath(entry.id)
+  for (const entry of moduleRegistry.entries) {
+    const moduleDir = moduleRegistry.getPath(entry.id)
 
     if (!moduleDir || !fs.existsSync(moduleDir)) {
-      ModuleRegistry.unregister(entry.name)
-      forgetModule(entry.remoteId)
+      moduleRegistry.unregister(entry.name)
+      forgetModule(entry.namespace)
 
       loaderLogger.info(
         `Unregistered removed module ${chalk.yellow(entry.displayName)}`
@@ -89,7 +87,7 @@ export async function loadModuleRoutes(options: {
     // simply register the entry, no further action needed.
     if (!metadata.hasServerRoutes) {
       const { hasServerRoutes: _, ...entry } = metadata
-      ModuleRegistry.register(entry, moduleDir)
+      moduleRegistry.register(entry, moduleDir)
       continue
     }
 
@@ -119,15 +117,15 @@ export async function loadModuleRoutes(options: {
     }
 
     const { hasServerRoutes: _, ...entry } = metadata
-    ModuleRegistry.register(entry, moduleDir)
+    moduleRegistry.register(entry, moduleDir)
 
     const version = fs.statSync(modulePath).mtimeMs
 
     // Reuse the cached route tree only when the server file has not changed
     // since it was imported. A rebuilt module dist is picked up automatically.
     if (
-      routeTrees.has(metadata.remoteId) &&
-      routeVersions.get(metadata.remoteId) === version
+      routeTrees.has(metadata.namespace) &&
+      routeVersions.get(metadata.namespace) === version
     ) {
       continue
     }
@@ -146,10 +144,10 @@ export async function loadModuleRoutes(options: {
       }
 
       if (mod.default) {
-        const isUpdate = routeTrees.has(metadata.remoteId)
+        const isUpdate = routeTrees.has(metadata.namespace)
 
-        routeTrees.set(metadata.remoteId, mod.default)
-        routeVersions.set(metadata.remoteId, version)
+        routeTrees.set(metadata.namespace, mod.default)
+        routeVersions.set(metadata.namespace, version)
 
         if (isUpdate) {
           loaderLogger.info(
@@ -157,8 +155,8 @@ export async function loadModuleRoutes(options: {
           )
         }
       } else {
-        if (!routeTrees.has(metadata.remoteId)) {
-          ModuleRegistry.unregister(entry.name)
+        if (!routeTrees.has(metadata.namespace)) {
+          moduleRegistry.unregister(entry.name)
         }
 
         loaderLogger.warn(
@@ -166,8 +164,8 @@ export async function loadModuleRoutes(options: {
         )
       }
     } catch (importError) {
-      if (!routeTrees.has(metadata.remoteId)) {
-        ModuleRegistry.unregister(metadata.name)
+      if (!routeTrees.has(metadata.namespace)) {
+        moduleRegistry.unregister(metadata.name)
       }
 
       loaderLogger.warn(
@@ -177,13 +175,13 @@ export async function loadModuleRoutes(options: {
   }
 
   loaderLogger.info(
-    `Loaded ${chalk.green(Object.keys(ModuleRegistry.entries).length)} module(s): ${chalk.dim(
-      Object.values(ModuleRegistry.entries)
+    `Loaded ${chalk.green(Object.keys(moduleRegistry.entries).length)} module(s): ${chalk.dim(
+      Object.values(moduleRegistry.entries)
         .map(e => e.displayName)
         .sort()
         .join(', ')
     )}`
   )
 
-  return Object.fromEntries(routeTrees)
+  return Object.fromEntries(routeTrees) as Record<string, TRoutes>
 }

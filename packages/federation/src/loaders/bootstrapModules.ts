@@ -1,6 +1,6 @@
 import { getInstance, init, registerRemotes } from '@module-federation/runtime'
 
-import type { ModuleGroup } from '@lifeforge/configs'
+import { type ModuleGroup, toRemoteName } from '@lifeforge/configs'
 
 import { type FederatedModuleGroup } from '../providers/FederationProvider'
 import {
@@ -71,7 +71,7 @@ export async function bootstrapModules(
   const remotes: { name: string; entry: string; type: 'module' }[] = []
 
   for (const mod of federatedModuleManifests) {
-    const remoteName = `m_${mod.remoteId}`
+    const remoteName = toRemoteName(mod.namespace)
     registeredRemotesSet.add(remoteName)
 
     remotes.push({
@@ -87,7 +87,7 @@ export async function bootstrapModules(
     } = {
       name: mod.name,
       id: mod.id,
-      remoteId: mod.remoteId,
+      namespace: mod.namespace,
       icon: mod.icon,
       category: mod.category,
       routes: {},

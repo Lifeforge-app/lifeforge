@@ -59,7 +59,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
         this._apiHost ||
         forgeConfig.apiHost ||
         (typeof window !== 'undefined' ? window.location.origin : ''),
-      prefix: this._scope.remoteId ? `modules/${this._scope.remoteId}` : ''
+      prefix: this._scope.namespace ? `modules/${this._scope.namespace}` : ''
     }
   }
 

@@ -1,10 +1,9 @@
 import express, { type Router } from 'express'
 
-import { type ModuleEntry } from '@lifeforge/configs'
+import { loadModuleRoutes } from './loadModuleRoutes'
+import { watchModules } from './watchModules'
 
-import { createModuleLoader } from './createModuleLoader'
-
-export interface ModuleRuntimeOptions {
+export interface ModuleRuntimeOptions<TRoutes = unknown> {
   /** Absolute path to the directory containing module folders. */
   modulesDir: string
   /** Whether the server is running in production. */
@@ -12,7 +11,7 @@ export interface ModuleRuntimeOptions {
   /** The express router the application mounts; the module sub-router is mounted here. */
   outerRouter: Router
   /** Builds (and returns) the full route tree from the module route trees. */
-  buildRouter: (appRoutes: Record<string, ModuleEntry>) => Router
+  buildRouter: (appRoutes: Record<string, TRoutes>) => Router
 }
 
 /**
@@ -24,14 +23,12 @@ export interface ModuleRuntimeOptions {
  * swapped in-place on reload, so the router stays introspectable (e.g. by
  * `traceRouteStack`).
  */
-export function createModuleRuntime({
+export function createModuleRuntime<TRoutes = unknown>({
   modulesDir,
   isProduction,
   outerRouter,
   buildRouter
-}: ModuleRuntimeOptions) {
-  const loader = createModuleLoader({ modulesDir, isProduction })
-
+}: ModuleRuntimeOptions<TRoutes>) {
   // Mount a placeholder so the caller controls the outer stack order
   // (e.g. static assets → module routes → 404).
   let currentRouter: Router = express.Router()
@@ -39,6 +36,7 @@ export function createModuleRuntime({
   outerRouter.use('/', currentRouter)
 
   let reloadInFlight: Promise<void> | null = null
+  let disposeWatcher: (() => void) | null = null
 
   /**
    * Rebuilds the module route tree and swaps it into the outer router.
@@ -49,8 +47,7 @@ export function createModuleRuntime({
       return reloadInFlight
     }
 
-    reloadInFlight = loader
-      .load()
+    reloadInFlight = loadModuleRoutes<TRoutes>({ modulesDir, isProduction })
       .then(appRoutes => {
         const newRouter = buildRouter(appRoutes)
 
@@ -73,12 +70,14 @@ export function createModuleRuntime({
 
   /** Watches the modules directory and reloads on changes. */
   function watch(): void {
-    loader.watch(() => reload())
+    disposeWatcher?.()
+    disposeWatcher = watchModules(modulesDir, () => reload())
   }
 
   /** Stops watching for module changes. */
   function dispose(): void {
-    loader.dispose()
+    disposeWatcher?.()
+    disposeWatcher = null
   }
 
   return { reload, watch, dispose }
