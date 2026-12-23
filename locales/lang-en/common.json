@@ -1,6 +1,7 @@
 {
   "buttons": {
     "create": "Create",
+    "createAll": "Create All",
     "update": "Update",
     "edit": "Edit",
     "rename": "Rename",
