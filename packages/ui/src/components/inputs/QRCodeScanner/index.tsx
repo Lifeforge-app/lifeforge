@@ -4,13 +4,15 @@ import { ModalHeader } from '@/components/overlays'
 import { Box } from '@/components/primitives'
 
 import * as styles from './QRCodeScanner.css'
+import { scannerBeep } from './beep'
 
 export function QRCodeScanner({
   onClose,
-  data: { formats, onScanned }
+  data: { beepVolume = 1, formats, onScanned }
 }: {
   onClose: () => void
   data: {
+    beepVolume?: number
     formats?: (
       | 'aztec'
       | 'code_128'
@@ -62,7 +64,11 @@ export function QRCodeScanner({
             video: styles.scannerVideo
           }}
           formats={formats}
+          sound={false}
           onScan={codes => {
+            const beep = new Audio(scannerBeep)
+            beep.volume = beepVolume
+            beep.play().catch(() => {})
             onClose()
             onScanned(codes[0].rawValue)
           }}

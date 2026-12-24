@@ -21,6 +21,7 @@ function QRLoginColumn() {
 
   const handleOpenScanner = useCallback(() => {
     open(QRCodeScanner, {
+      beepVolume: 0.5,
       onScanned: (scannedData: string) => {
         // Validate that this is a LifeForge QR login code
         try {
