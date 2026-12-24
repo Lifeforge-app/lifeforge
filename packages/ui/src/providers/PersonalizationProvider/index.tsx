@@ -22,6 +22,8 @@ import type {
 import { getMostReadableColor as resolveReadableColor } from './utils/readableColor'
 import { getColorPalette } from './utils/themeColors'
 
+const DEFAULT_THEME_COLOR = '#a9d066'
+
 const DEFAULT_VALUE: IPersonalizationData = {
   rootElement: typeof document !== 'undefined' ? document.body : null,
   fontFamily: 'Onest',
@@ -30,10 +32,10 @@ const DEFAULT_VALUE: IPersonalizationData = {
   bordered: false,
   theme: 'system',
   derivedTheme: 'dark',
-  rawThemeColor: 'theme-lime',
-  derivedThemeColor: THEME_COLOR_HEX['lime'],
+  rawThemeColor: DEFAULT_THEME_COLOR,
+  derivedThemeColor: DEFAULT_THEME_COLOR,
   getMostReadableColor: (bg?: string) =>
-    resolveReadableColor(bg ?? THEME_COLOR_HEX['lime'], {
+    resolveReadableColor(bg ?? DEFAULT_THEME_COLOR, {
       palette: BG_THEME.zinc,
       surfaceColor: BG_THEME.zinc[900]
     }),

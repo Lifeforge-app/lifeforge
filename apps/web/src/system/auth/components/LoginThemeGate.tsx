@@ -52,7 +52,7 @@ function LoginThemeApplier({
     setTheme(theme.theme)
     setRawThemeColor(
       !theme.color
-        ? 'theme-lime'
+        ? '#a9d066'
         : theme.color.startsWith('#')
           ? theme.color
           : `theme-${theme.color}`

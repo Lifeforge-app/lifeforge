@@ -15,7 +15,7 @@ interface RenderedEmail {
   text: string
 }
 
-const ACCENT = '#cddc39'
+const ACCENT = '#a9d066'
 const ACCENT_TEXT = '#111827'
 const PAGE_BG = '#09090b'
 const CARD_BG = '#18181b'
@@ -112,7 +112,7 @@ export function renderEmailTemplate({
         <td align="center" style="padding:40px 16px;">
           <table role="presentation" class="email-card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:${CARD_BG};border-radius:14px;border:1px solid ${BORDER};border-collapse:separate;overflow:hidden;">
             <tr>
-              <td style="height:6px;background-color:${ACCENT};background-image:linear-gradient(90deg,${ACCENT},#d8e45c);border-radius:14px 14px 0 0;font-size:0;line-height:0;">&nbsp;</td>
+              <td style="height:6px;background-color:${ACCENT};background-image:linear-gradient(90deg,${ACCENT},#b7d882);border-radius:14px 14px 0 0;font-size:0;line-height:0;">&nbsp;</td>
             </tr>
             <tr>
               <td class="email-pad" style="padding:0 34px;">

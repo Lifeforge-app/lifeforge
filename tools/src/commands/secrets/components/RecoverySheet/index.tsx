@@ -25,7 +25,7 @@ addIcon('tabler:alert-triangle', {
 
 /**
  * Printable A4 recovery sheet for the age identity, built from the LifeForge
- * UI primitives and themed with the default lime/zinc palette.
+ * UI primitives and themed with the default theme/zinc palette.
  */
 export function RecoverySheet({
   secretKey,
@@ -61,8 +61,22 @@ export function RecoverySheet({
         />
         <style>{uiCss}</style>
         <style>{PRINT_STYLES}</style>
+        <style>{`
+          body {
+            --color-custom-50: #f2f8e9;
+            --color-custom-100: #eaf4dc;
+            --color-custom-200: #daecc1;
+            --color-custom-300: #c8e2a2;
+            --color-custom-400: #b7d882;
+            --color-custom-500: #a9d066;
+            --color-custom-600: #809f48;
+            --color-custom-700: #58712b;
+            --color-custom-800: #344610;
+            --color-custom-900: #192600;
+          }
+        `}</style>
       </head>
-      <body className="theme-lime bg-zinc">
+      <body className="bg-zinc">
         <Box className="lf-sheet" py="lg">
           <Bordered
             as="header"
