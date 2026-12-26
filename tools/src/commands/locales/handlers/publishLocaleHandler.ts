@@ -5,7 +5,7 @@ import bumpPackageVersion, {
   revertPackageVersion
 } from '@/utils/bumpPackageVersion'
 import executeCommand from '@/utils/commands'
-import { getRepoSlug, getTagCommit, updateRegistryIndex } from '@/utils/github'
+import { getRepoSlug, updateRegistryIndex } from '@/utils/github'
 import { assertKebabRepo } from '@/utils/kebab'
 import { failSpinner, startSpinner, stopSpinner } from '@/utils/spinner'
 
@@ -56,7 +56,11 @@ export async function publishLocaleHandler(langCode: string): Promise<void> {
 
     assertKebabRepo(repo)
 
-    const commitSha = getTagCommit(repo, `v${newVersion}`)
+    const commitSha = executeCommand(
+      'git',
+      { cwd: targetDir, exitOnError: false },
+      ['rev-parse', `v${newVersion}`]
+    )
 
     updateRegistryIndex('locales', {
       id: shortName,

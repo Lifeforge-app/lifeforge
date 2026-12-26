@@ -5,7 +5,7 @@ import bumpPackageVersion, {
   revertPackageVersion
 } from '@/utils/bumpPackageVersion'
 import executeCommand from '@/utils/commands'
-import { getTagCommit, updateRegistryIndex } from '@/utils/github'
+import { updateRegistryIndex } from '@/utils/github'
 import { failSpinner, startSpinner, stopSpinner } from '@/utils/spinner'
 
 import { resolveModule } from '../functions/listModules'
@@ -59,7 +59,10 @@ export async function publishModuleHandler(moduleName: string): Promise<void> {
     executeCommand('git', { cwd: dir }, ['push'])
     executeCommand('git', { cwd: dir }, ['push', '--tags'])
 
-    const commitSha = getTagCommit(repo, `v${newVersion}`)
+    const commitSha = executeCommand('git', { cwd: dir, exitOnError: false }, [
+      'rev-parse',
+      `v${newVersion}`
+    ])
 
     updateRegistryIndex('modules', {
       id: shortName,

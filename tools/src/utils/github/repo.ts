@@ -1,8 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { run } from './cli'
-
 /** Reads the `repository` URL from a module/locale package.json, if any. */
 export function readRepoUrl(packageDir: string): string | undefined {
   try {
@@ -45,9 +43,4 @@ export function getRepoSlug(packageDir: string): string {
   }
 
   return slug
-}
-
-/** Resolves a git tag/ref to its commit SHA. */
-export function getTagCommit(repo: string, tag: string): string {
-  return run('gh', ['api', `repos/${repo}/commits/${tag}`, '--jq', '.sha'])
 }
