@@ -2,7 +2,7 @@ import { coreLogger } from '@functions/logging'
 import chalk from 'chalk'
 
 import type { StagedFile } from '@lifeforge/file-storage'
-import { MediaConfig } from '@lifeforge/server-utils'
+import { ClientError, type MediaConfig } from '@lifeforge/server-utils'
 
 type MediaResponse = Record<string, StagedFile | StagedFile[] | undefined>
 
@@ -36,7 +36,13 @@ export const splitMediaAndData = (
 
   for (const key in data) {
     if (key in (_media || {})) {
-      media[key] = data[key] as MediaResponse[string]
+      const value = data[key]
+
+      if (value !== undefined && value !== 'keep' && value !== 'removed') {
+        throw new ClientError(`Invalid value for media field "${key}"`, 400)
+      }
+
+      media[key] = value
     } else {
       result[key] = data[key]
     }
