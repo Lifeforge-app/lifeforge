@@ -113,6 +113,8 @@ import { Box, Flex, Image, LifeForgeLogo, MetadataRow, MetadataSection, SectionH
 - <Commit hash="d7b02a8f79a1bc09af72e433db0468b798899c02" />: Matched `ViewModeSelector` height to `SearchInput` and squared icon-only view-mode items.
 - <Commit hash="7e6f49ca40b77f397f142b3d6db9f18ea9e42f2e" />: Button text colors now use a WCAG contrast calculation, extracted into a shared `readableColor` utility with tests.
 - <Commit hash="42aad4f0f132989285f9887082f819be788e3ff2" />: Buttons with custom background colors now get an automatic darker hover color, respecting explicit `hover`, `dark`, and `darkHover` colors when provided.
+- <Commit hash="5cafa63d839d975e5fcc5e35dd15e53611e4bfb8" />, <Commit hash="c5b87ef536242ac428228d6c8f0ad503bb23dd32" />: `TableRow` text colors are now derived from the resolved row background, and `Button` uses the same shared color resolver.
+- <Commit hash="db546a58e8a924423799f8a7f53fff9d1320a03a" />: Changed the default theme color to the docs brand color (`#a9d066`).
 
 ### 🐛 Bug Fixes & Chores
 
@@ -126,6 +128,12 @@ import { Box, Flex, Image, LifeForgeLogo, MetadataRow, MetadataSection, SectionH
 
 - <Commit hash="a9849644c64047960d6af2f1ab7a63dd0e1a1cb9" />: Fixed the date picker's year/month selector to respect the `startDate` and `endDate` range.
 
+- <Commit hash="00a9bda0dc09afb6e6eaa0a694128de658faf5e7" />: Sidebars no longer reserve a scrollbar lane.
+
+- <Commit hash="e02b74376771441be8d52ac45cc83c1f88e7bb08" />: Lowered the scan-to-login beep volume.
+
+- <Commit hash="2f8dabca317e394b57e6676121711bc1df812b23" />: Fixed module and locale publishing to resolve the release tag commit locally.
+
 ### 📖 Documentation & Tooling
 
 - <Commit hash="ae603acfa392d8862832fd514a274af9c2dc6b72" />: Documented that interactive components with built-in translation (`Button`, `ContextMenuItem`, `ModalHeader`, `ModuleHeader`, and form fields) should receive raw translation keys or labels directly rather than being wrapped in `t()`, and updated the UI checklist accordingly.
@@ -133,3 +141,7 @@ import { Box, Flex, Image, LifeForgeLogo, MetadataRow, MetadataSection, SectionH
 - <Commit hash="ca39c55eee5193076e77aad21152ddb54dddc7ba" />: Removed the redundant Chinese traditional colors sorting script.
 
 - <Commit hash="e5590b3b2e5bcb83c62321870ea0276bde9ec105" />: `pnpm forge locales validate` now validates a locale's translation keys against the English reference and fails on missing or extra keys. Locale commands also accept a locale code or directory name in addition to the package id, and the standalone locale check script was removed.
+
+- <Commit hash="272b312fe563276c60bc1fb745c9b4e44a34f2d0" />: Removed the outdated `encrypted` option from the server DSL example.
+
+- <Commit hash="4e8af5f6485a7d7c6635dcfb111ee824e470bfea" />: Added the **Create All** button translation to the English locale.
