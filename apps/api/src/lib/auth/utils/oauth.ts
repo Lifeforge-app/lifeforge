@@ -73,6 +73,8 @@ export async function fetchUserEmail(
       Buffer.from(payloadSegment, 'base64').toString('utf-8')
     )
 
+    if (payload.email_verified !== true) return null
+
     return payload.email || null
   }
 
