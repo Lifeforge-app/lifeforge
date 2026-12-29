@@ -8,8 +8,6 @@ import { db } from '../../drizzle'
 
 const logger = createServiceLogger('API Key Vault')
 
-const apiKeyCache = new Map<string, { key: string; exposable: boolean }>()
-
 export async function validateCallerAccess(
   callerModule: { source: 'app' | 'core'; id: string },
   id: string
@@ -46,16 +44,6 @@ async function getAPIKey(
       )
     }
 
-    const cached = apiKeyCache.get(id)
-
-    if (cached !== undefined) {
-      if (!cached.exposable) {
-        await validateCallerAccess(callerModule, id)
-      }
-
-      return cached.key
-    }
-
     const record = await db.query.apiKeysEntries.findFirst({
       where: { keyId: id }
     })
@@ -74,10 +62,6 @@ async function getAPIKey(
       )
 
       const decrypted = decrypt(record.key, process.env.MASTER_KEY!)
-      apiKeyCache.set(id, {
-        key: decrypted,
-        exposable: record.exposable
-      })
 
       return decrypted
     } catch {
