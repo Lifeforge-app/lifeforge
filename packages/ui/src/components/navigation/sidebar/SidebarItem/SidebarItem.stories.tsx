@@ -258,23 +258,6 @@ export const WithActiveState: Story = {
   }
 }
 
-/** A sidebar item with a custom SVG icon. */
-export const WithCustomSVGIcon: Story = {
-  args: {
-    icon: "customHTML:<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' class='feather feather-star'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>",
-    label: 'Custom Icon'
-  },
-  render: args => (
-    <BrowserRouter>
-      <Flex align="center" height="24em" justify="center" width="100%">
-        <SidebarWrapper>
-          <SidebarItem {...args} />
-        </SidebarWrapper>
-      </Flex>
-    </BrowserRouter>
-  )
-}
-
 /** A sidebar item with a custom image icon. */
 export const WithCustomImageIcon: Story = {
   args: {

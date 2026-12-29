@@ -20,7 +20,7 @@ type TagChipProps<T extends ElementType> = Omit<
   as?: T
   /** The text label displayed on the tag chip. */
   label: string | React.ReactNode
-  /** The icon to display alongside the label. Can be an Iconify icon name or custom HTML string prefixed with 'customHTML:'. */
+  /** The icon to display alongside the label. Can be an Iconify icon name. */
   icon?: string
   /** The color of the tag chip. If provided, it customizes the text, border and background colors. */
   color?: string
@@ -118,27 +118,9 @@ export function TagChip<T extends ElementType = 'button'>({
           }}
         >
           <Flex align="center" flexShrink="0" gap="xs" minWidth="0">
-            {(() => {
-              if (!icon) return null
-
-              if (icon.startsWith('customHTML:')) {
-                if (icon.replace(/^customHTML:/, '') === '') return null
-
-                return (
-                  <Flex as="span" height="md" width="md">
-                    <span
-                      dangerouslySetInnerHTML={{
-                        __html: icon.replace(/^customHTML:/, '')
-                      }}
-                    />
-                  </Flex>
-                )
-              } else {
-                return (
-                  <Icon icon={icon} size={size === 'base' ? '1em' : '0.75em'} />
-                )
-              }
-            })()}
+            {icon && (
+              <Icon icon={icon} size={size === 'base' ? '1em' : '0.75em'} />
+            )}
             {typeof label === 'string' ? (
               <Box asChild minWidth="0">
                 <Text

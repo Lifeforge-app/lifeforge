@@ -1,4 +1,4 @@
-import { Bordered, Box, Icon, Text } from '@/components/primitives'
+import { Bordered, Icon } from '@/components/primitives'
 
 export function SidebarItemIcon({
   icon,
@@ -15,22 +15,6 @@ export function SidebarItemIcon({
 
   if (typeof icon !== 'string') {
     return icon
-  }
-
-  if (icon.startsWith('customHTML:')) {
-    const htmlString = icon.replace('customHTML:', '')
-
-    return (
-      <Text asChild color={active ? 'custom-500' : undefined}>
-        <Box
-          className={className}
-          dangerouslySetInnerHTML={{ __html: htmlString }}
-          flexShrink="0"
-          height="1.5em"
-          width="1.5em"
-        />
-      </Text>
-    )
   }
 
   if (icon.startsWith('url:')) {

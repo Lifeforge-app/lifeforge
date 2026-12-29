@@ -3,7 +3,6 @@ import { formatHex, parse } from 'culori'
 
 import {
   Bordered,
-  Box,
   Flex,
   Icon,
   Text,
@@ -123,22 +122,7 @@ export function ListboxOption({
                             }
                           >
                             {typeof icon === 'string' ? (
-                              icon.startsWith('customHTML:') ? (
-                                <Box
-                                  as="span"
-                                  dangerouslySetInnerHTML={{
-                                    __html: icon.replace('customHTML:', '')
-                                  }}
-                                  display="block"
-                                  flexShrink="0"
-                                  style={{
-                                    height: '1.25em',
-                                    width: '1.25em'
-                                  }}
-                                />
-                              ) : (
-                                <Icon icon={icon} />
-                              )
+                              <Icon icon={icon} />
                             ) : (
                               icon
                             )}
