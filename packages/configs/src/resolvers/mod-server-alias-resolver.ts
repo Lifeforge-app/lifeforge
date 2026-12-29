@@ -40,6 +40,42 @@ function getCoreDependencies(dirname: string): Set<string> {
 const NODE_BUILT_INS = new Set(builtinModules)
 
 /**
+ * Checks whether the package that owns `resolvedPath` defines an `exports` map.
+ * Packages with `exports` already resolve subpaths to exact targets via Node's
+ * exports algorithm, so appending `/index.js` or another extension would break
+ * the import; packages without `exports` need the extension appended manually.
+ */
+function hasPackageExports(resolvedPath: string): boolean {
+  let current = path.dirname(resolvedPath)
+
+  for (;;) {
+    if (current === '.') {
+      return false
+    }
+
+    const pkgPath = path.join(current, 'package.json')
+
+    if (fs.existsSync(pkgPath)) {
+      try {
+        const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))
+
+        return pkg.exports !== undefined
+      } catch {
+        return false
+      }
+    }
+
+    const parent = path.dirname(current)
+
+    if (parent === current) {
+      return false
+    }
+
+    current = parent
+  }
+}
+
+/**
  * Custom resolution plugin that intercepts bare module imports and marks them as external,
  * appending correct extensions to subpath imports. Fully respects custom path aliases,
  * virtual modules, Node built-ins, and query/hash URL suffixes.
@@ -137,6 +173,13 @@ export function serverAliasResolver(dirname: string): Plugin {
 
           // Normalize Windows backslashes to forward slashes
           const normalizedPath = resolvedPath.replace(/\\/g, '/')
+
+          // Packages with an `exports` map resolve subpaths themselves; keep
+          // the original specifier untouched.
+          if (hasPackageExports(normalizedPath)) {
+            return { id: source, external: true }
+          }
+
           const ext = path.extname(normalizedPath)
 
           if (ext) {
