@@ -1,5 +1,5 @@
 ---
-description: "Sign in with a password, reset a forgotten one, add two-factor authentication, or use Google, GitHub, and scan-to-login."
+description: "Sign in with a password, reset a forgotten one, add two-factor authentication, or use Google and GitHub."
 ---
 
 import { Alert } from '@lifeforge/ui'
@@ -8,7 +8,7 @@ import { Alert } from '@lifeforge/ui'
 
 # The Keys to the Forge
 
-Your account is the door to everything else in LifeForge. Sign in with a password by default, or add two-factor authentication, Google and GitHub login, and scan-to-login to make getting in faster, safer, or both. Everything is managed from **Account Settings → Account & Security**.
+Your account is the door to everything else in LifeForge. Sign in with a password by default, or add two-factor authentication and Google and GitHub login to make getting in faster, safer, or both. Everything is managed from **Account Settings → Account & Security**.
 
 ---
 
@@ -132,36 +132,6 @@ If the matched user has two-factor authentication enabled, the usual 2FA step is
 
 </section>
 
-<section id="scan-to-login">
-## Scan to Login
-
-Scan to Login lets you sign in on a new device by scanning a QR code with a device that is already signed in. It is optional and can be enabled or disabled for the whole instance.
-
-### Enable or disable scan-to-login
-
-Sign in, open **Account Settings → Account & Security**, and use the **Scan to Login** switch.
-
-- When enabled, the login page shows a **Scan to Login** button.
-- When disabled, the button is hidden, the **Scan QR Code to Login** row in Account Settings disappears, and the API rejects new QR sessions and approvals.
-
-![Scan to Login setting](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/user-auth/scan-to-login-toggle.webp)
-
-### Sign in from another device
-
-1. On the device you want to sign in on, open the login page and click **Scan to Login**. A QR code appears.
-2. On a device that is already signed in, open **Account Settings → Account & Security** and click **Scan QR Code to Login**.
-3. Point the camera at the QR code, review the device information, and click **Approve Login**.
-
-The new device signs in automatically. QR codes expire after 5 minutes, so generate a fresh one if it expires.
-
-![Approve QR login](https://raw.githubusercontent.com/LifeForge-app/lifeforge-docs-media/main/assets/user-auth/qr-approval.webp)
-
-<Alert mt="lg" type="warning">
-Scanning from an already signed-in device skips the two-factor prompt: the approving device proves who you are, so the new device is signed in directly. Approve only QR codes you generated yourself.
-</Alert>
-
-</section>
-
 <section id="troubleshooting">
 ## Troubleshooting
 
@@ -176,11 +146,5 @@ Scanning from an already signed-in device skips the two-factor prompt: the appro
 - **"Invalid origin" or the API appears offline:** the client origin is missing from `CORS_ALLOWED_ORIGINS`. Add it, run `pnpm forge secrets hydrate`, and restart the server.
 - **The provider does not appear on the login page:** make sure it is enabled under Account Settings and that its client ID and secret were saved.
 - **The provider sign-in is rejected:** the provider's email does not match any existing user. Create the user with that email address first.
-
-### Scan to Login
-
-- **The button is missing from the login page:** scan-to-login is disabled in Account Settings.
-- **The camera does not open:** allow camera access for the site in your browser.
-- **The QR code expired:** close the modal and generate a new code; codes are valid for 5 minutes.
 
 </section>
