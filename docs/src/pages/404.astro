@@ -1,7 +1,8 @@
 ---
 import '@/styles/index.css'
+import '@/lib/i18n'
 
-import { DEFAULT_PAGE } from '@/lib/routes'
+import { NotFoundScreen } from '@lifeforge/ui'
 
 const title = 'Page not found · LifeForge Docs'
 ---
@@ -12,15 +13,37 @@ const title = 'Page not found · LifeForge Docs'
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap"
+    />
     <meta name="robots" content="noindex" />
     <title>{title}</title>
+    <script is:inline>
+      ;(() => {
+        const stored = localStorage.getItem('theme') || 'system'
+        const prefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)'
+        ).matches
+
+        if (stored === 'dark' || (stored === 'system' && prefersDark)) {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
   </head>
-  <body>
+  <body style="margin: 0">
     <main class="not-found">
-      <p class="not-found-code">404</p>
-      <h1>Page not found</h1>
-      <p>Seems like the page you are looking for does not exist.</p>
-      <a href={DEFAULT_PAGE}>Back to the documentation</a>
+      <NotFoundScreen
+        message="The page you are looking for cannot be found. Please check the URL and try again."
+        title="Oops! There's nothing here"
+      />
     </main>
   </body>
 </html>
@@ -28,34 +51,13 @@ const title = 'Page not found · LifeForge Docs'
 <style>
   .not-found {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
     min-height: 100dvh;
-    padding: 2rem;
-    text-align: center;
     background: var(--color-bg-100);
     color: var(--color-bg-800);
-    font-family: 'Albert Sans', sans-serif;
   }
 
-  .not-found-code {
-    margin: 0;
-    color: var(--color-custom-500);
-    font-size: 4rem;
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .not-found h1 {
-    margin: 0;
-    font-size: 2rem;
-  }
-
-  .not-found a {
-    margin-top: 1rem;
-    color: var(--color-custom-500);
-    font-weight: 500;
+  :global(.dark) .not-found {
+    background: var(--color-bg-950);
+    color: var(--color-bg-100);
   }
 </style>
