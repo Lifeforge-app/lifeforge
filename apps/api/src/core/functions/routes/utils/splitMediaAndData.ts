@@ -4,7 +4,10 @@ import chalk from 'chalk'
 import type { StagedFile } from '@lifeforge/file-storage'
 import { ClientError, type MediaConfig } from '@lifeforge/server-utils'
 
-type MediaResponse = Record<string, StagedFile | StagedFile[] | undefined>
+type MediaResponse = Record<
+  string,
+  StagedFile | StagedFile[] | string | undefined
+>
 
 export const splitMediaAndData = (
   _media: MediaConfig | null,
