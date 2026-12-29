@@ -69,22 +69,6 @@ export type EndpointAuthOauthProvidersUpsert_OutputNO_CONTENT = void;
 export type EndpointAuthPasswordResetRequest_OutputNO_CONTENT = void;
 export type EndpointAuthPasswordResetReset_OutputNO_CONTENT = void;
 export type EndpointAuthPasswordResetVerify_OutputOK = boolean;
-export type EndpointAuthQrLoginStatus_OutputOK =
-  | {
-      status: "pending";
-      expiresAt: string;
-    }
-  | {
-      status: "approved";
-      accessToken: string;
-    }
-  | {
-      status: "expired";
-    }
-  | {
-      status: "not_found";
-    };
-export type EndpointAuthQrLoginUpdateSettings_OutputNO_CONTENT = void;
 export type EndpointLocationsSearch_OutputOK = {
   name: string;
   formattedAddress: string;
@@ -202,14 +186,6 @@ export interface Contract {
       request: EndpointAuthPasswordResetRequest;
       reset: EndpointAuthPasswordResetReset;
       verify: EndpointAuthPasswordResetVerify;
-    };
-    qrLogin: {
-      approve: EndpointAuthQrLoginApprove;
-      claim: EndpointAuthQrLoginClaim;
-      register: EndpointAuthQrLoginRegister;
-      settings: EndpointAuthQrLoginSettings;
-      status: EndpointAuthQrLoginStatus;
-      updateSettings: EndpointAuthQrLoginUpdateSettings;
     };
     refresh: EndpointAuthRefresh;
   };
@@ -1213,92 +1189,6 @@ export interface EndpointAuthPasswordResetVerify {
 }
 export interface EndpointAuthPasswordResetVerify_InputQuery {
   token: string;
-}
-export interface EndpointAuthQrLoginApprove {
-  method: "post";
-  input: {
-    body?: EndpointAuthQrLoginApprove_InputBody;
-  };
-  output: {
-    OK: EndpointAuthQrLoginApprove_OutputOK;
-  };
-  media: null;
-}
-export interface EndpointAuthQrLoginApprove_InputBody {
-  sessionId: string;
-}
-export interface EndpointAuthQrLoginApprove_OutputOK {
-  browserInfo: string;
-}
-export interface EndpointAuthQrLoginClaim {
-  method: "post";
-  input: {
-    body?: EndpointAuthQrLoginClaim_InputBody;
-  };
-  output: {
-    OK: EndpointAuthQrLoginClaim_OutputOK;
-  };
-  media: null;
-}
-export interface EndpointAuthQrLoginClaim_InputBody {
-  sessionId: string;
-}
-export interface EndpointAuthQrLoginClaim_OutputOK {
-  accessToken: string;
-}
-export interface EndpointAuthQrLoginRegister {
-  method: "post";
-  input: {
-    body?: EndpointAuthQrLoginRegister_InputBody;
-  };
-  output: {
-    CREATED: EndpointAuthQrLoginRegister_OutputCREATED;
-  };
-  media: null;
-}
-export interface EndpointAuthQrLoginRegister_InputBody {
-  browserInfo: string;
-}
-export interface EndpointAuthQrLoginRegister_OutputCREATED {
-  sessionId: string;
-  expiresAt: string;
-}
-export interface EndpointAuthQrLoginSettings {
-  method: "get";
-  input: {};
-  output: {
-    OK: EndpointAuthQrLoginSettings_OutputOK;
-  };
-  media: null;
-}
-export interface EndpointAuthQrLoginSettings_OutputOK {
-  enabled: boolean;
-}
-export interface EndpointAuthQrLoginStatus {
-  method: "get";
-  input: {
-    query?: EndpointAuthQrLoginStatus_InputQuery;
-  };
-  output: {
-    OK: EndpointAuthQrLoginStatus_OutputOK;
-  };
-  media: null;
-}
-export interface EndpointAuthQrLoginStatus_InputQuery {
-  sessionId: string;
-}
-export interface EndpointAuthQrLoginUpdateSettings {
-  method: "post";
-  input: {
-    body?: EndpointAuthQrLoginUpdateSettings_InputBody;
-  };
-  output: {
-    NO_CONTENT: EndpointAuthQrLoginUpdateSettings_OutputNO_CONTENT;
-  };
-  media: null;
-}
-export interface EndpointAuthQrLoginUpdateSettings_InputBody {
-  enabled: boolean;
 }
 export interface EndpointAuthRefresh {
   method: "post";

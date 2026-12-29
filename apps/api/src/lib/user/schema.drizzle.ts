@@ -46,7 +46,6 @@ export const users = pgTable('users', {
   passwordResetExpiresAt: timestamp('password_reset_expires_at', {
     mode: 'date'
   }),
-  qrLoginEnabled: boolean('qr_login_enabled').default(true).notNull(),
   smtpHost: varchar('smtp_host', { length: 255 }),
   smtpPort: integer('smtp_port'),
   smtpSecure: boolean('smtp_secure').default(false).notNull(),

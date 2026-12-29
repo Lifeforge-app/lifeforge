@@ -21,7 +21,6 @@ export const me = forge
             auth_password_hash: true,
             passwordResetTokenHash: true,
             passwordResetExpiresAt: true,
-            qrLoginEnabled: true,
             smtpHost: true,
             smtpPort: true,
             smtpSecure: true,
