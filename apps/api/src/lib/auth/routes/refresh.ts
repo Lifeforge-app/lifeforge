@@ -1,13 +1,19 @@
+import { asc, eq } from 'drizzle-orm'
 import z from 'zod'
 
-import { getCookieOptions } from '../constants/cookie'
+import { getClearCookieOptions, getCookieOptions } from '../constants/cookie'
 import forge from '../forge'
+import { authRefreshTokens } from '../schema.drizzle'
 import {
   findToken,
   revokeFamily,
   rotateToken
 } from '../utils/refreshTokenStore'
-import { generateRefreshToken, signAccessToken } from '../utils/tokens'
+import {
+  generateRefreshToken,
+  MAX_SESSION_AGE_MS,
+  signAccessToken
+} from '../utils/tokens'
 
 export const refresh = forge
   .mutation({
@@ -50,6 +56,23 @@ export const refresh = forge
     const now = Date.now()
 
     if (new Date(record.expires_at).getTime() < now) {
+      return response.unauthorized()
+    }
+
+    const [familyStart] = await db
+      .select({ created: authRefreshTokens.created })
+      .from(authRefreshTokens)
+      .where(eq(authRefreshTokens.family, record.family))
+      .orderBy(asc(authRefreshTokens.created))
+      .limit(1)
+
+    if (
+      familyStart &&
+      now - familyStart.created.getTime() > MAX_SESSION_AGE_MS
+    ) {
+      await revokeFamily(record.family)
+      res.cookie('refresh_token', '', getClearCookieOptions(req))
+
       return response.unauthorized()
     }
 

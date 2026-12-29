@@ -5,6 +5,8 @@ import z from 'zod'
 
 import { fileReferenceSchema } from '@lifeforge/file-storage'
 
+import { getClearCookieOptions } from '../../auth/constants/cookie'
+import { authRefreshTokens } from '../../auth/schema.drizzle'
 import forge from '../forge'
 import { users } from '../schema.drizzle'
 
@@ -157,7 +159,7 @@ export const updatePassword = forge
       NO_CONTENT: true
     }
   })
-  .callback(async ({ body: { oldPassword, password }, db, response }) => {
+  .callback(async ({ body: { oldPassword, password }, db, req, res, response }) => {
     const user = await db.query.users.findFirst()
 
     if (!user) {
@@ -186,15 +188,36 @@ export const updatePassword = forge
       type: 2 // argon2id
     })
 
-    await db
-      .update(users)
-      .set({
-        auth_password_hash: newPasswordHash,
-        passwordResetTokenHash: null,
-        passwordResetExpiresAt: null,
-        updated: new Date()
-      })
-      .where(eq(users.id, user.id))
+    const updated = await db.transaction(async tx => {
+      const updatedUsers = await tx
+        .update(users)
+        .set({
+          auth_password_hash: newPasswordHash,
+          passwordResetTokenHash: null,
+          passwordResetExpiresAt: null,
+          updated: new Date()
+        })
+        .where(eq(users.id, user.id))
+        .returning({ id: users.id })
+
+      if (updatedUsers.length === 0) return false
+
+      await tx
+        .update(authRefreshTokens)
+        .set({
+          revoked: true,
+          updated: new Date()
+        })
+        .where(eq(authRefreshTokens.revoked, false))
+
+      return true
+    })
+
+    if (!updated) {
+      return response.unauthorized()
+    }
+
+    res.cookie('refresh_token', '', getClearCookieOptions(req))
 
     return response.noContent()
   })
