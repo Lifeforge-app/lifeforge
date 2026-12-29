@@ -991,11 +991,16 @@ export interface EndpointApiKeysEntriesRemove_InputQuery {
 }
 export interface EndpointAuth_2FaDisable {
   method: "post";
-  input: {};
+  input: {
+    body?: EndpointAuth_2FaDisable_InputBody;
+  };
   output: {
     NO_CONTENT: EndpointAuth_2FaDisable_OutputNO_CONTENT;
   };
   media: null;
+}
+export interface EndpointAuth_2FaDisable_InputBody {
+  otp: string;
 }
 export interface EndpointAuth_2FaEnable {
   method: "post";

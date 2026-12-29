@@ -7,9 +7,12 @@ import { users } from '../../user/schema.drizzle'
 import { getCookieOptions } from '../constants/cookie'
 import forge from '../forge'
 import {
+  check2FAVerificationRateLimit,
+  clear2FAVerificationRateLimit,
   createTOTPSecret,
   pending2FASessions,
   pendingTOTPSetups,
+  recordFailed2FAVerification,
   verifyTOTP
 } from '../utils/2fa'
 import { storeRefreshToken } from '../utils/refreshTokenStore'
@@ -103,15 +106,30 @@ export const enable = forge
 export const disable = forge
   .mutation({
     description: 'Disable two-factor authentication',
-    input: {},
+    input: {
+      body: z.object({
+        otp: z.string().min(1)
+      })
+    },
     output: {
       NO_CONTENT: true
     }
   })
-  .callback(async ({ db, response }) => {
+  .callback(async ({ db, body: { otp }, response }) => {
     const user = await db.query.users.findFirst()
 
     if (!user) {
+      return response.unauthorized()
+    }
+
+    if (!user.twoFASecret) {
+      return response.badRequest('Two-factor authentication is not enabled')
+    }
+
+    const secret = decrypt(user.twoFASecret, MASTER_KEY)
+    const verified = await verifyTOTP(secret, otp)
+
+    if (!verified) {
       return response.unauthorized()
     }
 
@@ -142,7 +160,7 @@ export const verify = forge
   .callback(async ({ db, body: { otp, tid }, req, res, response }) => {
     const pending = pending2FASessions.get(tid)
 
-    if (!pending) {
+    if (!pending || !check2FAVerificationRateLimit(pending.userId)) {
       return response.unauthorized()
     }
 
@@ -161,12 +179,15 @@ export const verify = forge
     const verified = await verifyTOTP(secret, otp)
 
     if (!verified) {
+      recordFailed2FAVerification(pending.userId)
+
       return response.unauthorized()
     }
 
     // Only consume the login session once verification succeeds, so a wrong or
     // late code can be retried within the TTL.
     pending2FASessions.del(tid)
+    clear2FAVerificationRateLimit(pending.userId)
 
     const userId = pending.userId
     const ip = req.ip || req.socket.remoteAddress || '127.0.0.1'
