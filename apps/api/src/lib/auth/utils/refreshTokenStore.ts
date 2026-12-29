@@ -39,33 +39,39 @@ export async function rotateToken(params: {
   newToken: string
   ip: string
   family: string
-}): Promise<void> {
-  const oldRecord = await db.query.authRefreshTokens.findFirst({
-    where: { token_hash: params.oldTokenHash }
-  })
+}): Promise<boolean> {
+  return db.transaction(async tx => {
+    const [claimed] = await tx
+      .update(authRefreshTokens)
+      .set({
+        revoked: true,
+        last_used_at: new Date(),
+        last_ip: params.ip,
+        updated: new Date()
+      })
+      .where(
+        and(
+          eq(authRefreshTokens.token_hash, params.oldTokenHash),
+          eq(authRefreshTokens.revoked, false)
+        )
+      )
+      .returning({ id: authRefreshTokens.id })
 
-  if (!oldRecord || oldRecord.revoked) return
+    if (!claimed) return false
 
-  await db
-    .update(authRefreshTokens)
-    .set({
-      revoked: true,
-      last_used_at: new Date(),
+    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+
+    await tx.insert(authRefreshTokens).values({
+      token_hash: hashToken(params.newToken),
+      family: params.family,
+      bound_ip: params.ip,
       last_ip: params.ip,
-      updated: new Date()
+      expires_at: expiresAt,
+      revoked: false,
+      last_used_at: new Date()
     })
-    .where(eq(authRefreshTokens.token_hash, params.oldTokenHash))
 
-  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
-
-  await db.insert(authRefreshTokens).values({
-    token_hash: hashToken(params.newToken),
-    family: params.family,
-    bound_ip: params.ip,
-    last_ip: params.ip,
-    expires_at: expiresAt,
-    revoked: false,
-    last_used_at: new Date()
+    return true
   })
 }
 

@@ -85,12 +85,19 @@ export const refresh = forge
     const accessToken = signAccessToken(user.id)
     const newRefreshToken = generateRefreshToken()
 
-    await rotateToken({
+    const rotated = await rotateToken({
       oldTokenHash: record.token_hash,
       newToken: newRefreshToken,
       ip,
       family: record.family
     })
+
+    if (!rotated) {
+      await revokeFamily(record.family)
+      res.cookie('refresh_token', '', getClearCookieOptions(req))
+
+      return response.unauthorized()
+    }
 
     res.cookie('refresh_token', newRefreshToken, getCookieOptions(req))
 
