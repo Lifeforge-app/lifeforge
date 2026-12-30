@@ -17,11 +17,20 @@ interface IIconSetData {
 
 async function getIconSet(prefix: string): Promise<IIconSetData | null> {
   try {
-    const res: IIconSetData = await fetch(
+    const res = await fetch(
       `https://api.iconify.design/collection?prefix=${prefix}`
     ).then(async res => await res.json())
 
-    return res
+    if (!res || res.error) {
+      return null
+    }
+
+    return {
+      ...res,
+      title: res.title ?? prefix,
+      uncategorized: res.uncategorized ?? [],
+      categories: res.categories ?? {}
+    }
   } catch (err) {
     console.error(err)
 
