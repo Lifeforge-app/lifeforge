@@ -1,10 +1,10 @@
-import { decrypt, encrypt } from '@functions/auth/encryption'
 import { eq } from 'drizzle-orm'
 import { v4 } from 'uuid'
 import z from 'zod'
 
+import { decrypt, encrypt } from '@/core/functions/auth/encryption'
+
 import { users } from '../../user/schema.drizzle'
-import { getCookieOptions } from '../constants/cookie'
 import forge from '../forge'
 import {
   check2FAVerificationRateLimit,
@@ -15,12 +15,7 @@ import {
   recordFailed2FAVerification,
   verifyTOTP
 } from '../utils/2fa'
-import { storeRefreshToken } from '../utils/refreshTokenStore'
-import {
-  generateFamily,
-  generateRefreshToken,
-  signAccessToken
-} from '../utils/tokens'
+import { issueSession } from '../utils/session'
 
 const MASTER_KEY = process.env.MASTER_KEY!
 
@@ -189,20 +184,7 @@ export const verify = forge
     pending2FASessions.del(tid)
     clear2FAVerificationRateLimit(pending.userId)
 
-    const userId = pending.userId
-    const ip = req.ip || req.socket.remoteAddress || '127.0.0.1'
-
-    const accessToken = signAccessToken(userId)
-    const refreshToken = generateRefreshToken()
-    const family = generateFamily()
-
-    await storeRefreshToken({
-      token: refreshToken,
-      family,
-      ip
-    })
-
-    res.cookie('refresh_token', refreshToken, getCookieOptions(req))
+    const accessToken = await issueSession(pending.userId, req, res)
 
     return response.ok({ accessToken })
   })

@@ -1,7 +1,6 @@
 import { verify as argonVerify } from 'argon2'
 import z from 'zod'
 
-import { getCookieOptions } from '../constants/cookie'
 import forge from '../forge'
 import { create2FASession } from '../utils/2fa'
 import {
@@ -9,12 +8,7 @@ import {
   clearLoginRateLimit,
   recordFailedLogin
 } from '../utils/loginRateLimiter'
-import { storeRefreshToken } from '../utils/refreshTokenStore'
-import {
-  generateFamily,
-  generateRefreshToken,
-  signAccessToken
-} from '../utils/tokens'
+import { issueSession } from '../utils/session'
 
 export const login = forge
   .mutation({
@@ -85,17 +79,7 @@ export const login = forge
         })
       }
 
-      const accessToken = signAccessToken(user.id)
-      const refreshToken = generateRefreshToken()
-      const family = generateFamily()
-
-      await storeRefreshToken({
-        token: refreshToken,
-        family,
-        ip
-      })
-
-      res.cookie('refresh_token', refreshToken, getCookieOptions(req))
+      const accessToken = await issueSession(user.id, req, res)
 
       return response.ok({ accessToken })
     }

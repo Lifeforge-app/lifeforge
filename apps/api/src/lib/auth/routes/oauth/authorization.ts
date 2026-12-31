@@ -3,16 +3,10 @@ import z from 'zod'
 
 import { createCache } from '@/core/functions/cache'
 import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
-import { getCookieOptions } from '@/lib/auth/constants/cookie'
 import forge from '@/lib/auth/forge'
 import { create2FASession } from '@/lib/auth/utils/2fa'
 import { fetchUserEmail, getProvider } from '@/lib/auth/utils/oauth'
-import { storeRefreshToken } from '@/lib/auth/utils/refreshTokenStore'
-import {
-  generateFamily,
-  generateRefreshToken,
-  signAccessToken
-} from '@/lib/auth/utils/tokens'
+import { issueSession } from '@/lib/auth/utils/session'
 
 interface PendingOAuthState {
   codeVerifier: string
@@ -166,20 +160,8 @@ export const verify = forge
         })
       }
 
-      const ip = req.ip || req.socket.remoteAddress || '127.0.0.1'
+      const accessToken = await issueSession(user.id, req, res)
 
-      const jwtToken = signAccessToken(user.id)
-      const refreshToken = generateRefreshToken()
-      const family = generateFamily()
-
-      await storeRefreshToken({
-        token: refreshToken,
-        family,
-        ip
-      })
-
-      res.cookie('refresh_token', refreshToken, getCookieOptions(req))
-
-      return response.ok({ accessToken: jwtToken })
+      return response.ok({ accessToken })
     }
   )
