@@ -319,7 +319,8 @@
       "proceed": "Proceed",
       "forgotPassword": "Forgot password?",
       "resetPassword": "Reset Password",
-      "backToSignIn": "Back to Sign In"
+      "backToSignIn": "Back to Sign In",
+      "signInWithPasskey": "Sign in with Passkey"
     },
     "inputs": {
       "emailOrUsername": {
@@ -382,6 +383,7 @@
       "quotaExceeded": "Maximum amount of tries reached. Please try again later.",
       "unknownError": "Unknown error. Please try again later.",
       "invalidLoginAttempt": "Invalid login attempt. Please try again.",
+      "passkeyFailed": "Passkey sign-in failed. Please try again or use your password.",
       "passwordResetSent": "Password reset link sent to the account email.",
       "passwordResetInvalid": "This reset link is invalid or has expired. Please request a new one."
     },

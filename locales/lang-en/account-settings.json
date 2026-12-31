@@ -8,6 +8,7 @@
       "displayName": "Display Name",
       "email": "Email Address",
       "password": "Password",
+      "passkeys": "Passkeys",
       "dateOfBirth": "Date of Birth",
       "twoFA": "Two-Factor Authentication",
       "oauth": "OAuth Providers",
@@ -27,6 +28,7 @@
       "email": "The email address you use to log in to your account.",
       "password": "Set a strong password to protect your account.",
       "passwordReset": "Send a password reset link to the account email to change your password.",
+      "passkeys": "Register passkeys to sign in with your fingerprint, face, or security key.",
       "dateOfBirth": "Set your date of birth, and we'll give you a surprise!",
       "twoFA": "Enable two-factor authentication when logging into the system.",
       "oauth": "Configure OAuth providers to enable third-party logins.",
@@ -43,6 +45,22 @@
   },
   "modals": {
     "oauthConfig": "OAuth Providers Configuration",
+    "passkeys": {
+      "title": "Passkeys",
+      "empty": "No passkeys registered yet.",
+      "unsupported": "Passkeys are not supported in this browser."
+    },
+    "addPasskey": {
+      "title": "Add Passkey",
+      "description": "Give this passkey a name so you can recognize the device it is stored on."
+    },
+    "renamePasskey": {
+      "title": "Rename Passkey"
+    },
+    "deletePasskey": {
+      "title": "Delete Passkey",
+      "description": "Are you sure you want to delete the passkey \"{{name}}\"? You will need to enter your password to confirm."
+    },
     "testSmtp": "Send Test Email",
     "username": {
       "update": "Update Username"
@@ -75,12 +93,17 @@
   },
   "buttons": {
     "changePassword": "Change Password",
-    "configure": "Configure",
+    "manage": "Manage",
+    "addPasskey": "Add Passkey",
     "save": "Save",
     "sendResetEmail": "Send Reset Email",
     "sendTestEmail": "Send Test Email"
   },
   "inputs": {
+    "passkeyName": {
+      "label": "Passkey Name",
+      "placeholder": "e.g. MacBook Touch ID"
+    },
     "dateOfBirth": "Date of Birth",
     "username": "Username",
     "email": "Email Address",
@@ -154,6 +177,13 @@
     "passwordReset": {
       "sent": "Password reset link sent to the account email.",
       "error": "Failed to send password reset email."
+    },
+    "passkeys": {
+      "nameRequired": "Please enter a name for this passkey.",
+      "passwordRequired": "Please enter your password.",
+      "addSuccess": "Passkey added successfully.",
+      "renameSuccess": "Passkey renamed successfully.",
+      "removeSuccess": "Passkey removed successfully."
     }
   },
   "validation": {
@@ -165,6 +195,13 @@
     "smtpRecipientInvalid": "Invalid email address"
   },
   "misc": {
+    "passkeysCount": "{{number}} passkey(s) registered",
+    "passkeys": {
+      "backedUp": "Synced passkey",
+      "deviceBound": "Device-bound passkey",
+      "lastUsedAt": "Last used {{date}}",
+      "neverUsed": "Never used"
+    },
     "enabled": "Enabled",
     "disabled": "Disabled",
     "oauthStatus": "{{confCount}} configured, {{enabledCount}} enabled",
