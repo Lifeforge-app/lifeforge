@@ -4,20 +4,6 @@
  * This module provides the implementation of core utilities that modules
  * access via the `core` parameter in their callbacks.
  */
-import { decrypt, encrypt } from '@functions/auth/encryption'
-import { createCache } from '@functions/cache'
-import getAPIKeyFactory from '@functions/database/getAPIKey'
-import createFetchAI from '@functions/external/ai'
-import searchLocations from '@functions/external/location'
-import parseOCR from '@functions/external/ocr'
-import { createSendMail } from '@functions/mail'
-import convertPDFToImage from '@functions/media/convertPDFToImage'
-import {
-  addToTaskPool,
-  globalTaskPool,
-  updateTaskInPool
-} from '@functions/socketio/taskPool'
-import TempFileManager from '@functions/utils/tempFileManager'
 import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js'
 
 import { FileStorage } from '@lifeforge/file-storage'
@@ -25,6 +11,21 @@ import { createFileMetadataStore } from '@lifeforge/file-storage/server'
 import { type Logger, createLogger } from '@lifeforge/log'
 import { moduleRegistry } from '@lifeforge/module-runtime/registry'
 import { CoreContext } from '@lifeforge/server-utils'
+
+import { decrypt, encrypt } from '@/core/functions/auth/encryption'
+import { createCache } from '@/core/functions/cache'
+import getAPIKeyFactory from '@/core/functions/database/getAPIKey'
+import createFetchAI from '@/core/functions/external/ai'
+import searchLocations from '@/core/functions/external/location'
+import parseOCR from '@/core/functions/external/ocr'
+import { createSendMail } from '@/core/functions/mail'
+import convertPDFToImage from '@/core/functions/media/convertPDFToImage'
+import {
+  addToTaskPool,
+  globalTaskPool,
+  updateTaskInPool
+} from '@/core/functions/socketio/taskPool'
+import TempFileManager from '@/core/functions/utils/tempFileManager'
 
 import { storageProvider } from '../../../storage'
 

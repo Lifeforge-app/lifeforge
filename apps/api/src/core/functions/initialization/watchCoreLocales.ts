@@ -1,5 +1,6 @@
-import { createServiceLogger } from '@functions/logging'
 import { watch } from 'chokidar'
+
+import { createServiceLogger } from '@/core/functions/logging'
 
 import { LANGUAGE_PACK_PATH, LocaleService } from './localeService'
 

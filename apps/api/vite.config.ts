@@ -4,10 +4,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   resolve: {
     alias: {
-      '@constants': path.resolve(__dirname, 'src/core/constants'),
-      '@functions': path.resolve(__dirname, 'src/core/functions'),
-      '@schema': path.resolve(__dirname, 'src/core/schema'),
-      '@lib': path.resolve(__dirname, 'src/lib'),
+      '@': path.resolve(__dirname, 'src'),
       '@modules': path.resolve(__dirname, '../../modules'),
       crypto: 'node:crypto'
     }

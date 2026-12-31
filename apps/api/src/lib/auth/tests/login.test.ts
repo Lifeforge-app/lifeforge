@@ -1,8 +1,9 @@
-import { cleanupTestTokens, initAuthTests } from '@tests/e2e-setup'
-import { expectNo2FA, extractCookies, forgeAPI, unwrap } from '@tests/utils'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { setAccessToken } from '@lifeforge/api'
+
+import { cleanupTestTokens, initAuthTests } from '@/tests/e2e-setup'
+import { expectNo2FA, extractCookies, forgeAPI, unwrap } from '@/tests/utils'
 
 let email = ''
 let password = ''

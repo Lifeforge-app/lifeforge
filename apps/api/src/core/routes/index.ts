@@ -1,12 +1,13 @@
-import { ROOT_DIR } from '@constants'
-import { watchCoreLocales } from '@functions/initialization/watchCoreLocales'
-import { registerRoutes } from '@functions/routes/functions/forgeRouter'
-import { clientError } from '@functions/routes/utils/response'
 import express from 'express'
 import path from 'path'
 
 import { createModuleRuntime } from '@lifeforge/module-runtime/loader'
 import { type RouterInput, forgeRouter } from '@lifeforge/server-utils'
+
+import { ROOT_DIR } from '@/core/constants'
+import { watchCoreLocales } from '@/core/functions/initialization/watchCoreLocales'
+import { registerRoutes } from '@/core/functions/routes/functions/forgeRouter'
+import { clientError } from '@/core/functions/routes/utils/response'
 
 import { initDrizzle } from '../drizzle'
 import coreRoutes from './core.routes'

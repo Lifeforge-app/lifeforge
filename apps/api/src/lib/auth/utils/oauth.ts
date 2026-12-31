@@ -1,5 +1,6 @@
-import { decrypt } from '@functions/auth/encryption'
 import { OAuth2Tokens } from 'arctic'
+
+import { decrypt } from '@/core/functions/auth/encryption'
 
 import { db } from '../../../core/drizzle'
 import {

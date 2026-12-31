@@ -1,8 +1,9 @@
-import { globalTaskPool } from '@functions/socketio/taskPool'
 import jwt from 'jsonwebtoken'
 import { Server } from 'socket.io'
 
 import { initializeSharedSocket } from '@lifeforge/server-utils'
+
+import { globalTaskPool } from '@/core/functions/socketio/taskPool'
 
 const JWT_SECRET = process.env.JWT_SIGNING_KEY!
 

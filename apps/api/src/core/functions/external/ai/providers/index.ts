@@ -1,6 +1,7 @@
-import { createCache } from '@functions/cache'
 import OpenAI from 'openai'
 import z from 'zod'
+
+import { createCache } from '@/core/functions/cache'
 
 export interface AIProvider {
   name: string

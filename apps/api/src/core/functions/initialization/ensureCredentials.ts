@@ -1,8 +1,9 @@
-import { ROOT_DIR } from '@constants'
-import { coreLogger } from '@functions/logging'
 import chalk from 'chalk'
 import dotenv from 'dotenv'
 import path from 'path'
+
+import { ROOT_DIR } from '@/core/constants'
+import { coreLogger } from '@/core/functions/logging'
 
 const REQUIRED_ENV_VARS = [
   'MASTER_KEY',

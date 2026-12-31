@@ -1,8 +1,9 @@
-import { createServiceLogger } from '@functions/logging'
 import chalk from 'chalk'
 import Groq from 'groq-sdk'
 import OpenAI from 'openai'
 import z from 'zod'
+
+import { createServiceLogger } from '@/core/functions/logging'
 
 import { AIProvider } from './index'
 

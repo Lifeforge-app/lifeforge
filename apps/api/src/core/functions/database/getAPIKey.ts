@@ -1,8 +1,9 @@
-import { decrypt } from '@functions/auth/encryption'
-import { createServiceLogger } from '@functions/logging'
 import chalk from 'chalk'
 
 import { moduleRegistry } from '@lifeforge/module-runtime/registry'
+
+import { decrypt } from '@/core/functions/auth/encryption'
+import { createServiceLogger } from '@/core/functions/logging'
 
 import { db } from '../../drizzle'
 

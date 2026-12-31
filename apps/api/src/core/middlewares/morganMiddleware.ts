@@ -1,7 +1,8 @@
-import { coreLogger } from '@functions/logging'
 import chalk from 'chalk'
 import { type NextFunction, Request, Response } from 'express'
 import morgan, { type TokenIndexer } from 'morgan'
+
+import { coreLogger } from '@/core/functions/logging'
 
 const METHOD_COLOR = {
   GET: '#34ace0',

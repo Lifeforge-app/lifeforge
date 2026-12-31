@@ -1,7 +1,8 @@
-import type { ITaskPoolTask } from '@functions/socketio/taskPool'
 import { type PostgresJsDatabase } from 'drizzle-orm/postgres-js'
 
 import type { ConvertMedia, MediaConfig } from '@lifeforge/server-utils'
+
+import type { ITaskPoolTask } from '@/core/functions/socketio/taskPool'
 
 declare global {
   namespace Express {

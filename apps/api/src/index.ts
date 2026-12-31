@@ -1,12 +1,3 @@
-import { PORT, ROOT_DIR } from '@constants'
-import ensureCredentials from '@functions/initialization/ensureCredentials'
-import { LocaleService } from '@functions/initialization/localeService'
-import {
-  LOG_LEVELS,
-  type LogLevel,
-  coreLogger,
-  createServiceLogger
-} from '@functions/logging'
 import chalk from 'chalk'
 import { program } from 'commander'
 import dotenv from 'dotenv'
@@ -16,6 +7,16 @@ import path from 'node:path'
 
 import { sweepStagingDir } from '@lifeforge/file-storage/server'
 import { traceRouteStack } from '@lifeforge/server-utils'
+
+import { PORT, ROOT_DIR } from '@/core/constants'
+import ensureCredentials from '@/core/functions/initialization/ensureCredentials'
+import { LocaleService } from '@/core/functions/initialization/localeService'
+import {
+  LOG_LEVELS,
+  type LogLevel,
+  coreLogger,
+  createServiceLogger
+} from '@/core/functions/logging'
 
 dotenv.config({
   path: path.join(ROOT_DIR, 'env/.env.local'),
@@ -80,7 +81,7 @@ async function main(): Promise<void> {
   // Import the socket server here as well, so modules that read environment
   // variables at load time (CORS origins, JWT secret) see the loaded config.
   const { default: createSocketServer } =
-    await import('@functions/socketio/createSocketServer')
+    await import('@/core/functions/socketio/createSocketServer')
 
   LocaleService.validateAndLoad()
 

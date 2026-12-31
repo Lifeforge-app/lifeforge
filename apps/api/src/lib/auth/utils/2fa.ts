@@ -1,6 +1,7 @@
-import { createCache } from '@functions/cache'
 import { generateSecret, verify } from 'otplib'
 import { v4 } from 'uuid'
+
+import { createCache } from '@/core/functions/cache'
 
 export const pendingTOTPSetups = createCache<{ secret: string }>(
   'totp-setups',

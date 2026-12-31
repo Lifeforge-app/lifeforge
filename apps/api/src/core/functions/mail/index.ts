@@ -1,9 +1,10 @@
-import { decrypt } from '@functions/auth/encryption'
-import { users } from '@lib/user/schema.drizzle'
 import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js'
 import nodemailer from 'nodemailer'
 
 import { ClientError, type SendMailFunc } from '@lifeforge/server-utils'
+
+import { decrypt } from '@/core/functions/auth/encryption'
+import { users } from '@/lib/user/schema.drizzle'
 
 import {
   LIFEFORGE_LOGO_BASE64,

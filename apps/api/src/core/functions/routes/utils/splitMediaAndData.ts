@@ -1,8 +1,9 @@
-import { coreLogger } from '@functions/logging'
 import chalk from 'chalk'
 
 import type { StagedFile } from '@lifeforge/file-storage'
 import { ClientError, type MediaConfig } from '@lifeforge/server-utils'
+
+import { coreLogger } from '@/core/functions/logging'
 
 type MediaResponse = Record<
   string,

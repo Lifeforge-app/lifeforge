@@ -55,16 +55,16 @@ const status = forge
 
 const coreRoutes = forgeRouter({
   '': welcome,
-  locales: (await import('@lib/locales')).default,
-  user: (await import('@lib/user')).default,
-  fonts: (await import('@lib/fonts')).default,
-  apiKeys: (await import('@lib/apiKeys')).default,
-  auth: (await import('@lib/auth')).default,
-  pixabay: (await import('@lib/pixabay')).default,
-  locations: (await import('@lib/locations')).default,
-  moduleManager: (await import('@lib/moduleManager')).default,
-  ai: (await import('@lib/ai')).default,
-  files: (await import('@lib/files')).default,
+  locales: (await import('@/lib/locales')).default,
+  user: (await import('@/lib/user')).default,
+  fonts: (await import('@/lib/fonts')).default,
+  apiKeys: (await import('@/lib/apiKeys')).default,
+  auth: (await import('@/lib/auth')).default,
+  pixabay: (await import('@/lib/pixabay')).default,
+  locations: (await import('@/lib/locations')).default,
+  moduleManager: (await import('@/lib/moduleManager')).default,
+  ai: (await import('@/lib/ai')).default,
+  files: (await import('@/lib/files')).default,
   ping,
   status
 })

@@ -1,8 +1,3 @@
-import { ROOT_DIR } from '@constants'
-import {
-  ALLOWED_NAMESPACE,
-  LocaleService
-} from '@functions/initialization/localeService'
 import fs from 'fs'
 import path from 'path'
 import z from 'zod'
@@ -13,7 +8,12 @@ import {
   forgeRouter
 } from '@lifeforge/server-utils'
 
+import { ROOT_DIR } from '@/core/constants'
 import type { CoreRelations } from '@/core/drizzle'
+import {
+  ALLOWED_NAMESPACE,
+  LocaleService
+} from '@/core/functions/initialization/localeService'
 
 const forge = createForgeContractBuilder<CoreRelations>({ moduleId: 'locales' })
 

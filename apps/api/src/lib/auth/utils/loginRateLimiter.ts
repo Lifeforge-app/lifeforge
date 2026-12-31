@@ -1,4 +1,4 @@
-import { createCache } from '@functions/cache'
+import { createCache } from '@/core/functions/cache'
 
 interface AttemptRecord {
   count: number

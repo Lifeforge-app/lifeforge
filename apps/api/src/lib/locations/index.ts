@@ -1,7 +1,8 @@
-import searchLocations from '@functions/external/location'
 import z from 'zod'
 
 import { createForge, forgeRouter } from '@lifeforge/server-utils'
+
+import searchLocations from '@/core/functions/external/location'
 
 const forge = createForge({ moduleId: 'locations' })
 

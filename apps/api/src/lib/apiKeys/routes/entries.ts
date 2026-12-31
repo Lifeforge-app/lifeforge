@@ -1,9 +1,10 @@
-import { decrypt, encrypt } from '@functions/auth/encryption'
 import { eq } from 'drizzle-orm'
 import { createSelectSchema } from 'drizzle-orm/zod'
 import z from 'zod'
 
 import { forgeRouter } from '@lifeforge/server-utils'
+
+import { decrypt, encrypt } from '@/core/functions/auth/encryption'
 
 import forge from '../forge'
 import { apiKeysEntries } from '../schema.drizzle'

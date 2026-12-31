@@ -1,8 +1,9 @@
-import { encrypt } from '@functions/auth/encryption'
-import { OAUTH_PROVIDER_CONFIGS } from '@lib/auth/constants/oauth_providers'
-import forge from '@lib/auth/forge'
 import { eq } from 'drizzle-orm'
 import { z } from 'zod'
+
+import { encrypt } from '@/core/functions/auth/encryption'
+import { OAUTH_PROVIDER_CONFIGS } from '@/lib/auth/constants/oauth_providers'
+import forge from '@/lib/auth/forge'
 
 import { authOAuthProviders } from '../../schema.drizzle'
 
