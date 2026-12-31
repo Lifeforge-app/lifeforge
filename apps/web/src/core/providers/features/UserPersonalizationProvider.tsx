@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
-import { useAuth } from '@lifeforge/api'
-import type { UserData } from '@lifeforge/api'
+import { useAuth, useUpdateUserData } from '@lifeforge/api'
+import type { UserDataPatch } from '@lifeforge/api'
 import { toast } from '@lifeforge/ui'
 import {
   type IBackdropFilters,
@@ -13,20 +13,36 @@ import forgeAPI from '@/core/utils/forgeAPI'
 
 import { UserPersonalizationContext } from './UserPersonalizationContext'
 
+type PersonalizationPatch = {
+  fontFamily?: string
+  fontScale?: number
+  theme?: string
+  color?: string
+  bgTemp?: string
+  backdropFilters?: IBackdropFilters
+  language?: string
+  dashboardLayout?: IDashboardLayout
+  borderRadiusMultiplier?: number
+  bordered?: boolean
+  applyThemeToLogin?: boolean
+}
+
+type PersonalizationInput = NonNullable<
+  Parameters<
+    typeof forgeAPI.user.personalization.updatePersonalization.mutate
+  >[0]
+>['data']
+
 async function syncUserData(
-  data: Record<string, unknown>,
-  setUserData: React.Dispatch<React.SetStateAction<UserData | null>>
+  data: PersonalizationPatch,
+  updateUserData: (patch: UserDataPatch) => void
 ) {
   try {
     await forgeAPI.user.personalization.updatePersonalization.mutate({
-      data
+      data: data as PersonalizationInput
     })
 
-    setUserData(oldData => {
-      if (!oldData) return oldData
-
-      return { ...oldData, ...data }
-    })
+    updateUserData(data as UserDataPatch)
   } catch {
     toast.error('Failed to update personalization settings')
   }
@@ -37,7 +53,8 @@ function UserPersonalizationProvider({
 }: {
   children: React.ReactNode
 }) {
-  const { userData, setUserData } = useAuth()
+  const { userData } = useAuth()
+  const { updateUserData } = useUpdateUserData()
   const [applyThemeToLogin, setApplyThemeToLogin] = useState(false)
 
   const {
@@ -56,57 +73,57 @@ function UserPersonalizationProvider({
 
   async function changeFontFamily(font: string) {
     setFontFamily(font)
-    await syncUserData({ fontFamily: font }, setUserData)
+    await syncUserData({ fontFamily: font }, updateUserData)
   }
 
   async function changeFontScale(scale: number) {
     setFontScale(scale)
-    await syncUserData({ fontScale: scale }, setUserData)
+    await syncUserData({ fontScale: scale }, updateUserData)
   }
 
   async function changeTheme(theme: 'light' | 'dark' | 'system') {
     setTheme(theme)
-    await syncUserData({ theme }, setUserData)
+    await syncUserData({ theme }, updateUserData)
   }
 
   async function changeThemeColor(color: string) {
     setRawThemeColor(color)
-    await syncUserData({ color: color.replace('theme-', '') }, setUserData)
+    await syncUserData({ color: color.replace('theme-', '') }, updateUserData)
   }
 
   async function changeBgTemp(color: string) {
     setBgTemp(color)
-    await syncUserData({ bgTemp: color.replace('bg-', '') }, setUserData)
+    await syncUserData({ bgTemp: color.replace('bg-', '') }, updateUserData)
   }
 
   async function changeBackdropFilters(filters: IBackdropFilters) {
     setBackdropFilters(filters)
-    await syncUserData({ backdropFilters: filters }, setUserData)
+    await syncUserData({ backdropFilters: filters }, updateUserData)
   }
 
   async function changeLanguage(language: string) {
     setLanguage(language)
-    await syncUserData({ language }, setUserData)
+    await syncUserData({ language }, updateUserData)
   }
 
   async function changeDashboardLayout(layout: IDashboardLayout) {
     setDashboardLayout(layout)
-    await syncUserData({ dashboardLayout: layout }, setUserData)
+    await syncUserData({ dashboardLayout: layout }, updateUserData)
   }
 
   async function changeBorderRadiusMultiplier(multiplier: number) {
     setBorderRadiusMultiplier(multiplier)
-    await syncUserData({ borderRadiusMultiplier: multiplier }, setUserData)
+    await syncUserData({ borderRadiusMultiplier: multiplier }, updateUserData)
   }
 
   async function changeBordered(bordered: boolean) {
     setBordered(bordered)
-    await syncUserData({ bordered }, setUserData)
+    await syncUserData({ bordered }, updateUserData)
   }
 
   async function changeApplyThemeToLogin(applyThemeToLogin: boolean) {
     setApplyThemeToLogin(applyThemeToLogin)
-    await syncUserData({ applyThemeToLogin }, setUserData)
+    await syncUserData({ applyThemeToLogin }, updateUserData)
   }
 
   useEffect(() => {

@@ -4,7 +4,7 @@ import _ from 'lodash'
 import { useForm } from 'react-hook-form'
 import z from 'zod'
 
-import { type UserData, useAuth } from '@lifeforge/api'
+import { type UserDataPatch, useAuth, useUpdateUserData } from '@lifeforge/api'
 import {
   DateField,
   FormModal,
@@ -34,7 +34,8 @@ function ModifyModal<TType extends 'datetime' | 'text'>({
   }
   onClose: () => void
 }) {
-  const { userData, setUserData } = useAuth()
+  const { userData } = useAuth()
+  const { updateUserData } = useUpdateUserData()
 
   const schema = baseSchema.pick({ [id]: true } as never)
 
@@ -46,11 +47,7 @@ function ModifyModal<TType extends 'datetime' | 'text'>({
         if (id === 'email') {
           toast.info('A verification email has been sent to your new email.')
         } else {
-          setUserData(oldData => {
-            if (!oldData) return null
-
-            return { ...oldData, ...newData.data } as UserData
-          })
+          updateUserData(newData.data as UserDataPatch)
         }
         toast.success('Profile updated successfully')
       },

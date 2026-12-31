@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { useAuth } from '@lifeforge/api'
+import { useAuth, useUpdateUserData } from '@lifeforge/api'
 import {
   Button,
   ConfirmationModal,
@@ -20,7 +20,8 @@ import forgeAPI from '@/core/utils/forgeAPI'
 function AvatarColumn() {
   const { open } = useModalStore()
   const { t } = useTranslation('common.account-settings')
-  const { getAvatarURL, userData, setUserData } = useAuth()
+  const { userData } = useAuth()
+  const { updateUserData } = useUpdateUserData()
 
   async function changeAvatar(file: File | string | null) {
     if (file === null) {
@@ -34,7 +35,7 @@ function AvatarColumn() {
         file
       })
 
-      setUserData(userData => (userData ? { ...userData, avatar: data } : null))
+      updateUserData({ avatar: data })
 
       toast.success('Avatar updated successfully')
     } catch {
@@ -45,9 +46,7 @@ function AvatarColumn() {
   const deleteAvatarMutation = useMutation(
     forgeAPI.user.settings.deleteAvatar.mutationOptions({
       onSuccess: () => {
-        setUserData(userData =>
-          userData ? { ...userData, avatar: null } : null
-        )
+        updateUserData({ avatar: null })
         toast.success('Avatar removed successfully')
       },
       onError: () => {
@@ -85,7 +84,14 @@ function AvatarColumn() {
         height="3em"
         mr="md"
         r="full"
-        src={userData.avatar ? getAvatarURL() : undefined}
+        src={
+          userData.avatar
+            ? forgeAPI.getMedia({
+                key: userData.avatar.key,
+                thumb: '256x0'
+              })
+            : undefined
+        }
         width="3em"
       />
       <Flex align="center" gap="sm" width="100%">

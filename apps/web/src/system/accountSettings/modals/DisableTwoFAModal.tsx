@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { useAuth } from '@lifeforge/api'
+import { useUpdateUserData } from '@lifeforge/api'
 import {
   Box,
   Button,
@@ -16,7 +16,7 @@ import forgeAPI from '@/core/utils/forgeAPI'
 
 function DisableTwoFAModal({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation('common.account-settings')
-  const { setUserData } = useAuth()
+  const { updateUserData } = useUpdateUserData()
   const [otp, setOtp] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -32,9 +32,7 @@ function DisableTwoFAModal({ onClose }: { onClose: () => void }) {
     try {
       await forgeAPI.auth['2fa'].disable.mutateRaw({ otp })
 
-      setUserData(userData =>
-        userData ? { ...userData, twoFAEnabled: false } : null
-      )
+      updateUserData({ twoFAEnabled: false })
       toast.success(t('messages.twoFA.disableSuccess'))
       onClose()
     } catch {

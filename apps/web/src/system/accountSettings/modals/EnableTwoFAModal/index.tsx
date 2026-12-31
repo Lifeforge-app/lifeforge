@@ -1,19 +1,17 @@
 import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { useAuth } from '@lifeforge/api'
+import { useUpdateUserData } from '@lifeforge/api'
 import { Box, ModalHeader, toast } from '@lifeforge/ui'
 
 import TwoFAEnableProcedure from './components/TwoFAEnableProcedure'
 
 function EnableTwoFAModal({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation('common.account-settings')
-  const { setUserData } = useAuth()
+  const { updateUserData } = useUpdateUserData()
 
   const handleSuccess = useCallback(() => {
-    setUserData(userData =>
-      userData ? { ...userData, twoFAEnabled: true } : null
-    )
+    updateUserData({ twoFAEnabled: true })
     toast.success(t('messages.twoFA.enableSuccess'))
     onClose()
   }, [])

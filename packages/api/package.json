@@ -13,6 +13,7 @@
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
+    "@simplewebauthn/browser": "^14.2.0",
     "axios": "^1.12.2",
     "socket.io-client": "^4.8.1"
   },

@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { useNavigate } from 'react-router'
 
-import { useAuth } from '@lifeforge/api'
+import { useAuth, useLogout } from '@lifeforge/api'
 import {
   Card,
   ContextMenu,
@@ -16,10 +16,13 @@ import {
   useMainSidebarState
 } from '@lifeforge/ui'
 
+import forgeAPI from '@/core/utils/forgeAPI'
+
 function SidebarBottomBar() {
   const navigate = useNavigate()
   const { sidebarExpanded, toggleSidebar } = useMainSidebarState()
-  const { userData, getAvatarURL, logout } = useAuth()
+  const { userData } = useAuth()
+  const { logout } = useLogout()
 
   const handleNavigateToAccountSettings = useCallback(() => {
     if (window.innerWidth < 1024) {
@@ -58,7 +61,14 @@ function SidebarBottomBar() {
                   flexShrink="0"
                   height="2.5em"
                   r="full"
-                  src={userData.avatar ? getAvatarURL() : undefined}
+                  src={
+                    userData.avatar
+                      ? forgeAPI.getMedia({
+                          key: userData.avatar.key,
+                          thumb: '256x0'
+                        })
+                      : undefined
+                  }
                   width="2.5em"
                 />
                 <Flex
