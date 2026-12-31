@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 
 import type { InferOutput } from '@lifeforge/api'
 import {
-  Button,
   Card,
+  ContextMenu,
+  ContextMenuItem,
   Flex,
   Icon,
   Stack,
@@ -69,19 +70,19 @@ function PasskeyItem({
           </Text>
         </Stack>
       </Flex>
-      <Flex align="center" gap="sm">
-        <Button
+      <ContextMenu>
+        <ContextMenuItem
           icon="tabler:pencil"
-          variant="plain"
+          label="Edit"
           onClick={() => open(RenamePasskeyModal, { passkey })}
         />
-        <Button
+        <ContextMenuItem
           dangerous
           icon="tabler:trash"
-          variant="plain"
+          label="Delete"
           onClick={() => open(DeletePasskeyModal, { passkey })}
         />
-      </Flex>
+      </ContextMenu>
     </Card>
   )
 }
