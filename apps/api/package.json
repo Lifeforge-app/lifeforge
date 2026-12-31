@@ -36,6 +36,7 @@
     "@lifeforge/log": "workspace:*",
     "@lifeforge/module-runtime": "workspace:*",
     "@lifeforge/server-utils": "workspace:*",
+    "@simplewebauthn/server": "^14.2.1",
     "@types/multer": "^2.2.0",
     "@typescript/typescript6": "^6.0.2",
     "arctic": "^3.7.0",

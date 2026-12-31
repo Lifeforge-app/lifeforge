@@ -1,5 +1,14 @@
 import { type RelationsBuilder } from 'drizzle-orm'
-import { boolean, pgTable, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
+import {
+  boolean,
+  integer,
+  json,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+  varchar
+} from 'drizzle-orm/pg-core'
 
 export const authRefreshTokens = pgTable('auth__refresh_tokens', {
   id: uuid('id').defaultRandom().primaryKey(),
@@ -26,6 +35,25 @@ export const authOAuthProviders = pgTable('auth__oauth_providers', {
   updated: timestamp('updated', { mode: 'date' }).defaultNow().notNull()
 })
 
-export const tables = { authRefreshTokens, authOAuthProviders }
+export const authPasskeys = pgTable('auth__passkeys', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  credential_id: varchar('credential_id', { length: 1024 }).notNull().unique(),
+  public_key: text('public_key').notNull(),
+  counter: integer('counter').default(0).notNull(),
+  transports: json('transports').$type<string[]>().default([]).notNull(),
+  name: varchar('name', { length: 100 }).notNull(),
+  device_type: varchar('device_type', {
+    length: 50,
+    enum: ['singleDevice', 'multiDevice']
+  })
+    .default('singleDevice')
+    .notNull(),
+  backed_up: boolean('backed_up').default(false).notNull(),
+  last_used_at: timestamp('last_used_at', { mode: 'date' }),
+  created: timestamp('created', { mode: 'date' }).defaultNow().notNull(),
+  updated: timestamp('updated', { mode: 'date' }).defaultNow().notNull()
+})
+
+export const tables = { authRefreshTokens, authOAuthProviders, authPasskeys }
 
 export const relations = (_r: RelationsBuilder<typeof tables>) => ({})
