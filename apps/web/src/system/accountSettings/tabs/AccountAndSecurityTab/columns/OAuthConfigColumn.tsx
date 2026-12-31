@@ -43,7 +43,7 @@ function OAuthConfigColumn() {
               width={{ base: '100%', md: 'auto' }}
               onClick={() => open(OAuthConfigModal, {})}
             >
-              Configure
+              manage
             </Button>
           </Flex>
         )}
