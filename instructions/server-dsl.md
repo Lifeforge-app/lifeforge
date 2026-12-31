@@ -68,7 +68,6 @@ Rules of thumb:
 | `core.api.getAPIKey`                       | Read a configured API key                     |
 | `core.api.searchLocations`                 | Geocoding search                              |
 | `core.media.convertPDFToImage`             | PDF → image                                   |
-| `core.media.parseOCR`                      | OCR an image                                  |
 | `core.tasks.add` / `core.tasks.update`     | Long-running task pool                        |
 | `core.crypto.encrypt` / `decrypt`          | AES helpers                                   |
 | `core.validation.checkModulesAvailability` | Is another module installed?                  |

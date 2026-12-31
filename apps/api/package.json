@@ -65,7 +65,6 @@
     "postgres": "^3.4.9",
     "socket.io": "^4.8.1",
     "subset-font": "^2.10.0",
-    "tesseract.js": "^7.0.0",
     "uuid": "^14.0.1"
   },
   "devDependencies": {

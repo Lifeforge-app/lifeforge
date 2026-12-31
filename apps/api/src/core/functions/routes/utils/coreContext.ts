@@ -17,7 +17,6 @@ import { createCache } from '@/core/functions/cache'
 import getAPIKeyFactory from '@/core/functions/database/getAPIKey'
 import createFetchAI from '@/core/functions/external/ai'
 import searchLocations from '@/core/functions/external/location'
-import parseOCR from '@/core/functions/external/ocr'
 import { createSendMail } from '@/core/functions/mail'
 import convertPDFToImage from '@/core/functions/media/convertPDFToImage'
 import {
@@ -76,8 +75,7 @@ export function createCoreContext({
       checkModulesAvailability
     },
     media: {
-      convertPDFToImage,
-      parseOCR
+      convertPDFToImage
     },
     tasks: {
       global: globalTaskPool,

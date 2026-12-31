@@ -39,7 +39,6 @@ export type {
   ConvertPDFToImageFunc,
   DecryptFunc,
   EncryptFunc,
-  ParseOCRFunc,
   FetchAIFunc,
   SearchLocationsFunc,
   SendMailFunc,

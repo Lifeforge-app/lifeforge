@@ -33,8 +33,6 @@ type CheckModulesAvailabilityFunc = (moduleIds: string) => Promise<boolean>
 
 export type ConvertPDFToImageFunc = (path: string) => Promise<File | undefined>
 
-export type ParseOCRFunc = (imagePath: string) => Promise<string>
-
 export type TaskPoolTask = {
   module: string
   description: string
@@ -109,7 +107,6 @@ export interface CoreContext {
   }
   media: {
     convertPDFToImage: ConvertPDFToImageFunc
-    parseOCR: ParseOCRFunc
   }
   tasks: {
     global: GlobalTaskPool
