@@ -1,18 +1,18 @@
-import { createCache } from '@functions/cache'
-import { getCookieOptions } from '@lib/auth/constants/cookie'
-import forge from '@lib/auth/forge'
-import { create2FASession } from '@lib/auth/utils/2fa'
-import { fetchUserEmail, getProvider } from '@lib/auth/utils/oauth'
-import { storeRefreshToken } from '@lib/auth/utils/refreshTokenStore'
+import { OAuth2Tokens, generateCodeVerifier, generateState } from 'arctic'
+import z from 'zod'
+
+import { createCache } from '@/core/functions/cache'
+import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
+import { getCookieOptions } from '@/lib/auth/constants/cookie'
+import forge from '@/lib/auth/forge'
+import { create2FASession } from '@/lib/auth/utils/2fa'
+import { fetchUserEmail, getProvider } from '@/lib/auth/utils/oauth'
+import { storeRefreshToken } from '@/lib/auth/utils/refreshTokenStore'
 import {
   generateFamily,
   generateRefreshToken,
   signAccessToken
-} from '@lib/auth/utils/tokens'
-import { OAuth2Tokens, generateCodeVerifier, generateState } from 'arctic'
-import z from 'zod'
-
-import { CORS_ALLOWED_ORIGINS } from '../../../../core/routes/constants/corsAllowedOrigins'
+} from '@/lib/auth/utils/tokens'
 
 interface PendingOAuthState {
   codeVerifier: string
@@ -22,12 +22,6 @@ interface PendingOAuthState {
 const pendingStates = createCache<PendingOAuthState>('oauth-states', {
   stdTTL: 300
 })
-
-function resolveOrigin(origin: string | undefined): string | null {
-  if (origin && CORS_ALLOWED_ORIGINS.includes(origin)) return origin
-
-  return null
-}
 
 export const authorize = forge
   .query({
@@ -46,7 +40,7 @@ export const authorize = forge
     }
   })
   .callback(async ({ query: { provider }, req, response }) => {
-    const origin = resolveOrigin(req.headers.origin)
+    const origin = resolveOrigin(req)
 
     if (!origin) {
       return response.badRequest('Invalid origin')
@@ -125,7 +119,7 @@ export const verify = forge
 
       pendingStates.del(state)
 
-      const origin = resolveOrigin(req.headers.origin)
+      const origin = resolveOrigin(req)
 
       if (!origin) {
         return response.badRequest('Invalid origin')

@@ -1,9 +1,10 @@
-import { encrypt } from '@functions/auth/encryption'
-import { escapeHtml } from '@functions/mail/template'
 import { eq } from 'drizzle-orm'
 import z from 'zod'
 
-import { CORS_ALLOWED_ORIGINS } from '../../../core/routes/constants/corsAllowedOrigins'
+import { encrypt } from '@/core/functions/auth/encryption'
+import { escapeHtml } from '@/core/functions/mail/template'
+import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
+
 import forge from '../forge'
 import { users } from '../schema.drizzle'
 
@@ -115,11 +116,7 @@ export const testSmtp = forge
       return response.unauthorized()
     }
 
-    const origin = req.headers.origin
-    const appUrl =
-      typeof origin === 'string' && /^https?:\/\//i.test(origin)
-        ? origin
-        : CORS_ALLOWED_ORIGINS[0]
+    const appUrl = resolveOrigin(req)
 
     const displayName = (user.name || user.username).trim()
     const greeting = displayName

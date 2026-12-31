@@ -1,11 +1,12 @@
-import { createCache } from '@functions/cache'
-import { coreLogger } from '@functions/logging'
 import { hash } from 'argon2'
 import { and, eq } from 'drizzle-orm'
 import crypto from 'node:crypto'
 import z from 'zod'
 
-import { CORS_ALLOWED_ORIGINS } from '../../../core/routes/constants/corsAllowedOrigins'
+import { createCache } from '@/core/functions/cache'
+import { coreLogger } from '@/core/functions/logging'
+import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
+
 import { users } from '../../user/schema.drizzle'
 import { getClearCookieOptions } from '../constants/cookie'
 import forge from '../forge'
@@ -17,12 +18,6 @@ const requestCache = createCache<number>('password-reset-request-cooldown', {
   stdTTL: 60
 })
 const REQUEST_KEY = 'request'
-
-function resolveOrigin(origin: string | undefined): string | null {
-  if (origin && CORS_ALLOWED_ORIGINS.includes(origin)) return origin
-
-  return CORS_ALLOWED_ORIGINS[0] ?? null
-}
 
 export const request = forge
   .mutation({
@@ -44,7 +39,7 @@ export const request = forge
       return response.badRequest('SMTP configuration is incomplete')
     }
 
-    const origin = resolveOrigin(req.headers.origin)
+    const origin = resolveOrigin(req)
 
     if (!origin) {
       return response.badRequest('No allowed origin is configured')
