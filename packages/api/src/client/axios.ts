@@ -89,7 +89,13 @@ export function createAxiosInstance(apiHost: string, isExternal: boolean) {
       }
       const response = error.response as AxiosResponse | undefined
 
-      const skipRefreshPaths = ['/auth/refresh', '/auth/login', '/auth/logout']
+      const skipRefreshPaths = [
+        '/auth/refresh',
+        '/auth/login',
+        '/auth/logout',
+        '/auth/passkey/login/options',
+        '/auth/passkey/login/verify'
+      ]
       const requestPath = originalRequest.url?.split('?')[0] || ''
 
       // Reject early if:

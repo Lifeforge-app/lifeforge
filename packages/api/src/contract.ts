@@ -66,6 +66,17 @@ export type EndpointAuthOauthProvidersListOptions_OutputOK = {
 export type EndpointAuthOauthProvidersRemove_OutputNO_CONTENT = void;
 export type EndpointAuthOauthProvidersToggle_OutputNO_CONTENT = void;
 export type EndpointAuthOauthProvidersUpsert_OutputNO_CONTENT = void;
+export type EndpointAuthPasskeyLoginAvailable_OutputOK = boolean;
+export type EndpointAuthPasskeyList_OutputOK = {
+  id: string;
+  name: string;
+  deviceType: string;
+  backedUp: boolean;
+  lastUsedAt: string | null;
+  created: string;
+}[];
+export type EndpointAuthPasskeyRename_OutputNO_CONTENT = void;
+export type EndpointAuthPasskeyRemove_OutputNO_CONTENT = void;
 export type EndpointAuthPasswordResetRequest_OutputNO_CONTENT = void;
 export type EndpointAuthPasswordResetReset_OutputNO_CONTENT = void;
 export type EndpointAuthPasswordResetVerify_OutputOK = boolean;
@@ -181,6 +192,20 @@ export interface Contract {
         toggle: EndpointAuthOauthProvidersToggle;
         upsert: EndpointAuthOauthProvidersUpsert;
       };
+    };
+    passkey: {
+      register: {
+        options: EndpointAuthPasskeyRegisterOptions;
+        verify: EndpointAuthPasskeyRegisterVerify;
+      };
+      login: {
+        available: EndpointAuthPasskeyLoginAvailable;
+        options: EndpointAuthPasskeyLoginOptions;
+        verify: EndpointAuthPasskeyLoginVerify;
+      };
+      list: EndpointAuthPasskeyList;
+      rename: EndpointAuthPasskeyRename;
+      remove: EndpointAuthPasskeyRemove;
     };
     passwordReset: {
       request: EndpointAuthPasswordResetRequest;
@@ -1158,6 +1183,176 @@ export interface EndpointAuthOauthProvidersUpsert_InputQuery {
 export interface EndpointAuthOauthProvidersUpsert_InputBody {
   clientId: string;
   clientSecret: string;
+}
+export interface EndpointAuthPasskeyRegisterOptions {
+  method: "post";
+  input: {};
+  output: {
+    OK: EndpointAuthPasskeyRegisterOptions_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointAuthPasskeyRegisterOptions_OutputOK {
+  flowId: string;
+  options: {
+    rp: {
+      name: string;
+      id?: string;
+    };
+    user: {
+      id: string;
+      name: string;
+      displayName: string;
+    };
+    challenge: string;
+    pubKeyCredParams: {
+      alg: number;
+      type: "public-key";
+    }[];
+    timeout?: number;
+    attestation?: "direct" | "enterprise" | "indirect" | "none";
+    authenticatorSelection?: {
+      authenticatorAttachment?: "cross-platform" | "platform";
+      residentKey?: "discouraged" | "preferred" | "required";
+      requireResidentKey?: boolean;
+      userVerification?: "discouraged" | "preferred" | "required";
+    };
+    excludeCredentials?: {
+      id: string;
+      type: string;
+      transports?: string[];
+    }[];
+    hints?: ("hybrid" | "security-key" | "client-device")[];
+  };
+}
+export interface EndpointAuthPasskeyRegisterVerify {
+  method: "post";
+  input: {
+    body?: EndpointAuthPasskeyRegisterVerify_InputBody;
+  };
+  output: {
+    OK: EndpointAuthPasskeyRegisterVerify_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointAuthPasskeyRegisterVerify_InputBody {
+  flowId: string;
+  name: string;
+  response: {
+    id: string;
+    rawId: string;
+    type: "public-key";
+    authenticatorAttachment?: string;
+    clientExtensionResults: unknown;
+    response: {
+      clientDataJSON: string;
+      attestationObject: string;
+      authenticatorData?: string;
+      transports?: string[];
+      publicKeyAlgorithm?: number;
+      publicKey?: string;
+    };
+  };
+}
+export interface EndpointAuthPasskeyRegisterVerify_OutputOK {
+  id: string;
+  name: string;
+}
+export interface EndpointAuthPasskeyLoginAvailable {
+  method: "get";
+  input: {};
+  output: {
+    OK: EndpointAuthPasskeyLoginAvailable_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointAuthPasskeyLoginOptions {
+  method: "post";
+  input: {};
+  output: {
+    OK: EndpointAuthPasskeyLoginOptions_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointAuthPasskeyLoginOptions_OutputOK {
+  flowId: string;
+  options: {
+    challenge: string;
+    rpId?: string;
+    timeout?: number;
+    userVerification?: "discouraged" | "preferred" | "required";
+    allowCredentials?: {
+      id: string;
+      type: string;
+      transports?: string[];
+    }[];
+    hints?: ("hybrid" | "security-key" | "client-device")[];
+  };
+}
+export interface EndpointAuthPasskeyLoginVerify {
+  method: "post";
+  input: {
+    body?: EndpointAuthPasskeyLoginVerify_InputBody;
+  };
+  output: {
+    OK: EndpointAuthPasskeyLoginVerify_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointAuthPasskeyLoginVerify_InputBody {
+  flowId: string;
+  response: {
+    id: string;
+    rawId: string;
+    type: "public-key";
+    authenticatorAttachment?: string;
+    clientExtensionResults: unknown;
+    response: {
+      clientDataJSON: string;
+      authenticatorData: string;
+      signature: string;
+      userHandle?: string;
+    };
+  };
+}
+export interface EndpointAuthPasskeyLoginVerify_OutputOK {
+  accessToken: string;
+}
+export interface EndpointAuthPasskeyList {
+  method: "get";
+  input: {};
+  output: {
+    OK: EndpointAuthPasskeyList_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointAuthPasskeyRename {
+  method: "post";
+  input: {
+    body?: EndpointAuthPasskeyRename_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointAuthPasskeyRename_OutputNO_CONTENT;
+  };
+  media: null;
+}
+export interface EndpointAuthPasskeyRename_InputBody {
+  id: string;
+  name: string;
+}
+export interface EndpointAuthPasskeyRemove {
+  method: "post";
+  input: {
+    body?: EndpointAuthPasskeyRemove_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointAuthPasskeyRemove_OutputNO_CONTENT;
+  };
+  media: null;
+}
+export interface EndpointAuthPasskeyRemove_InputBody {
+  id: string;
+  password: string;
 }
 export interface EndpointAuthPasswordResetRequest {
   method: "post";
