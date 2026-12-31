@@ -1223,6 +1223,9 @@ export interface EndpointAuthPasskeyRegisterOptions_OutputOK {
       transports?: string[];
     }[];
     hints?: ("hybrid" | "security-key" | "client-device")[];
+    extensions?: {
+      [k: string]: unknown;
+    };
   };
 }
 export interface EndpointAuthPasskeyRegisterVerify {

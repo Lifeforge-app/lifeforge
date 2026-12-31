@@ -10,6 +10,7 @@ export function WithMasterPassword<TCreationOutput>({
   hasMasterPassword,
   onCreate,
   onRecoveryRequested,
+  passkeyUnlock,
   children
 }: {
   controllers: {
@@ -23,9 +24,25 @@ export function WithMasterPassword<TCreationOutput>({
   hasMasterPassword: boolean
   onCreate?: (data: TCreationOutput) => void
   onRecoveryRequested?: () => void
+  passkeyUnlock?: {
+    onUnlock: () => Promise<boolean>
+  }
   children: (masterPassword: string) => React.ReactNode
 }) {
   const [masterPassword, setMasterPassword] = useState('')
+  const [passkeyUnlocked, setPasskeyUnlocked] = useState(false)
+
+  async function handlePasskeyUnlock(): Promise<boolean> {
+    if (!passkeyUnlock) return false
+
+    const unlocked = await passkeyUnlock.onUnlock()
+
+    if (unlocked) {
+      setPasskeyUnlocked(true)
+    }
+
+    return unlocked
+  }
 
   if (!hasMasterPassword) {
     return (
@@ -37,10 +54,17 @@ export function WithMasterPassword<TCreationOutput>({
     )
   }
 
-  if (masterPassword === '') {
+  if (masterPassword === '' && !passkeyUnlocked) {
     return (
       <LockedScreen
         challengeController={controllers.getChallenge}
+        passkeyUnlock={
+          passkeyUnlock
+            ? {
+                onUnlock: handlePasskeyUnlock
+              }
+            : undefined
+        }
         setMasterPassword={setMasterPassword}
         verifyController={controllers.verifyPassword}
         onRecoveryRequested={onRecoveryRequested}

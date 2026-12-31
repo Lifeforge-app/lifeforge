@@ -1,3 +1,4 @@
+import type { Request } from 'express'
 import type OpenAI from 'openai'
 import { Server } from 'socket.io'
 import z from 'zod'
@@ -32,6 +33,34 @@ type GetAPIKeyFunc = (id: string) => Promise<string>
 type CheckModulesAvailabilityFunc = (moduleIds: string) => Promise<boolean>
 
 export type ConvertPDFToImageFunc = (path: string) => Promise<File | undefined>
+
+export interface PasskeyCredentialInfo {
+  credentialId: string
+  name: string
+  transports: string[]
+}
+
+export interface PasskeyAssertionOptions {
+  flowId: string
+  options: Record<string, unknown>
+}
+
+export interface PasskeyAssertionResult {
+  credentialId: string
+  userVerified: boolean
+}
+
+export type ListPasskeyCredentialsFunc = () => Promise<PasskeyCredentialInfo[]>
+
+export type CreatePasskeyAssertionOptionsFunc = (
+  req: Request,
+  credentialIds?: string[]
+) => Promise<PasskeyAssertionOptions>
+
+export type VerifyPasskeyAssertionFunc = (
+  flowId: string,
+  response: unknown
+) => Promise<PasskeyAssertionResult | null>
 
 export type TaskPoolTask = {
   module: string
@@ -107,6 +136,11 @@ export interface CoreContext {
   }
   media: {
     convertPDFToImage: ConvertPDFToImageFunc
+  }
+  passkey: {
+    listCredentials: ListPasskeyCredentialsFunc
+    createAssertionOptions: CreatePasskeyAssertionOptionsFunc
+    verifyAssertion: VerifyPasskeyAssertionFunc
   }
   tasks: {
     global: GlobalTaskPool

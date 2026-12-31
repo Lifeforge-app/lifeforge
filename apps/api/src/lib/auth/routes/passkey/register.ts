@@ -81,7 +81,8 @@ const registrationOptionsSchema = z.object({
     })
     .optional(),
   excludeCredentials: z.array(credentialDescriptorSchema).optional(),
-  hints: hintsSchema.optional()
+  hints: hintsSchema.optional(),
+  extensions: z.unknown().optional()
 })
 
 export const options = forge
@@ -127,6 +128,9 @@ export const options = forge
       authenticatorSelection: {
         residentKey: 'required',
         userVerification: 'required'
+      },
+      extensions: {
+        prf: {}
       }
     })
 

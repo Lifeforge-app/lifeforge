@@ -12,16 +12,21 @@ export function LockedScreen({
   challengeController,
   verifyController,
   onRecoveryRequested,
+  passkeyUnlock,
   setMasterPassword
 }: {
   challengeController: ForgeEndpoint
   verifyController: ForgeEndpoint
   onRecoveryRequested?: () => void
+  passkeyUnlock?: {
+    onUnlock: () => Promise<boolean>
+  }
   setMasterPassword: React.Dispatch<React.SetStateAction<string>>
 }) {
   const [masterPassWordInputContent, setMasterPassWordInputContent] =
     useState<string>('')
 
+  const [passkeyLoading, setPasskeyLoading] = useState(false)
   const { t } = useTranslation(['common.vault', 'common.fetch'])
 
   async function handleSubmit(): Promise<void> {
@@ -63,6 +68,18 @@ export function LockedScreen({
   }
 
   const [loading, onSubmit] = usePromiseLoading(handleSubmit)
+
+  async function handlePasskeyUnlock(): Promise<void> {
+    if (!passkeyUnlock) return
+
+    setPasskeyLoading(true)
+
+    try {
+      await passkeyUnlock.onUnlock()
+    } finally {
+      setPasskeyLoading(false)
+    }
+  }
 
   return (
     <Flex
@@ -110,6 +127,21 @@ export function LockedScreen({
         >
           vault.buttons.unlock
         </Button>
+        {passkeyUnlock && (
+          <Button
+            icon="tabler:fingerprint"
+            loading={passkeyLoading}
+            mt="sm"
+            namespace="common.vault"
+            variant="secondary"
+            width="100%"
+            onClick={() => {
+              handlePasskeyUnlock().catch(console.error)
+            }}
+          >
+            vault.buttons.unlockWithPasskey
+          </Button>
+        )}
         {onRecoveryRequested && (
           <Button
             icon="tabler:lock-open"

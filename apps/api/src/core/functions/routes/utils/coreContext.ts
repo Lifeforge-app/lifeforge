@@ -25,6 +25,7 @@ import {
   updateTaskInPool
 } from '@/core/functions/socketio/taskPool'
 import TempFileManager from '@/core/functions/utils/tempFileManager'
+import { createPasskeyAssertionService } from '@/lib/auth/utils/passkeyAssertions'
 
 import { storageProvider } from '../../../storage'
 
@@ -77,6 +78,7 @@ export function createCoreContext({
     media: {
       convertPDFToImage
     },
+    passkey: createPasskeyAssertionService(db),
     tasks: {
       global: globalTaskPool,
       add: addToTaskPool,

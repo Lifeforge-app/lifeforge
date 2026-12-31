@@ -404,7 +404,8 @@
       "failedToUnlock": "Failed to unlock vault",
       "buttons": {
         "unlock": "Unlock",
-        "recoverAccount": "Recover Account"
+        "recoverAccount": "Recover Account",
+        "unlockWithPasskey": "Unlock with Passkey"
       },
       "createPassword": {
         "title": "Set Master Password",
