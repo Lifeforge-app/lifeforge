@@ -24,7 +24,7 @@ function SaveButtonPopup({
       gap="md"
       left="50%"
       p="md"
-      position="absolute"
+      position="fixed"
       r="lg"
       style={{
         transform: 'translateX(-50%)'
