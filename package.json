@@ -24,6 +24,7 @@
   "scripts": {
     "forge": "tsx --tsconfig=./tools/tsconfig.json tools/src/index.ts",
     "build": "pnpm lint && pnpm typecheck && turbo build --filter=\"./packages/*\" && turbo build --continue",
+    "build:modules": "turbo build --filter=\"./modules/*\" --concurrency=4",
     "lint": "prettier --check . && eslint .",
     "fix": "prettier --write ./ && pnpm lint",
     "test": "turbo test",
