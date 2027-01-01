@@ -7,6 +7,9 @@ packages:
   - './locales/*'
   - './tools'
 
+overrides:
+  sharp: ^0.35.6
+
 allowBuilds:
   argon2: true
   core-js: true

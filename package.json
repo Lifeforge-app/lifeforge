@@ -102,6 +102,7 @@
     "react-hook-form": "^7.77.0",
     "react-i18next": "^17.0.10",
     "react-router": "^8.2.0",
+    "sharp": "^0.35.6",
     "tinycolor2": "^1.6.0",
     "tsx": "^4.23.1",
     "uuid": "^14.0.1",
