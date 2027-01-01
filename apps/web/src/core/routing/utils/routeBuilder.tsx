@@ -11,7 +11,6 @@ import type { FederatedModule } from '@lifeforge/federation'
 import {
   ErrorScreen,
   LoadingScreen,
-  ModalManager,
   ModuleWrapper,
   NotFoundScreen
 } from '@lifeforge/ui'
@@ -65,7 +64,6 @@ export function buildChildRoutes({
             >
               <ModuleWrapper config={config}>
                 <Component />
-                <ModalManager />
               </ModuleWrapper>
             </ErrorBoundary>
           </Suspense>

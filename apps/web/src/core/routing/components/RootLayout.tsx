@@ -1,7 +1,7 @@
 import { ErrorBoundary } from 'react-error-boundary'
 import { Outlet, useLocation } from 'react-router'
 
-import { ErrorScreen, Flex } from '@lifeforge/ui'
+import { ErrorScreen, Flex, ModalManager } from '@lifeforge/ui'
 
 import useTitleEffect from '../hooks/useTitleEffect'
 import Sidebar from './Sidebar/Sidebar'
@@ -35,6 +35,7 @@ function RootLayout() {
           <Outlet />
         </ErrorBoundary>
       </Flex>
+      <ModalManager />
     </>
   )
 }
