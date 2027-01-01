@@ -3,6 +3,8 @@ import axios from 'axios'
 import type { AxiosRequestConfig, AxiosResponse } from 'axios'
 
 import { createAxiosInstance } from './axios'
+import { moduleUnlockStore } from './moduleUnlockStore'
+import { pageSessionStore } from './pageSessionStore'
 
 interface ApiResponse<T> {
   state: 'success' | 'error'
@@ -76,6 +78,7 @@ export type FetchAPIOptions = {
   body?: string | FormData | URLSearchParams | Blob | Record<string, unknown>
   raiseError?: boolean
   isExternal?: boolean
+  moduleNamespace?: string
 } & Omit<AxiosRequestConfig, 'method' | 'url' | 'data'>
 
 export type ResponseWrapper<T> =
@@ -102,6 +105,7 @@ export async function fetchAPI<T>(
     body,
     raiseError = true,
     isExternal = false,
+    moduleNamespace,
     ...overrides
   }: FetchAPIOptions & { raw?: boolean } = {}
 ): Promise<AxiosResponse<T> | T> {
@@ -122,6 +126,11 @@ export async function fetchAPI<T>(
   ).replace(/\$/g, '__')
 
   const mergedHeaders = { ...(overrides.headers || {}) }
+
+  if (!isExternal) {
+    pageSessionStore.appendToHeader(mergedHeaders)
+  }
+
   const overrideTimeout = overrides.timeout ?? 300000
 
   const config: AxiosRequestConfig = {
@@ -170,6 +179,14 @@ export async function fetchAPI<T>(
 
     return await handleAxiosResponse<T>(response, isExternal)
   } catch (err) {
+    if (
+      moduleNamespace &&
+      axios.isAxiosError(err) &&
+      err.response?.status === 423
+    ) {
+      moduleUnlockStore.lock(moduleNamespace)
+    }
+
     if (raiseError) {
       if (axios.isAxiosError(err)) {
         if (err.code === 'ECONNABORTED') {

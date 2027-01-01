@@ -214,6 +214,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
 
         return fetchAPI(apiHost, path, {
           method: 'POST',
+          moduleNamespace: this._scope.namespace,
           body: hasFile(data) ? getFormData(data) : data
         })
       },
@@ -258,12 +259,14 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
       return fetchAPI<InferRawOutput<T>>(apiHost, path, {
         raw: true as const,
         method: 'GET',
+        moduleNamespace: this._scope.namespace,
         ...rest
       })
     }
 
     return fetchAPI<InferRawOutput<T>>(apiHost, path, {
       method: 'GET',
+      moduleNamespace: this._scope.namespace,
       ...rest
     })
   }
@@ -301,6 +304,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
       return fetchAPI<InferRawOutput<T>>(apiHost, path, {
         raw: true as const,
         method: 'POST',
+        moduleNamespace: this._scope.namespace,
         ...rest,
         body:
           payloadData instanceof FormData
@@ -313,6 +317,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
 
     return fetchAPI<InferRawOutput<T>>(apiHost, path, {
       method: 'POST',
+      moduleNamespace: this._scope.namespace,
       ...rest,
       body:
         payloadData instanceof FormData

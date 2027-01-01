@@ -8,6 +8,10 @@ export * from './providers'
 
 export * from './client/fetch'
 
+export * from './client/moduleUnlockStore'
+
+export * from './client/pageSessionStore'
+
 export * from './client/tokenStore'
 
 export * from './crypto/encryption'
