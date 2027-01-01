@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
@@ -7,7 +7,6 @@ import {
   Button,
   Flex,
   LifeForgeLogo,
-  LoadingScreen,
   Stack,
   Text,
   TextInput,
@@ -62,12 +61,6 @@ function ResetPasswordPage() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [completed, setCompleted] = useState(false)
 
-  const verifyQuery = useQuery(
-    forgeAPI.auth.passwordReset.verify.input({ token }).queryOptions({
-      enabled: Boolean(token)
-    })
-  )
-
   const resetMutation = useMutation(
     forgeAPI.auth.passwordReset.reset.mutationOptions({
       onSuccess: () => {
@@ -110,32 +103,6 @@ function ResetPasswordPage() {
   }
 
   if (!token) {
-    return (
-      <ResetLayout
-        description={t('resetPassword.invalidDesc')}
-        title={t('resetPassword.invalidTitle')}
-      >
-        <Button
-          icon="tabler:arrow-right"
-          iconPosition="end"
-          namespace="common.auth"
-          onClick={goToSignIn}
-        >
-          backToSignIn
-        </Button>
-      </ResetLayout>
-    )
-  }
-
-  if (verifyQuery.status === 'pending') {
-    return (
-      <Flex centered direction="column" px="xl" width="100%">
-        <LoadingScreen />
-      </Flex>
-    )
-  }
-
-  if (verifyQuery.isError || verifyQuery.data !== true) {
     return (
       <ResetLayout
         description={t('resetPassword.invalidDesc')}

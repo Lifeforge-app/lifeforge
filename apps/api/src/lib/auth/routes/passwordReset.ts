@@ -1,3 +1,4 @@
+import { forgeRouter } from '@lifeforge/server-utils'
 import { hash } from 'argon2'
 import { and, eq } from 'drizzle-orm'
 import crypto from 'node:crypto'
@@ -114,40 +115,6 @@ export const request = forge
     return response.noContent()
   })
 
-export const verify = forge
-  .query({
-    description: 'Check if a password reset token is valid',
-    noAuth: true,
-    input: {
-      query: z.object({
-        token: z.string().min(1)
-      })
-    },
-    output: {
-      OK: z.boolean()
-    }
-  })
-  .callback(async ({ db, query: { token }, response }) => {
-    const user = await db.query.users.findFirst()
-
-    if (
-      !user ||
-      !user.passwordResetTokenHash ||
-      !user.passwordResetExpiresAt ||
-      new Date(user.passwordResetExpiresAt).getTime() <= Date.now()
-    ) {
-      return response.ok(false)
-    }
-
-    const actualHash = crypto.createHash('sha256').update(token).digest()
-    const storedHash = Buffer.from(user.passwordResetTokenHash, 'hex')
-
-    return response.ok(
-      storedHash.length === actualHash.length &&
-        crypto.timingSafeEqual(storedHash, actualHash)
-    )
-  })
-
 export const reset = forge
   .mutation({
     description: 'Reset password using a password reset token',
@@ -233,3 +200,5 @@ export const reset = forge
 
     return response.noContent()
   })
+
+export default forgeRouter({ request, reset })
