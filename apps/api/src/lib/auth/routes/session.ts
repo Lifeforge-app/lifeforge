@@ -6,7 +6,7 @@ import z from 'zod'
 import { getClearCookieOptions, getCookieOptions } from '../constants/cookie'
 import forge from '../forge'
 import { authRefreshTokens } from '../schema.drizzle'
-import { create2FASession } from '../utils/2fa'
+import { twoFAService } from '../utils/2fa'
 import { signAccessToken } from '../utils/accessToken'
 import {
   checkLoginRateLimit,
@@ -68,7 +68,7 @@ export const login = forge
       clearLoginRateLimit(ip)
 
       if (user.twoFASecret) {
-        const tid = await create2FASession(user.id)
+        const tid = twoFAService.create2FASession(user.id)
 
         return response.ok({
           state: '2fa_required' as const,

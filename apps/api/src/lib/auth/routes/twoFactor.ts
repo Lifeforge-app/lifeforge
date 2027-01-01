@@ -1,21 +1,12 @@
 import { forgeRouter } from '@lifeforge/server-utils'
 import { eq } from 'drizzle-orm'
-import { v4 } from 'uuid'
 import z from 'zod'
 
 import { decrypt, encrypt } from '@/core/functions/auth/encryption'
 
 import { users } from '../../user/schema.drizzle'
 import forge from '../forge'
-import {
-  check2FAVerificationRateLimit,
-  clear2FAVerificationRateLimit,
-  createTOTPSecret,
-  pending2FASessions,
-  pendingTOTPSetups,
-  recordFailed2FAVerification,
-  verifyTOTP
-} from '../utils/2fa'
+import { twoFAService } from '../utils/2fa'
 import { RefreshTokenService } from '../utils/refreshToken'
 
 const MASTER_KEY = process.env.MASTER_KEY!
@@ -38,11 +29,9 @@ export const generate = forge
       return response.unauthorized()
     }
 
-    const secret = createTOTPSecret()
+    const secret = twoFAService.createTOTPSecret()
 
-    const tid = v4()
-
-    pendingTOTPSetups.set(tid, { secret })
+    const tid = twoFAService.createTOTPSetup(secret)
 
     const otpauthUrl = `otpauth://totp/${encodeURIComponent(user.email)}?secret=${secret}&issuer=LifeForge.`
 
@@ -66,13 +55,13 @@ export const enable = forge
     }
   })
   .callback(async ({ db, body: { otp, tid }, response }) => {
-    const pending = pendingTOTPSetups.get(tid)
+    const pending = twoFAService.getPendingTOTPSetup(tid)
 
     if (!pending) {
       return response.unauthorized()
     }
 
-    const verified = await verifyTOTP(pending.secret, otp)
+    const verified = await twoFAService.verifyTOTP(pending.secret, otp)
 
     if (!verified) {
       return response.unauthorized()
@@ -80,7 +69,7 @@ export const enable = forge
 
     // Only consume the setup session once verification succeeds, so a wrong or
     // late code can be retried within the TTL.
-    pendingTOTPSetups.del(tid)
+    twoFAService.clearTOTPSetup(tid)
 
     const user = await db.query.users.findFirst()
 
@@ -123,7 +112,7 @@ export const disable = forge
     }
 
     const secret = decrypt(user.twoFASecret, MASTER_KEY)
-    const verified = await verifyTOTP(secret, otp)
+    const verified = await twoFAService.verifyTOTP(secret, otp)
 
     if (!verified) {
       return response.unauthorized()
@@ -154,9 +143,9 @@ export const verify = forge
     }
   })
   .callback(async ({ db, body: { otp, tid }, req, res, response }) => {
-    const pending = pending2FASessions.get(tid)
+    const pending = twoFAService.getPending2FASession(tid)
 
-    if (!pending || !check2FAVerificationRateLimit(pending.userId)) {
+    if (!pending || !twoFAService.checkRateLimit(pending.userId)) {
       return response.unauthorized()
     }
 
@@ -172,18 +161,18 @@ export const verify = forge
 
     const secret = decrypt(encryptedSecret, MASTER_KEY)
 
-    const verified = await verifyTOTP(secret, otp)
+    const verified = await twoFAService.verifyTOTP(secret, otp)
 
     if (!verified) {
-      recordFailed2FAVerification(pending.userId)
+      twoFAService.recordFailedVerification(pending.userId)
 
       return response.unauthorized()
     }
 
     // Only consume the login session once verification succeeds, so a wrong or
     // late code can be retried within the TTL.
-    pending2FASessions.del(tid)
-    clear2FAVerificationRateLimit(pending.userId)
+    twoFAService.clear2FASession(tid)
+    twoFAService.clearRateLimit(pending.userId)
 
     const accessToken = await RefreshTokenService.issueSession(req, res)
 

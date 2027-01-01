@@ -3,86 +3,112 @@ import { v4 } from 'uuid'
 
 import { createCache } from '@/core/functions/cache'
 
-export const pendingTOTPSetups = createCache<{ secret: string }>(
-  'totp-setups',
-  {
-    stdTTL: 300
-  }
-)
-
-export const pending2FASessions = createCache<{ userId: string }>(
-  '2fa-sessions',
-  { stdTTL: 300 }
-)
-
 interface TwoFARateLimitRecord {
   count: number
   blockedUntil: number
 }
 
-const failedVerifications = createCache<TwoFARateLimitRecord>(
-  '2fa-verification-rate-limit',
-  { stdTTL: 3600 }
-)
+export class TwoFAService {
+  private readonly pendingTOTPSetups = createCache<{ secret: string }>(
+    'totp-setups',
+    {
+      stdTTL: 300
+    }
+  )
 
-const MAX_VERIFICATION_ATTEMPTS = 5
-const VERIFICATION_LOCKOUT_MS = 5 * 60 * 1000
+  private readonly pending2FASessions = createCache<{ userId: string }>(
+    '2fa-sessions',
+    { stdTTL: 300 }
+  )
 
-export function check2FAVerificationRateLimit(userId: string): boolean {
-  const record = failedVerifications.get(userId)
+  private readonly failedVerifications = createCache<TwoFARateLimitRecord>(
+    '2fa-verification-rate-limit',
+    { stdTTL: 3600 }
+  )
 
-  if (!record) return true
+  private readonly MAX_VERIFICATION_ATTEMPTS = 5
 
-  if (record.blockedUntil > 0 && Date.now() < record.blockedUntil) {
-    return false
+  private readonly VERIFICATION_LOCKOUT_MS = 5 * 60 * 1000
+
+  createTOTPSecret(): string {
+    return generateSecret({ length: 32 })
   }
 
-  return true
-}
+  async verifyTOTP(secret: string, token: string): Promise<boolean> {
+    const result = await verify({
+      secret,
+      token,
+      epochTolerance: 30
+    })
 
-export function recordFailed2FAVerification(userId: string): void {
-  const now = Date.now()
-  let record = failedVerifications.get(userId)
-
-  if (!record || (record.blockedUntil > 0 && now >= record.blockedUntil)) {
-    record = { count: 0, blockedUntil: 0 }
+    return result.valid
   }
 
-  record.count++
+  createTOTPSetup(secret: string): string {
+    const tid = v4()
 
-  if (record.count >= MAX_VERIFICATION_ATTEMPTS) {
-    record.blockedUntil = now + VERIFICATION_LOCKOUT_MS
-    record.count = 0
+    this.pendingTOTPSetups.set(tid, { secret })
+
+    return tid
   }
 
-  failedVerifications.set(userId, record)
+  getPendingTOTPSetup(tid: string): { secret: string } | undefined {
+    return this.pendingTOTPSetups.get(tid)
+  }
+
+  clearTOTPSetup(tid: string): void {
+    this.pendingTOTPSetups.del(tid)
+  }
+
+  create2FASession(userId: string): string {
+    const tid = v4()
+
+    this.pending2FASessions.set(tid, { userId })
+
+    return tid
+  }
+
+  getPending2FASession(tid: string): { userId: string } | undefined {
+    return this.pending2FASessions.get(tid)
+  }
+
+  clear2FASession(tid: string): void {
+    this.pending2FASessions.del(tid)
+  }
+
+  checkRateLimit(userId: string): boolean {
+    const record = this.failedVerifications.get(userId)
+
+    if (!record) return true
+
+    if (record.blockedUntil > 0 && Date.now() < record.blockedUntil) {
+      return false
+    }
+
+    return true
+  }
+
+  recordFailedVerification(userId: string): void {
+    const now = Date.now()
+    let record = this.failedVerifications.get(userId)
+
+    if (!record || (record.blockedUntil > 0 && now >= record.blockedUntil)) {
+      record = { count: 0, blockedUntil: 0 }
+    }
+
+    record.count++
+
+    if (record.count >= this.MAX_VERIFICATION_ATTEMPTS) {
+      record.blockedUntil = now + this.VERIFICATION_LOCKOUT_MS
+      record.count = 0
+    }
+
+    this.failedVerifications.set(userId, record)
+  }
+
+  clearRateLimit(userId: string): void {
+    this.failedVerifications.del(userId)
+  }
 }
 
-export function clear2FAVerificationRateLimit(userId: string): void {
-  failedVerifications.del(userId)
-}
-
-export function createTOTPSecret(): string {
-  return generateSecret({ length: 32 })
-}
-
-export async function verifyTOTP(
-  secret: string,
-  token: string
-): Promise<boolean> {
-  const result = await verify({
-    secret,
-    token,
-    epochTolerance: 30
-  })
-
-  return result.valid
-}
-
-export async function create2FASession(userId: string): Promise<string> {
-  const tid = v4()
-
-  pending2FASessions.set(tid, { userId })
-
-  return tid
-}
+export const twoFAService = new TwoFAService()

@@ -5,7 +5,7 @@ import z from 'zod'
 import { createCache } from '@/core/functions/cache'
 import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
 import forge from '@/lib/auth/forge'
-import { create2FASession } from '@/lib/auth/utils/2fa'
+import { twoFAService } from '@/lib/auth/utils/2fa'
 import { fetchUserEmail, getProvider } from '@/lib/auth/utils/oauth'
 import { RefreshTokenService } from '@/lib/auth/utils/refreshToken'
 
@@ -153,7 +153,7 @@ export const verify = forge
       }
 
       if (user.twoFASecret) {
-        const tid = await create2FASession(user.id)
+        const tid = twoFAService.create2FASession(user.id)
 
         return response.ok({
           state: '2fa_required' as const,
