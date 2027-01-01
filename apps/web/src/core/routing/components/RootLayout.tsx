@@ -1,14 +1,29 @@
+import { ModuleMetadataProvider } from '@lifeforge/federation'
 import { ErrorBoundary } from 'react-error-boundary'
-import { Outlet, useLocation } from 'react-router'
+import { Outlet, useLocation, useMatches } from 'react-router'
 
 import { ErrorScreen, Flex, ModalManager } from '@lifeforge/ui'
 
 import useTitleEffect from '../hooks/useTitleEffect'
 import Sidebar from './Sidebar/Sidebar'
 
+interface ModuleRouteHandle {
+  moduleMetadata?: {
+    name?: string
+    icon: string
+    title: string
+  }
+}
+
 function RootLayout() {
   const location = useLocation()
+  const matches = useMatches()
   useTitleEffect()
+
+  const moduleMetadata = [...matches]
+    .reverse()
+    .map(match => (match.handle as ModuleRouteHandle | undefined)?.moduleMetadata)
+    .find(Boolean)
 
   return (
     <>
@@ -35,7 +50,9 @@ function RootLayout() {
           <Outlet />
         </ErrorBoundary>
       </Flex>
-      <ModalManager />
+      <ModuleMetadataProvider value={moduleMetadata}>
+        <ModalManager />
+      </ModuleMetadataProvider>
     </>
   )
 }

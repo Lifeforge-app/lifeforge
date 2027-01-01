@@ -103,12 +103,26 @@ export function createModuleRoute(
 
     return {
       path: `/${getModuleRouteBase(item)}`,
+      handle: {
+        moduleMetadata: {
+          name: item.name || '',
+          title: item.name,
+          icon: item.icon
+        }
+      },
       children: buildChildRoutes(routeConfig)
     }
   }
 
   return {
     path: `/${getModuleRouteBase(item)}/*`,
+    handle: {
+      moduleMetadata: {
+        name: item.name || '',
+        title: item.name,
+        icon: item.icon
+      }
+    },
     element: (
       <ModuleLockGate
         moduleId={item.id}
