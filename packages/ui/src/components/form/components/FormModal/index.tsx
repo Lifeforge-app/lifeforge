@@ -30,18 +30,28 @@ type SubmissionConfig<T extends FieldValues> =
   | {
       template: keyof typeof SUBMISSION_CONFIG_TEMPLATE
       disabled?: boolean
+      iconPosition?: 'start' | 'end'
       handler: (data: T) => Promise<unknown> | unknown
     }
   | {
       label: string
       icon: string
       disabled?: boolean
+      iconPosition?: 'start' | 'end'
       handler: (data: T) => Promise<unknown> | unknown
     }
 
 export function FormModal<T extends FieldValues>({
   form,
-  uiConfig: { title, icon, namespace, loading = false, onClose, headerActions },
+  uiConfig: {
+    title,
+    icon,
+    namespace,
+    loading = false,
+    onClose,
+    headerActions,
+    submitOnEnter = false
+  },
   submissionConfig,
   children
 }: {
@@ -53,6 +63,7 @@ export function FormModal<T extends FieldValues>({
     namespace?: string | false
     loading?: boolean
     headerActions?: React.ReactNode
+    submitOnEnter?: boolean
   }
   submissionConfig: SubmissionConfig<T>
   children: React.ReactNode
@@ -81,7 +92,24 @@ export function FormModal<T extends FieldValues>({
 
   return (
     <NamespaceContext value={namespace}>
-      <Stack minWidth="50vw">
+      <Stack
+        minWidth="50vw"
+        onKeyDown={event => {
+          if (
+            !submitOnEnter ||
+            event.key !== 'Enter' ||
+            !(event.target instanceof HTMLInputElement)
+          ) {
+            return
+          }
+
+          event.preventDefault()
+
+          if (submissionConfig.disabled || submitButtonLoading) return
+
+          void onSubmitButtonClick()
+        }}
+      >
         <ModalHeader
           icon={icon}
           namespace={namespace}
@@ -95,8 +123,10 @@ export function FormModal<T extends FieldValues>({
             <Button
               disabled={submissionConfig.disabled}
               icon={finalSubmissionConfig.icon}
+              iconPosition={submissionConfig.iconPosition}
               loading={submitButtonLoading}
               mt="lg"
+              namespace={namespace}
               width="100%"
               onClick={onSubmitButtonClick}
             >
