@@ -27,6 +27,7 @@ import {
 
 import authMiddleware from '../../../middlewares/authMiddleware'
 import { createCoreContext } from '../utils/coreContext'
+import enforceModuleLock from '../utils/enforceModuleLock'
 import parseBodyPayload from '../utils/parsePayload'
 import parseQuery from '../utils/parseQuery'
 import { clientError, serverError, success } from '../utils/response'
@@ -49,6 +50,8 @@ function createHandler(
     media,
     callback,
     callerModule,
+    lockExempt,
+    noAuth,
     output
   } = config
 
@@ -58,6 +61,16 @@ function createHandler(
       : undefined
 
     try {
+      if (
+        !(await enforceModuleLock(req, res, {
+          noAuth,
+          lockExempt,
+          callerModule
+        }))
+      ) {
+        return
+      }
+
       parseQuery(req, input.query)
 
       parseBodyPayload(req, media || {}, input.body)

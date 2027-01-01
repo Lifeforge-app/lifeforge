@@ -6,9 +6,9 @@ import type { z } from 'zod'
 import { defineModuleSchema } from '@lifeforge/drizzle'
 import {
   type BuiltModuleSchema,
-  moduleRegistry,
   type ModuleSchema,
-  getLoadingModuleId
+  getLoadingModuleId,
+  moduleRegistry
 } from '@lifeforge/module-runtime/registry'
 
 import { type ExistsInFor, existsIn } from '../database'
@@ -71,6 +71,7 @@ function makeBuilder<
       }
       output: TOutput
       noAuth?: boolean
+      lockExempt?: boolean
       isDownloadable?: boolean
       media?: TMedia
       middlewares?: RequestHandler[]
@@ -134,6 +135,7 @@ function makeBuilder<
               isDownloadable: metadata.isDownloadable ?? false,
               media: metadata.media ?? null,
               noAuth: metadata.noAuth ?? false,
+              lockExempt: metadata.lockExempt ?? false,
               rateLimit: metadata.rateLimit ?? true,
               callback: callbackWrapper,
               callerModule: actualCallerModule
@@ -157,6 +159,7 @@ function makeBuilder<
       }
       output: TOutput
       noAuth?: boolean
+      lockExempt?: boolean
       isDownloadable?: boolean
       media?: TMedia
       middlewares?: RequestHandler[]
@@ -178,6 +181,7 @@ function makeBuilder<
       }
       output: TOutput
       noAuth?: boolean
+      lockExempt?: boolean
       isDownloadable?: boolean
       media?: TMedia
       middlewares?: RequestHandler[]

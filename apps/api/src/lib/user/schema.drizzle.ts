@@ -31,6 +31,10 @@ export const users = pgTable(
     backdropFilters: json('backdrop_filters').$type<Record<string, unknown>>(),
     fontFamily: varchar('font_family', { length: 255 }),
     dashboardLayout: json('dashboard_layout').$type<Record<string, unknown>>(),
+    lockedModules: json('locked_modules')
+      .$type<string[]>()
+      .default([])
+      .notNull(),
     APIKeysMasterPasswordHash: varchar('api_keys_master_password_hash', {
       length: 255
     }),

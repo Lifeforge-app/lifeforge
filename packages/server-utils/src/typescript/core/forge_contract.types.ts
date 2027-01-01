@@ -39,6 +39,7 @@ export interface ForgeContract {
     isDownloadable: boolean
     media: MediaConfig | null
     noAuth: boolean
+    lockExempt: boolean
     rateLimit: boolean
     callback: (
       context: ForgeExpressContext
