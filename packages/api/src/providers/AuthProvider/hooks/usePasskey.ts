@@ -30,7 +30,7 @@ export function usePasskey() {
       setUserData(userResponse.userData)
       setAuth(true)
 
-      return 'success: ' + userResponse.userData.name
+      return 'success: ' + userResponse.userData.identity.name
     } catch (err) {
       console.error(err)
 

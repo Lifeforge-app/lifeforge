@@ -41,6 +41,39 @@ export type EndpointAuthLogin_OutputOK =
       tid: string;
     };
 export type EndpointAuthLogout_OutputOK = boolean;
+export type EndpointAuthModuleLockVerify_InputBody =
+  | {
+      purpose: "module" | "config";
+      moduleId?: string;
+      method: "password";
+      password: string;
+    }
+  | {
+      purpose: "module" | "config";
+      moduleId?: string;
+      method: "totp";
+      otp: string;
+    }
+  | {
+      purpose: "module" | "config";
+      moduleId?: string;
+      method: "passkey";
+      flowId: string;
+      response: {
+        id: string;
+        rawId: string;
+        type: "public-key";
+        authenticatorAttachment?: string;
+        clientExtensionResults: unknown;
+        response: {
+          clientDataJSON: string;
+          authenticatorData: string;
+          signature: string;
+          userHandle?: string;
+        };
+      };
+    };
+export type EndpointAuthModuleLockVerify_OutputNO_CONTENT = void;
 export type EndpointAuthOauthVerify_OutputOK =
   | {
       accessToken: string;
@@ -113,6 +146,7 @@ export type EndpointModuleManagerWidgets_OutputOK = {
 export type EndpointModuleManagerCategoriesAiTranslate_OutputOK = {
   [k: string]: string;
 } | null;
+export type EndpointModuleManagerLocksSet_OutputNO_CONTENT = void;
 export type EndpointAiImageGenerationGenerateImage_OutputOK = string;
 export type EndpointPing_OutputOK = string;
 
@@ -182,6 +216,9 @@ export interface Contract {
     };
     login: EndpointAuthLogin;
     logout: EndpointAuthLogout;
+    moduleLock: {
+      verify: EndpointAuthModuleLockVerify;
+    };
     oauth: {
       authorize: EndpointAuthOauthAuthorize;
       verify: EndpointAuthOauthVerify;
@@ -229,6 +266,9 @@ export interface Contract {
       aiTranslate: EndpointModuleManagerCategoriesAiTranslate;
       list: EndpointModuleManagerCategoriesList;
       update: EndpointModuleManagerCategoriesUpdate;
+    };
+    locks: {
+      set: EndpointModuleManagerLocksSet;
     };
   };
   ai: {
@@ -321,66 +361,76 @@ export interface EndpointUserMe {
 }
 export interface EndpointUserMe_OutputOK {
   userData: {
-    id: string;
-    email: string;
-    emailVisibility: boolean;
-    verified: boolean;
-    username: string;
-    name: string | null;
-    dateOfBirth: string | null;
-    theme: "system" | "light" | "dark";
-    color: string | null;
-    bgTemp: string | null;
-    backdropFilters:
-      | (
-          | (string | number | boolean | null)
-          | {
-              [k: string]: unknown;
-            }
-          | unknown[]
-        )
-      | null;
-    fontFamily: string | null;
-    dashboardLayout:
-      | (
-          | (string | number | boolean | null)
-          | {
-              [k: string]: unknown;
-            }
-          | unknown[]
-        )
-      | null;
-    fontScale: number;
-    borderRadiusMultiplier: number;
-    bordered: boolean;
-    applyThemeToLogin: boolean;
-    language: string;
-    avatar: {
-      key: string;
-      originalName: string;
-      mimeType: string;
-      size: number;
-      thumbs: {
-        size: string;
+    identity: {
+      id: string;
+      email: string;
+      emailVisibility: boolean;
+      verified: boolean;
+      username: string;
+      name: string | null;
+      avatar: {
         key: string;
-        width: number;
-        height: number;
-      }[];
-    } | null;
-    bgImage: {
-      key: string;
-      originalName: string;
-      mimeType: string;
-      size: number;
-      thumbs: {
-        size: string;
+        originalName: string;
+        mimeType: string;
+        size: number;
+        thumbs: {
+          size: string;
+          key: string;
+          width: number;
+          height: number;
+        }[];
+      } | null;
+      dateOfBirth: string | null;
+    };
+    appearance: {
+      theme: "system" | "light" | "dark";
+      color: string | null;
+      bgTemp: string | null;
+      bgImage: {
         key: string;
-        width: number;
-        height: number;
-      }[];
-    } | null;
-    twoFAEnabled: boolean;
-    hasAPIKeysMasterPassword: boolean;
+        originalName: string;
+        mimeType: string;
+        size: number;
+        thumbs: {
+          size: string;
+          key: string;
+          width: number;
+          height: number;
+        }[];
+      } | null;
+      fontFamily: string | null;
+      fontScale: number;
+      borderRadiusMultiplier: number;
+      bordered: boolean;
+      applyThemeToLogin: boolean;
+      backdropFilters:
+        | (
+            | (string | number | boolean | null)
+            | {
+                [k: string]: unknown;
+              }
+            | unknown[]
+          )
+        | null;
+    };
+    preferences: {
+      language: string;
+      dashboardLayout:
+        | (
+            | (string | number | boolean | null)
+            | {
+                [k: string]: unknown;
+              }
+            | unknown[]
+          )
+        | null;
+      lockedModules: string[];
+    };
+    security: {
+      hasAPIKeysMasterPassword: boolean;
+      twoFAEnabled: boolean;
+      hasPasskeys: boolean;
+    };
   };
 }
 export interface EndpointUserSettingsDeleteAvatar {
@@ -1092,6 +1142,16 @@ export interface EndpointAuthLogout {
   };
   media: null;
 }
+export interface EndpointAuthModuleLockVerify {
+  method: "post";
+  input: {
+    body?: EndpointAuthModuleLockVerify_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointAuthModuleLockVerify_OutputNO_CONTENT;
+  };
+  media: null;
+}
 export interface EndpointAuthOauthAuthorize {
   method: "get";
   input: {
@@ -1591,6 +1651,20 @@ export interface EndpointModuleManagerCategoriesUpdate_InputBody {
 }
 export interface EndpointModuleManagerCategoriesUpdate_OutputOK {
   success: boolean;
+}
+export interface EndpointModuleManagerLocksSet {
+  method: "post";
+  input: {
+    body?: EndpointModuleManagerLocksSet_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointModuleManagerLocksSet_OutputNO_CONTENT;
+  };
+  media: null;
+}
+export interface EndpointModuleManagerLocksSet_InputBody {
+  moduleId: string;
+  locked: boolean;
 }
 export interface EndpointAiImageGenerationGenerateImage {
   method: "post";

@@ -32,7 +32,7 @@ function TestSMTPModal({ onClose }: { onClose: () => void }) {
 
   const form = useForm<TestSMTPFormValues>({
     defaultValues: {
-      recipient: userData?.email || ''
+      recipient: userData?.identity.email || ''
     },
     mode: 'all',
     resolver: zodResolver(schema)

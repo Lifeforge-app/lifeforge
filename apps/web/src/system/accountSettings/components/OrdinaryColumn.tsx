@@ -44,15 +44,15 @@ function OrdinaryColumn({
             {(() => {
               if (!userData) return null
 
-              if (userData[id] === '') {
+              if (userData.identity[id] === '') {
                 return t('settings.empty')
               }
 
               if (type === 'datetime') {
-                return dayjs(userData[id]).format('DD MMM YYYY')
+                return dayjs(userData.identity[id]).format('DD MMM YYYY')
               }
 
-              return userData[id]
+              return userData.identity[id]
             })()}
           </Text>
           <Button

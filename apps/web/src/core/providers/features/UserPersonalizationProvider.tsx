@@ -13,20 +13,6 @@ import forgeAPI from '@/core/utils/forgeAPI'
 
 import { UserPersonalizationContext } from './UserPersonalizationContext'
 
-type PersonalizationPatch = {
-  fontFamily?: string
-  fontScale?: number
-  theme?: string
-  color?: string
-  bgTemp?: string
-  backdropFilters?: IBackdropFilters
-  language?: string
-  dashboardLayout?: IDashboardLayout
-  borderRadiusMultiplier?: number
-  bordered?: boolean
-  applyThemeToLogin?: boolean
-}
-
 type PersonalizationInput = NonNullable<
   Parameters<
     typeof forgeAPI.user.personalization.updatePersonalization.mutate
@@ -34,15 +20,18 @@ type PersonalizationInput = NonNullable<
 >['data']
 
 async function syncUserData(
-  data: PersonalizationPatch,
+  patch: UserDataPatch,
   updateUserData: (patch: UserDataPatch) => void
 ) {
   try {
     await forgeAPI.user.personalization.updatePersonalization.mutate({
-      data: data as PersonalizationInput
+      data: {
+        ...patch.appearance,
+        ...patch.preferences
+      } as PersonalizationInput
     })
 
-    updateUserData(data as UserDataPatch)
+    updateUserData(patch)
   } catch {
     toast.error('Failed to update personalization settings')
   }
@@ -73,113 +62,137 @@ function UserPersonalizationProvider({
 
   async function changeFontFamily(font: string) {
     setFontFamily(font)
-    await syncUserData({ fontFamily: font }, updateUserData)
+    await syncUserData({ appearance: { fontFamily: font } }, updateUserData)
   }
 
   async function changeFontScale(scale: number) {
     setFontScale(scale)
-    await syncUserData({ fontScale: scale }, updateUserData)
+    await syncUserData({ appearance: { fontScale: scale } }, updateUserData)
   }
 
   async function changeTheme(theme: 'light' | 'dark' | 'system') {
     setTheme(theme)
-    await syncUserData({ theme }, updateUserData)
+    await syncUserData({ appearance: { theme } }, updateUserData)
   }
 
   async function changeThemeColor(color: string) {
     setRawThemeColor(color)
-    await syncUserData({ color: color.replace('theme-', '') }, updateUserData)
+    await syncUserData(
+      { appearance: { color: color.replace('theme-', '') } },
+      updateUserData
+    )
   }
 
   async function changeBgTemp(color: string) {
     setBgTemp(color)
-    await syncUserData({ bgTemp: color.replace('bg-', '') }, updateUserData)
+    await syncUserData(
+      { appearance: { bgTemp: color.replace('bg-', '') } },
+      updateUserData
+    )
   }
 
   async function changeBackdropFilters(filters: IBackdropFilters) {
     setBackdropFilters(filters)
-    await syncUserData({ backdropFilters: filters }, updateUserData)
+    await syncUserData(
+      {
+        appearance: {
+          backdropFilters: filters as unknown as Record<string, unknown>
+        }
+      },
+      updateUserData
+    )
   }
 
   async function changeLanguage(language: string) {
     setLanguage(language)
-    await syncUserData({ language }, updateUserData)
+    await syncUserData({ preferences: { language } }, updateUserData)
   }
 
   async function changeDashboardLayout(layout: IDashboardLayout) {
     setDashboardLayout(layout)
-    await syncUserData({ dashboardLayout: layout }, updateUserData)
+    await syncUserData(
+      { preferences: { dashboardLayout: layout } },
+      updateUserData
+    )
   }
 
   async function changeBorderRadiusMultiplier(multiplier: number) {
     setBorderRadiusMultiplier(multiplier)
-    await syncUserData({ borderRadiusMultiplier: multiplier }, updateUserData)
+    await syncUserData(
+      { appearance: { borderRadiusMultiplier: multiplier } },
+      updateUserData
+    )
   }
 
   async function changeBordered(bordered: boolean) {
     setBordered(bordered)
-    await syncUserData({ bordered }, updateUserData)
+    await syncUserData({ appearance: { bordered } }, updateUserData)
   }
 
   async function changeApplyThemeToLogin(applyThemeToLogin: boolean) {
     setApplyThemeToLogin(applyThemeToLogin)
-    await syncUserData({ applyThemeToLogin }, updateUserData)
+    await syncUserData(
+      { appearance: { applyThemeToLogin } },
+      updateUserData
+    )
   }
 
   useEffect(() => {
     if (!userData) return
 
-    setTheme(userData.theme)
+    setTheme(userData.appearance.theme)
 
-    if (userData.color) {
+    if (userData.appearance.color) {
       setRawThemeColor(
-        userData.color.startsWith('#')
-          ? userData.color
-          : `theme-${userData.color}`
+        userData.appearance.color.startsWith('#')
+          ? userData.appearance.color
+          : `theme-${userData.appearance.color}`
       )
     }
 
-    if (userData.bgTemp) {
+    if (userData.appearance.bgTemp) {
       setBgTemp(
-        userData.bgTemp.startsWith('#')
-          ? userData.bgTemp
-          : `bg-${userData.bgTemp}`
+        userData.appearance.bgTemp.startsWith('#')
+          ? userData.appearance.bgTemp
+          : `bg-${userData.appearance.bgTemp}`
       )
     }
 
-    if (userData.backdropFilters) {
+    if (userData.appearance.backdropFilters) {
       setBackdropFilters(
-        userData.backdropFilters as unknown as IBackdropFilters
+        userData.appearance.backdropFilters as unknown as IBackdropFilters
       )
     }
 
-    if (userData.bgImage) {
+    if (userData.appearance.bgImage) {
       setBgImage(
         forgeAPI.getMedia({
-          key: userData.bgImage.key
+          key: userData.appearance.bgImage.key
         })
       )
     }
 
-    if (userData.language) {
-      setLanguage(userData.language)
+    if (userData.preferences.language) {
+      setLanguage(userData.preferences.language)
     }
 
-    if (userData.dashboardLayout) {
-      setDashboardLayout(userData.dashboardLayout as IDashboardLayout)
+    if (userData.preferences.dashboardLayout) {
+      setDashboardLayout(
+        userData.preferences.dashboardLayout as IDashboardLayout
+      )
     }
 
-    if (userData.fontFamily) {
-      setFontFamily(userData.fontFamily)
+    if (userData.appearance.fontFamily) {
+      setFontFamily(userData.appearance.fontFamily)
     }
 
-    setFontScale(userData.fontScale)
+    setFontScale(userData.appearance.fontScale)
 
-    setBorderRadiusMultiplier(userData.borderRadiusMultiplier)
+    setBorderRadiusMultiplier(userData.appearance.borderRadiusMultiplier)
 
-    setBordered(userData.bordered)
+    setBordered(userData.appearance.bordered)
 
-    setApplyThemeToLogin(userData.applyThemeToLogin)
+    setApplyThemeToLogin(userData.appearance.applyThemeToLogin)
   }, [userData])
 
   return (

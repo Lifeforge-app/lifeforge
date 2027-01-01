@@ -62,9 +62,9 @@ function SidebarBottomBar() {
                   height="2.5em"
                   r="full"
                   src={
-                    userData.avatar
+                    userData.identity.avatar
                       ? forgeAPI.getMedia({
-                          key: userData.avatar.key,
+                          key: userData.identity.avatar.key,
                           thumb: '256x0'
                         })
                       : undefined
@@ -77,10 +77,10 @@ function SidebarBottomBar() {
                   minWidth="0"
                 >
                   <Text truncate align="left" weight="semibold">
-                    {userData.name}
+                    {userData.identity.name}
                   </Text>
                   <Text truncate align="left" as="p" color="muted" size="sm">
-                    {userData.email}
+                    {userData.identity.email}
                   </Text>
                 </Flex>
               </Flex>

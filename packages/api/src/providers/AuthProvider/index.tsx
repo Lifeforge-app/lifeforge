@@ -17,7 +17,7 @@ type ForgeAPI = ReturnType<typeof createForgeProxy<Contract>>
 
 export type UserData = InferOutput<ForgeAPI['user']['me']>['userData']
 
-export type FileReference = NonNullable<UserData['avatar']>
+export type FileReference = NonNullable<UserData['identity']['avatar']>
 
 interface AuthData {
   auth: boolean

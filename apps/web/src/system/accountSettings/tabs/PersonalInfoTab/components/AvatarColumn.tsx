@@ -35,7 +35,7 @@ function AvatarColumn() {
         file
       })
 
-      updateUserData({ avatar: data })
+      updateUserData({ identity: { avatar: data } })
 
       toast.success('Avatar updated successfully')
     } catch {
@@ -46,7 +46,7 @@ function AvatarColumn() {
   const deleteAvatarMutation = useMutation(
     forgeAPI.user.settings.deleteAvatar.mutationOptions({
       onSuccess: () => {
-        updateUserData({ avatar: null })
+        updateUserData({ identity: { avatar: null } })
         toast.success('Avatar removed successfully')
       },
       onError: () => {
@@ -85,9 +85,9 @@ function AvatarColumn() {
         mr="md"
         r="full"
         src={
-          userData.avatar
+          userData.identity.avatar
             ? forgeAPI.getMedia({
-                key: userData.avatar.key,
+                key: userData.identity.avatar.key,
                 thumb: '256x0'
               })
             : undefined
@@ -98,7 +98,7 @@ function AvatarColumn() {
         <Button
           flex="1"
           icon="tabler:photo-hexagon"
-          variant={userData.avatar ? 'secondary' : 'primary'}
+          variant={userData.identity.avatar ? 'secondary' : 'primary'}
           onClick={() =>
             open(FilePickerModal, {
               mimeTypes: {
@@ -120,7 +120,7 @@ function AvatarColumn() {
         >
           select
         </Button>
-        {userData.avatar && (
+        {userData.identity.avatar && (
           <Button
             dangerous
             icon="tabler:trash"

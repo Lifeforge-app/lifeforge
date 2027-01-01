@@ -24,7 +24,7 @@ export function useTwoFA() {
       setUserData(userResponse.userData)
       setAuth(true)
 
-      return userResponse.userData.name || ''
+      return userResponse.userData.identity.name || ''
     },
     [setAuth, setUserData, tid]
   )

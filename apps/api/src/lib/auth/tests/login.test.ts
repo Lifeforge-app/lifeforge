@@ -44,9 +44,11 @@ describe('POST /auth/login', () => {
 
     expect(meRes.status).toBe(200)
     expect(meData.userData).toMatchObject({
-      email,
-      username: (meData as any).userData.username,
-      name: (meData as any).userData.name
+      identity: {
+        email,
+        username: (meData as any).userData.identity.username,
+        name: (meData as any).userData.identity.name
+      }
     })
   })
 

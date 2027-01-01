@@ -37,7 +37,7 @@ export function usePassword() {
         setUserData(userResponse.userData)
         setAuth(true)
 
-        return 'success: ' + userResponse.userData.name
+        return 'success: ' + userResponse.userData.identity.name
       } catch (err) {
         if (!(err instanceof Error)) {
           throw err

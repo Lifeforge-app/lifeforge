@@ -46,7 +46,7 @@ export function useOAuth() {
         setUserData(userResponse.userData)
         setAuth(true)
 
-        return 'success: ' + userResponse.userData.name
+        return 'success: ' + userResponse.userData.identity.name
       } catch {
         setAuth(false)
         setUserData(null)

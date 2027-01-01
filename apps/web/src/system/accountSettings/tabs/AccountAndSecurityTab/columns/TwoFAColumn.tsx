@@ -15,12 +15,12 @@ function TwoFAColumn() {
   if (!userData) return null
 
   const handleToggle2FAModal = useCallback(() => {
-    if (userData.twoFAEnabled) {
+    if (userData.security.twoFAEnabled) {
       open(DisableTwoFAModal, {})
     } else {
       open(EnableTwoFAModal, {})
     }
-  }, [userData.twoFAEnabled])
+  }, [userData.security.twoFAEnabled])
 
   return (
     <>
@@ -31,10 +31,10 @@ function TwoFAColumn() {
       >
         <Flex align="center" gap="md" justify="between" width="100%">
           <Text color="muted">
-            {t(userData.twoFAEnabled ? 'misc.enabled' : 'misc.disabled')}
+            {t(userData.security.twoFAEnabled ? 'misc.enabled' : 'misc.disabled')}
           </Text>
           <Switch
-            value={userData.twoFAEnabled}
+            value={userData.security.twoFAEnabled}
             onChange={handleToggle2FAModal}
           />
         </Flex>

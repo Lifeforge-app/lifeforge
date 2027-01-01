@@ -67,8 +67,8 @@ export default function SidebarEventBanner() {
   const { userData } = useAuth()
 
   const eventType = useMemo(
-    () => getEventType(userData?.dateOfBirth ?? undefined),
-    [userData?.dateOfBirth]
+    () => getEventType(userData?.identity.dateOfBirth ?? undefined),
+    [userData?.identity.dateOfBirth]
   )
 
   if (!sidebarExpanded || !eventType || !userData) return <></>
@@ -103,8 +103,8 @@ export default function SidebarEventBanner() {
           <Text as="p" lineClamp={2} whiteSpace="pre-line">
             {getEventMessage(
               eventType,
-              userData.name ?? '',
-              userData.dateOfBirth ?? ''
+              userData.identity.name ?? '',
+              userData.identity.dateOfBirth ?? ''
             )}
           </Text>
         </Flex>

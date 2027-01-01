@@ -63,7 +63,7 @@ function ModifyModal<TType extends 'datetime' | 'text'>({
   const form = useForm({
     defaultValues: {
       ...createDefaultValues(schema),
-      [id]: userData?.[id as keyof typeof userData] || ''
+      [id]: userData?.identity[id] || ''
     },
     mode: 'all',
     resolver: zodResolver(schema)

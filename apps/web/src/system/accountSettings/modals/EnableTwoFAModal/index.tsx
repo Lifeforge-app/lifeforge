@@ -11,7 +11,7 @@ function EnableTwoFAModal({ onClose }: { onClose: () => void }) {
   const { updateUserData } = useUpdateUserData()
 
   const handleSuccess = useCallback(() => {
-    updateUserData({ twoFAEnabled: true })
+    updateUserData({ security: { twoFAEnabled: true } })
     toast.success(t('messages.twoFA.enableSuccess'))
     onClose()
   }, [])

@@ -33,7 +33,7 @@ describe('Full lifecycle', () => {
     const me1 = await forgeAPI.user.me.queryRaw({ raw: true })
 
     expect(me1.status).toBe(200)
-    expect(unwrap(me1).userData.email).toBe(email)
+    expect(unwrap(me1).userData.identity.email).toBe(email)
 
     const refresh1 = await forgeAPI.auth.refresh.mutateRaw(undefined, {
       raw: true,
