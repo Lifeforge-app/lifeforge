@@ -1,67 +1,18 @@
-import {
-  type AuthenticationResponseJSON,
-  generateAuthenticationOptions,
-  verifyAuthenticationResponse
-} from '@simplewebauthn/server'
-import { eq } from 'drizzle-orm'
-import { v4 } from 'uuid'
+import { forgeRouter } from '@lifeforge/server-utils'
 import z from 'zod'
 
-import { createCache } from '@/core/functions/cache'
-import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
-
 import forge from '../../forge'
-import { authPasskeys } from '../../schema.drizzle'
+import {
+  passkeyOptionsSchema,
+  passkeyResponseSchema
+} from '../../schemas/passkey'
 import {
   checkLoginRateLimit,
   clearLoginRateLimit,
   recordFailedLogin
 } from '../../utils/loginRateLimiter'
-import { issueSession } from '../../utils/session'
-
-interface PendingLoginChallenge {
-  challenge: string
-  origin: string
-  rpID: string
-}
-
-const pendingLoginChallenges = createCache<PendingLoginChallenge>(
-  'passkey-login-challenges',
-  {
-    stdTTL: 300
-  }
-)
-
-const authenticationResponseSchema = z.object({
-  id: z.string().min(1),
-  rawId: z.string().min(1),
-  type: z.literal('public-key'),
-  authenticatorAttachment: z.string().optional(),
-  clientExtensionResults: z.unknown(),
-  response: z.object({
-    clientDataJSON: z.string().min(1),
-    authenticatorData: z.string().min(1),
-    signature: z.string().min(1),
-    userHandle: z.string().optional()
-  })
-})
-
-const credentialDescriptorSchema = z.object({
-  id: z.string(),
-  type: z.string(),
-  transports: z.array(z.string()).optional()
-})
-
-const hintsSchema = z.array(z.enum(['hybrid', 'security-key', 'client-device']))
-
-const authenticationOptionsSchema = z.object({
-  challenge: z.string(),
-  rpId: z.string().optional(),
-  timeout: z.number().optional(),
-  userVerification: z.enum(['discouraged', 'preferred', 'required']).optional(),
-  allowCredentials: z.array(credentialDescriptorSchema).optional(),
-  hints: hintsSchema.optional()
-})
+import { PasskeyAssertionService } from '../../utils/passkeyAssertions'
+import { RefreshTokenService } from '../../utils/refreshToken'
 
 export const available = forge
   .query({
@@ -88,42 +39,28 @@ export const options = forge
     output: {
       OK: z.object({
         flowId: z.string(),
-        options: authenticationOptionsSchema
+        options: passkeyOptionsSchema
       })
     }
   })
   .callback(async ({ db, req, response }) => {
-    const origin = resolveOrigin(req)
+    const passkeyService = new PasskeyAssertionService(db)
 
-    if (!origin) {
-      return response.badRequest('No allowed origin is configured')
-    }
-
-    const passkeyCount = await db.query.authPasskeys.findMany({
-      columns: { id: true }
-    })
-
-    if (passkeyCount.length === 0) {
+    if ((await passkeyService.listCredentials()).length === 0) {
       return response.badRequest('No passkeys registered')
     }
 
-    const rpID = new URL(origin).hostname
+    try {
+      const { flowId, options } =
+        await passkeyService.createAssertionOptions(req)
 
-    const authenticationOptions = await generateAuthenticationOptions({
-      rpID,
-      timeout: 60000,
-      userVerification: 'required'
-    })
-
-    const flowId = v4()
-
-    pendingLoginChallenges.set(flowId, {
-      challenge: authenticationOptions.challenge,
-      origin,
-      rpID
-    })
-
-    return response.ok({ flowId, options: authenticationOptions })
+      return response.ok({
+        flowId,
+        options: options as z.infer<typeof passkeyOptionsSchema>
+      })
+    } catch {
+      return response.badRequest('No allowed origin is configured')
+    }
   })
 
 export const verify = forge
@@ -133,7 +70,7 @@ export const verify = forge
     input: {
       body: z.object({
         flowId: z.string().min(1),
-        response: authenticationResponseSchema
+        response: passkeyResponseSchema
       })
     },
     output: {
@@ -156,52 +93,12 @@ export const verify = forge
         return response.unauthorized()
       }
 
-      const pending = pendingLoginChallenges.get(flowId)
+      const verified = await new PasskeyAssertionService(db).verifyAssertion(
+        flowId,
+        authenticationResponse
+      )
 
-      if (!pending) {
-        recordFailedLogin(ip)
-
-        return response.unauthorized()
-      }
-
-      pendingLoginChallenges.del(flowId)
-
-      const passkey = await db.query.authPasskeys.findFirst({
-        where: { credential_id: authenticationResponse.id }
-      })
-
-      if (!passkey) {
-        recordFailedLogin(ip)
-
-        return response.unauthorized()
-      }
-
-      let verifiedAuthentication
-
-      try {
-        verifiedAuthentication = await verifyAuthenticationResponse({
-          response:
-            authenticationResponse as unknown as AuthenticationResponseJSON,
-          expectedChallenge: pending.challenge,
-          expectedOrigin: pending.origin,
-          expectedRPID: pending.rpID,
-          requireUserVerification: true,
-          credential: {
-            id: passkey.credential_id,
-            publicKey: new Uint8Array(
-              Buffer.from(passkey.public_key, 'base64url')
-            ),
-            counter: passkey.counter,
-            transports: passkey.transports
-          }
-        })
-      } catch {
-        recordFailedLogin(ip)
-
-        return response.unauthorized()
-      }
-
-      if (!verifiedAuthentication.verified) {
+      if (!verified) {
         recordFailedLogin(ip)
 
         return response.unauthorized()
@@ -215,23 +112,12 @@ export const verify = forge
         return response.unauthorized()
       }
 
-      const { authenticationInfo } = verifiedAuthentication
-
-      await db
-        .update(authPasskeys)
-        .set({
-          counter: authenticationInfo.newCounter,
-          backed_up: authenticationInfo.credentialBackedUp,
-          device_type: authenticationInfo.credentialDeviceType,
-          last_used_at: new Date(),
-          updated: new Date()
-        })
-        .where(eq(authPasskeys.id, passkey.id))
-
       clearLoginRateLimit(ip)
 
-      const accessToken = await issueSession(user.id, req, res)
+      const accessToken = await RefreshTokenService.issueSession(req, res)
 
       return response.ok({ accessToken })
     }
   )
+
+export default forgeRouter({ available, options, verify })

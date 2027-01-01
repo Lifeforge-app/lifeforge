@@ -1,3 +1,4 @@
+import { forgeRouter } from '@lifeforge/server-utils'
 import { verify as argonVerify } from 'argon2'
 import { eq } from 'drizzle-orm'
 import z from 'zod'
@@ -109,3 +110,5 @@ export const remove = forge
 
     return response.noContent()
   })
+
+export default forgeRouter({ list, rename, remove })

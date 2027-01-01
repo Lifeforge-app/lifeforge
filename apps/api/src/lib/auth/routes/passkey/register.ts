@@ -6,11 +6,17 @@ import {
 import { v4 } from 'uuid'
 import z from 'zod'
 
+import { forgeRouter } from '@lifeforge/server-utils'
+
 import { createCache } from '@/core/functions/cache'
 import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
 
 import forge from '../../forge'
 import { authPasskeys } from '../../schema.drizzle'
+import {
+  credentialDescriptorSchema,
+  hintsSchema
+} from '../../schemas/passkey'
 
 interface PendingRegistrationChallenge {
   challenge: string
@@ -40,14 +46,6 @@ const registrationResponseSchema = z.object({
     publicKey: z.string().optional()
   })
 })
-
-const credentialDescriptorSchema = z.object({
-  id: z.string(),
-  type: z.string(),
-  transports: z.array(z.string()).optional()
-})
-
-const hintsSchema = z.array(z.enum(['hybrid', 'security-key', 'client-device']))
 
 const registrationOptionsSchema = z.object({
   rp: z.object({
@@ -82,7 +80,7 @@ const registrationOptionsSchema = z.object({
     .optional(),
   excludeCredentials: z.array(credentialDescriptorSchema).optional(),
   hints: hintsSchema.optional(),
-  extensions: z.unknown().optional()
+  extensions: z.record(z.string(), z.unknown()).optional()
 })
 
 export const options = forge
@@ -142,7 +140,12 @@ export const options = forge
       rpID
     })
 
-    return response.ok({ flowId, options: registrationOptions })
+    return response.ok({
+      flowId,
+      options: registrationOptions as unknown as z.infer<
+        typeof registrationOptionsSchema
+      >
+    })
   })
 
 export const verify = forge
@@ -229,3 +232,5 @@ export const verify = forge
       })
     }
   )
+
+export default forgeRouter({ options, verify })
