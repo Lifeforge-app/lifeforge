@@ -1,7 +1,12 @@
+import { eq } from 'drizzle-orm'
+import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js'
 import { generateSecret, verify } from 'otplib'
 import { v4 } from 'uuid'
 
+import { decrypt } from '@/core/functions/auth/encryption'
 import { createCache } from '@/core/functions/cache'
+
+import { users } from '../../user/schema.drizzle'
 
 interface TwoFARateLimitRecord {
   count: number
@@ -30,6 +35,8 @@ export class TwoFAService {
 
   private readonly VERIFICATION_LOCKOUT_MS = 5 * 60 * 1000
 
+  private readonly MASTER_KEY = process.env.MASTER_KEY!
+
   createTOTPSecret(): string {
     return generateSecret({ length: 32 })
   }
@@ -42,6 +49,29 @@ export class TwoFAService {
     })
 
     return result.valid
+  }
+
+  async verifyTOTPForUser(
+    db: PostgresJsDatabase,
+    otp: string,
+    userId?: string
+  ): Promise<boolean | null> {
+    const query = db.select({ twoFASecret: users.twoFASecret }).from(users)
+
+    const [user] = await (
+      userId ? query.where(eq(users.id, userId)) : query
+    ).limit(1)
+
+    if (!user?.twoFASecret) return null
+
+    try {
+      return await this.verifyTOTP(
+        decrypt(user.twoFASecret, this.MASTER_KEY),
+        otp
+      )
+    } catch {
+      return false
+    }
   }
 
   createTOTPSetup(secret: string): string {

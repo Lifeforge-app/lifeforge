@@ -2,7 +2,7 @@ import { forgeRouter } from '@lifeforge/server-utils'
 import { eq } from 'drizzle-orm'
 import z from 'zod'
 
-import { decrypt, encrypt } from '@/core/functions/auth/encryption'
+import { encrypt } from '@/core/functions/auth/encryption'
 
 import { users } from '../../user/schema.drizzle'
 import forge from '../forge'
@@ -101,18 +101,11 @@ export const disable = forge
     }
   })
   .callback(async ({ db, body: { otp }, response }) => {
-    const user = await db.query.users.findFirst()
+    const verified = await twoFAService.verifyTOTPForUser(db, otp)
 
-    if (!user) {
-      return response.unauthorized()
-    }
-
-    if (!user.twoFASecret) {
+    if (verified === null) {
       return response.badRequest('Two-factor authentication is not enabled')
     }
-
-    const secret = decrypt(user.twoFASecret, MASTER_KEY)
-    const verified = await twoFAService.verifyTOTP(secret, otp)
 
     if (!verified) {
       return response.unauthorized()
@@ -121,7 +114,6 @@ export const disable = forge
     await db
       .update(users)
       .set({ twoFASecret: null, updated: new Date() })
-      .where(eq(users.id, user.id))
 
     return response.noContent()
   })
@@ -153,19 +145,15 @@ export const verify = forge
       return response.tooManyRequests()
     }
 
-    const user = await db.query.users.findFirst({
-      where: { id: pending.userId }
-    })
+    const verified = await twoFAService.verifyTOTPForUser(
+      db,
+      otp,
+      pending.userId
+    )
 
-    const encryptedSecret = user?.twoFASecret
-
-    if (!encryptedSecret) {
+    if (verified === null) {
       return response.unauthorized()
     }
-
-    const secret = decrypt(encryptedSecret, MASTER_KEY)
-
-    const verified = await twoFAService.verifyTOTP(secret, otp)
 
     if (!verified) {
       twoFAService.recordFailedVerification(pending.userId)
