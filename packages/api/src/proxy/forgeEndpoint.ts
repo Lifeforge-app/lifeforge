@@ -11,8 +11,8 @@ import type { InferRawInput, InferRawOutput } from '../types/socket'
 import { type Namespace, forgeConfig } from './scope'
 import { getFormData, hasFile, joinObjectsRecursively } from './utils'
 
-type QueryRawOptions = Omit<FetchAPIOptions, 'method' | 'body'>
-type MutateRawOptions = Omit<FetchAPIOptions, 'method' | 'body'>
+type QueryOptions = Omit<FetchAPIOptions, 'method' | 'body'>
+type MutateOptions = Omit<FetchAPIOptions, 'method' | 'body'>
 
 /**
  * ForgeEndpoint is a chainable API endpoint handler for making type-safe
@@ -169,7 +169,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
       queryKey: options.queryKey
         ? [...options.queryKey, 'raw']
         : [...this.key, 'raw'],
-      queryFn: () => this.queryRaw(),
+      queryFn: () => this.query(),
       retry: false,
       ...options
     }
@@ -230,25 +230,16 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
    *
    * @returns Promise resolving to the API response
    */
-  async query(): Promise<InferRawOutput<T>> {
-    return this.queryRaw()
-  }
-
-  /**
-   * Triggers a raw GET request to the current endpoint.
-   *
-   * @returns Promise resolving to the API response
-   */
-  queryRaw(
-    options: { raw: true } & QueryRawOptions
+  query(
+    options: { raw: true } & QueryOptions
   ): Promise<AxiosResponse<ResponseWrapper<InferRawOutput<T>>>>
 
-  queryRaw(
-    options?: { raw?: false } & QueryRawOptions
+  query(
+    options?: { raw?: false } & QueryOptions
   ): Promise<InferRawOutput<T>>
 
-  queryRaw(
-    options: { raw?: boolean } & QueryRawOptions = {}
+  query(
+    options: { raw?: boolean } & QueryOptions = {}
   ): Promise<
     AxiosResponse<ResponseWrapper<InferRawOutput<T>>> | InferRawOutput<T>
   > {
@@ -274,25 +265,35 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   }
 
   /**
-   * Triggers a raw POST request to the current endpoint.
+   * Triggers a POST request to the current endpoint.
    * Supports file uploads with FormData.
    *
    * @param data The body data for the request
    * @returns Promise resolving to the API response
    */
-  mutateRaw(
-    data: InferRawInput<T>['body'] | FormData,
-    options: { raw: true } & MutateRawOptions
+  mutate(
+    data: FormData,
+    options: { raw: true } & MutateOptions
   ): Promise<AxiosResponse<ResponseWrapper<InferRawOutput<T>>>>
 
-  mutateRaw(
-    data: InferRawInput<T>['body'] | FormData,
-    options?: { raw?: false } & MutateRawOptions
+  mutate(
+    data: FormData,
+    options?: { raw?: false } & MutateOptions
   ): Promise<InferRawOutput<T>>
 
-  mutateRaw(
+  mutate(
+    data: InferRawInput<T>['body'],
+    options: { raw: true } & MutateOptions
+  ): Promise<AxiosResponse<ResponseWrapper<InferRawOutput<T>>>>
+
+  mutate(
+    data: InferRawInput<T>['body'],
+    options?: { raw?: false } & MutateOptions
+  ): Promise<InferRawOutput<T>>
+
+  mutate(
     data: InferRawInput<T>['body'] | FormData,
-    options: { raw?: boolean } & MutateRawOptions = {}
+    options: { raw?: boolean } & MutateOptions = {}
   ): Promise<
     AxiosResponse<ResponseWrapper<InferRawOutput<T>>> | InferRawOutput<T>
   > {
@@ -328,18 +329,6 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
             ? getFormData(payloadData)
             : payloadData
     })
-  }
-
-  /**
-   * Triggers a POST request to the current endpoint.
-   *
-   * If the data contains files (File or Blob objects), it is sent as FormData.
-   *
-   * @param data The body data for the request
-   * @returns Promise resolving to the API response
-   */
-  async mutate(data: InferRawInput<T>['body']): Promise<InferRawOutput<T>> {
-    return this.mutateRaw(data)
   }
 
   /**

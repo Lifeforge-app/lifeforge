@@ -28,7 +28,7 @@ afterAll(async () => {
 })
 
 async function login() {
-  const res = await forgeAPI.auth.session.login.mutateRaw(
+  const res = await forgeAPI.auth.session.login.mutate(
     { emailOrUsername: email, password },
     { raw: true }
   )
@@ -40,7 +40,7 @@ describe('passkey routes', () => {
   it('requires authentication for registration options', async () => {
     setAccessToken('')
 
-    const res = await forgeAPI.auth.passkey.register.options.mutateRaw(
+    const res = await forgeAPI.auth.passkey.register.options.mutate(
       undefined,
       { raw: true }
     )
@@ -51,7 +51,7 @@ describe('passkey routes', () => {
   it('returns registration options with a flow id', async () => {
     await login()
 
-    const res = await forgeAPI.auth.passkey.register.options.mutateRaw(
+    const res = await forgeAPI.auth.passkey.register.options.mutate(
       undefined,
       { raw: true }
     )
@@ -80,7 +80,7 @@ describe('passkey routes', () => {
       name: 'Test Passkey'
     })
 
-    const res = await forgeAPI.auth.passkey.credentials.list.queryRaw({ raw: true })
+    const res = await forgeAPI.auth.passkey.credentials.list.query({ raw: true })
 
     expect(res.status).toBe(200)
 
@@ -90,7 +90,7 @@ describe('passkey routes', () => {
   })
 
   it('returns login options and rejects an unknown credential', async () => {
-    const optionsRes = await forgeAPI.auth.passkey.login.options.mutateRaw(
+    const optionsRes = await forgeAPI.auth.passkey.login.options.mutate(
       undefined,
       { raw: true }
     )
@@ -102,7 +102,7 @@ describe('passkey routes', () => {
     expect(typeof optionsData.flowId).toBe('string')
     expect(typeof optionsData.options.challenge).toBe('string')
 
-    const verifyRes = await forgeAPI.auth.passkey.login.verify.mutateRaw(
+    const verifyRes = await forgeAPI.auth.passkey.login.verify.mutate(
       {
         flowId: optionsData.flowId,
         response: {
@@ -132,7 +132,7 @@ describe('passkey routes', () => {
 
     expect(passkey).toBeTruthy()
 
-    const res = await forgeAPI.auth.passkey.credentials.remove.mutateRaw(
+    const res = await forgeAPI.auth.passkey.credentials.remove.mutate(
       {
         id: passkey!.id,
         password: 'WrongPassword123!'

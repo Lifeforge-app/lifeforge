@@ -17,7 +17,7 @@ export function useLogout() {
     setAuth(false)
     setUserData(null)
 
-    forgeAPI.auth.session.logout.mutateRaw(undefined).catch(() => {})
+    forgeAPI.auth.session.logout.mutate(undefined).catch(() => {})
   }, [setAuth, setUserData])
 
   return { logout }

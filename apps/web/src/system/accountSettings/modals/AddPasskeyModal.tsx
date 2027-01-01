@@ -36,13 +36,13 @@ function AddPasskeyModal({ onClose }: { onClose: () => void }) {
         template: 'create',
         handler: async values => {
           const { flowId, options } =
-            await forgeAPI.auth.passkey.register.options.mutateRaw(undefined)
+            await forgeAPI.auth.passkey.register.options.mutate(undefined)
 
           const registration = await startRegistration({
             optionsJSON: options
           })
 
-          await forgeAPI.auth.passkey.register.verify.mutateRaw({
+          await forgeAPI.auth.passkey.register.verify.mutate({
             flowId,
             name: values.name.trim(),
             response: registration

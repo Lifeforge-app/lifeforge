@@ -27,7 +27,7 @@ export function useOAuth() {
           return false
         }
 
-        const oauthData = await forgeAPI.auth.oauth.verify.mutateRaw({
+        const oauthData = await forgeAPI.auth.oauth.verify.mutate({
           code,
           provider: storedProvider,
           state
@@ -41,7 +41,7 @@ export function useOAuth() {
 
         setAccessToken(oauthData.accessToken)
 
-        const userResponse = await forgeAPI.user.me.queryRaw()
+        const userResponse = await forgeAPI.user.me.query()
 
         setUserData(userResponse.userData)
         setAuth(true)

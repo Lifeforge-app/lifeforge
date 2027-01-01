@@ -18,7 +18,7 @@ function QRCodeDisplay({ onTid }: { onTid: (tid: string) => void }) {
   async function fetchLink() {
     try {
       const { tid, link } =
-        await forgeAPI.auth.twoFactor.generate.mutateRaw(undefined)
+        await forgeAPI.auth.twoFactor.generate.mutate(undefined)
 
       onTid(tid)
       setLink(link)

@@ -28,7 +28,7 @@ export function useAuthBootstrap({
       setAuthLoading(true)
 
       forgeAPI.user.me
-        .queryRaw()
+        .query()
         .then(data => {
           setUserData(data.userData)
         })
@@ -50,11 +50,11 @@ export function useAuthBootstrap({
     setAuthLoading(true)
 
     forgeAPI.auth.session.refresh
-      .mutateRaw(undefined)
+      .mutate(undefined)
       .then((data: { accessToken: string }) => {
         setAccessToken(data.accessToken)
 
-        return forgeAPI.user.me.queryRaw()
+        return forgeAPI.user.me.query()
       })
       .then(data => {
         setUserData(data.userData)

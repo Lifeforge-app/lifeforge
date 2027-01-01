@@ -22,7 +22,7 @@ afterAll(cleanupTestTokens)
 
 describe('Full lifecycle', () => {
   it('login → me → refresh → me → logout → refresh fails', async () => {
-    const login = await forgeAPI.auth.session.login.mutateRaw(creds(), { raw: true })
+    const login = await forgeAPI.auth.session.login.mutate(creds(), { raw: true })
 
     expect(login.status).toBe(200)
 
@@ -30,12 +30,12 @@ describe('Full lifecycle', () => {
     const cookies1 = extractCookies(login.headers['set-cookie'])
 
     setAccessToken(accessToken1)
-    const me1 = await forgeAPI.user.me.queryRaw({ raw: true })
+    const me1 = await forgeAPI.user.me.query({ raw: true })
 
     expect(me1.status).toBe(200)
     expect(unwrap(me1).userData.identity.email).toBe(email)
 
-    const refresh1 = await forgeAPI.auth.session.refresh.mutateRaw(undefined, {
+    const refresh1 = await forgeAPI.auth.session.refresh.mutate(undefined, {
       raw: true,
       headers: { Cookie: cookies1 }
     })
@@ -46,18 +46,18 @@ describe('Full lifecycle', () => {
     const cookies2 = extractCookies(refresh1.headers['set-cookie'])
 
     setAccessToken(accessToken2)
-    const me2 = await forgeAPI.user.me.queryRaw({ raw: true })
+    const me2 = await forgeAPI.user.me.query({ raw: true })
 
     expect(me2.status).toBe(200)
 
-    const logout = await forgeAPI.auth.session.logout.mutateRaw(undefined, {
+    const logout = await forgeAPI.auth.session.logout.mutate(undefined, {
       raw: true,
       headers: { Cookie: cookies2 }
     })
 
     expect(logout.status).toBe(200)
 
-    const refreshAfter = await forgeAPI.auth.session.refresh.mutateRaw(undefined, {
+    const refreshAfter = await forgeAPI.auth.session.refresh.mutate(undefined, {
       raw: true,
       headers: { Cookie: cookies2 }
     })
@@ -68,12 +68,12 @@ describe('Full lifecycle', () => {
   })
 
   it('concurrent rapid requests do not crash the server', async () => {
-    const login = await forgeAPI.auth.session.login.mutateRaw(creds(), { raw: true })
+    const login = await forgeAPI.auth.session.login.mutate(creds(), { raw: true })
     const cookies = extractCookies(login.headers['set-cookie'])
 
     const results = await Promise.allSettled(
       Array.from({ length: 5 }, () =>
-        forgeAPI.auth.session.refresh.mutateRaw(undefined, {
+        forgeAPI.auth.session.refresh.mutate(undefined, {
           raw: true,
           headers: { Cookie: cookies }
         })

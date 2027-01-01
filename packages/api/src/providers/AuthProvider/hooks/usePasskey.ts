@@ -14,18 +14,18 @@ export function usePasskey() {
   const authWithPasskey = useCallback(async (): Promise<string | void> => {
     try {
       const { flowId, options } =
-        await forgeAPI.auth.passkey.login.options.mutateRaw(undefined)
+        await forgeAPI.auth.passkey.login.options.mutate(undefined)
 
       const assertion = await startAuthentication({ optionsJSON: options })
 
-      const passkeyData = await forgeAPI.auth.passkey.login.verify.mutateRaw({
+      const passkeyData = await forgeAPI.auth.passkey.login.verify.mutate({
         flowId,
         response: assertion
       })
 
       setAccessToken(passkeyData.accessToken)
 
-      const userResponse = await forgeAPI.user.me.queryRaw()
+      const userResponse = await forgeAPI.user.me.query()
 
       setUserData(userResponse.userData)
       setAuth(true)

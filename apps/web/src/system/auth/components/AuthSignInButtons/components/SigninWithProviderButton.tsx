@@ -23,7 +23,7 @@ function SigninWithProviderButton({
         .input({
           provider
         })
-        .queryRaw()
+        .query()
 
       sessionStorage.setItem('oauthState', data.state)
       sessionStorage.setItem('oauthProvider', provider)
