@@ -1,0 +1,51 @@
+{
+  "title": "Unlock module",
+  "loading": "Loading...",
+  "inputs": {
+    "method": "Verification method",
+    "password": "Password",
+    "totp": "Authenticator code",
+    "passkey": "Passkey"
+  },
+  "placeholders": {
+    "password": "Enter your account password"
+  },
+  "buttons": {
+    "proceed": "Proceed",
+    "unlock": "Unlock"
+  },
+  "empty": {
+    "locked": {
+      "title": "Module is locked",
+      "description": "Verify your identity to unlock this module."
+    }
+  },
+  "errors": {
+    "invalid": "Verification failed. Please try again.",
+    "actionFailed": "Could not update the module lock.",
+    "noMethods": "No verification methods are available. Add a passkey or enable 2FA first.",
+    "missingCredentials": "Enter your verification credentials."
+  },
+  "modals": {
+    "lock": {
+      "title": "Lock module"
+    },
+    "unlock": {
+      "title": "Remove module lock"
+    }
+  },
+  "toasts": {
+    "locked": "{{module}} is now locked",
+    "lockRemoved": "Lock removed from {{module}}"
+  },
+  "card": {
+    "locked": "Locked",
+    "unlocked": "Unlocked for this tab",
+    "notLocked": "Not locked"
+  },
+  "menu": {
+    "lockModule": "Lock module",
+    "removeLock": "Remove lock",
+    "lockNow": "Lock now"
+  }
+}

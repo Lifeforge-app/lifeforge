@@ -14,12 +14,15 @@ import {
   useMainSidebarState
 } from '@lifeforge/ui'
 
+import { useUnlockedModules } from '@/core/hooks/useUnlockedModules'
+
 import { getModuleRouteBase } from '../../utils/routeBuilder'
 import MainSidebarTitle from './MainSidebarTitle'
 
 function SidebarItems({ query }: { query: string }) {
   const { userData } = useAuth()
   const { moduleGroups } = useFederation()
+  const unlockedModules = useUnlockedModules()
   const location = useLocation()
   const { sidebarExpanded, toggleSidebar } = useMainSidebarState()
   const [resolvedModuleGroups, setResolvedModuleGroups] = useState(moduleGroups)
@@ -100,12 +103,24 @@ function SidebarItems({ query }: { query: string }) {
                       const link = getModuleRouteBase(subItem)
                       const isActive = location.pathname.startsWith(`/${link}`)
 
+                      const locked = Boolean(
+                        subItem.id &&
+                          userData?.preferences.lockedModules.includes(subItem.id)
+                      )
+
                       return (
                         <MainSidebarItem
                           key={_.kebabCase(subItem.name)}
                           ref={isActive ? activeItemRef : undefined}
                           active={isActive}
                           icon={subItem.icon}
+                          indicatorIcon={
+                            locked
+                              ? unlockedModules.has(link)
+                                ? 'tabler:lock-open'
+                                : 'tabler:lock'
+                              : undefined
+                          }
                           label={subItem.name}
                           link={`/${link}`}
                           sidebarExpanded={sidebarExpanded}

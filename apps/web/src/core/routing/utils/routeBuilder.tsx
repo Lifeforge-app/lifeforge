@@ -18,6 +18,7 @@ import {
 import APIKeyStatusProvider from '@/core/providers/features/APIKeyStatusProvider'
 
 import LazyRouteLoader from '../components/LazyRouteLoader'
+import ModuleLockGate from '../components/ModuleLockGate'
 
 export interface RouteBuilderOptions {
   routes: ModuleConfig['routes']
@@ -108,7 +109,14 @@ export function createModuleRoute(
 
   return {
     path: `/${getModuleRouteBase(item)}/*`,
-    element: <LazyRouteLoader item={item} loadingMessage={loadingMessage} />
+    element: (
+      <ModuleLockGate
+        moduleId={item.id}
+        namespace={getModuleRouteBase(item)}
+      >
+        <LazyRouteLoader item={item} loadingMessage={loadingMessage} />
+      </ModuleLockGate>
+    )
   }
 }
 
