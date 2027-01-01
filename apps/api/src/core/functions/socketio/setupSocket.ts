@@ -3,7 +3,7 @@ import { Server } from 'socket.io'
 
 import { initializeSharedSocket } from '@lifeforge/server-utils'
 
-import { globalTaskPool } from '@/core/functions/socketio/taskPool'
+import { GLOBAL_TASK_POOL } from '@/core/functions/socketio/taskPool'
 
 const JWT_SECRET = process.env.JWT_SIGNING_KEY!
 
@@ -29,8 +29,8 @@ export function setupSocket(io: Server) {
   })
 
   io.on('connection', socket => {
-    for (const task in globalTaskPool) {
-      const taskData = globalTaskPool[task]
+    for (const task in GLOBAL_TASK_POOL) {
+      const taskData = GLOBAL_TASK_POOL[task]
 
       socket.emit('taskPoolUpdate', {
         taskId: task,

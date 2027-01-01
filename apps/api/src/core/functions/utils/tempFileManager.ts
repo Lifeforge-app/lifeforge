@@ -11,28 +11,28 @@ if (!fs.existsSync(TEMP_FILE_DIR)) {
 }
 
 class TempFileManager implements ITempFileManager {
-  private readonly filePath: string
+  private readonly FILE_PATH: string
 
   constructor(
     fileName: `${string}.json`,
-    private readonly jsonType: 'object' | 'array' = 'array'
+    private readonly JSON_TYPE: 'object' | 'array' = 'array'
   ) {
     if (!fileName.endsWith('.json')) {
       throw new Error('Invalid temp file name, must be a .json file')
     }
 
-    this.filePath = path.join(TEMP_FILE_DIR, fileName)
+    this.FILE_PATH = path.join(TEMP_FILE_DIR, fileName)
     this.createFileIfAbsent()
   }
 
   private createFileIfAbsent(): void {
-    if (!fs.existsSync(this.filePath)) {
-      fs.writeFileSync(this.filePath, this.jsonType === 'array' ? '[]' : '{}')
+    if (!fs.existsSync(this.FILE_PATH)) {
+      fs.writeFileSync(this.FILE_PATH, this.JSON_TYPE === 'array' ? '[]' : '{}')
     }
   }
 
   public read<T>(): T {
-    const fileContent = fs.readFileSync(this.filePath)
+    const fileContent = fs.readFileSync(this.FILE_PATH)
 
     try {
       const parsed = JSON.parse(fileContent.toString())
@@ -44,7 +44,7 @@ class TempFileManager implements ITempFileManager {
   }
 
   public write(data: Buffer | string): void {
-    fs.writeFileSync(this.filePath, data)
+    fs.writeFileSync(this.FILE_PATH, data)
   }
 }
 

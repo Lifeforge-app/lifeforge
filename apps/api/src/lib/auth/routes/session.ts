@@ -1,11 +1,12 @@
-import { forgeRouter } from '@lifeforge/server-utils'
 import { verify as argonVerify } from 'argon2'
 import { asc, eq } from 'drizzle-orm'
 import z from 'zod'
 
+import { forgeRouter } from '@lifeforge/server-utils'
+
 import { getClearCookieOptions, getCookieOptions } from '../constants/cookie'
 import forge from '../forge'
-import { authRefreshTokens } from '../schema.drizzle'
+import { AUTH_REFRESH_TOKENS } from '../schema.drizzle'
 import { create2FASession } from '../utils/2fa'
 import { signAccessToken } from '../utils/accessToken'
 import {
@@ -158,10 +159,10 @@ export const refresh = forge
     }
 
     const [familyStart] = await db
-      .select({ created: authRefreshTokens.created })
-      .from(authRefreshTokens)
-      .where(eq(authRefreshTokens.family, record.family))
-      .orderBy(asc(authRefreshTokens.created))
+      .select({ created: AUTH_REFRESH_TOKENS.created })
+      .from(AUTH_REFRESH_TOKENS)
+      .where(eq(AUTH_REFRESH_TOKENS.family, record.family))
+      .orderBy(asc(AUTH_REFRESH_TOKENS.created))
       .limit(1)
 
     if (

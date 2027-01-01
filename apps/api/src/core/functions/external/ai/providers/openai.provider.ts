@@ -7,7 +7,7 @@ import { zodTextFormat } from '@/core/functions/utils/zodResponseFormat'
 
 import { AIProvider } from './index'
 
-const logger = createServiceLogger('AI')
+const LOGGER = createServiceLogger('AI')
 
 async function fetchOpenAI<
   T extends z.ZodTypeAny | undefined = undefined
@@ -37,12 +37,12 @@ async function fetchOpenAI<
     const parsedResponse = completion.output_parsed
 
     if (!parsedResponse) {
-      logger.error('No structured response received from OpenAI model.')
+      LOGGER.error('No structured response received from OpenAI model.')
 
       return null
     }
 
-    logger.debug(
+    LOGGER.debug(
       `Received structured response (${chalk.blue(Object.keys(parsedResponse).length)} fields) from OpenAI model: ${chalk.green(model)}`
     )
 
@@ -57,19 +57,19 @@ async function fetchOpenAI<
   const res = response.output_text
 
   if (!res) {
-    logger.error('No text response received from OpenAI model.')
+    LOGGER.error('No text response received from OpenAI model.')
 
     return null
   }
 
-  logger.debug(
+  LOGGER.debug(
     `Received text response (${chalk.blue(res.length)} characters) from OpenAI model: ${chalk.green(model)}`
   )
 
   return res as T extends z.ZodTypeAny ? z.infer<T> : string
 }
 
-export const openaiProvider: AIProvider = {
+export const OPENAI_PROVIDER: AIProvider = {
   name: 'openai',
   requireAPIKey: true,
   fetch: fetchOpenAI

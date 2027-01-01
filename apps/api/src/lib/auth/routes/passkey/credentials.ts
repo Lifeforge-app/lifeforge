@@ -1,10 +1,11 @@
-import { forgeRouter } from '@lifeforge/server-utils'
 import { verify as argonVerify } from 'argon2'
 import { eq } from 'drizzle-orm'
 import z from 'zod'
 
+import { forgeRouter } from '@lifeforge/server-utils'
+
 import forge from '../../forge'
-import { authPasskeys } from '../../schema.drizzle'
+import { AUTH_PASSKEYS } from '../../schema.drizzle'
 
 export const list = forge
   .query({
@@ -55,10 +56,10 @@ export const rename = forge
   })
   .callback(async ({ db, body: { id, name }, response }) => {
     const updated = await db
-      .update(authPasskeys)
+      .update(AUTH_PASSKEYS)
       .set({ name, updated: new Date() })
-      .where(eq(authPasskeys.id, id))
-      .returning({ id: authPasskeys.id })
+      .where(eq(AUTH_PASSKEYS.id, id))
+      .returning({ id: AUTH_PASSKEYS.id })
 
     if (updated.length === 0) {
       return response.notFound()
@@ -94,9 +95,9 @@ export const remove = forge
     }
 
     const removed = await db
-      .delete(authPasskeys)
-      .where(eq(authPasskeys.id, id))
-      .returning({ id: authPasskeys.id })
+      .delete(AUTH_PASSKEYS)
+      .where(eq(AUTH_PASSKEYS.id, id))
+      .returning({ id: AUTH_PASSKEYS.id })
 
     if (removed.length === 0) {
       return response.notFound()

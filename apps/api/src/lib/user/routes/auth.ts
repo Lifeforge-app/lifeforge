@@ -2,7 +2,7 @@ import { hash } from 'argon2'
 import z from 'zod'
 
 import forge from '../forge'
-import { users } from '../schema.drizzle'
+import { USERS } from '../schema.drizzle'
 
 function isUniqueViolation(error: unknown): boolean {
   let current: unknown = error
@@ -49,7 +49,7 @@ export const createFirstUser = forge
       })
 
       try {
-        await db.insert(users).values({
+        await db.insert(USERS).values({
           email,
           username,
           name,

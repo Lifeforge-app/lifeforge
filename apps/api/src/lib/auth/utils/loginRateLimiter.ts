@@ -5,7 +5,7 @@ interface AttemptRecord {
   blockedUntil: number
 }
 
-const cache = createCache<AttemptRecord>('login-rate-limiter', { stdTTL: 3600 })
+const CACHE = createCache<AttemptRecord>('login-rate-limiter', { stdTTL: 3600 })
 
 const THRESHOLDS = [
   { maxAttempts: 3, cooldownMs: 0 },
@@ -23,7 +23,7 @@ function getCooldown(count: number): number {
 }
 
 export function checkLoginRateLimit(ip: string): boolean {
-  const record = cache.get(ip)
+  const record = CACHE.get(ip)
 
   if (!record) return true
 
@@ -35,7 +35,7 @@ export function checkLoginRateLimit(ip: string): boolean {
 }
 
 export function recordFailedLogin(ip: string): void {
-  const record = cache.get(ip) || { count: 0, blockedUntil: 0 }
+  const record = CACHE.get(ip) || { count: 0, blockedUntil: 0 }
 
   record.count++
 
@@ -43,9 +43,9 @@ export function recordFailedLogin(ip: string): void {
 
   record.blockedUntil = cooldown > 0 ? Date.now() + cooldown : 0
 
-  cache.set(ip, record)
+  CACHE.set(ip, record)
 }
 
 export function clearLoginRateLimit(ip: string): void {
-  cache.del(ip)
+  CACHE.del(ip)
 }

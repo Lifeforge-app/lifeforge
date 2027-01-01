@@ -12,9 +12,9 @@ import { PORT, ROOT_DIR } from '@/core/constants'
 import ensureCredentials from '@/core/functions/initialization/ensureCredentials'
 import { LocaleService } from '@/core/functions/initialization/localeService'
 import {
+  CORE_LOGGER,
   LOG_LEVELS,
   type LogLevel,
-  coreLogger,
   createServiceLogger
 } from '@/core/functions/logging'
 
@@ -34,16 +34,16 @@ program
   )
   .parse()
 
-const opts = program.opts<{ logLevel: string }>()
+const OPTS = program.opts<{ logLevel: string }>()
 
-if (opts.logLevel) {
-  const level = opts.logLevel.toLowerCase()
+if (OPTS.logLevel) {
+  const level = OPTS.logLevel.toLowerCase()
 
   if (LOG_LEVELS.includes(level as LogLevel)) {
-    coreLogger.setLevel(level as LogLevel)
+    CORE_LOGGER.setLevel(level as LogLevel)
   } else {
     console.error(
-      `Invalid log level: ${opts.logLevel}. Valid levels: ${LOG_LEVELS.join(', ')}`
+      `Invalid log level: ${OPTS.logLevel}. Valid levels: ${LOG_LEVELS.join(', ')}`
     )
     process.exit(1)
   }
@@ -97,7 +97,7 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  coreLogger.error(error instanceof Error ? error.message : String(error))
+  CORE_LOGGER.error(error instanceof Error ? error.message : String(error))
 
   process.exit(1)
 })

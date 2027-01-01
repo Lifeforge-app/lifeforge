@@ -6,7 +6,7 @@ import { createServiceLogger } from '@/core/functions/logging'
 
 import { AIProvider } from './index'
 
-const logger = createServiceLogger('AI')
+const LOGGER = createServiceLogger('AI')
 
 async function fetchOpenRouter<
   T extends z.ZodTypeAny | undefined = undefined
@@ -51,7 +51,7 @@ ${JSON.stringify(structure)}`
     const res = response.choices[0]?.message.content
 
     if (!res) {
-      logger.error('No structured response received from OpenRouter model.')
+      LOGGER.error('No structured response received from OpenRouter model.')
 
       return null
     }
@@ -59,13 +59,13 @@ ${JSON.stringify(structure)}`
     try {
       const parsedResponse = JSON.parse(res)
 
-      logger.debug(
+      LOGGER.debug(
         `Received structured response from OpenRouter model: ${chalk.green(model)}`
       )
 
       return parsedResponse as T extends z.ZodTypeAny ? z.infer<T> : string
     } catch {
-      logger.error(
+      LOGGER.error(
         'Failed to parse JSON response from OpenRouter model: ' + res
       )
 
@@ -82,19 +82,19 @@ ${JSON.stringify(structure)}`
   const res = response.choices[0]?.message.content
 
   if (!res) {
-    logger.error('No text response received from OpenRouter model.')
+    LOGGER.error('No text response received from OpenRouter model.')
 
     return null
   }
 
-  logger.debug(
+  LOGGER.debug(
     `Received text response (${chalk.blue(res.length)} characters) from OpenRouter model: ${chalk.green(model)}`
   )
 
   return res as T extends z.ZodTypeAny ? z.infer<T> : string
 }
 
-export const openrouterProvider: AIProvider = {
+export const OPENROUTER_PROVIDER: AIProvider = {
   name: 'openrouter',
   requireAPIKey: true,
   fetch: fetchOpenRouter

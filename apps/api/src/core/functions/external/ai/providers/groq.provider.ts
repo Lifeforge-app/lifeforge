@@ -7,7 +7,7 @@ import { createServiceLogger } from '@/core/functions/logging'
 
 import { AIProvider } from './index'
 
-const logger = createServiceLogger('AI')
+const LOGGER = createServiceLogger('AI')
 
 async function fetchGroq<
   T extends z.ZodTypeAny | undefined = undefined
@@ -37,19 +37,19 @@ async function fetchGroq<
   const res = response.choices[0]?.message.content
 
   if (!res) {
-    logger.error('No response received from Groq model.')
+    LOGGER.error('No response received from Groq model.')
 
     return null
   }
 
-  logger.debug(
+  LOGGER.debug(
     `Received response (${chalk.blue(res.length)} characters) from Groq model: ${chalk.green(model)}`
   )
 
   return res as T extends z.ZodTypeAny ? z.infer<T> : string
 }
 
-export const groqProvider: AIProvider = {
+export const GROQ_PROVIDER: AIProvider = {
   name: 'groq',
   requireAPIKey: true,
   fetch: fetchGroq

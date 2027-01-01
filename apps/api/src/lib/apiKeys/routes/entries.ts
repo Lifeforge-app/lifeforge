@@ -7,9 +7,9 @@ import { forgeRouter } from '@lifeforge/server-utils'
 import { decrypt, encrypt } from '@/core/functions/auth/encryption'
 
 import forge from '../forge'
-import { apiKeysEntries } from '../schema.drizzle'
+import { API_KEYS_ENTRIES } from '../schema.drizzle'
 
-const entrySchema = createSelectSchema(apiKeysEntries)
+const ENTRY_SCHEMA = createSelectSchema(API_KEYS_ENTRIES)
 
 const get = forge
   .query({
@@ -54,7 +54,7 @@ const list = forge
     description: 'Retrieve all API key entries',
     input: {},
     output: {
-      OK: z.array(entrySchema)
+      OK: z.array(ENTRY_SCHEMA)
     }
   })
   .callback(async ({ db, response }) => {
@@ -113,7 +113,7 @@ const create = forge
       })
     },
     output: {
-      CREATED: entrySchema
+      CREATED: ENTRY_SCHEMA
     }
   })
   .callback(
@@ -121,7 +121,7 @@ const create = forge
       const encryptedKey = encrypt(key, process.env.MASTER_KEY!)
 
       const [entry] = await db
-        .insert(apiKeysEntries)
+        .insert(API_KEYS_ENTRIES)
         .values({
           keyId,
           name,
@@ -161,7 +161,7 @@ const update = forge
       })
     },
     output: {
-      OK: entrySchema
+      OK: ENTRY_SCHEMA
     }
   })
   .callback(
@@ -174,7 +174,7 @@ const update = forge
       const encryptedKey = encrypt(key, process.env.MASTER_KEY!)
 
       const [updatedEntry] = await db
-        .update(apiKeysEntries)
+        .update(API_KEYS_ENTRIES)
         .set({
           keyId,
           name,
@@ -183,7 +183,7 @@ const update = forge
           ...(overrideKey ? { key: encryptedKey } : {}),
           updated: new Date()
         })
-        .where(eq(apiKeysEntries.id, id))
+        .where(eq(API_KEYS_ENTRIES.id, id))
         .returning()
 
       if (!updatedEntry) {
@@ -213,8 +213,8 @@ const remove = forge
   })
   .callback(async ({ db, query: { id }, response }) => {
     const [deleted] = await db
-      .delete(apiKeysEntries)
-      .where(eq(apiKeysEntries.id, id))
+      .delete(API_KEYS_ENTRIES)
+      .where(eq(API_KEYS_ENTRIES.id, id))
       .returning()
 
     if (!deleted) {

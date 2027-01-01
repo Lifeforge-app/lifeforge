@@ -20,27 +20,27 @@ import searchLocations from '@/core/functions/external/location'
 import { createSendMail } from '@/core/functions/mail'
 import convertPDFToImage from '@/core/functions/media/convertPDFToImage'
 import {
+  GLOBAL_TASK_POOL,
   addToTaskPool,
-  globalTaskPool,
   updateTaskInPool
 } from '@/core/functions/socketio/taskPool'
 import TempFileManager from '@/core/functions/utils/tempFileManager'
 import { PasskeyAssertionService } from '@/lib/auth/utils/passkeyAssertions'
 
-import { storageProvider } from '../../../storage'
+import { STORAGE_PROVIDER } from '../../../storage'
 
 async function checkModulesAvailability(moduleId: string): Promise<boolean> {
   return moduleRegistry.isAvailable(moduleId)
 }
 
-const loggerCache = createCache<Logger>('loggers')
+const LOGGER_CACHE = createCache<Logger>('loggers')
 
 function getOrCreateLogger(moduleId: string): Logger {
-  if (!loggerCache.has(moduleId)) {
-    loggerCache.set(moduleId, createLogger({ name: moduleId }))
+  if (!LOGGER_CACHE.has(moduleId)) {
+    LOGGER_CACHE.set(moduleId, createLogger({ name: moduleId }))
   }
 
-  return loggerCache.get(moduleId)!
+  return LOGGER_CACHE.get(moduleId)!
 }
 
 /**
@@ -61,7 +61,7 @@ export function createCoreContext({
   return {
     logging,
     storage: new FileStorage(
-      storageProvider,
+      STORAGE_PROVIDER,
       createFileMetadataStore(db),
       module?.id || 'unknown',
       logging
@@ -80,7 +80,7 @@ export function createCoreContext({
     },
     passkey: new PasskeyAssertionService(db),
     tasks: {
-      global: globalTaskPool,
+      global: GLOBAL_TASK_POOL,
       add: addToTaskPool,
       update: updateTaskInPool
     },

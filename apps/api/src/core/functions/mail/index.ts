@@ -4,7 +4,7 @@ import nodemailer from 'nodemailer'
 import { ClientError, type SendMailFunc } from '@lifeforge/server-utils'
 
 import { decrypt } from '@/core/functions/auth/encryption'
-import { users } from '@/lib/user/schema.drizzle'
+import { USERS } from '@/lib/user/schema.drizzle'
 
 import {
   LIFEFORGE_LOGO_BASE64,
@@ -14,7 +14,7 @@ import {
 
 export function createSendMail(db: PostgresJsDatabase): SendMailFunc {
   return async options => {
-    const [user] = await db.select().from(users).limit(1)
+    const [user] = await db.select().from(USERS).limit(1)
 
     if (!user || !user.smtpHost || !user.smtpFromEmail) {
       throw new ClientError('SMTP configuration is incomplete')

@@ -17,21 +17,21 @@ import {
 
 const forge = createForgeContractBuilder<CoreRelations>({ moduleId: 'locales' })
 
-const appsDir = path.join(ROOT_DIR, 'modules')
+const APPS_DIR = path.join(ROOT_DIR, 'modules')
 
 function getModulesWithLocales(): string[] {
-  if (!fs.existsSync(appsDir)) return []
+  if (!fs.existsSync(APPS_DIR)) return []
 
   return fs
-    .readdirSync(appsDir)
+    .readdirSync(APPS_DIR)
     .filter(dir => {
       if (dir.startsWith('.')) return false
 
-      const localesPath = path.join(appsDir, dir, 'locales')
+      const localesPath = path.join(APPS_DIR, dir, 'locales')
 
       return fs.existsSync(localesPath)
     })
-    .map(dir => path.join(appsDir, dir))
+    .map(dir => path.join(APPS_DIR, dir))
 }
 
 const listLanguages = forge

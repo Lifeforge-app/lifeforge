@@ -5,7 +5,7 @@ import path from 'path'
 
 dotenv.config({ path: path.resolve(__dirname, '../../env/.env.local') })
 
-const modulesDir = path.resolve(__dirname, '../../modules')
+const MODULES_DIR = path.resolve(__dirname, '../../modules')
 
 /**
  * Resolves each installed module's drizzle schema path, preferring the source
@@ -13,16 +13,16 @@ const modulesDir = path.resolve(__dirname, '../../modules')
  * `server/dist/schema.js` for modules whose source has been cleaned.
  */
 function getModuleSchemas(): string[] {
-  if (!fs.existsSync(modulesDir)) {
+  if (!fs.existsSync(MODULES_DIR)) {
     return []
   }
 
   return fs
-    .readdirSync(modulesDir, { withFileTypes: true })
+    .readdirSync(MODULES_DIR, { withFileTypes: true })
     .filter(dirent => dirent.isDirectory() && !dirent.name.startsWith('.'))
     .map(dirent => {
       const source = path.join(
-        modulesDir,
+        MODULES_DIR,
         dirent.name,
         'server',
         'schema.drizzle.ts'
@@ -33,7 +33,7 @@ function getModuleSchemas(): string[] {
       }
 
       const compiled = path.join(
-        modulesDir,
+        MODULES_DIR,
         dirent.name,
         'server',
         'dist',

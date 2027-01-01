@@ -15,10 +15,10 @@ function findEnvFile(startDir: string): string | null {
   return null
 }
 
-const envPath = findEnvFile(__dirname || process.cwd())
+const ENV_PATH = findEnvFile(__dirname || process.cwd())
 
-if (envPath) {
-  dotenv.config({ path: envPath })
+if (ENV_PATH) {
+  dotenv.config({ path: ENV_PATH })
 }
 
 export default defineConfig({

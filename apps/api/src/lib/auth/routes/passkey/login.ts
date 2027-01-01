@@ -1,10 +1,11 @@
-import { forgeRouter } from '@lifeforge/server-utils'
 import z from 'zod'
+
+import { forgeRouter } from '@lifeforge/server-utils'
 
 import forge from '../../forge'
 import {
-  passkeyOptionsSchema,
-  passkeyResponseSchema
+  PASSKEY_OPTIONS_SCHEMA,
+  PASSKEY_RESPONSE_SCHEMA
 } from '../../schemas/passkey'
 import {
   checkLoginRateLimit,
@@ -39,7 +40,7 @@ export const options = forge
     output: {
       OK: z.object({
         flowId: z.string(),
-        options: passkeyOptionsSchema
+        options: PASSKEY_OPTIONS_SCHEMA
       })
     }
   })
@@ -56,7 +57,7 @@ export const options = forge
 
       return response.ok({
         flowId,
-        options: options as z.infer<typeof passkeyOptionsSchema>
+        options: options as z.infer<typeof PASSKEY_OPTIONS_SCHEMA>
       })
     } catch {
       return response.badRequest('No allowed origin is configured')
@@ -70,7 +71,7 @@ export const verify = forge
     input: {
       body: z.object({
         flowId: z.string().min(1),
-        response: passkeyResponseSchema
+        response: PASSKEY_RESPONSE_SCHEMA
       })
     },
     output: {

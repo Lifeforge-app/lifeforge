@@ -11,14 +11,14 @@ export interface Cache<T = unknown> {
   expiryTime(key: string): number | undefined
 }
 
-const instances = new Map<string, NodeCache>()
+const INSTANCES = new Map<string, NodeCache>()
 
 function getOrCreateNodeCache(
   namespace: string,
   options?: { stdTTL?: number }
 ): NodeCache {
-  if (instances.has(namespace)) {
-    return instances.get(namespace)!
+  if (INSTANCES.has(namespace)) {
+    return INSTANCES.get(namespace)!
   }
 
   const instance = new NodeCache({
@@ -27,7 +27,7 @@ function getOrCreateNodeCache(
     useClones: false
   })
 
-  instances.set(namespace, instance)
+  INSTANCES.set(namespace, instance)
 
   return instance
 }

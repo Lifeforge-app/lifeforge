@@ -1,6 +1,7 @@
-import { forgeRouter } from '@lifeforge/server-utils'
 import { OAuth2Tokens, generateCodeVerifier, generateState } from 'arctic'
 import z from 'zod'
+
+import { forgeRouter } from '@lifeforge/server-utils'
 
 import { createCache } from '@/core/functions/cache'
 import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
@@ -14,7 +15,7 @@ interface PendingOAuthState {
   provider: string
 }
 
-const pendingStates = createCache<PendingOAuthState>('oauth-states', {
+const PENDING_STATES = createCache<PendingOAuthState>('oauth-states', {
   stdTTL: 300
 })
 
@@ -52,7 +53,7 @@ export const authorize = forge
     const state = generateState()
     const codeVerifier = generateCodeVerifier()
 
-    pendingStates.set(state, {
+    PENDING_STATES.set(state, {
       codeVerifier,
       provider
     })
@@ -102,7 +103,7 @@ export const verify = forge
       res,
       response
     }) => {
-      const pending = pendingStates.get(state)
+      const pending = PENDING_STATES.get(state)
 
       if (!pending) {
         return response.badRequest('Invalid or expired state')
@@ -112,7 +113,7 @@ export const verify = forge
         return response.badRequest('Provider mismatch')
       }
 
-      pendingStates.del(state)
+      PENDING_STATES.del(state)
 
       const origin = resolveOrigin(req)
 

@@ -10,19 +10,19 @@ import getAPIKeyFactory, {
 import { createServiceLogger } from '@/core/functions/logging'
 
 import { getProvider, registerProvider } from './providers'
-import { deepseekProvider } from './providers/deepseek.provider'
-import { groqProvider } from './providers/groq.provider'
-import { ollamaProvider } from './providers/ollama.provider'
-import { openaiProvider } from './providers/openai.provider'
-import { openrouterProvider } from './providers/openrouter.provider'
+import { DEEPSEEK_PROVIDER } from './providers/deepseek.provider'
+import { GROQ_PROVIDER } from './providers/groq.provider'
+import { OLLAMA_PROVIDER } from './providers/ollama.provider'
+import { OPENAI_PROVIDER } from './providers/openai.provider'
+import { OPENROUTER_PROVIDER } from './providers/openrouter.provider'
 
-const logger = createServiceLogger('AI')
+const LOGGER = createServiceLogger('AI')
 
-registerProvider('openai', openaiProvider)
-registerProvider('groq', groqProvider)
-registerProvider('ollama', ollamaProvider)
-registerProvider('deepseek', deepseekProvider)
-registerProvider('openrouter', openrouterProvider)
+registerProvider('openai', OPENAI_PROVIDER)
+registerProvider('groq', GROQ_PROVIDER)
+registerProvider('ollama', OLLAMA_PROVIDER)
+registerProvider('deepseek', DEEPSEEK_PROVIDER)
+registerProvider('openrouter', OPENROUTER_PROVIDER)
 
 type CallerModule = { source: 'app' | 'core'; id: string }
 
@@ -58,7 +58,7 @@ async function fetchAI<T extends z.ZodTypeAny | undefined = undefined>(
     apiKey = fetchedKey
   }
 
-  logger.debug(
+  LOGGER.debug(
     `${chalk.blue(callerModule)} is sending ${chalk.blue(messages.length)} message(s) to ${chalk.green(
       model
     )} on provider ${chalk.green(provider)} using model: ${chalk.green(model)}.`

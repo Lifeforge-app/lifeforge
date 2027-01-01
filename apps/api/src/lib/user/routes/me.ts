@@ -3,36 +3,34 @@ import z from 'zod'
 
 import { fileReferenceSchema } from '@lifeforge/file-storage'
 
-import { authPasskeys } from '../../auth/schema.drizzle'
+import { AUTH_PASSKEYS } from '../../auth/schema.drizzle'
 import forge from '../forge'
-import { users } from '../schema.drizzle'
+import { USERS } from '../schema.drizzle'
 
-const userSelectSchema = createSelectSchema(users)
+const USER_SELECT_SCHEMA = createSelectSchema(USERS)
 
-const sanitizedUserSchema = userSelectSchema
-  .omit({
-    APIKeysMasterPasswordHash: true,
-    twoFASecret: true,
-    auth_password_hash: true,
-    passwordResetTokenHash: true,
-    passwordResetExpiresAt: true,
-    smtpHost: true,
-    smtpPort: true,
-    smtpSecure: true,
-    smtpUsername: true,
-    smtpPassword: true,
-    smtpFromName: true,
-    smtpFromEmail: true,
-    avatar: true,
-    bgImage: true,
-    created: true,
-    updated: true
-  })
-  .extend({
-    avatar: fileReferenceSchema.nullable(),
-    bgImage: fileReferenceSchema.nullable(),
-    lockedModules: z.array(z.string())
-  })
+const SANITIZED_USER_SCHEMA = USER_SELECT_SCHEMA.omit({
+  APIKeysMasterPasswordHash: true,
+  twoFASecret: true,
+  auth_password_hash: true,
+  passwordResetTokenHash: true,
+  passwordResetExpiresAt: true,
+  smtpHost: true,
+  smtpPort: true,
+  smtpSecure: true,
+  smtpUsername: true,
+  smtpPassword: true,
+  smtpFromName: true,
+  smtpFromEmail: true,
+  avatar: true,
+  bgImage: true,
+  created: true,
+  updated: true
+}).extend({
+  avatar: fileReferenceSchema.nullable(),
+  bgImage: fileReferenceSchema.nullable(),
+  lockedModules: z.array(z.string())
+})
 
 export const me = forge
   .query({
@@ -41,7 +39,7 @@ export const me = forge
     output: {
       OK: z.object({
         userData: z.object({
-          identity: sanitizedUserSchema.pick({
+          identity: SANITIZED_USER_SCHEMA.pick({
             id: true,
             email: true,
             emailVisibility: true,
@@ -51,7 +49,7 @@ export const me = forge
             avatar: true,
             dateOfBirth: true
           }),
-          appearance: sanitizedUserSchema.pick({
+          appearance: SANITIZED_USER_SCHEMA.pick({
             theme: true,
             color: true,
             bgTemp: true,
@@ -63,7 +61,7 @@ export const me = forge
             applyThemeToLogin: true,
             backdropFilters: true
           }),
-          preferences: sanitizedUserSchema.pick({
+          preferences: SANITIZED_USER_SCHEMA.pick({
             language: true,
             dashboardLayout: true,
             lockedModules: true
@@ -85,8 +83,8 @@ export const me = forge
     }
 
     const [passkey] = await db
-      .select({ id: authPasskeys.id })
-      .from(authPasskeys)
+      .select({ id: AUTH_PASSKEYS.id })
+      .from(AUTH_PASSKEYS)
       .limit(1)
 
     const sanitized = {

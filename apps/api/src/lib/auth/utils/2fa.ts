@@ -3,14 +3,14 @@ import { v4 } from 'uuid'
 
 import { createCache } from '@/core/functions/cache'
 
-export const pendingTOTPSetups = createCache<{ secret: string }>(
+export const PENDING_TOTP_SETUPS = createCache<{ secret: string }>(
   'totp-setups',
   {
     stdTTL: 300
   }
 )
 
-export const pending2FASessions = createCache<{ userId: string }>(
+export const PENDING_2FA_SESSIONS = createCache<{ userId: string }>(
   '2fa-sessions',
   { stdTTL: 300 }
 )
@@ -20,7 +20,7 @@ interface TwoFARateLimitRecord {
   blockedUntil: number
 }
 
-const failedVerifications = createCache<TwoFARateLimitRecord>(
+const FAILED_VERIFICATIONS = createCache<TwoFARateLimitRecord>(
   '2fa-verification-rate-limit',
   { stdTTL: 3600 }
 )
@@ -29,7 +29,7 @@ const MAX_VERIFICATION_ATTEMPTS = 5
 const VERIFICATION_LOCKOUT_MS = 5 * 60 * 1000
 
 export function check2FAVerificationRateLimit(userId: string): boolean {
-  const record = failedVerifications.get(userId)
+  const record = FAILED_VERIFICATIONS.get(userId)
 
   if (!record) return true
 
@@ -42,7 +42,7 @@ export function check2FAVerificationRateLimit(userId: string): boolean {
 
 export function recordFailed2FAVerification(userId: string): void {
   const now = Date.now()
-  let record = failedVerifications.get(userId)
+  let record = FAILED_VERIFICATIONS.get(userId)
 
   if (!record || (record.blockedUntil > 0 && now >= record.blockedUntil)) {
     record = { count: 0, blockedUntil: 0 }
@@ -55,11 +55,11 @@ export function recordFailed2FAVerification(userId: string): void {
     record.count = 0
   }
 
-  failedVerifications.set(userId, record)
+  FAILED_VERIFICATIONS.set(userId, record)
 }
 
 export function clear2FAVerificationRateLimit(userId: string): void {
-  failedVerifications.del(userId)
+  FAILED_VERIFICATIONS.del(userId)
 }
 
 export function createTOTPSecret(): string {
@@ -82,7 +82,7 @@ export async function verifyTOTP(
 export async function create2FASession(userId: string): Promise<string> {
   const tid = v4()
 
-  pending2FASessions.set(tid, { userId })
+  PENDING_2FA_SESSIONS.set(tid, { userId })
 
   return tid
 }

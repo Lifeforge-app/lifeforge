@@ -53,7 +53,7 @@ const status = forge
     })
   )
 
-const coreRoutes = forgeRouter({
+const CORE_ROUTES = forgeRouter({
   '': welcome,
   locales: (await import('@/lib/locales')).default,
   user: (await import('@/lib/user')).default,
@@ -70,9 +70,9 @@ const coreRoutes = forgeRouter({
 })
 
 writeContractFileToClient(
-  coreRoutes,
+  CORE_ROUTES,
   path.resolve(import.meta.dirname, '../../../../../packages/api/src'),
   '.'
 )
 
-export default coreRoutes
+export default CORE_ROUTES

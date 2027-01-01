@@ -1,15 +1,15 @@
 import chalk from 'chalk'
 import type { Request } from 'express'
 
-import { coreLogger } from '@/core/functions/logging'
+import { CORE_LOGGER } from '@/core/functions/logging'
 
 export const CORS_ALLOWED_ORIGINS =
   process.env.CORS_ALLOWED_ORIGINS?.split(',').filter(Boolean) || []
 
 if (!CORS_ALLOWED_ORIGINS.length) {
-  coreLogger.warn('No CORS allowed origins detected.')
+  CORE_LOGGER.warn('No CORS allowed origins detected.')
 } else {
-  coreLogger.info(
+  CORE_LOGGER.info(
     `Detected ${chalk.green(CORS_ALLOWED_ORIGINS.length)} CORS allowed origins`
   )
 }

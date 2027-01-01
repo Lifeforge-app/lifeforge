@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { setAccessToken } from '@lifeforge/api'
 
 import { cleanupTestTokens, initAuthTests } from '@/tests/e2e-setup'
-import { expectNo2FA, extractCookies, forgeAPI, unwrap } from '@/tests/utils'
+import { FORGE_API, expectNo2FA, extractCookies, unwrap } from '@/tests/utils'
 
 let email = ''
 let password = ''
@@ -22,7 +22,9 @@ afterAll(cleanupTestTokens)
 
 describe('POST /auth/login', () => {
   it('returns 200, accessToken and sets cookie for valid credentials', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw(creds(), { raw: true })
+    const res = await FORGE_API.auth.session.login.mutateRaw(creds(), {
+      raw: true
+    })
     const data = expectNo2FA(unwrap(res))
 
     expect(res.status).toBe(200)
@@ -36,10 +38,12 @@ describe('POST /auth/login', () => {
   })
 
   it('returns the correct user data via /user/me after login', async () => {
-    const login = await forgeAPI.auth.session.login.mutateRaw(creds(), { raw: true })
+    const login = await FORGE_API.auth.session.login.mutateRaw(creds(), {
+      raw: true
+    })
     setAccessToken(expectNo2FA(unwrap(login)).accessToken)
 
-    const meRes = await forgeAPI.user.me.queryRaw({ raw: true })
+    const meRes = await FORGE_API.user.me.queryRaw({ raw: true })
     const meData = unwrap(meRes)
 
     expect(meRes.status).toBe(200)
@@ -53,7 +57,7 @@ describe('POST /auth/login', () => {
   })
 
   it('returns 401 for wrong email', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw(
+    const res = await FORGE_API.auth.session.login.mutateRaw(
       { emailOrUsername: 'wrong@lifeforge.test', password },
       { raw: true }
     )
@@ -63,7 +67,7 @@ describe('POST /auth/login', () => {
   })
 
   it('returns 401 for wrong password', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw(
+    const res = await FORGE_API.auth.session.login.mutateRaw(
       { emailOrUsername: email, password: 'WrongPass999!' },
       { raw: true }
     )
@@ -73,7 +77,7 @@ describe('POST /auth/login', () => {
   })
 
   it('returns 401 for non-existent user', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw(
+    const res = await FORGE_API.auth.session.login.mutateRaw(
       { emailOrUsername: 'no-such-user@lifeforge.test', password },
       { raw: true }
     )
@@ -82,15 +86,18 @@ describe('POST /auth/login', () => {
   })
 
   it('returns 400 for missing email field', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw({ password } as any, {
-      raw: true
-    })
+    const res = await FORGE_API.auth.session.login.mutateRaw(
+      { password } as any,
+      {
+        raw: true
+      }
+    )
 
     expect(res.status).toBe(400)
   })
 
   it('returns 400 for missing password field', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw({ email } as any, {
+    const res = await FORGE_API.auth.session.login.mutateRaw({ email } as any, {
       raw: true
     })
 
@@ -98,7 +105,7 @@ describe('POST /auth/login', () => {
   })
 
   it('returns 400 for empty email (min length 1)', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw(
+    const res = await FORGE_API.auth.session.login.mutateRaw(
       { emailOrUsername: '', password },
       { raw: true }
     )
@@ -107,7 +114,7 @@ describe('POST /auth/login', () => {
   })
 
   it('returns 400 for empty password (min length 1)', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw(
+    const res = await FORGE_API.auth.session.login.mutateRaw(
       { emailOrUsername: email, password: '' },
       { raw: true }
     )
@@ -116,7 +123,7 @@ describe('POST /auth/login', () => {
   })
 
   it('returns 400 for invalid email format', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw(
+    const res = await FORGE_API.auth.session.login.mutateRaw(
       { emailOrUsername: 'not-an-email', password },
       { raw: true }
     )
@@ -125,7 +132,7 @@ describe('POST /auth/login', () => {
   })
 
   it('returns 400 for SQL injection in email (invalid format)', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw(
+    const res = await FORGE_API.auth.session.login.mutateRaw(
       { emailOrUsername: "' OR 1=1 --", password },
       { raw: true }
     )
@@ -134,21 +141,27 @@ describe('POST /auth/login', () => {
   })
 
   it('multiple logins produce independently valid tokens', async () => {
-    const login1 = await forgeAPI.auth.session.login.mutateRaw(creds(), { raw: true })
-    const login2 = await forgeAPI.auth.session.login.mutateRaw(creds(), { raw: true })
+    const login1 = await FORGE_API.auth.session.login.mutateRaw(creds(), {
+      raw: true
+    })
+    const login2 = await FORGE_API.auth.session.login.mutateRaw(creds(), {
+      raw: true
+    })
 
     setAccessToken(expectNo2FA(unwrap(login1)).accessToken)
-    const me1 = await forgeAPI.user.me.queryRaw({ raw: true })
+    const me1 = await FORGE_API.user.me.queryRaw({ raw: true })
 
     setAccessToken(expectNo2FA(unwrap(login2)).accessToken)
-    const me2 = await forgeAPI.user.me.queryRaw({ raw: true })
+    const me2 = await FORGE_API.user.me.queryRaw({ raw: true })
 
     expect(me1.status).toBe(200)
     expect(me2.status).toBe(200)
   })
 
   it('access token is a valid JWT (three dot-separated segments)', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw(creds(), { raw: true })
+    const res = await FORGE_API.auth.session.login.mutateRaw(creds(), {
+      raw: true
+    })
     const token = expectNo2FA(unwrap(res)).accessToken
     const segments = token.split('.')
 
@@ -165,7 +178,9 @@ describe('POST /auth/login', () => {
   })
 
   it('cookie has httpOnly, SameSite=Lax, Path=/ in development', async () => {
-    const res = await forgeAPI.auth.session.login.mutateRaw(creds(), { raw: true })
+    const res = await FORGE_API.auth.session.login.mutateRaw(creds(), {
+      raw: true
+    })
     const cookieHeader = res.headers['set-cookie']
     const setCookie = Array.isArray(cookieHeader)
       ? (cookieHeader[0] ?? '')

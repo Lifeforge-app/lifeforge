@@ -11,7 +11,7 @@ import {
   varchar
 } from 'drizzle-orm/pg-core'
 
-export const users = pgTable(
+export const USERS = pgTable(
   'users',
   {
     id: uuid('id').defaultRandom().primaryKey(),
@@ -62,6 +62,6 @@ export const users = pgTable(
   _table => [uniqueIndex('users_singleton_idx').on(sql`(true)`)]
 )
 
-export const tables = { users }
+export const TABLES = { users: USERS }
 
-export const relations = (_r: RelationsBuilder<typeof tables>) => ({})
+export const relations = (_r: RelationsBuilder<typeof TABLES>) => ({})

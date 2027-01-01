@@ -4,7 +4,7 @@ import { createCache } from '@/core/functions/cache'
 
 import forge from '../forge'
 
-const googleFontSchema = z.object({
+const GOOGLE_FONT_SCHEMA = z.object({
   family: z.string(),
   variants: z.array(z.string()),
   subsets: z.array(z.string()),
@@ -42,20 +42,20 @@ const googleFontSchema = z.object({
   colorCapabilities: z.array(z.enum(['COLRv0', 'COLRv1', 'SVG'])).optional()
 })
 
-type GoogleFontItem = z.infer<typeof googleFontSchema>
+type GoogleFontItem = z.infer<typeof GOOGLE_FONT_SCHEMA>
 
 type GoogleFontResult = {
   enabled: boolean
   items: GoogleFontItem[]
 }
 
-const fontCache = createCache<GoogleFontResult>('google-fonts', {
+const FONT_CACHE = createCache<GoogleFontResult>('google-fonts', {
   stdTTL: 86400
 })
 
-const googleFontOutput = z.object({
+const GOOGLE_FONT_OUTPUT = z.object({
   enabled: z.boolean(),
-  items: z.array(googleFontSchema).optional()
+  items: z.array(GOOGLE_FONT_SCHEMA).optional()
 })
 
 async function getGoogleFontByFamily(
@@ -64,7 +64,7 @@ async function getGoogleFontByFamily(
 ): Promise<GoogleFontResult> {
   const cacheKey = `getGoogleFont:${family}`
 
-  const cached = fontCache.get(cacheKey)
+  const cached = FONT_CACHE.get(cacheKey)
 
   if (cached) {
     return cached
@@ -90,7 +90,7 @@ async function getGoogleFontByFamily(
     items: data.items
   }
 
-  fontCache.set(cacheKey, result)
+  FONT_CACHE.set(cacheKey, result)
 
   return result
 }
@@ -102,7 +102,7 @@ export const list = forge
     output: {
       OK: z.object({
         enabled: z.boolean(),
-        items: z.array(googleFontSchema)
+        items: z.array(GOOGLE_FONT_SCHEMA)
       })
     }
   })
@@ -113,7 +113,7 @@ export const list = forge
       },
       response
     }) => {
-      const cached = fontCache.get('listGoogleFonts')
+      const cached = FONT_CACHE.get('listGoogleFonts')
 
       if (cached) {
         return response.ok(cached)
@@ -139,7 +139,7 @@ export const list = forge
         items: data.items
       }
 
-      fontCache.set('listGoogleFonts', result)
+      FONT_CACHE.set('listGoogleFonts', result)
 
       return response.ok(result)
     }
@@ -154,7 +154,7 @@ export const get = forge
       })
     },
     output: {
-      OK: googleFontOutput
+      OK: GOOGLE_FONT_OUTPUT
     }
   })
   .callback(
@@ -177,7 +177,7 @@ export const getForLogin = forge
     noAuth: true,
     input: {},
     output: {
-      OK: googleFontOutput
+      OK: GOOGLE_FONT_OUTPUT
     }
   })
   .callback(

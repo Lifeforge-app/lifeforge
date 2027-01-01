@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken'
 
 const JWT_SECRET = process.env.JWT_SIGNING_KEY!
 
-const disabledRoutes = new Set<string>()
+const DISABLED_ROUTES = new Set<string>()
 
 function normalizePath(p: string): string {
   let normalized = p.trim().toLowerCase()
@@ -17,7 +17,7 @@ function normalizePath(p: string): string {
 
 export function disableRateLimitForRoute(method: string, path: string): void {
   const normalizedPath = normalizePath(path)
-  disabledRoutes.add(`${method.toLowerCase()}:${normalizedPath}`)
+  DISABLED_ROUTES.add(`${method.toLowerCase()}:${normalizedPath}`)
 }
 
 export default rateLimit({
@@ -27,7 +27,7 @@ export default rateLimit({
     const reqMethod = req.method.toLowerCase()
     const reqPath = normalizePath(req.path)
 
-    if (disabledRoutes.has(`${reqMethod}:${reqPath}`)) {
+    if (DISABLED_ROUTES.has(`${reqMethod}:${reqPath}`)) {
       return true
     }
 

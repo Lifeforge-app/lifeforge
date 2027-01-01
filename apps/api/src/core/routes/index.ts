@@ -10,14 +10,14 @@ import { registerRoutes } from '@/core/functions/routes/functions/forgeRouter'
 import { clientError } from '@/core/functions/routes/utils/response'
 
 import { initDrizzle } from '../drizzle'
-import coreRoutes from './core.routes'
+import CORE_ROUTES from './core.routes'
 
 const IS_PRODUCTION = process.env.NODE_ENV === 'production'
 
-const router = express.Router()
+const ROUTER = express.Router()
 
 // Serve module client bundles before the module API routes.
-router.use('/modules/:moduleName/*', (req, res, next) => {
+ROUTER.use('/modules/:moduleName/*', (req, res, next) => {
   const moduleName = req.params.moduleName
 
   // Strict whitelist check for moduleName to prevent traversal, spaces, or special characters
@@ -62,16 +62,16 @@ router.use('/modules/:moduleName/*', (req, res, next) => {
   })
 })
 
-const moduleRuntime = createModuleRuntime<RouterInput>({
+const MODULE_RUNTIME = createModuleRuntime<RouterInput>({
   modulesDir: path.join(ROOT_DIR, 'modules'),
   isProduction: IS_PRODUCTION,
-  outerRouter: router,
+  outerRouter: ROUTER,
   buildRouter: appRoutes => {
     initDrizzle()
 
     return registerRoutes(
       forgeRouter({
-        ...coreRoutes,
+        ...CORE_ROUTES,
         modules: appRoutes
       })
     )
@@ -79,9 +79,9 @@ const moduleRuntime = createModuleRuntime<RouterInput>({
 })
 
 // Initial module load + drizzle init.
-await moduleRuntime.reload()
+await MODULE_RUNTIME.reload()
 
-router.get('*', (_, res) => {
+ROUTER.get('*', (_, res) => {
   res.set('Cache-Control', 'no-store')
 
   return clientError({
@@ -97,8 +97,8 @@ router.get('*', (_, res) => {
  * changes.
  */
 export function startWatchers(): void {
-  moduleRuntime.watch()
-  watchCoreLocales(() => moduleRuntime.reload())
+  MODULE_RUNTIME.watch()
+  watchCoreLocales(() => MODULE_RUNTIME.reload())
 }
 
-export default router
+export default ROUTER

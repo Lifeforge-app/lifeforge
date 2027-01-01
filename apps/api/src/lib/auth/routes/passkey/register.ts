@@ -12,10 +12,10 @@ import { createCache } from '@/core/functions/cache'
 import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
 
 import forge from '../../forge'
-import { authPasskeys } from '../../schema.drizzle'
+import { AUTH_PASSKEYS } from '../../schema.drizzle'
 import {
-  credentialDescriptorSchema,
-  hintsSchema
+  CREDENTIAL_DESCRIPTOR_SCHEMA,
+  HINTS_SCHEMA
 } from '../../schemas/passkey'
 
 interface PendingRegistrationChallenge {
@@ -24,14 +24,12 @@ interface PendingRegistrationChallenge {
   rpID: string
 }
 
-const pendingRegistrationChallenges = createCache<PendingRegistrationChallenge>(
-  'passkey-registration-challenges',
-  {
+const PENDING_REGISTRATION_CHALLENGES =
+  createCache<PendingRegistrationChallenge>('passkey-registration-challenges', {
     stdTTL: 300
-  }
-)
+  })
 
-const registrationResponseSchema = z.object({
+const REGISTRATION_RESPONSE_SCHEMA = z.object({
   id: z.string().min(1),
   rawId: z.string().min(1),
   type: z.literal('public-key'),
@@ -47,7 +45,7 @@ const registrationResponseSchema = z.object({
   })
 })
 
-const registrationOptionsSchema = z.object({
+const REGISTRATION_OPTIONS_SCHEMA = z.object({
   rp: z.object({
     name: z.string(),
     id: z.string().optional()
@@ -78,8 +76,8 @@ const registrationOptionsSchema = z.object({
         .optional()
     })
     .optional(),
-  excludeCredentials: z.array(credentialDescriptorSchema).optional(),
-  hints: hintsSchema.optional(),
+  excludeCredentials: z.array(CREDENTIAL_DESCRIPTOR_SCHEMA).optional(),
+  hints: HINTS_SCHEMA.optional(),
   extensions: z.record(z.string(), z.unknown()).optional()
 })
 
@@ -90,7 +88,7 @@ export const options = forge
     output: {
       OK: z.object({
         flowId: z.string(),
-        options: registrationOptionsSchema
+        options: REGISTRATION_OPTIONS_SCHEMA
       })
     }
   })
@@ -134,7 +132,7 @@ export const options = forge
 
     const flowId = v4()
 
-    pendingRegistrationChallenges.set(flowId, {
+    PENDING_REGISTRATION_CHALLENGES.set(flowId, {
       challenge: registrationOptions.challenge,
       origin,
       rpID
@@ -143,7 +141,7 @@ export const options = forge
     return response.ok({
       flowId,
       options: registrationOptions as unknown as z.infer<
-        typeof registrationOptionsSchema
+        typeof REGISTRATION_OPTIONS_SCHEMA
       >
     })
   })
@@ -155,7 +153,7 @@ export const verify = forge
       body: z.object({
         flowId: z.string().min(1),
         name: z.string().trim().min(1).max(100),
-        response: registrationResponseSchema
+        response: REGISTRATION_RESPONSE_SCHEMA
       })
     },
     output: {
@@ -177,13 +175,13 @@ export const verify = forge
         return response.unauthorized()
       }
 
-      const pending = pendingRegistrationChallenges.get(flowId)
+      const pending = PENDING_REGISTRATION_CHALLENGES.get(flowId)
 
       if (!pending) {
         return response.badRequest('Passkey registration session expired')
       }
 
-      pendingRegistrationChallenges.del(flowId)
+      PENDING_REGISTRATION_CHALLENGES.del(flowId)
 
       let verifiedRegistration
 
@@ -207,7 +205,7 @@ export const verify = forge
         verifiedRegistration.registrationInfo
 
       const inserted = await db
-        .insert(authPasskeys)
+        .insert(AUTH_PASSKEYS)
         .values({
           credential_id: credential.id,
           public_key: Buffer.from(credential.publicKey).toString('base64url'),
@@ -217,8 +215,8 @@ export const verify = forge
           device_type: credentialDeviceType,
           backed_up: credentialBackedUp
         })
-        .onConflictDoNothing({ target: authPasskeys.credential_id })
-        .returning({ id: authPasskeys.id })
+        .onConflictDoNothing({ target: AUTH_PASSKEYS.credential_id })
+        .returning({ id: AUTH_PASSKEYS.id })
 
       const insertedPasskey = inserted[0]
 
