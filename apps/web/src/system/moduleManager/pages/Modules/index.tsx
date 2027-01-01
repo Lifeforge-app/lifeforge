@@ -7,6 +7,7 @@ import {
   EmptyStateScreen,
   Grid,
   ModuleHeader,
+  SectionHeader,
   Stack,
   Text,
   WithQuery,
@@ -40,6 +41,21 @@ function Modules() {
     return groups
   }, [modulesQuery.data])
 
+  const orderedCategories = useMemo(() => {
+    const categoryOrder = Object.keys(categoryTranslations)
+
+    return Object.entries(groupedModules).sort(([a], [b]) => {
+      const aIndex = categoryOrder.indexOf(a.toLowerCase())
+      const bIndex = categoryOrder.indexOf(b.toLowerCase())
+
+      if (aIndex !== -1 && bIndex !== -1) return aIndex - bIndex
+      if (aIndex !== -1) return -1
+      if (bIndex !== -1) return 1
+
+      return a.localeCompare(b)
+    })
+  }, [groupedModules, categoryTranslations])
+
   function getCategoryName(category: string): string {
     const translations = categoryTranslations[category.toLowerCase()]
 
@@ -61,14 +77,18 @@ function Modules() {
         {modules =>
           modules.length > 0 ? (
             <Stack gap="2xl" mb="2xl">
-              {Object.entries(groupedModules).map(([category, mods]) => (
+              {orderedCategories.map(([category, mods]) => (
                 <Stack key={category} as="section">
-                  <Text as="h2" size="2xl" weight="medium">
-                    {getCategoryName(category)}
-                    <Text color="muted" ml="sm" size="sm">
-                      ({mods.length})
-                    </Text>
-                  </Text>
+                  <SectionHeader
+                    title={
+                      <>
+                        {getCategoryName(category)}
+                        <Text color="muted" ml="sm" size="sm">
+                          ({mods.length})
+                        </Text>
+                      </>
+                    }
+                  />
                   <Grid gap="md" templateCols={{ base: 1, md: 2, lg: 3 }}>
                     {mods.map(mod => (
                       <ModuleItem key={mod.name} module={mod} />
