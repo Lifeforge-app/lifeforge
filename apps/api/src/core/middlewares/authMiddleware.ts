@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express'
 
-import { accessTokenService } from '@/lib/auth/utils/accessToken'
+import { accessTokenService } from '@/lib/auth/services/accessToken'
 
 function isAuthTokenValid(
   req: Request<unknown, unknown, unknown, unknown>,

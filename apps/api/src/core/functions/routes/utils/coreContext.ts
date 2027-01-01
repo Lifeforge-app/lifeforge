@@ -25,7 +25,7 @@ import {
   updateTaskInPool
 } from '@/core/functions/socketio/taskPool'
 import TempFileManager from '@/core/functions/utils/tempFileManager'
-import { PasskeyAssertionService } from '@/lib/auth/utils/passkeyAssertions'
+import { PasskeyAssertionService } from '@/lib/auth/services/passkeyAssertions'
 
 import { storageProvider } from '../../../storage'
 

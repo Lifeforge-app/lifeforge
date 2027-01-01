@@ -6,8 +6,8 @@ import { decrypt, encrypt } from '@/core/functions/auth/encryption'
 
 import { users } from '../../user/schema.drizzle'
 import forge from '../forge'
-import { twoFAService } from '../utils/2fa'
-import { RefreshTokenService } from '../utils/refreshToken'
+import { twoFAService } from '../services/2fa'
+import { RefreshTokenService } from '../services/refreshToken'
 
 const MASTER_KEY = process.env.MASTER_KEY!
 

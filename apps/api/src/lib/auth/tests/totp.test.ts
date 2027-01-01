@@ -1,7 +1,7 @@
 import { generate } from 'otplib'
 import { describe, expect, it } from 'vitest'
 
-import { twoFAService } from '../utils/2fa'
+import { twoFAService } from '../services/2fa'
 
 describe('TOTP', () => {
   it('creates a base32 secret', () => {

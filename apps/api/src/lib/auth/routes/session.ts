@@ -6,10 +6,10 @@ import z from 'zod'
 import { getClearCookieOptions, getCookieOptions } from '../constants/cookie'
 import forge from '../forge'
 import { authRefreshTokens } from '../schema.drizzle'
-import { twoFAService } from '../utils/2fa'
-import { accessTokenService } from '../utils/accessToken'
-import { loginRateLimiter } from '../utils/loginRateLimiter'
-import { RefreshTokenService } from '../utils/refreshToken'
+import { twoFAService } from '../services/2fa'
+import { accessTokenService } from '../services/accessToken'
+import { loginRateLimiter } from '../services/loginRateLimiter'
+import { RefreshTokenService } from '../services/refreshToken'
 
 export const login = forge
   .mutation({

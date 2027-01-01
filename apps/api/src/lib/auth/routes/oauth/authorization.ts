@@ -5,9 +5,9 @@ import z from 'zod'
 import { createCache } from '@/core/functions/cache'
 import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
 import forge from '@/lib/auth/forge'
-import { twoFAService } from '@/lib/auth/utils/2fa'
+import { twoFAService } from '@/lib/auth/services/2fa'
 import { fetchUserEmail, getProvider } from '@/lib/auth/utils/oauth'
-import { RefreshTokenService } from '@/lib/auth/utils/refreshToken'
+import { RefreshTokenService } from '@/lib/auth/services/refreshToken'
 
 interface PendingOAuthState {
   codeVerifier: string

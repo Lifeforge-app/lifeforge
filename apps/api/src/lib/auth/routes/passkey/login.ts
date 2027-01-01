@@ -6,9 +6,9 @@ import {
   passkeyOptionsSchema,
   passkeyResponseSchema
 } from '../../schemas/passkey'
-import { loginRateLimiter } from '../../utils/loginRateLimiter'
-import { PasskeyAssertionService } from '../../utils/passkeyAssertions'
-import { RefreshTokenService } from '../../utils/refreshToken'
+import { loginRateLimiter } from '../../services/loginRateLimiter'
+import { PasskeyAssertionService } from '../../services/passkeyAssertions'
+import { RefreshTokenService } from '../../services/refreshToken'
 
 export const available = forge
   .query({
