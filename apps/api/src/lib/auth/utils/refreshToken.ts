@@ -5,7 +5,7 @@ import type { Request, Response } from 'express'
 import { db } from '../../../core/drizzle'
 import { getCookieOptions } from '../constants/cookie'
 import { authRefreshTokens } from '../schema.drizzle'
-import { signAccessToken } from './accessToken'
+import { accessTokenService } from './accessToken'
 
 export class RefreshTokenService {
   private static readonly REFRESH_TOKEN_BYTES = 64
@@ -30,7 +30,7 @@ export class RefreshTokenService {
 
     const refreshToken = RefreshTokenService.generateRefreshToken()
     const family = crypto.randomUUID()
-    const accessToken = signAccessToken(family)
+    const accessToken = accessTokenService.sign(family)
 
     await RefreshTokenService.storeRefreshToken({
       token: refreshToken,

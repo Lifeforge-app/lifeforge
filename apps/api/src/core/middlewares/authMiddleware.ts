@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express'
 
-import { verifyAccessToken } from '@/lib/auth/utils/accessToken'
+import { accessTokenService } from '@/lib/auth/utils/accessToken'
 
 function isAuthTokenValid(
   req: Request<unknown, unknown, unknown, unknown>,
@@ -23,7 +23,7 @@ function isAuthTokenValid(
   }
 
   try {
-    req.auth = verifyAccessToken(bearerToken)
+    req.auth = accessTokenService.verify(bearerToken)
   } catch {
     res.status(401).send({
       state: 'error',

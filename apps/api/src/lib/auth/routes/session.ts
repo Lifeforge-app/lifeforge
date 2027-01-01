@@ -7,7 +7,7 @@ import { getClearCookieOptions, getCookieOptions } from '../constants/cookie'
 import forge from '../forge'
 import { authRefreshTokens } from '../schema.drizzle'
 import { twoFAService } from '../utils/2fa'
-import { signAccessToken } from '../utils/accessToken'
+import { accessTokenService } from '../utils/accessToken'
 import { loginRateLimiter } from '../utils/loginRateLimiter'
 import { RefreshTokenService } from '../utils/refreshToken'
 
@@ -177,7 +177,7 @@ export const refresh = forge
       return response.unauthorized()
     }
 
-    const accessToken = signAccessToken(record.family)
+    const accessToken = accessTokenService.sign(record.family)
     const newRefreshToken = RefreshTokenService.generateRefreshToken()
 
     const rotated = await RefreshTokenService.rotateToken({
