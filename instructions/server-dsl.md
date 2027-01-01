@@ -418,6 +418,60 @@ export default routes
 
 Each `forgeRouter` key becomes a namespace on the client: `forgeAPI.notes.list`.
 
+### Grouping nested routes
+
+A route file that owns a nested namespace should group its own endpoints with a
+default `forgeRouter` export instead of leaving that wiring in the parent index:
+
+```typescript
+// routes/passkey/login.ts
+export const available = forge.query(...).callback(...)
+export const options = forge.mutation(...).callback(...)
+export const verify = forge.mutation(...).callback(...)
+
+export default forgeRouter({ available, options, verify })
+```
+
+A folder with multiple route files composes them through its own `index.ts`:
+
+```typescript
+// routes/passkey/index.ts
+import { forgeRouter } from '@lifeforge/server-utils'
+
+import crudRoutes from './crud'
+import loginRoutes from './login'
+import registerRoutes from './register'
+
+export default forgeRouter({
+  register: registerRoutes,
+  login: loginRoutes,
+  ...crudRoutes
+})
+```
+
+The parent router then mounts the default export directly:
+
+```typescript
+// auth/index.ts
+import moduleLockRoutes from './routes/moduleLock'
+import passkeyRoutes from './routes/passkey'
+
+export default forgeRouter({
+  moduleLock: moduleLockRoutes,
+  passkey: passkeyRoutes
+})
+```
+
+Conventions:
+
+- A single route file with nested paths exports its router as a default
+  `forgeRouter({ ... })`.
+- A route folder exports its composed router from `index.ts`.
+- The parent index only references child routers — do not recreate their nested
+  `forgeRouter` structure in the parent.
+- Spread a child router only when preserving an already-flat namespace contract
+  (for example CRUD routes exposed as `passkey.list`, `passkey.rename`).
+
 ---
 
 ## 9. Best practices
