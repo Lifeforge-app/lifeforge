@@ -1,7 +1,6 @@
 import type { NextFunction, Request, Response } from 'express'
-import jwt from 'jsonwebtoken'
 
-const JWT_SECRET = process.env.JWT_SIGNING_KEY!
+import { verifyAccessToken } from '@/lib/auth/utils/accessToken'
 
 function isAuthTokenValid(
   req: Request<unknown, unknown, unknown, unknown>,
@@ -24,7 +23,7 @@ function isAuthTokenValid(
   }
 
   try {
-    jwt.verify(bearerToken, JWT_SECRET, { algorithms: ['HS512'] })
+    req.auth = verifyAccessToken(bearerToken)
   } catch {
     res.status(401).send({
       state: 'error',

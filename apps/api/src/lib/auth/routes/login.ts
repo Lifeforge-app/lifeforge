@@ -8,7 +8,7 @@ import {
   clearLoginRateLimit,
   recordFailedLogin
 } from '../utils/loginRateLimiter'
-import { issueSession } from '../utils/session'
+import { RefreshTokenService } from '../utils/refreshToken'
 
 export const login = forge
   .mutation({
@@ -79,7 +79,7 @@ export const login = forge
         })
       }
 
-      const accessToken = await issueSession(user.id, req, res)
+      const accessToken = await RefreshTokenService.issueSession(req, res)
 
       return response.ok({ accessToken })
     }

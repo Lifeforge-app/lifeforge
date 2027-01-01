@@ -6,7 +6,7 @@ import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
 import forge from '@/lib/auth/forge'
 import { create2FASession } from '@/lib/auth/utils/2fa'
 import { fetchUserEmail, getProvider } from '@/lib/auth/utils/oauth'
-import { issueSession } from '@/lib/auth/utils/session'
+import { RefreshTokenService } from '@/lib/auth/utils/refreshToken'
 
 interface PendingOAuthState {
   codeVerifier: string
@@ -160,7 +160,7 @@ export const verify = forge
         })
       }
 
-      const accessToken = await issueSession(user.id, req, res)
+      const accessToken = await RefreshTokenService.issueSession(req, res)
 
       return response.ok({ accessToken })
     }

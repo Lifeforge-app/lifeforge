@@ -2,7 +2,7 @@ import z from 'zod'
 
 import { getClearCookieOptions } from '../constants/cookie'
 import forge from '../forge'
-import { findToken, revokeFamily } from '../utils/refreshTokenStore'
+import { RefreshTokenService } from '../utils/refreshToken'
 
 export const logout = forge
   .mutation({
@@ -20,7 +20,7 @@ export const logout = forge
       return response.unauthorized()
     }
 
-    const record = await findToken(refreshToken)
+    const record = await RefreshTokenService.findToken(refreshToken)
 
     if (!record) {
       res.cookie('refresh_token', '', getClearCookieOptions(req))
@@ -28,7 +28,7 @@ export const logout = forge
       return response.unauthorized()
     }
 
-    await revokeFamily(record.family)
+    await RefreshTokenService.revokeFamily(record.family)
 
     res.cookie('refresh_token', '', getClearCookieOptions(req))
 

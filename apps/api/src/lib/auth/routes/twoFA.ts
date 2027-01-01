@@ -15,7 +15,7 @@ import {
   recordFailed2FAVerification,
   verifyTOTP
 } from '../utils/2fa'
-import { issueSession } from '../utils/session'
+import { RefreshTokenService } from '../utils/refreshToken'
 
 const MASTER_KEY = process.env.MASTER_KEY!
 
@@ -184,7 +184,7 @@ export const verify = forge
     pending2FASessions.del(tid)
     clear2FAVerificationRateLimit(pending.userId)
 
-    const accessToken = await issueSession(pending.userId, req, res)
+    const accessToken = await RefreshTokenService.issueSession(req, res)
 
     return response.ok({ accessToken })
   })

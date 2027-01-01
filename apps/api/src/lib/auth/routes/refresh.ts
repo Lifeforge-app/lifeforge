@@ -4,16 +4,8 @@ import z from 'zod'
 import { getClearCookieOptions, getCookieOptions } from '../constants/cookie'
 import forge from '../forge'
 import { authRefreshTokens } from '../schema.drizzle'
-import {
-  findToken,
-  revokeFamily,
-  rotateToken
-} from '../utils/refreshTokenStore'
-import {
-  generateRefreshToken,
-  MAX_SESSION_AGE_MS,
-  signAccessToken
-} from '../utils/tokens'
+import { RefreshTokenService } from '../utils/refreshToken'
+import { signAccessToken } from '../utils/accessToken'
 
 export const refresh = forge
   .mutation({
@@ -33,14 +25,14 @@ export const refresh = forge
       return response.unauthorized()
     }
 
-    const record = await findToken(refreshToken)
+    const record = await RefreshTokenService.findToken(refreshToken)
 
     if (!record) {
       return response.unauthorized()
     }
 
     if (record.revoked) {
-      await revokeFamily(record.family)
+      await RefreshTokenService.revokeFamily(record.family)
 
       return response.unauthorized()
     }
@@ -48,7 +40,7 @@ export const refresh = forge
     const ip = req.ip || req.socket.remoteAddress || '127.0.0.1'
 
     if (record.bound_ip !== ip) {
-      await revokeFamily(record.family)
+      await RefreshTokenService.revokeFamily(record.family)
 
       return response.unauthorized()
     }
@@ -68,9 +60,10 @@ export const refresh = forge
 
     if (
       familyStart &&
-      now - familyStart.created.getTime() > MAX_SESSION_AGE_MS
+      now - familyStart.created.getTime() >
+        RefreshTokenService.MAX_SESSION_AGE_MS
     ) {
-      await revokeFamily(record.family)
+      await RefreshTokenService.revokeFamily(record.family)
       res.cookie('refresh_token', '', getClearCookieOptions(req))
 
       return response.unauthorized()
@@ -82,10 +75,10 @@ export const refresh = forge
       return response.unauthorized()
     }
 
-    const accessToken = signAccessToken(user.id)
-    const newRefreshToken = generateRefreshToken()
+    const accessToken = signAccessToken(record.family)
+    const newRefreshToken = RefreshTokenService.generateRefreshToken()
 
-    const rotated = await rotateToken({
+    const rotated = await RefreshTokenService.rotateToken({
       oldTokenHash: record.token_hash,
       newToken: newRefreshToken,
       ip,
@@ -93,7 +86,7 @@ export const refresh = forge
     })
 
     if (!rotated) {
-      await revokeFamily(record.family)
+      await RefreshTokenService.revokeFamily(record.family)
       res.cookie('refresh_token', '', getClearCookieOptions(req))
 
       return response.unauthorized()
