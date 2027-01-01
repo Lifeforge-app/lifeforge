@@ -172,13 +172,7 @@ export const updatePassword = forge
       )
     }
 
-    const passwordHash = user.auth_password_hash
-
-    if (!passwordHash) {
-      return response.badRequest('User has no password set')
-    }
-
-    const valid = await argonVerify(passwordHash, oldPassword)
+    const valid = await argonVerify(user.auth_password_hash, oldPassword)
 
     if (!valid) {
       return response.badRequest('Incorrect old password')

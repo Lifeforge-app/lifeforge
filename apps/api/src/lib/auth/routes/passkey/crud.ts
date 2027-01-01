@@ -87,13 +87,7 @@ export const remove = forge
       return response.unauthorized()
     }
 
-    const passwordHash = user.auth_password_hash
-
-    if (!passwordHash) {
-      return response.badRequest('User has no password set')
-    }
-
-    const valid = await argonVerify(passwordHash, password)
+    const valid = await argonVerify(user.auth_password_hash, password)
 
     if (!valid) {
       return response.badRequest('Incorrect password')

@@ -42,7 +42,7 @@ export const users = pgTable(
     bordered: boolean('bordered').default(false).notNull(),
     applyThemeToLogin: boolean('apply_theme_to_login').default(false).notNull(),
     language: varchar('language', { length: 50 }).default('en').notNull(),
-    auth_password_hash: varchar('auth_password_hash', { length: 255 }),
+    auth_password_hash: varchar('auth_password_hash', { length: 255 }).notNull(),
     passwordResetTokenHash: varchar('password_reset_token_hash', {
       length: 255
     }),

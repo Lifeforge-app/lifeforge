@@ -52,15 +52,7 @@ export const login = forge
         return response.unauthorized()
       }
 
-      const passwordHash = user.auth_password_hash
-
-      if (!passwordHash) {
-        recordFailedLogin(ip)
-
-        return response.unauthorized()
-      }
-
-      const valid = await argonVerify(passwordHash, password)
+      const valid = await argonVerify(user.auth_password_hash, password)
 
       if (!valid) {
         recordFailedLogin(ip)
