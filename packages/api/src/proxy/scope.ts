@@ -1,9 +1,9 @@
 /**
- * Per-proxy routing metadata. The host binds `namespace` after a federated
+ * Mutable module namespace holder. The host binds `value` after a federated
  * module is loaded, so modules never need to know their own route namespace.
  */
-export interface ProxyScope {
-  namespace?: string
+export interface Namespace {
+  value?: string
 }
 
 /** Global configuration shared by every forge proxy in the app. */

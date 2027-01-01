@@ -8,7 +8,7 @@ import {
   fetchAPI
 } from '../client/fetch'
 import type { InferRawInput, InferRawOutput } from '../types/socket'
-import { type ProxyScope, forgeConfig } from './scope'
+import { type Namespace, forgeConfig } from './scope'
 import { getFormData, hasFile, joinObjectsRecursively } from './utils'
 
 type QueryRawOptions = Omit<FetchAPIOptions, 'method' | 'body'>
@@ -39,27 +39,29 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   public __type!: T
 
   /** Query parameters storage */
-  protected _input: Record<string, any> | undefined
+  protected inputData: Record<string, any> | undefined
 
   /**
    * Creates a new ForgeEndpoint for a specific route.
-   * @param _scope - Routing metadata bound by the host (module prefix)
-   * @param _route - The endpoint path (e.g., 'users/list')
+   * @param namespace - Mutable namespace holder bound by the host
+   * @param route - The endpoint path (e.g., 'users/list')
    */
-  private _apiHost?: string
+  private apiHost?: string
 
   constructor(
-    private _scope: ProxyScope,
-    private _route: string
+    private namespace: Namespace,
+    private route: string
   ) {}
 
-  private get _resolvedConfig() {
+  private get resolvedConfig() {
+    const namespace = this.namespace.value
+
     return {
       apiHost:
-        this._apiHost ||
+        this.apiHost ||
         forgeConfig.apiHost ||
         (typeof window !== 'undefined' ? window.location.origin : ''),
-      prefix: this._scope.namespace ? `modules/${this._scope.namespace}` : ''
+      prefix: namespace ? `modules/${namespace}` : ''
     }
   }
 
@@ -68,14 +70,14 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
    * Useful for React Query's `queryKey`.
    */
   get key() {
-    const { prefix } = this._resolvedConfig
+    const { prefix } = this.resolvedConfig
 
     const prefixParts = prefix ? prefix.split('/').filter(Boolean) : []
 
     return [
       ...prefixParts,
-      ...this._route.split('/').filter(Boolean),
-      this._input ?? null
+      ...this.route.split('/').filter(Boolean),
+      this.inputData ?? null
     ].filter(Boolean)
   }
 
@@ -83,9 +85,9 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
    * Returns the full endpoint URL (absolute), including query string if present.
    */
   get endpoint() {
-    const { apiHost, prefix } = this._resolvedConfig
+    const { apiHost, prefix } = this.resolvedConfig
 
-    const path = this._getPath(prefix)
+    const path = this.getPath(prefix)
 
     // Handle relative URLs (e.g., /api)
     if (apiHost.startsWith('/')) {
@@ -105,7 +107,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
    * @returns This endpoint instance for chaining
    */
   setHost(apiHost: string) {
-    this._apiHost = apiHost
+    this.apiHost = apiHost
 
     return this
   }
@@ -123,8 +125,8 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
    * ```
    */
   input(data: InferRawInput<T>['query']) {
-    this._input = joinObjectsRecursively(
-      this._input || {},
+    this.inputData = joinObjectsRecursively(
+      this.inputData || {},
       data as Record<string, any>
     )
 
@@ -208,13 +210,13 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
     return {
       mutationKey: [...this.key, 'raw'],
       mutationFn: (data: Partial<T>) => {
-        const { apiHost, prefix } = this._resolvedConfig
+        const { apiHost, prefix } = this.resolvedConfig
 
-        const path = this._getPath(prefix)
+        const path = this.getPath(prefix)
 
         return fetchAPI(apiHost, path, {
           method: 'POST',
-          moduleNamespace: this._scope.namespace,
+          moduleNamespace: this.namespace.value,
           body: hasFile(data) ? getFormData(data) : data
         })
       },
@@ -250,23 +252,23 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   ): Promise<
     AxiosResponse<ResponseWrapper<InferRawOutput<T>>> | InferRawOutput<T>
   > {
-    const { apiHost, prefix } = this._resolvedConfig
+    const { apiHost, prefix } = this.resolvedConfig
 
-    const path = this._getPath(prefix)
+    const path = this.getPath(prefix)
     const { raw, ...rest } = options
 
     if (raw) {
       return fetchAPI<InferRawOutput<T>>(apiHost, path, {
         raw: true as const,
         method: 'GET',
-        moduleNamespace: this._scope.namespace,
+        moduleNamespace: this.namespace.value,
         ...rest
       })
     }
 
     return fetchAPI<InferRawOutput<T>>(apiHost, path, {
       method: 'GET',
-      moduleNamespace: this._scope.namespace,
+      moduleNamespace: this.namespace.value,
       ...rest
     })
   }
@@ -294,9 +296,9 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   ): Promise<
     AxiosResponse<ResponseWrapper<InferRawOutput<T>>> | InferRawOutput<T>
   > {
-    const { apiHost, prefix } = this._resolvedConfig
+    const { apiHost, prefix } = this.resolvedConfig
 
-    const path = this._getPath(prefix)
+    const path = this.getPath(prefix)
     const payloadData = data
     const { raw, ...rest } = options
 
@@ -304,7 +306,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
       return fetchAPI<InferRawOutput<T>>(apiHost, path, {
         raw: true as const,
         method: 'POST',
-        moduleNamespace: this._scope.namespace,
+        moduleNamespace: this.namespace.value,
         ...rest,
         body:
           payloadData instanceof FormData
@@ -317,7 +319,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
 
     return fetchAPI<InferRawOutput<T>>(apiHost, path, {
       method: 'POST',
-      moduleNamespace: this._scope.namespace,
+      moduleNamespace: this.namespace.value,
       ...rest,
       body:
         payloadData instanceof FormData
@@ -343,11 +345,11 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   /**
    * Constructs the endpoint path with query parameters if present.
    */
-  protected _getPath(prefix?: string) {
-    let endpoint = prefix ? `${prefix}/${this._route}` : `${this._route}`
+  protected getPath(prefix?: string) {
+    let endpoint = prefix ? `${prefix}/${this.route}` : `${this.route}`
 
-    if (this._input) {
-      const queryString = Object.entries(this._input)
+    if (this.inputData) {
+      const queryString = Object.entries(this.inputData)
         .filter(([, value]) => value !== undefined)
         .map(([key, value]) => {
           // Manually encode to preserve + signs

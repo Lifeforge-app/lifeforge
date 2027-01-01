@@ -5,7 +5,7 @@ import {
   registerRemotes
 } from '@module-federation/runtime'
 
-import type { ProxyScope } from '@lifeforge/api'
+import type { Namespace } from '@lifeforge/api'
 import {
   type ModuleConfig,
   type ModuleGroup,
@@ -105,13 +105,13 @@ export async function loadRemoteModuleConfig(
     widgets: unwrapped.widgets
   }
 
-  const scope = (unwrapped as { __scope?: ProxyScope }).__scope
+  const namespace = (unwrapped as { __namespace?: Namespace }).__namespace
 
-  if (!scope) {
-    throw new Error(`Module ${mod.name} did not expose a proxy scope`)
+  if (!namespace) {
+    throw new Error(`Module ${mod.name} did not expose a namespace holder`)
   }
 
-  scope.namespace = mod.namespace
+  namespace.value = mod.namespace
 
   return moduleConfig
 }

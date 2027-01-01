@@ -10,7 +10,7 @@ import {
  * Factory function that creates a core helper method for a given helper name.
  *
  * Core helpers always target the core API, even when called from a module
- * proxy, so they deliberately use an empty scope instead of the module's.
+ * proxy, so they deliberately ignore the module's namespace.
  *
  * @param name - The name of the core helper to create
  * @internal Used by createForgeProxy to provide core helper methods

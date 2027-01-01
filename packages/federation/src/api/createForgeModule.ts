@@ -1,5 +1,5 @@
 import {
-  type ProxyScope,
+  type Namespace,
   type ProxyTree,
   createForgeProxy
 } from '@lifeforge/api'
@@ -7,19 +7,19 @@ import type { ModuleConfig } from '@lifeforge/configs'
 
 /**
  * Wraps a module configuration and attaches a type-safe `forgeAPI` proxy plus
- * the routing scope that the host binds (`namespace`) after loading the module.
+ * the namespace holder that the host binds after loading the module.
  */
 export default function createForgeModule<TContract>(
   config: ModuleConfig
 ): ModuleConfig & {
   forgeAPI: ProxyTree<TContract>
-  __scope: ProxyScope
+  __namespace: Namespace
 } {
-  const scope: ProxyScope = {}
+  const namespace: Namespace = {}
 
   return {
     ...config,
-    __scope: scope,
-    forgeAPI: createForgeProxy<TContract>(scope)
+    __namespace: namespace,
+    forgeAPI: createForgeProxy<TContract>(namespace)
   }
 }

@@ -4,26 +4,26 @@ import { ForgeEndpoint } from './forgeEndpoint'
 import { CORE_HELPERS } from './helpers/config'
 import { createCoreHelper } from './helpers/createCoreHelper'
 import { createGetMediaHelper } from './helpers/getMediaHelper'
-import { type ProxyScope, forgeConfig } from './scope'
+import { type Namespace, forgeConfig } from './scope'
 
 /**
  * Creates a type-safe, proxy-based API client that mirrors your route contract structure.
  *
  * The generic is the generated `Contract` declaration for this owner (core or a
- * module). Routing metadata (`namespace`) is bound by the host after a federated
- * module loads, so no generated value is needed at runtime.
+ * module). The module namespace is bound by the host after a federated module
+ * loads through the shared `Namespace` holder.
  */
-export function createForgeProxy<T>(scope: ProxyScope = {}): ProxyTree<T> {
-  return createForgeProxyInternal<T>(scope, [])
+export function createForgeProxy<T>(namespace: Namespace = {}): ProxyTree<T> {
+  return createForgeProxyInternal<T>(namespace, [])
 }
 
 function createForgeProxyInternal<T>(
-  scope: ProxyScope,
+  namespace: Namespace,
   path: string[]
 ): ProxyTree<T> {
   const getResolvedHost = () => forgeConfig.apiHost
 
-  const endpoint = new ForgeEndpoint<any>(scope, path.join('/'))
+  const endpoint = new ForgeEndpoint<any>(namespace, path.join('/'))
 
   return new Proxy(() => {}, {
     get: (_, prop: string | symbol) => {
@@ -67,7 +67,7 @@ function createForgeProxyInternal<T>(
         return typeof value === 'function' ? value.bind(endpoint) : value
       }
 
-      return createForgeProxyInternal<T>(scope, [...path, prop])
+      return createForgeProxyInternal<T>(namespace, [...path, prop])
     },
 
     apply: () => {
