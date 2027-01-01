@@ -37,7 +37,7 @@ function DeletePasskeyModal({
   })
 
   const removeMutation = useMutation(
-    forgeAPI.auth.passkey.remove.mutationOptions()
+    forgeAPI.auth.passkey.credentials.remove.mutationOptions()
   )
 
   return (
@@ -53,7 +53,7 @@ function DeletePasskeyModal({
           })
 
           await queryClient.invalidateQueries({
-            queryKey: forgeAPI.auth.passkey.list.key
+            queryKey: forgeAPI.auth.passkey.credentials.list.key
           })
           toast.success(t('messages.passkeys.removeSuccess'))
         }

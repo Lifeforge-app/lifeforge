@@ -28,7 +28,7 @@ afterAll(async () => {
 })
 
 async function login() {
-  const res = await forgeAPI.auth.login.mutateRaw(
+  const res = await forgeAPI.auth.session.login.mutateRaw(
     { emailOrUsername: email, password },
     { raw: true }
   )
@@ -80,7 +80,7 @@ describe('passkey routes', () => {
       name: 'Test Passkey'
     })
 
-    const res = await forgeAPI.auth.passkey.list.queryRaw({ raw: true })
+    const res = await forgeAPI.auth.passkey.credentials.list.queryRaw({ raw: true })
 
     expect(res.status).toBe(200)
 
@@ -132,7 +132,7 @@ describe('passkey routes', () => {
 
     expect(passkey).toBeTruthy()
 
-    const res = await forgeAPI.auth.passkey.remove.mutateRaw(
+    const res = await forgeAPI.auth.passkey.credentials.remove.mutateRaw(
       {
         id: passkey!.id,
         password: 'WrongPassword123!'

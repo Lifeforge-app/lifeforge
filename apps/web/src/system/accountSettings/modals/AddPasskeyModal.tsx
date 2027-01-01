@@ -49,7 +49,7 @@ function AddPasskeyModal({ onClose }: { onClose: () => void }) {
           })
 
           await queryClient.invalidateQueries({
-            queryKey: forgeAPI.auth.passkey.list.key
+            queryKey: forgeAPI.auth.passkey.credentials.list.key
           })
           toast.success(t('messages.passkeys.addSuccess'))
         }

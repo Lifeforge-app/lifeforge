@@ -1,3 +1,4 @@
+import { forgeRouter } from '@lifeforge/server-utils'
 import { eq } from 'drizzle-orm'
 import { z } from 'zod'
 
@@ -186,3 +187,11 @@ export const remove = forge
 
     return response.noContent()
   })
+
+export default forgeRouter({
+  listEnabled,
+  listOptions,
+  upsert,
+  toggle,
+  remove
+})

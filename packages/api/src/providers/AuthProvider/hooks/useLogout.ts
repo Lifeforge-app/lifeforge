@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 
+import { clearAllModuleUnlocks } from '../../../client/moduleUnlockStore'
 import { clearAccessToken } from '../../../client/tokenStore'
 import type { Contract } from '../../../contract'
 import { createForgeProxy } from '../../../proxy'
@@ -12,10 +13,11 @@ export function useLogout() {
 
   const logout = useCallback(() => {
     clearAccessToken()
+    clearAllModuleUnlocks()
     setAuth(false)
     setUserData(null)
 
-    forgeAPI.auth.logout.mutateRaw(undefined).catch(() => {})
+    forgeAPI.auth.session.logout.mutateRaw(undefined).catch(() => {})
   }, [setAuth, setUserData])
 
   return { logout }

@@ -26,7 +26,7 @@ function OTPConfirmScreen({
     setVerifyOtpLoading(true)
 
     try {
-      await forgeAPI.auth['2fa'].enable.mutateRaw({ otp, tid })
+      await forgeAPI.auth.twoFactor.enable.mutateRaw({ otp, tid })
 
       onSuccess()
     } catch {

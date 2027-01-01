@@ -30,7 +30,7 @@ function DisableTwoFAModal({ onClose }: { onClose: () => void }) {
     setLoading(true)
 
     try {
-      await forgeAPI.auth['2fa'].disable.mutateRaw({ otp })
+      await forgeAPI.auth.twoFactor.disable.mutateRaw({ otp })
 
       updateUserData({ security: { twoFAEnabled: false } })
       toast.success(t('messages.twoFA.disableSuccess'))

@@ -73,7 +73,7 @@ export async function initAuthTests(): Promise<{
 
   console.log(`\nTesting with user: ${cachedEmail} (${cachedName})\n`)
 
-  const loginRes = await forgeAPI.auth.login.mutateRaw(
+  const loginRes = await forgeAPI.auth.session.login.mutateRaw(
     { emailOrUsername: cachedEmail, password: cachedPassword },
     { raw: true }
   )

@@ -438,14 +438,14 @@ A folder with multiple route files composes them through its own `index.ts`:
 // routes/passkey/index.ts
 import { forgeRouter } from '@lifeforge/server-utils'
 
-import crudRoutes from './crud'
+import credentialsRoutes from './credentials'
 import loginRoutes from './login'
 import registerRoutes from './register'
 
 export default forgeRouter({
-  register: registerRoutes,
+  credentials: credentialsRoutes,
   login: loginRoutes,
-  ...crudRoutes
+  register: registerRoutes
 })
 ```
 
@@ -453,12 +453,12 @@ The parent router then mounts the default export directly:
 
 ```typescript
 // auth/index.ts
-import moduleLockRoutes from './routes/moduleLock'
 import passkeyRoutes from './routes/passkey'
+import stepUpRoutes from './routes/stepUp'
 
 export default forgeRouter({
-  moduleLock: moduleLockRoutes,
-  passkey: passkeyRoutes
+  passkey: passkeyRoutes,
+  stepUp: stepUpRoutes
 })
 ```
 
@@ -469,8 +469,8 @@ Conventions:
 - A route folder exports its composed router from `index.ts`.
 - The parent index only references child routers — do not recreate their nested
   `forgeRouter` structure in the parent.
-- Spread a child router only when preserving an already-flat namespace contract
-  (for example CRUD routes exposed as `passkey.list`, `passkey.rename`).
+- Keep the folder structure and client path namespaces mirrored, so every group
+  in the routes folder has a matching namespace in the contract.
 
 ---
 

@@ -19,7 +19,7 @@ export function usePassword() {
       password: string
     }): Promise<string | void> => {
       try {
-        const loginData = await forgeAPI.auth.login.mutateRaw({
+        const loginData = await forgeAPI.auth.session.login.mutateRaw({
           emailOrUsername,
           password
         })

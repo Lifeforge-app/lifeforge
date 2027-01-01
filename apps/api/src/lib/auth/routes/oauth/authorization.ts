@@ -1,3 +1,4 @@
+import { forgeRouter } from '@lifeforge/server-utils'
 import { OAuth2Tokens, generateCodeVerifier, generateState } from 'arctic'
 import z from 'zod'
 
@@ -165,3 +166,5 @@ export const verify = forge
       return response.ok({ accessToken })
     }
   )
+
+export default forgeRouter({ authorize, verify })

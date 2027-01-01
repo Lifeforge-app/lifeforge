@@ -22,7 +22,7 @@ function PasskeysColumn() {
       icon="tabler:fingerprint"
       title={t('settings.title.passkeys')}
     >
-      <WithQueryData contract={forgeAPI.auth.passkey.list}>
+      <WithQueryData contract={forgeAPI.auth.passkey.credentials.list}>
         {passkeys => (
           <Flex
             align={{ base: 'start', md: 'center' }}

@@ -17,7 +17,7 @@ function creds() {
 }
 
 function loginAndCookies() {
-  return forgeAPI.auth.login
+  return forgeAPI.auth.session.login
     .mutateRaw(creds(), { raw: true })
     .then(res => extractCookies(res.headers['set-cookie']))
 }
@@ -28,7 +28,7 @@ describe('POST /auth/logout', () => {
   it('returns 200 with cleared cookie for valid session', async () => {
     const cookies = await loginAndCookies()
 
-    const logout = await forgeAPI.auth.logout.mutateRaw(undefined, {
+    const logout = await forgeAPI.auth.session.logout.mutateRaw(undefined, {
       raw: true,
       headers: { Cookie: cookies }
     })
@@ -39,13 +39,13 @@ describe('POST /auth/logout', () => {
   })
 
   it('returns 401 when no cookie is sent', async () => {
-    const res = await forgeAPI.auth.logout.mutateRaw(undefined, { raw: true })
+    const res = await forgeAPI.auth.session.logout.mutateRaw(undefined, { raw: true })
 
     expect(res.status).toBe(401)
   })
 
   it('returns 401 with invalid cookie', async () => {
-    const res = await forgeAPI.auth.logout.mutateRaw(undefined, {
+    const res = await forgeAPI.auth.session.logout.mutateRaw(undefined, {
       raw: true,
       headers: { Cookie: 'refresh_token=somegarbage123456' }
     })
@@ -56,12 +56,12 @@ describe('POST /auth/logout', () => {
   it('logged-out cookie cannot be reused', async () => {
     const cookies = await loginAndCookies()
 
-    await forgeAPI.auth.logout.mutateRaw(undefined, {
+    await forgeAPI.auth.session.logout.mutateRaw(undefined, {
       raw: true,
       headers: { Cookie: cookies }
     })
 
-    const after = await forgeAPI.auth.refresh.mutateRaw(undefined, {
+    const after = await forgeAPI.auth.session.refresh.mutateRaw(undefined, {
       raw: true,
       headers: { Cookie: cookies }
     })
@@ -72,22 +72,22 @@ describe('POST /auth/logout', () => {
   it('all tokens in the family are invalidated after logout', async () => {
     const cookies = await loginAndCookies()
 
-    const refreshRes = await forgeAPI.auth.refresh.mutateRaw(undefined, {
+    const refreshRes = await forgeAPI.auth.session.refresh.mutateRaw(undefined, {
       raw: true,
       headers: { Cookie: cookies }
     })
     const rotatedCookie = extractCookies(refreshRes.headers['set-cookie'])
 
-    await forgeAPI.auth.logout.mutateRaw(undefined, {
+    await forgeAPI.auth.session.logout.mutateRaw(undefined, {
       raw: true,
       headers: { Cookie: cookies }
     })
 
-    const after1 = await forgeAPI.auth.refresh.mutateRaw(undefined, {
+    const after1 = await forgeAPI.auth.session.refresh.mutateRaw(undefined, {
       raw: true,
       headers: { Cookie: cookies }
     })
-    const after2 = await forgeAPI.auth.refresh.mutateRaw(undefined, {
+    const after2 = await forgeAPI.auth.session.refresh.mutateRaw(undefined, {
       raw: true,
       headers: { Cookie: rotatedCookie }
     })
@@ -99,12 +99,12 @@ describe('POST /auth/logout', () => {
   it('double logout is safe', async () => {
     const cookies = await loginAndCookies()
 
-    await forgeAPI.auth.logout.mutateRaw(undefined, {
+    await forgeAPI.auth.session.logout.mutateRaw(undefined, {
       raw: true,
       headers: { Cookie: cookies }
     })
 
-    const again = await forgeAPI.auth.logout.mutateRaw(undefined, {
+    const again = await forgeAPI.auth.session.logout.mutateRaw(undefined, {
       raw: true,
       headers: { Cookie: cookies }
     })

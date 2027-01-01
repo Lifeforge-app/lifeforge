@@ -49,7 +49,7 @@ export function useAuthBootstrap({
     bootstrapped = true
     setAuthLoading(true)
 
-    forgeAPI.auth.refresh
+    forgeAPI.auth.session.refresh
       .mutateRaw(undefined)
       .then((data: { accessToken: string }) => {
         setAccessToken(data.accessToken)

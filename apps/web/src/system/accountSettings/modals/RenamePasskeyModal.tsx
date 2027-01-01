@@ -33,7 +33,7 @@ function RenamePasskeyModal({
   })
 
   const renameMutation = useMutation(
-    forgeAPI.auth.passkey.rename.mutationOptions()
+    forgeAPI.auth.passkey.credentials.rename.mutationOptions()
   )
 
   return (
@@ -48,7 +48,7 @@ function RenamePasskeyModal({
           })
 
           await queryClient.invalidateQueries({
-            queryKey: forgeAPI.auth.passkey.list.key
+            queryKey: forgeAPI.auth.passkey.credentials.list.key
           })
           toast.success(t('messages.passkeys.renameSuccess'))
         }

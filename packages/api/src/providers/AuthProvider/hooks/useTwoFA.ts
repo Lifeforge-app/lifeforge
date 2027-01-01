@@ -12,7 +12,7 @@ export function useTwoFA() {
 
   const authWith2FA = useCallback(
     async (otp: string): Promise<string> => {
-      const data = await forgeAPI.auth['2fa'].verify.mutateRaw({
+      const data = await forgeAPI.auth.twoFactor.verify.mutateRaw({
         otp,
         tid: tid.current
       })

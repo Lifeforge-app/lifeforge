@@ -1,3 +1,4 @@
+import { forgeRouter } from '@lifeforge/server-utils'
 import { eq } from 'drizzle-orm'
 import { v4 } from 'uuid'
 import z from 'zod'
@@ -188,3 +189,5 @@ export const verify = forge
 
     return response.ok({ accessToken })
   })
+
+export default forgeRouter({ generate, enable, disable, verify })

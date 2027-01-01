@@ -28,7 +28,7 @@ function PasskeysModal({ onClose }: { onClose: () => void }) {
         title="passkeys"
         onClose={onClose}
       />
-      <WithQueryData contract={forgeAPI.auth.passkey.list}>
+      <WithQueryData contract={forgeAPI.auth.passkey.credentials.list}>
         {passkeys => (
           <Stack gap="md">
             {passkeys.length === 0 ? (

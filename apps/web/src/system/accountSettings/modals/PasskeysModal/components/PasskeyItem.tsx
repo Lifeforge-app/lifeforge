@@ -24,7 +24,7 @@ import RenamePasskeyModal from '../../RenamePasskeyModal'
 function PasskeyItem({
   passkey
 }: {
-  passkey: InferOutput<typeof forgeAPI.auth.passkey.list>[number]
+  passkey: InferOutput<typeof forgeAPI.auth.passkey.credentials.list>[number]
 }) {
   const { language } = usePersonalization()
   const { t } = useTranslation('common.account-settings')
