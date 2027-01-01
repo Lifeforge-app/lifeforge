@@ -5,47 +5,53 @@ interface AttemptRecord {
   blockedUntil: number
 }
 
-const cache = createCache<AttemptRecord>('login-rate-limiter', { stdTTL: 3600 })
+export class LoginRateLimiter {
+  private readonly cache = createCache<AttemptRecord>('login-rate-limiter', {
+    stdTTL: 3600
+  })
 
-const THRESHOLDS = [
-  { maxAttempts: 3, cooldownMs: 0 },
-  { maxAttempts: 6, cooldownMs: 5_000 },
-  { maxAttempts: 9, cooldownMs: 30_000 },
-  { maxAttempts: Infinity, cooldownMs: 300_000 }
-]
+  private readonly thresholds = [
+    { maxAttempts: 3, cooldownMs: 0 },
+    { maxAttempts: 6, cooldownMs: 5_000 },
+    { maxAttempts: 9, cooldownMs: 30_000 },
+    { maxAttempts: Infinity, cooldownMs: 300_000 }
+  ]
 
-function getCooldown(count: number): number {
-  for (const tier of THRESHOLDS) {
-    if (count <= tier.maxAttempts) return tier.cooldownMs
+  private getCooldown(count: number): number {
+    for (const tier of this.thresholds) {
+      if (count <= tier.maxAttempts) return tier.cooldownMs
+    }
+
+    return 300_000
   }
 
-  return 300_000
-}
+  check(ip: string): boolean {
+    const record = this.cache.get(ip)
 
-export function checkLoginRateLimit(ip: string): boolean {
-  const record = cache.get(ip)
+    if (!record) return true
 
-  if (!record) return true
+    if (record.blockedUntil > 0 && Date.now() < record.blockedUntil) {
+      return false
+    }
 
-  if (record.blockedUntil > 0 && Date.now() < record.blockedUntil) {
-    return false
+    return true
   }
 
-  return true
+  recordFailed(ip: string): void {
+    const record = this.cache.get(ip) || { count: 0, blockedUntil: 0 }
+
+    record.count++
+
+    const cooldown = this.getCooldown(record.count)
+
+    record.blockedUntil = cooldown > 0 ? Date.now() + cooldown : 0
+
+    this.cache.set(ip, record)
+  }
+
+  clear(ip: string): void {
+    this.cache.del(ip)
+  }
 }
 
-export function recordFailedLogin(ip: string): void {
-  const record = cache.get(ip) || { count: 0, blockedUntil: 0 }
-
-  record.count++
-
-  const cooldown = getCooldown(record.count)
-
-  record.blockedUntil = cooldown > 0 ? Date.now() + cooldown : 0
-
-  cache.set(ip, record)
-}
-
-export function clearLoginRateLimit(ip: string): void {
-  cache.del(ip)
-}
+export const loginRateLimiter = new LoginRateLimiter()

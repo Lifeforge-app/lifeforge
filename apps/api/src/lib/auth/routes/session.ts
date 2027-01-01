@@ -8,11 +8,7 @@ import forge from '../forge'
 import { authRefreshTokens } from '../schema.drizzle'
 import { twoFAService } from '../utils/2fa'
 import { signAccessToken } from '../utils/accessToken'
-import {
-  checkLoginRateLimit,
-  clearLoginRateLimit,
-  recordFailedLogin
-} from '../utils/loginRateLimiter'
+import { loginRateLimiter } from '../utils/loginRateLimiter'
 import { RefreshTokenService } from '../utils/refreshToken'
 
 export const login = forge
@@ -41,7 +37,7 @@ export const login = forge
     async ({ db, body: { emailOrUsername, password }, req, res, response }) => {
       const ip = req.ip || req.socket.remoteAddress || '127.0.0.1'
 
-      if (!checkLoginRateLimit(ip)) {
+      if (!loginRateLimiter.check(ip)) {
         return response.unauthorized()
       }
 
@@ -52,7 +48,7 @@ export const login = forge
       })
 
       if (!user) {
-        recordFailedLogin(ip)
+        loginRateLimiter.recordFailed(ip)
 
         return response.unauthorized()
       }
@@ -60,12 +56,12 @@ export const login = forge
       const valid = await argonVerify(user.auth_password_hash, password)
 
       if (!valid) {
-        recordFailedLogin(ip)
+        loginRateLimiter.recordFailed(ip)
 
         return response.unauthorized()
       }
 
-      clearLoginRateLimit(ip)
+      loginRateLimiter.clear(ip)
 
       if (user.twoFASecret) {
         const tid = twoFAService.create2FASession(user.id)

@@ -6,11 +6,7 @@ import {
   passkeyOptionsSchema,
   passkeyResponseSchema
 } from '../../schemas/passkey'
-import {
-  checkLoginRateLimit,
-  clearLoginRateLimit,
-  recordFailedLogin
-} from '../../utils/loginRateLimiter'
+import { loginRateLimiter } from '../../utils/loginRateLimiter'
 import { PasskeyAssertionService } from '../../utils/passkeyAssertions'
 import { RefreshTokenService } from '../../utils/refreshToken'
 
@@ -89,7 +85,7 @@ export const verify = forge
     }) => {
       const ip = req.ip || req.socket.remoteAddress || '127.0.0.1'
 
-      if (!checkLoginRateLimit(ip)) {
+      if (!loginRateLimiter.check(ip)) {
         return response.unauthorized()
       }
 
@@ -99,7 +95,7 @@ export const verify = forge
       )
 
       if (!verified) {
-        recordFailedLogin(ip)
+        loginRateLimiter.recordFailed(ip)
 
         return response.unauthorized()
       }
@@ -107,12 +103,12 @@ export const verify = forge
       const user = await db.query.users.findFirst()
 
       if (!user) {
-        recordFailedLogin(ip)
+        loginRateLimiter.recordFailed(ip)
 
         return response.unauthorized()
       }
 
-      clearLoginRateLimit(ip)
+      loginRateLimiter.clear(ip)
 
       const accessToken = await RefreshTokenService.issueSession(req, res)
 
