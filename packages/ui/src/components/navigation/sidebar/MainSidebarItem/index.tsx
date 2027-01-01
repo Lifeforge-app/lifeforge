@@ -26,6 +26,8 @@ interface MainSidebarItemBaseProps {
    * - Prefix "url:" can be used to render image icons from a URL.
    */
   icon?: string | React.ReactElement
+  /** Optional icon shown after the label, e.g. a status or lock indicator. */
+  indicatorIcon?: string
   link: string
   subsection?: {
     label: string
@@ -43,6 +45,7 @@ type MainSidebarItemProps = MainSidebarItemAutoActiveProps &
 export function MainSidebarItem({
   label,
   icon,
+  indicatorIcon,
   link,
   subsection,
   sidebarExpanded,
@@ -96,6 +99,7 @@ export function MainSidebarItem({
         <SidebarItemContent
           active={active}
           hasSubsection={subsection !== undefined}
+          indicatorIcon={indicatorIcon}
           isMainSidebarItem={true}
           label={label}
           sidebarExpanded={sidebarExpanded}

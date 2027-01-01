@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useModuleTranslation } from '@lifeforge/localization'
 
 import { ContextMenu } from '@/components/overlays'
-import { Box, Flex, Text } from '@/components/primitives'
+import { Box, Flex, Icon, Text } from '@/components/primitives'
 
 import { SidebarActionButton } from './SidebarActionButton'
 import * as styles from './SidebarItemContent.css'
@@ -19,7 +19,8 @@ export function SidebarItemContent({
   onCancelButtonClick,
   namespace,
   actionButtonProps,
-  hasSubsection
+  hasSubsection,
+  indicatorIcon
 }: {
   label: string | React.ReactElement
   sidebarExpanded: boolean
@@ -34,6 +35,7 @@ export function SidebarItemContent({
     onClick: () => void
   }
   hasSubsection: boolean
+  indicatorIcon?: string
 }) {
   const { t } = useModuleTranslation(
     namespace === false
@@ -98,6 +100,11 @@ export function SidebarItemContent({
                       : label}
                   </Text>
                 </Box>
+                {indicatorIcon && (
+                  <Box flexShrink="0">
+                    <Icon color="muted" icon={indicatorIcon} size="1.1em" />
+                  </Box>
+                )}
               </Flex>
             )
           )
