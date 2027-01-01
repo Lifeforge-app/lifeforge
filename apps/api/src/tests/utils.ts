@@ -9,7 +9,7 @@ import {
 
 configureForge({ apiHost: 'http://localhost:3636' })
 
-export const FORGE_API = createForgeProxy<CoreContract>()
+export const forgeAPI = createForgeProxy<CoreContract>()
 
 export function extractCookies(
   setCookie: string | string[] | null | undefined

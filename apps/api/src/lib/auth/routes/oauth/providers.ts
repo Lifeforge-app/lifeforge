@@ -1,13 +1,12 @@
+import { forgeRouter } from '@lifeforge/server-utils'
 import { eq } from 'drizzle-orm'
 import { z } from 'zod'
-
-import { forgeRouter } from '@lifeforge/server-utils'
 
 import { encrypt } from '@/core/functions/auth/encryption'
 import { OAUTH_PROVIDER_CONFIGS } from '@/lib/auth/constants/oauth_providers'
 import forge from '@/lib/auth/forge'
 
-import { AUTH_OAUTH_PROVIDERS } from '../../schema.drizzle'
+import { authOAuthProviders } from '../../schema.drizzle'
 
 const MASTER_KEY = process.env.MASTER_KEY!
 
@@ -115,16 +114,16 @@ export const upsert = forge
 
     if (record) {
       await db
-        .update(AUTH_OAUTH_PROVIDERS)
+        .update(authOAuthProviders)
         .set({
           enabled: true,
           client_id: encryptedClientId,
           client_secret: encryptedClientSecret,
           updated: new Date()
         })
-        .where(eq(AUTH_OAUTH_PROVIDERS.id, record.id))
+        .where(eq(authOAuthProviders.id, record.id))
     } else {
-      await db.insert(AUTH_OAUTH_PROVIDERS).values({
+      await db.insert(authOAuthProviders).values({
         provider,
         enabled: true,
         client_id: encryptedClientId,
@@ -157,9 +156,9 @@ export const toggle = forge
     }
 
     await db
-      .update(AUTH_OAUTH_PROVIDERS)
+      .update(authOAuthProviders)
       .set({ enabled: !record.enabled, updated: new Date() })
-      .where(eq(AUTH_OAUTH_PROVIDERS.id, id))
+      .where(eq(authOAuthProviders.id, id))
 
     return response.noContent()
   })
@@ -178,8 +177,8 @@ export const remove = forge
   })
   .callback(async ({ db, query: { id }, response }) => {
     const [deleted] = await db
-      .delete(AUTH_OAUTH_PROVIDERS)
-      .where(eq(AUTH_OAUTH_PROVIDERS.id, id))
+      .delete(authOAuthProviders)
+      .where(eq(authOAuthProviders.id, id))
       .returning()
 
     if (!deleted) {

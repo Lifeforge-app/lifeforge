@@ -6,9 +6,9 @@ import z from 'zod'
 import { fileReferenceSchema } from '@lifeforge/file-storage'
 
 import { getClearCookieOptions } from '../../auth/constants/cookie'
-import { AUTH_REFRESH_TOKENS } from '../../auth/schema.drizzle'
+import { authRefreshTokens } from '../../auth/schema.drizzle'
 import forge from '../forge'
-import { USERS } from '../schema.drizzle'
+import { users } from '../schema.drizzle'
 
 export const updateAvatar = forge
   .mutation({
@@ -45,9 +45,9 @@ export const updateAvatar = forge
     }
 
     await db
-      .update(USERS)
+      .update(users)
       .set({ avatar: avatarRef.key, updated: new Date() })
-      .where(eq(USERS.id, user.id))
+      .where(eq(users.id, user.id))
 
     return response.ok(avatarRef)
   })
@@ -72,12 +72,12 @@ export const deleteAvatar = forge
     }
 
     await db
-      .update(USERS)
+      .update(users)
       .set({
         avatar: null,
         updated: new Date()
       })
-      .where(eq(USERS.id, user.id))
+      .where(eq(users.id, user.id))
 
     return response.noContent()
   })
@@ -134,7 +134,7 @@ export const updateProfile = forge
 
     if (Object.keys(updateData).length > 0) {
       updateData.updated = new Date()
-      await db.update(USERS).set(updateData).where(eq(USERS.id, user.id))
+      await db.update(users).set(updateData).where(eq(users.id, user.id))
     }
 
     return response.noContent()
@@ -159,61 +159,59 @@ export const updatePassword = forge
       NO_CONTENT: true
     }
   })
-  .callback(
-    async ({ body: { oldPassword, password }, db, req, res, response }) => {
-      const user = await db.query.users.findFirst()
+  .callback(async ({ body: { oldPassword, password }, db, req, res, response }) => {
+    const user = await db.query.users.findFirst()
 
-      if (!user) {
-        return response.unauthorized()
-      }
-
-      if (user.smtpHost && user.smtpFromEmail) {
-        return response.badRequest(
-          'Password reset email is configured. Use the email reset flow instead.'
-        )
-      }
-
-      const valid = await argonVerify(user.auth_password_hash, oldPassword)
-
-      if (!valid) {
-        return response.badRequest('Incorrect old password')
-      }
-
-      const newPasswordHash = await hash(password, {
-        type: 2 // argon2id
-      })
-
-      const updated = await db.transaction(async tx => {
-        const updatedUsers = await tx
-          .update(USERS)
-          .set({
-            auth_password_hash: newPasswordHash,
-            passwordResetTokenHash: null,
-            passwordResetExpiresAt: null,
-            updated: new Date()
-          })
-          .where(eq(USERS.id, user.id))
-          .returning({ id: USERS.id })
-
-        if (updatedUsers.length === 0) return false
-
-        await tx
-          .update(AUTH_REFRESH_TOKENS)
-          .set({
-            revoked: true,
-            updated: new Date()
-          })
-          .where(eq(AUTH_REFRESH_TOKENS.revoked, false))
-
-        return true
-      })
-
-      if (!updated) {
-        return response.unauthorized()
-      }
-
-      res.cookie('refresh_token', '', getClearCookieOptions(req))
-
-      return response.noContent()
+    if (!user) {
+      return response.unauthorized()
     }
-  )
+
+    if (user.smtpHost && user.smtpFromEmail) {
+      return response.badRequest(
+        'Password reset email is configured. Use the email reset flow instead.'
+      )
+    }
+
+    const valid = await argonVerify(user.auth_password_hash, oldPassword)
+
+    if (!valid) {
+      return response.badRequest('Incorrect old password')
+    }
+
+    const newPasswordHash = await hash(password, {
+      type: 2 // argon2id
+    })
+
+    const updated = await db.transaction(async tx => {
+      const updatedUsers = await tx
+        .update(users)
+        .set({
+          auth_password_hash: newPasswordHash,
+          passwordResetTokenHash: null,
+          passwordResetExpiresAt: null,
+          updated: new Date()
+        })
+        .where(eq(users.id, user.id))
+        .returning({ id: users.id })
+
+      if (updatedUsers.length === 0) return false
+
+      await tx
+        .update(authRefreshTokens)
+        .set({
+          revoked: true,
+          updated: new Date()
+        })
+        .where(eq(authRefreshTokens.revoked, false))
+
+      return true
+    })
+
+    if (!updated) {
+      return response.unauthorized()
+    }
+
+    res.cookie('refresh_token', '', getClearCookieOptions(req))
+
+    return response.noContent()
+  })

@@ -1,8 +1,8 @@
 import { notInArray } from 'drizzle-orm'
 
 import { db } from '../core/drizzle'
-import { AUTH_REFRESH_TOKENS } from '../lib/auth/schema.drizzle'
-import { FORGE_API } from './utils'
+import { authRefreshTokens } from '../lib/auth/schema.drizzle'
+import { forgeAPI } from './utils'
 
 let cachedEmail = ''
 let cachedPassword = ''
@@ -73,7 +73,7 @@ export async function initAuthTests(): Promise<{
 
   console.log(`\nTesting with user: ${cachedEmail} (${cachedName})\n`)
 
-  const loginRes = await FORGE_API.auth.session.login.mutateRaw(
+  const loginRes = await forgeAPI.auth.session.login.mutateRaw(
     { emailOrUsername: cachedEmail, password: cachedPassword },
     { raw: true }
   )
@@ -97,9 +97,9 @@ export async function initAuthTests(): Promise<{
 export async function cleanupTestTokens(): Promise<void> {
   if (snapshotIds.length > 0) {
     await db
-      .delete(AUTH_REFRESH_TOKENS)
-      .where(notInArray(AUTH_REFRESH_TOKENS.id, snapshotIds))
+      .delete(authRefreshTokens)
+      .where(notInArray(authRefreshTokens.id, snapshotIds))
   } else {
-    await db.delete(AUTH_REFRESH_TOKENS)
+    await db.delete(authRefreshTokens)
   }
 }

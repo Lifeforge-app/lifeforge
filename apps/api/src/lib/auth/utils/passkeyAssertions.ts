@@ -11,7 +11,7 @@ import { v4 } from 'uuid'
 import { createCache } from '@/core/functions/cache'
 import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
 
-import { AUTH_PASSKEYS } from '../schema.drizzle'
+import { authPasskeys } from '../schema.drizzle'
 
 interface PendingAssertionChallenge {
   challenge: string
@@ -20,19 +20,21 @@ interface PendingAssertionChallenge {
 }
 
 export class PasskeyAssertionService {
-  private static readonly PENDING_ASSERTION_CHALLENGES =
+  private static readonly pendingAssertionChallenges =
     createCache<PendingAssertionChallenge>('passkey-assertion-challenges', {
       stdTTL: 300
     })
 
-  constructor(private readonly DB: PostgresJsDatabase) {}
+  constructor(private readonly db: PostgresJsDatabase) {}
 
   async listCredentials() {
-    const passkeys = await this.DB.select({
-      credentialId: AUTH_PASSKEYS.credential_id,
-      name: AUTH_PASSKEYS.name,
-      transports: AUTH_PASSKEYS.transports
-    }).from(AUTH_PASSKEYS)
+    const passkeys = await this.db
+      .select({
+        credentialId: authPasskeys.credential_id,
+        name: authPasskeys.name,
+        transports: authPasskeys.transports
+      })
+      .from(authPasskeys)
 
     return passkeys.map(passkey => ({
       credentialId: passkey.credentialId,
@@ -63,7 +65,7 @@ export class PasskeyAssertionService {
 
     const flowId = v4()
 
-    PasskeyAssertionService.PENDING_ASSERTION_CHALLENGES.set(flowId, {
+    PasskeyAssertionService.pendingAssertionChallenges.set(flowId, {
       challenge: options.challenge,
       origin,
       rpID
@@ -76,18 +78,18 @@ export class PasskeyAssertionService {
   }
 
   async verifyAssertion(flowId: string, response: unknown) {
-    const pending =
-      PasskeyAssertionService.PENDING_ASSERTION_CHALLENGES.get(flowId)
+    const pending = PasskeyAssertionService.pendingAssertionChallenges.get(flowId)
 
     if (!pending) return null
 
-    PasskeyAssertionService.PENDING_ASSERTION_CHALLENGES.del(flowId)
+    PasskeyAssertionService.pendingAssertionChallenges.del(flowId)
 
     const authenticationResponse = response as AuthenticationResponseJSON
 
-    const [passkey] = await this.DB.select()
-      .from(AUTH_PASSKEYS)
-      .where(eq(AUTH_PASSKEYS.credential_id, authenticationResponse.id))
+    const [passkey] = await this.db
+      .select()
+      .from(authPasskeys)
+      .where(eq(authPasskeys.credential_id, authenticationResponse.id))
       .limit(1)
 
     if (!passkey) return null
@@ -101,9 +103,7 @@ export class PasskeyAssertionService {
         requireUserVerification: true,
         credential: {
           id: passkey.credential_id,
-          publicKey: new Uint8Array(
-            Buffer.from(passkey.public_key, 'base64url')
-          ),
+          publicKey: new Uint8Array(Buffer.from(passkey.public_key, 'base64url')),
           counter: passkey.counter,
           transports: passkey.transports
         }
@@ -111,7 +111,8 @@ export class PasskeyAssertionService {
 
       if (!verified.verified) return null
 
-      await this.DB.update(AUTH_PASSKEYS)
+      await this.db
+        .update(authPasskeys)
         .set({
           counter: verified.authenticationInfo.newCounter,
           backed_up: verified.authenticationInfo.credentialBackedUp,
@@ -119,7 +120,7 @@ export class PasskeyAssertionService {
           last_used_at: new Date(),
           updated: new Date()
         })
-        .where(eq(AUTH_PASSKEYS.id, passkey.id))
+        .where(eq(authPasskeys.id, passkey.id))
 
       return {
         credentialId: verified.authenticationInfo.credentialID,

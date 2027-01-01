@@ -14,12 +14,12 @@ export interface AIProvider {
   }): Promise<(T extends z.ZodTypeAny ? z.infer<T> : string) | null>
 }
 
-const REGISTRY = createCache<AIProvider>('ai-providers')
+const registry = createCache<AIProvider>('ai-providers')
 
 export function registerProvider(name: string, provider: AIProvider): void {
-  REGISTRY.set(name, provider)
+  registry.set(name, provider)
 }
 
 export function getProvider(name: string): AIProvider | undefined {
-  return REGISTRY.get(name)
+  return registry.get(name)
 }

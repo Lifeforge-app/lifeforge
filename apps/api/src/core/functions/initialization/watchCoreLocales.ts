@@ -6,7 +6,7 @@ import { LANGUAGE_PACK_PATH, LocaleService } from './localeService'
 
 const DEBOUNCE_MS = 500
 
-const LOCALE_WATCHER_LOGGER = createServiceLogger('Core Locales Watcher')
+const localeWatcherLogger = createServiceLogger('Core Locales Watcher')
 
 /**
  * Watches core language packs and reloads them on change, so the locale
@@ -28,7 +28,7 @@ export function watchCoreLocales(onReload: () => void | Promise<void>): void {
       LocaleService.validateAndLoad()
 
       Promise.resolve(onReload()).catch(error => {
-        LOCALE_WATCHER_LOGGER.error(`Failed to reload server: ${error}`)
+        localeWatcherLogger.error(`Failed to reload server: ${error}`)
       })
     }, DEBOUNCE_MS)
   }
@@ -50,8 +50,8 @@ export function watchCoreLocales(onReload: () => void | Promise<void>): void {
 
   // Prevent watcher errors (e.g. transient EMFILE) from crashing the server.
   watcher.on('error', error => {
-    LOCALE_WATCHER_LOGGER.error(`Core locales watcher error: ${error}`)
+    localeWatcherLogger.error(`Core locales watcher error: ${error}`)
   })
 
-  LOCALE_WATCHER_LOGGER.info('Watching core locales directory for changes')
+  localeWatcherLogger.info('Watching core locales directory for changes')
 }

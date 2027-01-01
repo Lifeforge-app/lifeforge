@@ -6,7 +6,7 @@ import { escapeHtml } from '@/core/functions/mail/template'
 import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
 
 import forge from '../forge'
-import { USERS } from '../schema.drizzle'
+import { users } from '../schema.drizzle'
 
 export const getSmtp = forge
   .query({
@@ -92,7 +92,7 @@ export const updateSmtp = forge
       updateData.smtpPassword = encrypt(data.password, process.env.MASTER_KEY!)
     }
 
-    await db.update(USERS).set(updateData).where(eq(USERS.id, user.id))
+    await db.update(users).set(updateData).where(eq(users.id, user.id))
 
     return response.noContent()
   })

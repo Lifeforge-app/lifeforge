@@ -2,7 +2,7 @@ import { eq } from 'drizzle-orm'
 import z from 'zod'
 
 import forge from '../forge'
-import { FONTS_PINNED_FONTS } from '../schema.drizzle'
+import { fontsPinnedFonts } from '../schema.drizzle'
 
 export const list = forge
   .query({
@@ -34,15 +34,12 @@ export const toggle = forge
   })
   .callback(async ({ db, body: { family }, response }) => {
     const deleted = await db
-      .delete(FONTS_PINNED_FONTS)
-      .where(eq(FONTS_PINNED_FONTS.family, family))
+      .delete(fontsPinnedFonts)
+      .where(eq(fontsPinnedFonts.family, family))
       .returning()
 
     if (deleted.length === 0) {
-      await db
-        .insert(FONTS_PINNED_FONTS)
-        .values({ family })
-        .onConflictDoNothing()
+      await db.insert(fontsPinnedFonts).values({ family }).onConflictDoNothing()
     }
 
     return response.noContent()

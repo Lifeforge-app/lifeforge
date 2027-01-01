@@ -7,7 +7,7 @@ import { createServiceLogger } from '@/core/functions/logging'
 
 import { db } from '../../drizzle'
 
-const LOGGER = createServiceLogger('API Key Vault')
+const logger = createServiceLogger('API Key Vault')
 
 export async function validateCallerAccess(
   callerModule: { source: 'app' | 'core'; id: string },
@@ -58,7 +58,7 @@ async function getAPIKey(
     }
 
     try {
-      LOGGER.info(
+      logger.info(
         `API key for ${chalk.blue(id)} retrieved by ${chalk.blue(callerModule.source)}:${chalk.blue(callerModule.id)}`
       )
 

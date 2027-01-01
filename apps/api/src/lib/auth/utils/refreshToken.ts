@@ -1,16 +1,17 @@
 import { and, eq, lt } from 'drizzle-orm'
-import type { Request, Response } from 'express'
 import crypto from 'node:crypto'
+import type { Request, Response } from 'express'
 
 import { db } from '../../../core/drizzle'
 import { getCookieOptions } from '../constants/cookie'
-import { AUTH_REFRESH_TOKENS } from '../schema.drizzle'
+import { authRefreshTokens } from '../schema.drizzle'
 import { signAccessToken } from './accessToken'
 
 export class RefreshTokenService {
   private static readonly REFRESH_TOKEN_BYTES = 64
 
-  private static readonly REFRESH_TOKEN_EXPIRY_MS = 7 * 24 * 60 * 60 * 1000 // 7 days
+  private static readonly REFRESH_TOKEN_EXPIRY_MS =
+    7 * 24 * 60 * 60 * 1000 // 7 days
 
   static readonly MAX_SESSION_AGE_MS = 60 * 24 * 60 * 60 * 1000 // 60 days
 
@@ -51,7 +52,7 @@ export class RefreshTokenService {
       Date.now() + RefreshTokenService.REFRESH_TOKEN_EXPIRY_MS
     )
 
-    await db.insert(AUTH_REFRESH_TOKENS).values({
+    await db.insert(authRefreshTokens).values({
       token_hash: RefreshTokenService.hashToken(params.token),
       family: params.family,
       bound_ip: params.ip,
@@ -64,7 +65,7 @@ export class RefreshTokenService {
 
   static async findToken(
     token: string
-  ): Promise<typeof AUTH_REFRESH_TOKENS.$inferSelect | null> {
+  ): Promise<typeof authRefreshTokens.$inferSelect | null> {
     const tokenHash = RefreshTokenService.hashToken(token)
 
     const record = await db.query.authRefreshTokens.findFirst({
@@ -82,7 +83,7 @@ export class RefreshTokenService {
   }): Promise<boolean> {
     return db.transaction(async tx => {
       const [claimed] = await tx
-        .update(AUTH_REFRESH_TOKENS)
+        .update(authRefreshTokens)
         .set({
           revoked: true,
           last_used_at: new Date(),
@@ -91,11 +92,11 @@ export class RefreshTokenService {
         })
         .where(
           and(
-            eq(AUTH_REFRESH_TOKENS.token_hash, params.oldTokenHash),
-            eq(AUTH_REFRESH_TOKENS.revoked, false)
+            eq(authRefreshTokens.token_hash, params.oldTokenHash),
+            eq(authRefreshTokens.revoked, false)
           )
         )
-        .returning({ id: AUTH_REFRESH_TOKENS.id })
+        .returning({ id: authRefreshTokens.id })
 
       if (!claimed) return false
 
@@ -103,7 +104,7 @@ export class RefreshTokenService {
         Date.now() + RefreshTokenService.REFRESH_TOKEN_EXPIRY_MS
       )
 
-      await tx.insert(AUTH_REFRESH_TOKENS).values({
+      await tx.insert(authRefreshTokens).values({
         token_hash: RefreshTokenService.hashToken(params.newToken),
         family: params.family,
         bound_ip: params.ip,
@@ -119,21 +120,21 @@ export class RefreshTokenService {
 
   static async revokeFamily(family: string): Promise<void> {
     await db
-      .update(AUTH_REFRESH_TOKENS)
+      .update(authRefreshTokens)
       .set({ revoked: true, updated: new Date() })
-      .where(eq(AUTH_REFRESH_TOKENS.family, family))
+      .where(eq(authRefreshTokens.family, family))
   }
 
   static async cleanupExpired(): Promise<void> {
     const now = new Date()
 
     await db
-      .update(AUTH_REFRESH_TOKENS)
+      .update(authRefreshTokens)
       .set({ revoked: true, updated: new Date() })
       .where(
         and(
-          lt(AUTH_REFRESH_TOKENS.expires_at, now),
-          eq(AUTH_REFRESH_TOKENS.revoked, false)
+          lt(authRefreshTokens.expires_at, now),
+          eq(authRefreshTokens.revoked, false)
         )
       )
   }

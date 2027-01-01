@@ -3,7 +3,7 @@ import dotenv from 'dotenv'
 import path from 'path'
 
 import { ROOT_DIR } from '@/core/constants'
-import { CORE_LOGGER } from '@/core/functions/logging'
+import { coreLogger } from '@/core/functions/logging'
 
 const REQUIRED_ENV_VARS = [
   'MASTER_KEY',
@@ -20,12 +20,12 @@ export default function ensureCredentials(): void {
   const missing = REQUIRED_ENV_VARS.filter(key => !process.env[key]?.trim())
 
   if (missing.length > 0) {
-    CORE_LOGGER.error(
+    coreLogger.error(
       `Missing required environment variable${
         missing.length > 1 ? 's' : ''
       }: ${chalk.red(missing.join(', '))}`
     )
-    CORE_LOGGER.error(
+    coreLogger.error(
       'Run `pnpm forge secrets hydrate` to regenerate env/.env.local from your encrypted secrets.'
     )
 

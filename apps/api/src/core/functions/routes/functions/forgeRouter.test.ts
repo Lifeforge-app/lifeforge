@@ -1,9 +1,7 @@
 import { Router } from 'express'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { registerRoutes } from './forgeRouter'
-
-const REGISTERED_CONTROLLERS = vi.hoisted(
+const registeredControllers = vi.hoisted(
   () =>
     [] as {
       method: string
@@ -25,7 +23,7 @@ vi.mock('./controllerLogic', () => ({
   ) => {
     const config = controller.getValue()
 
-    REGISTERED_CONTROLLERS.push({
+    registeredControllers.push({
       method: config.method,
       routeName,
       callerModule: config.callerModule
@@ -36,6 +34,8 @@ vi.mock('./controllerLogic', () => ({
 vi.mock('../../../middlewares/rateLimitingMiddleware', () => ({
   disableRateLimitForRoute: vi.fn()
 }))
+
+import { registerRoutes } from './forgeRouter'
 
 type FakeControllerOptions = {
   method?: 'get' | 'post'
@@ -55,7 +55,7 @@ function controller(options: FakeControllerOptions = {}) {
 
 describe('registerRoutes', () => {
   beforeEach(() => {
-    REGISTERED_CONTROLLERS.length = 0
+    registeredControllers.length = 0
   })
 
   it('throws a RouteConflictError before mounting on duplicate endpoints', () => {
@@ -90,7 +90,7 @@ describe('registerRoutes', () => {
         '  GET /modules/notes/list - registered 2 times in lifeforge--notes'
       ].join('\n')
     )
-    expect(REGISTERED_CONTROLLERS).toHaveLength(0)
+    expect(registeredControllers).toHaveLength(0)
   })
 
   it('reports normalized paths with $ keys rewritten to --', () => {
@@ -123,7 +123,7 @@ describe('registerRoutes', () => {
     expect(() => registerRoutes(routes as never)).toThrowError(
       /Invalid route "custom" at path "\/custom": plain Express Routers/
     )
-    expect(REGISTERED_CONTROLLERS).toHaveLength(0)
+    expect(registeredControllers).toHaveLength(0)
   })
 
   it('rejects non-controller primitive route values', () => {
@@ -134,7 +134,7 @@ describe('registerRoutes', () => {
     expect(() => registerRoutes(routes as never)).toThrowError(
       /Invalid route "broken" at path "\/broken"/
     )
-    expect(REGISTERED_CONTROLLERS).toHaveLength(0)
+    expect(registeredControllers).toHaveLength(0)
   })
 
   it('does not leak state between registerRoutes calls', () => {

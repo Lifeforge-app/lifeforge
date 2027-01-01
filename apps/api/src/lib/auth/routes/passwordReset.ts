@@ -1,22 +1,21 @@
+import { forgeRouter } from '@lifeforge/server-utils'
 import { hash } from 'argon2'
 import { and, eq } from 'drizzle-orm'
 import crypto from 'node:crypto'
 import z from 'zod'
 
-import { forgeRouter } from '@lifeforge/server-utils'
-
 import { createCache } from '@/core/functions/cache'
-import { CORE_LOGGER } from '@/core/functions/logging'
+import { coreLogger } from '@/core/functions/logging'
 import { resolveOrigin } from '@/core/routes/constants/corsAllowedOrigins'
 
-import { USERS } from '../../user/schema.drizzle'
+import { users } from '../../user/schema.drizzle'
 import { getClearCookieOptions } from '../constants/cookie'
 import forge from '../forge'
-import { AUTH_REFRESH_TOKENS } from '../schema.drizzle'
+import { authRefreshTokens } from '../schema.drizzle'
 
 const TOKEN_TTL_MS = 30 * 60 * 1000
 const REQUEST_COOLDOWN_MS = 60 * 1000
-const REQUEST_CACHE = createCache<number>('password-reset-request-cooldown', {
+const requestCache = createCache<number>('password-reset-request-cooldown', {
   stdTTL: 60
 })
 const REQUEST_KEY = 'request'
@@ -47,7 +46,7 @@ export const request = forge
       return response.badRequest('No allowed origin is configured')
     }
 
-    const lastRequestedAt = REQUEST_CACHE.get(REQUEST_KEY)
+    const lastRequestedAt = requestCache.get(REQUEST_KEY)
 
     if (
       lastRequestedAt !== undefined &&
@@ -58,7 +57,7 @@ export const request = forge
       )
     }
 
-    REQUEST_CACHE.set(REQUEST_KEY, Date.now())
+    requestCache.set(REQUEST_KEY, Date.now())
 
     const token = crypto.randomBytes(32).toString('base64url')
     const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
@@ -66,13 +65,13 @@ export const request = forge
     const resetUrl = `${origin}/reset-password?token=${encodeURIComponent(token)}`
 
     await db
-      .update(USERS)
+      .update(users)
       .set({
         passwordResetTokenHash: tokenHash,
         passwordResetExpiresAt: expiresAt,
         updated: new Date()
       })
-      .where(eq(USERS.id, user.id))
+      .where(eq(users.id, user.id))
 
     try {
       await core.mail.send({
@@ -89,18 +88,18 @@ export const request = forge
         }
       })
     } catch (error) {
-      REQUEST_CACHE.del(REQUEST_KEY)
+      requestCache.del(REQUEST_KEY)
 
       await db
-        .update(USERS)
+        .update(users)
         .set({
           passwordResetTokenHash: null,
           passwordResetExpiresAt: null,
           updated: new Date()
         })
-        .where(eq(USERS.id, user.id))
+        .where(eq(users.id, user.id))
 
-      CORE_LOGGER.error(
+      coreLogger.error(
         `Failed to send password reset email: ${
           error instanceof Error ? error.message : String(error)
         }`
@@ -165,7 +164,7 @@ export const reset = forge
 
     const consumed = await db.transaction(async tx => {
       const updatedUsers = await tx
-        .update(USERS)
+        .update(users)
         .set({
           auth_password_hash: passwordHash,
           passwordResetTokenHash: null,
@@ -174,21 +173,21 @@ export const reset = forge
         })
         .where(
           and(
-            eq(USERS.id, user.id),
-            eq(USERS.passwordResetTokenHash, tokenHash)
+            eq(users.id, user.id),
+            eq(users.passwordResetTokenHash, tokenHash)
           )
         )
-        .returning({ id: USERS.id })
+        .returning({ id: users.id })
 
       if (updatedUsers.length === 0) return false
 
       await tx
-        .update(AUTH_REFRESH_TOKENS)
+        .update(authRefreshTokens)
         .set({
           revoked: true,
           updated: new Date()
         })
-        .where(eq(AUTH_REFRESH_TOKENS.revoked, false))
+        .where(eq(authRefreshTokens.revoked, false))
 
       return true
     })

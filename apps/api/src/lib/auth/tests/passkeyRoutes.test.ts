@@ -4,10 +4,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { setAccessToken } from '@lifeforge/api'
 
 import { cleanupTestTokens, initAuthTests } from '@/tests/e2e-setup'
-import { FORGE_API, expectNo2FA, unwrap } from '@/tests/utils'
+import { expectNo2FA, forgeAPI, unwrap } from '@/tests/utils'
 
 import { db } from '../../../core/drizzle'
-import { AUTH_PASSKEYS } from '../schema.drizzle'
+import { authPasskeys } from '../schema.drizzle'
 
 const TEST_CREDENTIAL_ID = `test-passkey-${Date.now()}`
 
@@ -22,13 +22,13 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await db
-    .delete(AUTH_PASSKEYS)
-    .where(eq(AUTH_PASSKEYS.credential_id, TEST_CREDENTIAL_ID))
+    .delete(authPasskeys)
+    .where(eq(authPasskeys.credential_id, TEST_CREDENTIAL_ID))
   await cleanupTestTokens()
 })
 
 async function login() {
-  const res = await FORGE_API.auth.session.login.mutateRaw(
+  const res = await forgeAPI.auth.session.login.mutateRaw(
     { emailOrUsername: email, password },
     { raw: true }
   )
@@ -40,7 +40,7 @@ describe('passkey routes', () => {
   it('requires authentication for registration options', async () => {
     setAccessToken('')
 
-    const res = await FORGE_API.auth.passkey.register.options.mutateRaw(
+    const res = await forgeAPI.auth.passkey.register.options.mutateRaw(
       undefined,
       { raw: true }
     )
@@ -51,7 +51,7 @@ describe('passkey routes', () => {
   it('returns registration options with a flow id', async () => {
     await login()
 
-    const res = await FORGE_API.auth.passkey.register.options.mutateRaw(
+    const res = await forgeAPI.auth.passkey.register.options.mutateRaw(
       undefined,
       { raw: true }
     )
@@ -72,17 +72,15 @@ describe('passkey routes', () => {
     await login()
 
     await db
-      .delete(AUTH_PASSKEYS)
-      .where(eq(AUTH_PASSKEYS.credential_id, TEST_CREDENTIAL_ID))
-    await db.insert(AUTH_PASSKEYS).values({
+      .delete(authPasskeys)
+      .where(eq(authPasskeys.credential_id, TEST_CREDENTIAL_ID))
+    await db.insert(authPasskeys).values({
       credential_id: TEST_CREDENTIAL_ID,
       public_key: Buffer.from([1, 2, 3]).toString('base64url'),
       name: 'Test Passkey'
     })
 
-    const res = await FORGE_API.auth.passkey.credentials.list.queryRaw({
-      raw: true
-    })
+    const res = await forgeAPI.auth.passkey.credentials.list.queryRaw({ raw: true })
 
     expect(res.status).toBe(200)
 
@@ -92,7 +90,7 @@ describe('passkey routes', () => {
   })
 
   it('returns login options and rejects an unknown credential', async () => {
-    const optionsRes = await FORGE_API.auth.passkey.login.options.mutateRaw(
+    const optionsRes = await forgeAPI.auth.passkey.login.options.mutateRaw(
       undefined,
       { raw: true }
     )
@@ -104,7 +102,7 @@ describe('passkey routes', () => {
     expect(typeof optionsData.flowId).toBe('string')
     expect(typeof optionsData.options.challenge).toBe('string')
 
-    const verifyRes = await FORGE_API.auth.passkey.login.verify.mutateRaw(
+    const verifyRes = await forgeAPI.auth.passkey.login.verify.mutateRaw(
       {
         flowId: optionsData.flowId,
         response: {
@@ -134,7 +132,7 @@ describe('passkey routes', () => {
 
     expect(passkey).toBeTruthy()
 
-    const res = await FORGE_API.auth.passkey.credentials.remove.mutateRaw(
+    const res = await forgeAPI.auth.passkey.credentials.remove.mutateRaw(
       {
         id: passkey!.id,
         password: 'WrongPassword123!'

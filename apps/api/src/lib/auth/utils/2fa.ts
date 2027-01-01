@@ -3,14 +3,14 @@ import { v4 } from 'uuid'
 
 import { createCache } from '@/core/functions/cache'
 
-export const PENDING_TOTP_SETUPS = createCache<{ secret: string }>(
+export const pendingTOTPSetups = createCache<{ secret: string }>(
   'totp-setups',
   {
     stdTTL: 300
   }
 )
 
-export const PENDING_2FA_SESSIONS = createCache<{ userId: string }>(
+export const pending2FASessions = createCache<{ userId: string }>(
   '2fa-sessions',
   { stdTTL: 300 }
 )
@@ -20,7 +20,7 @@ interface TwoFARateLimitRecord {
   blockedUntil: number
 }
 
-const FAILED_VERIFICATIONS = createCache<TwoFARateLimitRecord>(
+const failedVerifications = createCache<TwoFARateLimitRecord>(
   '2fa-verification-rate-limit',
   { stdTTL: 3600 }
 )
@@ -29,7 +29,7 @@ const MAX_VERIFICATION_ATTEMPTS = 5
 const VERIFICATION_LOCKOUT_MS = 5 * 60 * 1000
 
 export function check2FAVerificationRateLimit(userId: string): boolean {
-  const record = FAILED_VERIFICATIONS.get(userId)
+  const record = failedVerifications.get(userId)
 
   if (!record) return true
 
@@ -42,7 +42,7 @@ export function check2FAVerificationRateLimit(userId: string): boolean {
 
 export function recordFailed2FAVerification(userId: string): void {
   const now = Date.now()
-  let record = FAILED_VERIFICATIONS.get(userId)
+  let record = failedVerifications.get(userId)
 
   if (!record || (record.blockedUntil > 0 && now >= record.blockedUntil)) {
     record = { count: 0, blockedUntil: 0 }
@@ -55,11 +55,11 @@ export function recordFailed2FAVerification(userId: string): void {
     record.count = 0
   }
 
-  FAILED_VERIFICATIONS.set(userId, record)
+  failedVerifications.set(userId, record)
 }
 
 export function clear2FAVerificationRateLimit(userId: string): void {
-  FAILED_VERIFICATIONS.del(userId)
+  failedVerifications.del(userId)
 }
 
 export function createTOTPSecret(): string {
@@ -82,7 +82,7 @@ export async function verifyTOTP(
 export async function create2FASession(userId: string): Promise<string> {
   const tid = v4()
 
-  PENDING_2FA_SESSIONS.set(tid, { userId })
+  pending2FASessions.set(tid, { userId })
 
   return tid
 }

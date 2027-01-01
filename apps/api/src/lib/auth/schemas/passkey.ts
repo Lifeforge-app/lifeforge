@@ -1,16 +1,16 @@
 import z from 'zod'
 
-export const CREDENTIAL_DESCRIPTOR_SCHEMA = z.object({
+export const credentialDescriptorSchema = z.object({
   id: z.string(),
   type: z.string(),
   transports: z.array(z.string()).optional()
 })
 
-export const HINTS_SCHEMA = z.array(
+export const hintsSchema = z.array(
   z.enum(['hybrid', 'security-key', 'client-device'])
 )
 
-export const PASSKEY_RESPONSE_SCHEMA = z.object({
+export const passkeyResponseSchema = z.object({
   id: z.string().min(1),
   rawId: z.string().min(1),
   type: z.literal('public-key'),
@@ -24,11 +24,11 @@ export const PASSKEY_RESPONSE_SCHEMA = z.object({
   })
 })
 
-export const PASSKEY_OPTIONS_SCHEMA = z.object({
+export const passkeyOptionsSchema = z.object({
   challenge: z.string(),
   rpId: z.string().optional(),
   timeout: z.number().optional(),
   userVerification: z.enum(['discouraged', 'preferred', 'required']).optional(),
-  allowCredentials: z.array(CREDENTIAL_DESCRIPTOR_SCHEMA).optional(),
-  hints: HINTS_SCHEMA.optional()
+  allowCredentials: z.array(credentialDescriptorSchema).optional(),
+  hints: hintsSchema.optional()
 })

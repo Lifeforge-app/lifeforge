@@ -26,6 +26,14 @@
 
 1. **The `@` alias always points to the `src` folder of the current module.** Prefer using the `@` alias when the relative path would be longer (e.g. `@/modals/...` instead of `../../../modals/...`). Use relative paths only when the import is short and co-located (e.g. `./components/ActionMenu` or `../hooks/useToggleWatched`).
 
+## Naming Conventions
+
+1. **True primitive constants use `UPPER_SNAKE_CASE`.** Only module-level `const` declarations holding primitive values (string, number, boolean, etc.) should use `UPPER_SNAKE_CASE` (e.g. `const MAX_VERIFICATION_ATTEMPTS = 5`, `const CACHE_KEY = 'locked-modules'`, `const IS_PRODUCTION = process.env.NODE_ENV === 'production'`).
+
+2. **Private readonly primitive fields use `UPPER_SNAKE_CASE`.** Class fields declared as `private readonly` (including constructor parameter properties) that hold primitive values should use `UPPER_SNAKE_CASE` (e.g. `private readonly PAGE_SESSION_HEADER = 'x-page-session'`).
+
+3. **Everything else stays camelCase or PascalCase.** Objects, arrays, schemas, caches, maps, class instances, service providers, functions, React components, hooks, and route contract builders keep their normal camelCase/PascalCase naming (e.g. `const app = express()`, `const users = pgTable(...)`, `const schema = z.object(...)`, `const list = forge`). Constants declared inside a function body may remain camelCase.
+
 ## UI Library Usage
 
 1. **TAILWIND CSS IS STRICTLY PROHIBITED.** No Tailwind utility classes, no `@apply`, no `@reference`, no `@layer`, no `theme()` - in any file type (`.tsx`, `.css`, `.css.ts`, etc.). Every style must use UI primitives (`Box`, `Flex`, `Text`, etc.) and their props, or plain CSS custom properties. Third-party component APIs (`classNames`, `className`) that accept raw strings as a styling mechanism must use plain CSS class names or inline `style` objects - never Tailwind classes.

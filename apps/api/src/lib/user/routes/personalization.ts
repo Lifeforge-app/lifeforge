@@ -4,7 +4,7 @@ import z from 'zod'
 import { fileReferenceSchema } from '@lifeforge/file-storage'
 
 import forge from '../forge'
-import { USERS } from '../schema.drizzle'
+import { users } from '../schema.drizzle'
 
 export const updateBgImage = forge
   .mutation({
@@ -40,7 +40,7 @@ export const updateBgImage = forge
     }
 
     await db
-      .update(USERS)
+      .update(users)
       .set({
         bgImage: bgImageRef.key,
         backdropFilters: {
@@ -52,7 +52,7 @@ export const updateBgImage = forge
         },
         updated: new Date()
       })
-      .where(eq(USERS.id, user.id))
+      .where(eq(users.id, user.id))
 
     return response.ok(bgImageRef)
   })
@@ -77,12 +77,12 @@ export const deleteBgImage = forge
     }
 
     await db
-      .update(USERS)
+      .update(users)
       .set({
         bgImage: null,
         updated: new Date()
       })
-      .where(eq(USERS.id, user.id))
+      .where(eq(users.id, user.id))
 
     return response.noContent()
   })
@@ -181,7 +181,7 @@ export const updatePersonalization = forge
 
     toBeUpdated.updated = new Date()
 
-    await db.update(USERS).set(toBeUpdated).where(eq(USERS.id, user.id))
+    await db.update(users).set(toBeUpdated).where(eq(users.id, user.id))
 
     return response.noContent()
   })

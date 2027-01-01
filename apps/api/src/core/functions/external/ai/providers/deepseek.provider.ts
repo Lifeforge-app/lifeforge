@@ -6,7 +6,7 @@ import { createServiceLogger } from '@/core/functions/logging'
 
 import { AIProvider } from './index'
 
-const LOGGER = createServiceLogger('AI')
+const logger = createServiceLogger('AI')
 
 async function fetchDeepSeek<
   T extends z.ZodTypeAny | undefined = undefined
@@ -49,7 +49,7 @@ ${JSON.stringify(structure)}`
     const res = response.choices[0]?.message.content
 
     if (!res) {
-      LOGGER.error('No structured response received from DeepSeek model.')
+      logger.error('No structured response received from DeepSeek model.')
 
       return null
     }
@@ -57,13 +57,13 @@ ${JSON.stringify(structure)}`
     try {
       const parsedResponse = JSON.parse(res)
 
-      LOGGER.debug(
+      logger.debug(
         `Received structured response from DeepSeek model: ${chalk.green(model)}`
       )
 
       return parsedResponse as T extends z.ZodTypeAny ? z.infer<T> : string
     } catch {
-      LOGGER.error('Failed to parse JSON response from DeepSeek model: ' + res)
+      logger.error('Failed to parse JSON response from DeepSeek model: ' + res)
 
       return null
     }
@@ -77,19 +77,19 @@ ${JSON.stringify(structure)}`
   const res = response.choices[0]?.message.content
 
   if (!res) {
-    LOGGER.error('No text response received from DeepSeek model.')
+    logger.error('No text response received from DeepSeek model.')
 
     return null
   }
 
-  LOGGER.debug(
+  logger.debug(
     `Received text response (${chalk.blue(res.length)} characters) from DeepSeek model: ${chalk.green(model)}`
   )
 
   return res as T extends z.ZodTypeAny ? z.infer<T> : string
 }
 
-export const DEEPSEEK_PROVIDER: AIProvider = {
+export const deepseekProvider: AIProvider = {
   name: 'deepseek',
   requireAPIKey: true,
   fetch: fetchDeepSeek

@@ -6,12 +6,12 @@ import {
   UpdateTaskInPoolFunc
 } from '@lifeforge/server-utils'
 
-export const GLOBAL_TASK_POOL: GlobalTaskPool = {}
+export const globalTaskPool: GlobalTaskPool = {}
 
 export const addToTaskPool: AddToTaskPoolFunc = (io, taskData) => {
   const taskId = v4()
 
-  GLOBAL_TASK_POOL[taskId] = {
+  globalTaskPool[taskId] = {
     module: taskData.module,
     description: taskData.description,
     status: taskData.status,
@@ -23,16 +23,16 @@ export const addToTaskPool: AddToTaskPoolFunc = (io, taskData) => {
 
   io.emit('taskPoolUpdate', {
     taskId,
-    ...GLOBAL_TASK_POOL[taskId]
+    ...globalTaskPool[taskId]
   })
 
   return taskId
 }
 
 export const updateTaskInPool: UpdateTaskInPoolFunc = (io, taskId, updates) => {
-  if (GLOBAL_TASK_POOL[taskId]) {
-    GLOBAL_TASK_POOL[taskId] = {
-      ...GLOBAL_TASK_POOL[taskId],
+  if (globalTaskPool[taskId]) {
+    globalTaskPool[taskId] = {
+      ...globalTaskPool[taskId],
       ...updates,
       updatedAt: new Date()
     }
@@ -40,7 +40,7 @@ export const updateTaskInPool: UpdateTaskInPoolFunc = (io, taskId, updates) => {
 
   io.emit('taskPoolUpdate', {
     taskId,
-    ...GLOBAL_TASK_POOL[taskId]
+    ...globalTaskPool[taskId]
   })
 
   if (updates.status === 'failed') {
@@ -48,6 +48,6 @@ export const updateTaskInPool: UpdateTaskInPoolFunc = (io, taskId, updates) => {
   }
 
   if (updates.status === 'completed' || updates.status === 'failed') {
-    delete GLOBAL_TASK_POOL[taskId]
+    delete globalTaskPool[taskId]
   }
 }

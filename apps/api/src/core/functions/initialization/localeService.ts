@@ -6,7 +6,7 @@ import z from 'zod'
 import { ROOT_DIR } from '@/core/constants'
 import { createServiceLogger } from '@/core/functions/logging'
 
-const LOCALE_LOGGER = createServiceLogger('Locale Loader')
+const localeLogger = createServiceLogger('Locale Loader')
 
 export const ALLOWED_NAMESPACE = ['apps', 'common'] as const
 
@@ -26,7 +26,7 @@ export interface LocaleData {
   [key: string]: unknown
 }
 
-const LOCALES_PACKAGE_JSON_SCHEMA = z.object({
+const localesPackageJSONSchema = z.object({
   name: z.string().regex(/^@lifeforge\/.+--lang-.+$/),
   version: z.string().regex(/^\d+\.\d+\.\d+$/),
   description: z.string(),
@@ -72,7 +72,7 @@ export class LocaleService {
    */
   static validateAndLoad(): void {
     if (!fs.existsSync(LANGUAGE_PACK_PATH)) {
-      LOCALE_LOGGER.error(
+      localeLogger.error(
         'Language pack path does not exist. Please install at least one language pack through the Forge CLI.'
       )
 
@@ -84,7 +84,7 @@ export class LocaleService {
       .filter(e => !['.gitkeep', 'package.json', '.DS_Store'].includes(e))
 
     if (!this.languagePacks.length) {
-      LOCALE_LOGGER.error(
+      localeLogger.error(
         'Language pack path is empty. Please install at least one language pack through the Forge CLI.'
       )
 
@@ -96,7 +96,7 @@ export class LocaleService {
     )
 
     if (!isAllFolder) {
-      LOCALE_LOGGER.error(
+      localeLogger.error(
         'Language pack path contains non-folder files. Please check the language pack path.'
       )
 
@@ -107,19 +107,19 @@ export class LocaleService {
       const packagePath = path.join(LANGUAGE_PACK_PATH, e, 'package.json')
 
       if (!fs.existsSync(packagePath)) {
-        LOCALE_LOGGER.error(
+        localeLogger.error(
           `Language pack ${e} does not have a package.json file. Please check the language pack path.`
         )
 
         process.exit(1)
       }
 
-      const content = LOCALES_PACKAGE_JSON_SCHEMA.safeParse(
+      const content = localesPackageJSONSchema.safeParse(
         JSON.parse(fs.readFileSync(packagePath, 'utf-8'))
       )
 
       if (!content.success) {
-        LOCALE_LOGGER.error(
+        localeLogger.error(
           `Language pack ${e} does not have a valid package.json. Please check the language pack path:\n${content.error.issues.map(e => ` - ${e.path.join('.')}: ${e.message}`).join('\n')}`
         )
 
@@ -146,7 +146,7 @@ export class LocaleService {
             const itemPath = path.join(LANGUAGE_PACK_PATH, lang, item)
 
             if (!fs.lstatSync(itemPath).isFile() || !item.endsWith('.json')) {
-              LOCALE_LOGGER.error(
+              localeLogger.error(
                 `Language pack ${lang} contains non-json files. Please check the language pack path.`
               )
 
@@ -169,7 +169,7 @@ export class LocaleService {
             )
           ]
         } catch (e) {
-          LOCALE_LOGGER.error(
+          localeLogger.error(
             `Language pack ${lang} failed to load. Please check the language pack path. Error: ${e}`
           )
 
@@ -188,14 +188,14 @@ export class LocaleService {
       .filter((e, i) => this.allowedLang.flat().indexOf(e) !== i)
 
     if (duplicatedLang.length) {
-      LOCALE_LOGGER.error(
+      localeLogger.error(
         `Language ${duplicatedLang.join(', ')} is duplicated. Please check the language pack path.`
       )
 
       process.exit(1)
     }
 
-    LOCALE_LOGGER.info(
+    localeLogger.info(
       `Loaded ${chalk.green(this.languagePacks.length)} language pack(s): ${chalk.dim(this.languagePacks.join(', '))}`
     )
   }

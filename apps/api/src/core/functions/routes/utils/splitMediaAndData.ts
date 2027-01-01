@@ -3,7 +3,7 @@ import chalk from 'chalk'
 import type { StagedFile } from '@lifeforge/file-storage'
 import { ClientError, type MediaConfig } from '@lifeforge/server-utils'
 
-import { CORE_LOGGER } from '@/core/functions/logging'
+import { coreLogger } from '@/core/functions/logging'
 
 type MediaResponse = Record<
   string,
@@ -63,7 +63,7 @@ export const splitMediaAndData = (
   }
 
   if (Object.keys(media).length !== 0) {
-    CORE_LOGGER.debug(
+    coreLogger.debug(
       'Received media: ' + chalk.blue(Object.keys(media).join(', '))
     )
   }

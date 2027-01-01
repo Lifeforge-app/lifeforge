@@ -10,7 +10,7 @@ import {
   varchar
 } from 'drizzle-orm/pg-core'
 
-export const AUTH_REFRESH_TOKENS = pgTable('auth__refresh_tokens', {
+export const authRefreshTokens = pgTable('auth__refresh_tokens', {
   id: uuid('id').defaultRandom().primaryKey(),
   token_hash: varchar('token_hash', { length: 255 }).notNull(),
   family: varchar('family', { length: 255 }).notNull(),
@@ -25,7 +25,7 @@ export const AUTH_REFRESH_TOKENS = pgTable('auth__refresh_tokens', {
   updated: timestamp('updated', { mode: 'date' }).defaultNow().notNull()
 })
 
-export const AUTH_OAUTH_PROVIDERS = pgTable('auth__oauth_providers', {
+export const authOAuthProviders = pgTable('auth__oauth_providers', {
   id: uuid('id').defaultRandom().primaryKey(),
   provider: varchar('provider', { length: 255 }).notNull().unique(),
   enabled: boolean('enabled').default(false).notNull(),
@@ -35,7 +35,7 @@ export const AUTH_OAUTH_PROVIDERS = pgTable('auth__oauth_providers', {
   updated: timestamp('updated', { mode: 'date' }).defaultNow().notNull()
 })
 
-export const AUTH_PASSKEYS = pgTable('auth__passkeys', {
+export const authPasskeys = pgTable('auth__passkeys', {
   id: uuid('id').defaultRandom().primaryKey(),
   credential_id: varchar('credential_id', { length: 1024 }).notNull().unique(),
   public_key: text('public_key').notNull(),
@@ -54,10 +54,6 @@ export const AUTH_PASSKEYS = pgTable('auth__passkeys', {
   updated: timestamp('updated', { mode: 'date' }).defaultNow().notNull()
 })
 
-export const TABLES = {
-  authRefreshTokens: AUTH_REFRESH_TOKENS,
-  authOAuthProviders: AUTH_OAUTH_PROVIDERS,
-  authPasskeys: AUTH_PASSKEYS
-}
+export const tables = { authRefreshTokens, authOAuthProviders, authPasskeys }
 
-export const relations = (_r: RelationsBuilder<typeof TABLES>) => ({})
+export const relations = (_r: RelationsBuilder<typeof tables>) => ({})

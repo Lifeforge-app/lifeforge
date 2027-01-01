@@ -6,7 +6,7 @@ import z from 'zod'
 import { fileReferenceSchema } from '@lifeforge/file-storage'
 
 import forge from '../forge'
-import { FONTS_FONT_FAMILY_UPLOAD } from '../schema.drizzle'
+import { fontsFontFamilyUpload } from '../schema.drizzle'
 import { optimizeFontFile, toWoff2FileName } from '../utils/optimizeFont'
 
 const VALID_FONT_EXTENSIONS = ['.ttf', '.otf', '.woff', '.woff2']
@@ -17,14 +17,14 @@ function isValidFontFile(filename: string): boolean {
   return VALID_FONT_EXTENSIONS.includes(ext)
 }
 
-const FONT_UPLOAD_SCHEMA = createSelectSchema(FONTS_FONT_FAMILY_UPLOAD)
+const fontUploadSchema = createSelectSchema(fontsFontFamilyUpload)
   .omit({ file: true, previewFile: true })
   .extend({
     file: fileReferenceSchema.nullable(),
     previewFile: fileReferenceSchema.nullable()
   })
 
-const LOGIN_FONT_SCHEMA = z.object({
+const loginFontSchema = z.object({
   family: z.string(),
   weight: z.number(),
   file: fileReferenceSchema.nullable()
@@ -42,7 +42,7 @@ export const list = forge
     },
     output: {
       OK: z.object({
-        items: z.array(FONT_UPLOAD_SCHEMA),
+        items: z.array(fontUploadSchema),
         page: z.number(),
         perPage: z.number(),
         totalItems: z.number(),
@@ -60,20 +60,20 @@ export const list = forge
 
     const where = searchTerm
       ? or(
-          ilike(FONTS_FONT_FAMILY_UPLOAD.displayName, `%${searchTerm}%`),
-          ilike(FONTS_FONT_FAMILY_UPLOAD.family, `%${searchTerm}%`)
+          ilike(fontsFontFamilyUpload.displayName, `%${searchTerm}%`),
+          ilike(fontsFontFamilyUpload.family, `%${searchTerm}%`)
         )
       : undefined
 
     const [records, [totalRow]] = await Promise.all([
       db
         .select()
-        .from(FONTS_FONT_FAMILY_UPLOAD)
+        .from(fontsFontFamilyUpload)
         .where(where)
-        .orderBy(desc(FONTS_FONT_FAMILY_UPLOAD.created))
+        .orderBy(desc(fontsFontFamilyUpload.created))
         .limit(parsedPerPage)
         .offset((parsedPage - 1) * parsedPerPage),
-      db.select({ value: count() }).from(FONTS_FONT_FAMILY_UPLOAD).where(where)
+      db.select({ value: count() }).from(fontsFontFamilyUpload).where(where)
     ])
 
     const totalItems = totalRow?.value ?? 0
@@ -116,7 +116,7 @@ export const get = forge
       })
     },
     output: {
-      OK: FONT_UPLOAD_SCHEMA
+      OK: fontUploadSchema
     }
   })
   .callback(async ({ db, core, query: { id }, response }) => {
@@ -151,7 +151,7 @@ export const getForLogin = forge
     noAuth: true,
     input: {},
     output: {
-      OK: LOGIN_FONT_SCHEMA
+      OK: loginFontSchema
     }
   })
   .callback(async ({ db, core, response }) => {
@@ -199,7 +199,7 @@ export const upload = forge
       }
     },
     output: {
-      OK: FONT_UPLOAD_SCHEMA
+      OK: fontUploadSchema
     }
   })
   .callback(
@@ -281,7 +281,7 @@ export const upload = forge
 
       if (id) {
         const [updated] = await db
-          .update(FONTS_FONT_FAMILY_UPLOAD)
+          .update(fontsFontFamilyUpload)
           .set({
             displayName,
             family,
@@ -290,7 +290,7 @@ export const upload = forge
             previewFile: previewKey?.key ?? null,
             updated: new Date()
           })
-          .where(eq(FONTS_FONT_FAMILY_UPLOAD.id, id))
+          .where(eq(fontsFontFamilyUpload.id, id))
           .returning()
 
         if (!updated) {
@@ -310,7 +310,7 @@ export const upload = forge
       }
 
       const [created] = await db
-        .insert(FONTS_FONT_FAMILY_UPLOAD)
+        .insert(fontsFontFamilyUpload)
         .values({
           displayName,
           family,
@@ -367,8 +367,8 @@ export const remove = forge
     }
 
     await db
-      .delete(FONTS_FONT_FAMILY_UPLOAD)
-      .where(eq(FONTS_FONT_FAMILY_UPLOAD.id, id))
+      .delete(fontsFontFamilyUpload)
+      .where(eq(fontsFontFamilyUpload.id, id))
 
     return response.noContent()
   })

@@ -7,9 +7,9 @@ import { forgeRouter } from '@lifeforge/server-utils'
 import { decrypt, encrypt } from '@/core/functions/auth/encryption'
 
 import forge from '../forge'
-import { API_KEYS_ENTRIES } from '../schema.drizzle'
+import { apiKeysEntries } from '../schema.drizzle'
 
-const ENTRY_SCHEMA = createSelectSchema(API_KEYS_ENTRIES)
+const entrySchema = createSelectSchema(apiKeysEntries)
 
 const get = forge
   .query({
@@ -54,7 +54,7 @@ const list = forge
     description: 'Retrieve all API key entries',
     input: {},
     output: {
-      OK: z.array(ENTRY_SCHEMA)
+      OK: z.array(entrySchema)
     }
   })
   .callback(async ({ db, response }) => {
@@ -113,7 +113,7 @@ const create = forge
       })
     },
     output: {
-      CREATED: ENTRY_SCHEMA
+      CREATED: entrySchema
     }
   })
   .callback(
@@ -121,7 +121,7 @@ const create = forge
       const encryptedKey = encrypt(key, process.env.MASTER_KEY!)
 
       const [entry] = await db
-        .insert(API_KEYS_ENTRIES)
+        .insert(apiKeysEntries)
         .values({
           keyId,
           name,
@@ -161,7 +161,7 @@ const update = forge
       })
     },
     output: {
-      OK: ENTRY_SCHEMA
+      OK: entrySchema
     }
   })
   .callback(
@@ -174,7 +174,7 @@ const update = forge
       const encryptedKey = encrypt(key, process.env.MASTER_KEY!)
 
       const [updatedEntry] = await db
-        .update(API_KEYS_ENTRIES)
+        .update(apiKeysEntries)
         .set({
           keyId,
           name,
@@ -183,7 +183,7 @@ const update = forge
           ...(overrideKey ? { key: encryptedKey } : {}),
           updated: new Date()
         })
-        .where(eq(API_KEYS_ENTRIES.id, id))
+        .where(eq(apiKeysEntries.id, id))
         .returning()
 
       if (!updatedEntry) {
@@ -213,8 +213,8 @@ const remove = forge
   })
   .callback(async ({ db, query: { id }, response }) => {
     const [deleted] = await db
-      .delete(API_KEYS_ENTRIES)
-      .where(eq(API_KEYS_ENTRIES.id, id))
+      .delete(apiKeysEntries)
+      .where(eq(apiKeysEntries.id, id))
       .returning()
 
     if (!deleted) {

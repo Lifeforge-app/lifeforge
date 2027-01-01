@@ -6,19 +6,19 @@ import helmet from 'helmet'
 import { db } from './drizzle'
 import morganMiddleware from './middlewares/morganMiddleware'
 import rateLimitingMiddleware from './middlewares/rateLimitingMiddleware'
-import ROUTER from './routes'
+import router from './routes'
 import { CORS_ALLOWED_ORIGINS } from './routes/constants/corsAllowedOrigins'
 
-const APP = express()
+const app = express()
 
 // Drizzle request context middleware
-APP.use((req, res, next) => {
+app.use((req, res, next) => {
   req.db = db
   next()
 })
 
 // Security headers
-APP.use(
+app.use(
   helmet({
     crossOriginResourcePolicy: {
       policy: 'cross-origin'
@@ -29,7 +29,7 @@ APP.use(
 )
 
 // CORS configuration with credentials support
-APP.use(
+app.use(
   cors({
     origin: CORS_ALLOWED_ORIGINS,
     credentials: true
@@ -37,18 +37,18 @@ APP.use(
 )
 
 // Cookie parser
-APP.use(cookieParser())
+app.use(cookieParser())
 
 // Body parsers
-APP.use(express.raw())
-APP.use(express.json({ limit: '50mb' }))
+app.use(express.raw())
+app.use(express.json({ limit: '50mb' }))
 
 // HTTP request logger
-APP.use(morganMiddleware)
+app.use(morganMiddleware)
 
 // Rate limiting
-APP.use(rateLimitingMiddleware)
+app.use(rateLimitingMiddleware)
 
-APP.use('/', ROUTER)
+app.use('/', router)
 
-export default APP
+export default app

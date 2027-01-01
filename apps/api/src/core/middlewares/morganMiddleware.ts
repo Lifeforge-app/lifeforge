@@ -2,7 +2,7 @@ import chalk from 'chalk'
 import { type NextFunction, Request, Response } from 'express'
 import morgan, { type TokenIndexer } from 'morgan'
 
-import { CORE_LOGGER } from '@/core/functions/logging'
+import { coreLogger } from '@/core/functions/logging'
 
 const METHOD_COLOR = {
   GET: '#34ace0',
@@ -23,7 +23,7 @@ const STATUS_COLOR = {
   '5': '#ff5252'
 }
 
-const M =
+const m =
   process.env.NODE_ENV !== 'test'
     ? morgan((tokens: TokenIndexer, req, res) => {
         const method = tokens.method?.(req, res) ?? ''
@@ -50,7 +50,7 @@ const M =
           STATUS_COLOR[status.toString()[0] as keyof typeof STATUS_COLOR] ||
           '#ffffff'
 
-        CORE_LOGGER.info(
+        coreLogger.info(
           [
             chalk.hex(color).bold(method),
             `${url.pathname.split('/').slice(0, -1).join('/')}/${chalk
@@ -71,4 +71,4 @@ const M =
         next()
       }
 
-export default M
+export default m

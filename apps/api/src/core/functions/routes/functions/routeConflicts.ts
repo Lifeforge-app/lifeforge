@@ -69,7 +69,7 @@ function buildConflictMessage(records: EndpointRecord[]): string {
  * conflicts instead of letting Express silently shadow routes.
  */
 export class RouteConflictTracker {
-  private readonly ENDPOINTS = new Map<string, EndpointRecord>()
+  private readonly endpoints = new Map<string, EndpointRecord>()
 
   /**
    * Records a planned endpoint and flags it when it is reached more than once,
@@ -87,10 +87,10 @@ export class RouteConflictTracker {
     const normalizedPath = normalizeRoutePath(routePath)
     const endpointKey = `${method} ${normalizedPath}`
     const owner = formatRouteOwner(callerModule)
-    const existing = this.ENDPOINTS.get(endpointKey)
+    const existing = this.endpoints.get(endpointKey)
 
     if (!existing) {
-      this.ENDPOINTS.set(endpointKey, {
+      this.endpoints.set(endpointKey, {
         method,
         path: normalizedPath,
         owner,
@@ -107,7 +107,7 @@ export class RouteConflictTracker {
    * Throws a `RouteConflictError` listing every collected endpoint conflict.
    */
   assertNoConflicts(): void {
-    const records = [...this.ENDPOINTS.values()].filter(
+    const records = [...this.endpoints.values()].filter(
       record => record.count > 1
     )
 

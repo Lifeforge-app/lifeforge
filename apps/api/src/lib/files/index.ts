@@ -7,7 +7,7 @@ import { generateThumbKey } from '@lifeforge/file-storage'
 import { files } from '@lifeforge/file-storage/server'
 import { forgeRouter } from '@lifeforge/server-utils'
 
-import { STORAGE_PROVIDER } from '@/core/storage'
+import { storageProvider } from '@/core/storage'
 
 import forge from './forge'
 
@@ -27,7 +27,7 @@ const get = forge
   })
   .callback(async ({ db, query: { key, thumb, download }, res }) => {
     const targetKey = thumb ? generateThumbKey(key, thumb) : key
-    const fileStream = await STORAGE_PROVIDER.get(targetKey)
+    const fileStream = await storageProvider.get(targetKey)
 
     if (!fileStream) {
       res.status(404).json({ error: 'File not found' })

@@ -14,17 +14,17 @@ import * as userSchema from '../lib/user/schema.drizzle'
 
 const CONNECTION_STRING = process.env.DATABASE_URL!
 
-const CLIENT = postgres(CONNECTION_STRING, { max: 10, prepare: false })
+const client = postgres(CONNECTION_STRING, { max: 10, prepare: false })
 
-const CORE_TABLES = {
-  ...userSchema.TABLES,
-  ...authSchema.TABLES,
-  ...apiKeysSchema.TABLES,
-  ...fontsSchema.TABLES,
+const coreTables = {
+  ...userSchema.tables,
+  ...authSchema.tables,
+  ...apiKeysSchema.tables,
+  ...fontsSchema.tables,
   ...filesSchema.tables
 }
 
-const CORE_DEFINITION = defineModuleSchema(CORE_TABLES, r =>
+const coreDefinition = defineModuleSchema(coreTables, r =>
   Object.assign(
     {},
     userSchema.relations(r),
@@ -35,25 +35,25 @@ const CORE_DEFINITION = defineModuleSchema(CORE_TABLES, r =>
   )
 )
 
-moduleRegistry.registerSchemaPart('core', CORE_DEFINITION)
+moduleRegistry.registerSchemaPart('core', coreDefinition)
 
-const CORE_RELATIONS = defineRelations(
-  CORE_DEFINITION.tables,
-  CORE_DEFINITION.relations
+const coreRelations = defineRelations(
+  coreDefinition.tables,
+  coreDefinition.relations
 )
 
-export type CoreRelations = typeof CORE_RELATIONS
+export type CoreRelations = typeof coreRelations
 
 let db: PostgresJsDatabase<CoreRelations> = drizzle({
-  client: CLIENT,
-  relations: CORE_RELATIONS
+  client,
+  relations: coreRelations
 })
 
 export { db }
 
 export function initDrizzle(): void {
   db = drizzle({
-    client: CLIENT,
+    client,
     relations: composeRelations(moduleRegistry.schemaParts)
   }) as unknown as PostgresJsDatabase<CoreRelations>
 }
