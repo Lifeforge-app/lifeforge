@@ -1,6 +1,6 @@
 import ClientError from '../response/ClientError'
 
-interface PostgresErrorLike {
+export interface PostgresError {
   code?: string
   detail?: string
 }
@@ -8,6 +8,22 @@ interface PostgresErrorLike {
 const UNIQUE_DETAIL = /Key \((.+?)\)=\(.*?\) already exists/
 const FOREIGN_KEY_DETAIL =
   /Key \((.+?)\)=\(.*?\) is not present in table "(.+?)"/
+
+/**
+ * Extracts the underlying Postgres error details from a raw driver error or
+ * drizzle's `DrizzleQueryError` (which wraps the driver error in `.cause`).
+ */
+export function getPostgresError(err: unknown): PostgresError | null {
+  const source = (err as { cause?: unknown } | null | undefined)?.cause ?? err
+
+  if (!source || typeof source !== 'object') {
+    return null
+  }
+
+  const pg = source as PostgresError
+
+  return typeof pg.code === 'string' ? pg : null
+}
 
 /**
  * Maps a raw Postgres constraint error to a `ClientError`:
@@ -18,11 +34,9 @@ const FOREIGN_KEY_DETAIL =
  * wraps the driver error in `.cause`. Returns `null` for anything else.
  */
 export function mapDatabaseError(err: unknown): ClientError | null {
-  const source = (err as { cause?: unknown } | null | undefined)?.cause ?? err
+  const pg = getPostgresError(err)
 
-  const pg = source as PostgresErrorLike | null
-
-  if (!pg || typeof pg !== 'object' || typeof pg.code !== 'string') {
+  if (!pg) {
     return null
   }
 

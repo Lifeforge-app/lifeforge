@@ -8,7 +8,11 @@ export { existsIn } from './database/existsIn'
 
 export { checkRecordExistence } from './database/checkRecordExistence'
 
-export { mapDatabaseError } from './database/mapDatabaseError'
+export {
+  getPostgresError,
+  type PostgresError,
+  mapDatabaseError
+} from './database/mapDatabaseError'
 
 export {
   default as forgeRouter,
