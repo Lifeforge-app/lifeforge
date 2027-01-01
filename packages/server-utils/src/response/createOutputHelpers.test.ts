@@ -13,6 +13,7 @@ describe('createOutputHelpers', () => {
     expect(helpers.forbidden).toBeTypeOf('function')
     expect(helpers.notFound).toBeTypeOf('function')
     expect(helpers.conflict).toBeTypeOf('function')
+    expect(helpers.tooManyRequests).toBeTypeOf('function')
 
     expect(helpers.badRequest('nope')).toEqual({
       $status: 400,
@@ -22,6 +23,11 @@ describe('createOutputHelpers', () => {
     expect(helpers.forbidden()).toEqual({ $status: 403 })
     expect(helpers.notFound()).toEqual({ $status: 404 })
     expect(helpers.conflict()).toEqual({ $status: 409 })
+    expect(helpers.tooManyRequests()).toEqual({ $status: 429 })
+    expect(helpers.tooManyRequests('slow down')).toEqual({
+      $status: 429,
+      payload: 'slow down'
+    })
   })
 
   it('should ignore non-success output keys at runtime', () => {

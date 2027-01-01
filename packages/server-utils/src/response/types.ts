@@ -62,7 +62,7 @@ type SuccessHelpers<TOutputs> = {
 /**
  * Universal response helpers available on every route, regardless of its
  * `output` declaration: `badRequest`, `unauthorized`, `forbidden`, `notFound`,
- * and `conflict`.
+ * `conflict`, and `tooManyRequests`.
  *
  * They are derived from the error entries of `Output` in `status.ts`, so adding
  * a new error status there automatically exposes a matching helper.

@@ -46,6 +46,12 @@ export const Output = {
     $status: 409,
     kind: 'error',
     key: 'conflict'
+  },
+  TOO_MANY_REQUESTS: {
+    $status: 429,
+    kind: 'error',
+    key: 'tooManyRequests',
+    hasPayload: true
   }
 } as const satisfies Record<
   string,

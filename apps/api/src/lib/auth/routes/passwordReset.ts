@@ -52,7 +52,7 @@ export const request = forge
       lastRequestedAt !== undefined &&
       Date.now() - lastRequestedAt < REQUEST_COOLDOWN_MS
     ) {
-      return response.badRequest(
+      return response.tooManyRequests(
         'Please wait a minute before requesting another reset email'
       )
     }

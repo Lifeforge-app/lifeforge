@@ -38,7 +38,7 @@ export const login = forge
       const ip = req.ip || req.socket.remoteAddress || '127.0.0.1'
 
       if (!loginRateLimiter.check(ip)) {
-        return response.unauthorized()
+        return response.tooManyRequests()
       }
 
       const user = await db.query.users.findFirst({

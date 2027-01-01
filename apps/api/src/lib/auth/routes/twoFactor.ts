@@ -145,8 +145,12 @@ export const verify = forge
   .callback(async ({ db, body: { otp, tid }, req, res, response }) => {
     const pending = twoFAService.getPending2FASession(tid)
 
-    if (!pending || !twoFAService.checkRateLimit(pending.userId)) {
+    if (!pending) {
       return response.unauthorized()
+    }
+
+    if (!twoFAService.checkRateLimit(pending.userId)) {
+      return response.tooManyRequests()
     }
 
     const user = await db.query.users.findFirst({
