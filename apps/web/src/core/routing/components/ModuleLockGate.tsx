@@ -38,13 +38,17 @@ function ModuleLockGate({
 
     openedForModuleRef.current = moduleId
 
-    open(StepUpVerificationModal, {
-      purpose: 'module',
-      moduleId,
-      onVerified: () => {
-        moduleUnlockStore.unlock(namespace)
-      }
-    })
+    open(
+      StepUpVerificationModal,
+      {
+        purpose: 'module',
+        moduleId,
+        onVerified: () => {
+          moduleUnlockStore.unlock(namespace)
+        }
+      },
+      `module-lock:${moduleId}`
+    )
   }, [locked, moduleId, namespace, open])
 
   if (!locked) {
@@ -60,13 +64,17 @@ function ModuleLockGate({
         onClick: () => {
           if (!moduleId) return
 
-          open(StepUpVerificationModal, {
-            purpose: 'module',
-            moduleId,
-            onVerified: () => {
-              moduleUnlockStore.unlock(namespace)
-            }
-          })
+          open(
+            StepUpVerificationModal,
+            {
+              purpose: 'module',
+              moduleId,
+              onVerified: () => {
+                moduleUnlockStore.unlock(namespace)
+              }
+            },
+            `module-lock:${moduleId}`
+          )
         }
       }}
       icon="tabler:lock"

@@ -28,6 +28,7 @@ export type ModalComponent<P = any> = FC<{
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type ModalInstance<P = any> = {
   id: string
+  dedupeKey?: string
   component: ModalComponent<P>
   data: P
   isClosing: boolean
@@ -35,7 +36,11 @@ export type ModalInstance<P = any> = {
 
 interface ModalState {
   stack: ModalInstance[]
-  open: <P>(component: ModalComponent<P>, data: P) => void
+  open: <P>(
+    component: ModalComponent<P>,
+    data: P,
+    dedupeKey?: string
+  ) => void
   close: (id: string) => void
   remove: (id: string) => void
 }
@@ -46,10 +51,28 @@ export function ModalProvider({ children }: { children: ReactNode }) {
   const [stack, setStack] = useState<ModalInstance[]>([])
   const idCounter = useRef(0)
 
-  const open: ModalState['open'] = (component, data) => {
-    const id = String(idCounter.current++)
-    setStack(prev => [...prev, { id, component, data, isClosing: false }])
-  }
+  const open: ModalState['open'] = useCallback(
+    (component, data, dedupeKey) => {
+      const id = String(idCounter.current++)
+
+      setStack(prev => {
+        if (
+          dedupeKey &&
+          prev.some(
+            entry => entry.dedupeKey === dedupeKey && !entry.isClosing
+          )
+        ) {
+          return prev
+        }
+
+        return [
+          ...prev,
+          { id, dedupeKey, component, data, isClosing: false }
+        ]
+      })
+    },
+    []
+  )
 
   const close: ModalState['close'] = useCallback((id: string) => {
     setStack(prev => {
@@ -79,7 +102,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<ModalState>(
     () => ({ stack, open, close, remove }),
-    [stack, close, remove]
+    [stack, open, close, remove]
   )
 
   return <ModalContext value={value}>{children}</ModalContext>
