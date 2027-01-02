@@ -141,12 +141,6 @@ export const refresh = forge
 
     const ip = req.ip || req.socket.remoteAddress || '127.0.0.1'
 
-    if (record.bound_ip !== ip) {
-      await RefreshTokenService.revokeFamily(record.family)
-
-      return response.unauthorized()
-    }
-
     const now = Date.now()
 
     if (new Date(record.expires_at).getTime() < now) {

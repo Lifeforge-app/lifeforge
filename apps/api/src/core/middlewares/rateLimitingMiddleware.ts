@@ -54,6 +54,5 @@ export default rateLimit({
       state: 'error',
       message: 'Too Many Requests'
     })
-  },
-  validate: { xForwardedForHeader: false }
+  }
 })
