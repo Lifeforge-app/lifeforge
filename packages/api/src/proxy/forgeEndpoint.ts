@@ -39,26 +39,28 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   public __type!: T
 
   /** Query parameters storage */
-  protected inputData: Record<string, any> | undefined
+  #inputData: Record<string, any> | undefined
 
   /**
    * Creates a new ForgeEndpoint for a specific route.
    * @param namespace - Mutable namespace holder bound by the host
    * @param route - The endpoint path (e.g., 'users/list')
    */
-  private apiHost?: string
+  #apiHost?: string
+  #namespace: Namespace
+  #route: string
 
-  constructor(
-    private namespace: Namespace,
-    private route: string
-  ) {}
+  constructor(namespace: Namespace, route: string) {
+    this.#namespace = namespace
+    this.#route = route
+  }
 
-  private get resolvedConfig() {
-    const namespace = this.namespace.value
+  get #resolvedConfig() {
+    const namespace = this.#namespace.value
 
     return {
       apiHost:
-        this.apiHost ||
+        this.#apiHost ||
         forgeConfig.apiHost ||
         (typeof window !== 'undefined' ? window.location.origin : ''),
       prefix: namespace ? `modules/${namespace}` : ''
@@ -70,14 +72,14 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
    * Useful for React Query's `queryKey`.
    */
   get key() {
-    const { prefix } = this.resolvedConfig
+    const { prefix } = this.#resolvedConfig
 
     const prefixParts = prefix ? prefix.split('/').filter(Boolean) : []
 
     return [
       ...prefixParts,
-      ...this.route.split('/').filter(Boolean),
-      this.inputData ?? null
+      ...this.#route.split('/').filter(Boolean),
+      this.#inputData ?? null
     ].filter(Boolean)
   }
 
@@ -85,9 +87,9 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
    * Returns the full endpoint URL (absolute), including query string if present.
    */
   get endpoint() {
-    const { apiHost, prefix } = this.resolvedConfig
+    const { apiHost, prefix } = this.#resolvedConfig
 
-    const path = this.getPath(prefix)
+    const path = this.#getPath(prefix)
 
     // Handle relative URLs (e.g., /api)
     if (apiHost.startsWith('/')) {
@@ -107,7 +109,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
    * @returns This endpoint instance for chaining
    */
   setHost(apiHost: string) {
-    this.apiHost = apiHost
+    this.#apiHost = apiHost
 
     return this
   }
@@ -125,8 +127,8 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
    * ```
    */
   input(data: InferRawInput<T>['query']) {
-    this.inputData = joinObjectsRecursively(
-      this.inputData || {},
+    this.#inputData = joinObjectsRecursively(
+      this.#inputData || {},
       data as Record<string, any>
     )
 
@@ -210,13 +212,13 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
     return {
       mutationKey: [...this.key, 'raw'],
       mutationFn: (data: Partial<T>) => {
-        const { apiHost, prefix } = this.resolvedConfig
+        const { apiHost, prefix } = this.#resolvedConfig
 
-        const path = this.getPath(prefix)
+        const path = this.#getPath(prefix)
 
         return fetchAPI(apiHost, path, {
           method: 'POST',
-          moduleNamespace: this.namespace.value,
+          moduleNamespace: this.#namespace.value,
           body: hasFile(data) ? getFormData(data) : data
         })
       },
@@ -243,23 +245,23 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   ): Promise<
     AxiosResponse<ResponseWrapper<InferRawOutput<T>>> | InferRawOutput<T>
   > {
-    const { apiHost, prefix } = this.resolvedConfig
+    const { apiHost, prefix } = this.#resolvedConfig
 
-    const path = this.getPath(prefix)
+    const path = this.#getPath(prefix)
     const { raw, ...rest } = options
 
     if (raw) {
       return fetchAPI<InferRawOutput<T>>(apiHost, path, {
         raw: true as const,
         method: 'GET',
-        moduleNamespace: this.namespace.value,
+        moduleNamespace: this.#namespace.value,
         ...rest
       })
     }
 
     return fetchAPI<InferRawOutput<T>>(apiHost, path, {
       method: 'GET',
-      moduleNamespace: this.namespace.value,
+      moduleNamespace: this.#namespace.value,
       ...rest
     })
   }
@@ -297,9 +299,9 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   ): Promise<
     AxiosResponse<ResponseWrapper<InferRawOutput<T>>> | InferRawOutput<T>
   > {
-    const { apiHost, prefix } = this.resolvedConfig
+    const { apiHost, prefix } = this.#resolvedConfig
 
-    const path = this.getPath(prefix)
+    const path = this.#getPath(prefix)
     const payloadData = data
     const { raw, ...rest } = options
 
@@ -307,7 +309,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
       return fetchAPI<InferRawOutput<T>>(apiHost, path, {
         raw: true as const,
         method: 'POST',
-        moduleNamespace: this.namespace.value,
+        moduleNamespace: this.#namespace.value,
         ...rest,
         body:
           payloadData instanceof FormData
@@ -320,7 +322,7 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
 
     return fetchAPI<InferRawOutput<T>>(apiHost, path, {
       method: 'POST',
-      moduleNamespace: this.namespace.value,
+      moduleNamespace: this.#namespace.value,
       ...rest,
       body:
         payloadData instanceof FormData
@@ -334,11 +336,11 @@ export class ForgeEndpoint<T extends { __isForgeContract: true } = any> {
   /**
    * Constructs the endpoint path with query parameters if present.
    */
-  protected getPath(prefix?: string) {
-    let endpoint = prefix ? `${prefix}/${this.route}` : `${this.route}`
+  #getPath(prefix?: string) {
+    let endpoint = prefix ? `${prefix}/${this.#route}` : `${this.#route}`
 
-    if (this.inputData) {
-      const queryString = Object.entries(this.inputData)
+    if (this.#inputData) {
+      const queryString = Object.entries(this.#inputData)
         .filter(([, value]) => value !== undefined)
         .map(([key, value]) => {
           // Manually encode to preserve + signs

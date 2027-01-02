@@ -61,7 +61,12 @@ function createForgeProxyInternal<T>(
         return createCoreHelper(prop as keyof typeof CORE_HELPERS)
       }
 
-      if (prop in endpoint && typeof (endpoint as any)[prop] !== 'undefined') {
+      const descriptor = Object.getOwnPropertyDescriptor(
+        ForgeEndpoint.prototype,
+        prop
+      )
+
+      if (descriptor && prop !== 'constructor') {
         const value = (endpoint as any)[prop]
 
         return typeof value === 'function' ? value.bind(endpoint) : value
